@@ -7,14 +7,17 @@ import KoreanCore
 ///
 /// **Inputs**
 /// - `question`: `session.current`. `question.mode` selects the answer area:
-///   `.multipleChoice` (options → `submit(.choice(itemID:))`), `.syllableTiles` (tap a tile to
-///   place it, tap a placed tile to remove it, "Prüfen" → `submit(.text(TileGenerator.answer(from:)))`),
-///   `.typingGerman` / `.typingKorean` (`AnswerTextField` with `question.facet`, return key and
-///   "Prüfen" → `submit(.text(…))`; `KeyboardSwitchHint` when `keyboardFits` is false).
+///   `.multipleChoice` (tapping an option → `submit(.choice(itemID:))` at once),
+///   `.syllableTiles` (tap a tile to place it, tap a placed tile to remove it, "Prüfen" →
+///   `submit(.text(TileGenerator.answer(from:)))`; a one-syllable word works the same way with
+///   4 tiles to pick from), `.typingGerman` / `.typingKorean` (`AnswerTextField` with
+///   `question.facet`, return key and "Prüfen" → `submit(.text(…))`, never with empty or
+///   whitespace-only text; `KeyboardSwitchHint` when `keyboardFits` is false).
 /// - `outcome`: `session.lastOutcome`: nil while asking, else `.correct`, `.correctWithTypo` or
 ///   `.wrong`, which show `FeedbackView`. (Retries never appear here, see `submit`.)
 /// - `canCorrect`: the flow passes `session.canCorrectLast && model.allowCorrection` (reviews)
-///   or `false` (lesson quiz) (R5.11).
+///   or `false` (lesson quiz) (R5.11). "Als richtig werten" additionally appears only after a
+///   `.wrong` outcome on a typing question, whatever is passed.
 ///
 /// **Callbacks**
 /// - `submit`: the flow calls `session.submit(answer)`, saves `completed` / `passedItemID` right
@@ -22,18 +25,24 @@ import KoreanCore
 ///   `.wrongScript` / `.otherItem(hint:)` is a retry (R6.5, R6.6): the session stays in
 ///   `asking` with the same question, and this view shakes (`retryShake`) and shows
 ///   "Achte auf die Frage: <label>" / "Auch richtig – gesucht ist aber: <hint>", keeping the
-///   typed text. Retries are local state of this view.
-/// - `onContinue`: the flow calls `session.advance()`. This view calls it on "Weiter" and also
-///   **by itself** about 0.6 s after a correct answer (R5.5) – the flows run no timer.
+///   typed text or placed tiles. Retries are local state of this view. After a judged outcome
+///   this view calls `submit` no more for that question id.
+/// - `onContinue`: the flow calls `session.advance()`. Called at most once per question id:
+///   on "Weiter", on a tap on the correct banner, or **by itself** 0.6 s after `.correct`
+///   (R5.5) – the flows run no timer. `.correctWithTypo` waits for "Weiter" so the corrected
+///   spelling can be read (R6.2). After "Als richtig werten" the outcome turns `.correct` and
+///   the same auto-continue applies.
 /// - `onCorrect`: "Als richtig werten"; the flow calls `session.correctLast()` and saves its
 ///   `completed`.
 ///
 /// **Identity:** flows keep one `QuestionView` in the tree for the whole quiz and must not
 /// apply `.id(question.id)`: the `AnswerTextField` stays first responder from one typing
-/// question to the next (design §8). This view resets its own input when `question.id` changes.
+/// question to the next (design §8). This view keys its own input by `question.id`, so a new id
+/// (also a requeued question) starts with empty input.
 ///
-/// Also shows the facet band (`FacetBadge`, facet color), the prompt (`KoreanText` for Meaning,
-/// text for Recall), haptics (`.sensoryFeedback`), and the one-time keyboard hint of R10.2
+/// Also shows the facet band (`FacetBadge` on the facet color, R5.4), the prompt (`KoreanText`
+/// for Meaning, text for Recall), haptics (`.sensoryFeedback`), VoiceOver announcements of new
+/// questions, retries and feedback, and the one-time keyboard hint of R10.2
 /// (`model.showsKeyboardHint(for:)`, then `model.markKeyboardHintShown()`). Reads the content
 /// locale from `model.content.locale`. Covers R5.4–R5.6, R6.2, R6.5–R6.7, R10.2–R10.4, R11.5.
 struct QuestionView: View {
@@ -44,25 +53,301 @@ struct QuestionView: View {
     let onContinue: () -> Void
     let onCorrect: () -> Void
 
+    @Environment(AppModel.self) private var model
+
+    /// Read through `input`, never directly: it may still belong to the previous question.
+    @State private var stored: QuizInput
+    /// Monotonic across questions: a reset would itself trigger the shake and the haptic.
+    @State private var retryCount = 0
+    /// The question the one-time keyboard hint is shown for (R10.2).
+    @State private var hintQuestionID: Int?
+
+    private static let feedbackAnchor = "feedbackAnchor"
+
+    init(
+        question: Question,
+        outcome: AnswerOutcome?,
+        canCorrect: Bool,
+        submit: @escaping (Answer) -> AnswerOutcome?,
+        onContinue: @escaping () -> Void,
+        onCorrect: @escaping () -> Void
+    ) {
+        self.question = question
+        self.outcome = outcome
+        self.canCorrect = canCorrect
+        self.submit = submit
+        self.onContinue = onContinue
+        self.onCorrect = onCorrect
+        _stored = State(initialValue: QuizInput(question: question))
+    }
+
+    private var input: QuizInput { stored.current(for: question) }
+
+    private var isAnswered: Bool { outcome != nil || input.isJudged }
+
     var body: some View {
-        VStack(spacing: 16) {
-            FacetBadge(facet: question.facet)
-            if question.facet == .meaning {
-                KoreanText(question.prompt)
-            } else {
-                Text(question.prompt).font(.largeTitle.weight(.semibold))
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 16) {
+                    header
+                    answerArea
+                    if let retry = input.retry, outcome == nil {
+                        retryMessage(retry)
+                    }
+                    if hintQuestionID == question.id {
+                        keyboardHint
+                    }
+                    if let outcome {
+                        FeedbackView(question: question, outcome: outcome, canCorrect: canCorrect, onContinue: continueOnce, onCorrect: onCorrect)
+                            .id(Self.feedbackAnchor)
+                    }
+                }
+                .padding()
             }
-            if let outcome {
-                FeedbackView(question: question, outcome: outcome, canCorrect: canCorrect, onContinue: onContinue, onCorrect: onCorrect)
+            .scrollBounceBehavior(.basedOnSize)
+            .onChange(of: outcome) { _, new in
+                guard let new else { return }
+                // With the keyboard up the feedback can sit below the fold; "Weiter" must be visible.
+                proxy.scrollTo(Self.feedbackAnchor, anchor: .bottom)
+                QuizAnnouncer.feedback(new, question: question, locale: model.content.locale)
             }
         }
-        .padding()
+        .sensoryFeedback(trigger: outcome) { _, new in
+            switch new {
+            case .some(.correct), .some(.correctWithTypo): .success
+            case .some(.wrong): .error
+            default: nil
+            }
+        }
+        .sensoryFeedback(.warning, trigger: retryCount)
+        .task(id: AutoContinue(questionID: question.id, autoContinues: outcome == .correct)) {
+            guard outcome == .correct else { return }
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled else { return }
+            continueOnce()
+        }
+        .onAppear(perform: readKeyboardHint)
+        .onChange(of: question.id) {
+            readKeyboardHint()
+            QuizAnnouncer.question(question)
+        }
+    }
+
+    /// Restarts the timer whenever the question or the "plain correct" state changes; a new
+    /// question cancels the pending continue, and `continueOnce` blocks a second call.
+    private struct AutoContinue: Hashable {
+        let questionID: Int
+        let autoContinues: Bool
+    }
+
+    // MARK: Parts
+
+    /// The facet band: label and icon on the facet's color across the full width (R5.4).
+    private var header: some View {
+        VStack(spacing: 12) {
+            FacetBadge(facet: question.facet)
+                .accessibilityAddTraits(.isHeader)
+            prompt
+        }
+        .padding(.vertical, 20)
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity)
+        .background(question.facet.color.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    @ViewBuilder private var prompt: some View {
+        if question.facet == .meaning {
+            KoreanText(question.prompt)
+        } else {
+            Text(question.prompt)
+                .font(.largeTitle.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.5)
+        }
+    }
+
+    @ViewBuilder private var answerArea: some View {
+        switch question.mode {
+        case .multipleChoice:
+            MultipleChoiceView(question: question, chosenID: input.chosenID, isAnswered: isAnswered) { option in
+                update { $0.chosenID = option.itemID }
+                send(.choice(itemID: option.itemID))
+            }
+        case .syllableTiles:
+            SyllableTilesView(
+                board: input.board,
+                isAnswered: isAnswered,
+                shake: retryCount,
+                onToggle: { id in update { $0.toggleTile(id) } },
+                onSubmit: { send(.text(input.board.answer)) }
+            )
+        case .typingGerman, .typingKorean:
+            // One branch for both typing modes: the field keeps its identity (and the keyboard)
+            // when Meaning and Recall typing questions alternate.
+            VStack(spacing: 12) {
+                TypingView(
+                    text: Binding(get: { input.text }, set: { new in update { $0.editText(new) } }),
+                    facet: question.facet,
+                    locale: model.content.locale,
+                    isAnswered: isAnswered,
+                    shake: retryCount,
+                    onSubmit: submitText
+                )
+                if !isAnswered {
+                    Button(action: submitText) { Text("common.check") }
+                        .primaryButtonStyle()
+                        .disabled(!input.canSubmitText)
+                }
+            }
+        }
+    }
+
+    private func retryMessage(_ retry: QuizRetry) -> some View {
+        Label {
+            switch retry {
+            case .wrongScript:
+                Text("quiz.retry.wrongscript \(String(localized: question.facet.label))", tableName: "Quiz")
+            case .otherItem(let hint):
+                Text("quiz.retry.otheritem \(hint)", tableName: "Quiz")
+            }
+        } icon: {
+            Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(.orange)
+        }
+        .font(.callout.weight(.semibold))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// One-time explanation of how to add the Korean keyboard (R10.2).
+    private var keyboardHint: some View {
+        Label {
+            Text("quiz.keyboardhint", tableName: "Quiz")
+        } icon: {
+            Image(systemName: "keyboard").foregroundStyle(.secondary)
+        }
+        .font(.footnote)
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Actions
+
+    private func update(_ change: (inout QuizInput) -> Void) {
+        var next = input
+        change(&next)
+        stored = next
+    }
+
+    private func submitText() {
+        guard input.canSubmitText else { return }
+        send(.text(input.text))
+    }
+
+    private func send(_ answer: Answer) {
+        guard !isAnswered, let result = submit(answer) else { return }
+        update { $0.record(result) }
+        if result.isRetry, let retry = input.retry {
+            retryCount += 1
+            QuizAnnouncer.retry(retry, facet: question.facet)
+        }
+    }
+
+    private func continueOnce() {
+        var next = input
+        guard next.claimContinue() else { return }
+        stored = next
+        onContinue()
+    }
+
+    private func readKeyboardHint() {
+        guard hintQuestionID != question.id, model.showsKeyboardHint(for: question) else { return }
+        hintQuestionID = question.id
+        model.markKeyboardHintShown()
     }
 }
 
 #if DEBUG
 #Preview("Meaning, multiple choice") {
     QuestionView(question: Question.previewMeaning, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Meaning, multiple choice, correct") {
+    QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Meaning, multiple choice, wrong") {
+    QuestionView(question: Question.previewMeaning, outcome: .wrong(diff: nil), canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Meaning, typing German") {
+    QuestionView(question: Question.previewTypingGerman, outcome: nil, canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Meaning, typo accepted") {
+    QuestionView(question: Question.previewTypingGerman, outcome: .correctWithTypo(matched: "Wasser"), canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Meaning, typing, wrong") {
+    QuestionView(question: Question.previewTypingGerman, outcome: .wrong(diff: nil), canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Retry: wrong script (type and submit)") {
+    QuestionView(question: Question.previewTypingGerman, outcome: nil, canCorrect: false,
+                 submit: { _ in .wrongScript }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Recall, typing Korean") {
+    QuestionView(question: Question.previewTypingKorean, outcome: nil, canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Recall, typing Korean, wrong with diff") {
+    QuestionView(question: Question.previewTypingKorean, outcome: .wrong(diff: [0]), canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Retry: other item (type and submit)") {
+    QuestionView(question: Question.previewTypingKorean, outcome: nil, canCorrect: false,
+                 submit: { _ in .otherItem(hint: "ich") }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Recall, tiles") {
+    QuestionView(question: Question.previewRecall, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Recall, tiles, correct") {
+    QuestionView(question: Question.previewRecall, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Recall, tiles, wrong with diff") {
+    QuestionView(question: Question.previewRecall, outcome: .wrong(diff: [0]), canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Recall, tiles, one-time keyboard hint") {
+    // Stage 5 would type Recall, but no Korean keyboard is active (R10.1, R10.2).
+    let question = Question.previewRecall
+    let model = AppModel.preview(keyboard: FixedKeyboardDetector(isKoreanKeyboardActive: false)) { store, _, now in
+        store.overwrite([ItemState(itemID: question.itemID, stage: 5, unlockedAt: now, startedAt: now, nextReviewAt: now)], at: now)
+    }
+    return QuestionView(question: question, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(model)
+}
+
+#Preview("Recall, one syllable") {
+    QuestionView(question: Question.previewRecallSingle, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
         .environment(AppModel.firstLaunch)
 }
 #endif

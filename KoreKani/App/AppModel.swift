@@ -299,7 +299,13 @@ import Observation
     /// `.hourAndMinute`. Setting it stores the minutes after midnight and reschedules.
     var reminderTime: Date {
         get {
-            calendar.date(byAdding: .minute, value: settings.reminderMinutes, to: calendar.startOfDay(for: now)) ?? now
+            // Wall-clock hour and minute, so a daylight-saving change on this day can't shift it.
+            calendar.date(
+                bySettingHour: settings.reminderMinutes / 60,
+                minute: settings.reminderMinutes % 60,
+                second: 0,
+                of: now
+            ) ?? now
         }
         set {
             let parts = calendar.dateComponents([.hour, .minute], from: newValue)

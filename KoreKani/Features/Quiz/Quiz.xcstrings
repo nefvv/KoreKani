@@ -1,6 +1,176 @@
 {
-  "sourceLanguage" : "de",
-  "strings" : {
+  "sourceLanguage": "de",
+  "strings": {
+    "quiz.feedback.answer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtige Antwort"
+          }
+        }
+      }
+    },
+    "quiz.feedback.correct": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtig!"
+          }
+        }
+      }
+    },
+    "quiz.feedback.diff": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abweichende Silben:"
+          }
+        }
+      }
+    },
+    "quiz.feedback.difflabel %@ %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, abweichende Silben: %2$@"
+          }
+        }
+      }
+    },
+    "quiz.feedback.markCorrect": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als richtig werten"
+          }
+        }
+      }
+    },
+    "quiz.feedback.tapHint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen zum Weitermachen"
+          }
+        }
+      }
+    },
+    "quiz.feedback.typo %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleiner Tippfehler – richtig: %@"
+          }
+        }
+      }
+    },
+    "quiz.feedback.wrong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leider falsch"
+          }
+        }
+      }
+    },
+    "quiz.keyboardhint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp: Füge die koreanische Tastatur hinzu (Einstellungen → Allgemein → Tastatur → Tastaturen → Neue Tastatur → Koreanisch). Bis dahin nutzt die App Silbenkacheln."
+          }
+        }
+      }
+    },
+    "quiz.option.right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtig"
+          }
+        }
+      }
+    },
+    "quiz.option.wrong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsch"
+          }
+        }
+      }
+    },
+    "quiz.retry.otheritem %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch richtig – gesucht ist aber: %@"
+          }
+        }
+      }
+    },
+    "quiz.retry.wrongscript %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achte auf die Frage: %@"
+          }
+        }
+      }
+    },
+    "quiz.tiles.addhint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt die Silbe deinem Wort hinzu"
+          }
+        }
+      }
+    },
+    "quiz.tiles.answer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Wort"
+          }
+        }
+      }
+    },
+    "quiz.tiles.removehint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimmt die Silbe wieder heraus"
+          }
+        }
+      }
+    },
+    "quiz.typing.label": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Antwort"
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

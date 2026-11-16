@@ -1,6 +1,126 @@
 {
-  "sourceLanguage" : "de",
-  "strings" : {
+  "sourceLanguage": "de",
+  "strings": {
+    "onboarding.welcome.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lerne koreanische Wörter – Schritt für Schritt"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.subtitle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du liest schon Hangul. Jetzt kommen die Wörter dazu."
+          }
+        }
+      }
+    },
+    "onboarding.how.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktioniert es"
+          }
+        }
+      }
+    },
+    "onboarding.how.levels": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level: Die Wörter sind nach Themen und Schwierigkeit geordnet."
+          }
+        }
+      }
+    },
+    "onboarding.how.lessons": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lektionen: Du lernst ein paar neue Wörter auf einmal."
+          }
+        }
+      }
+    },
+    "onboarding.how.reviews": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholungen: Die App fragt dich ab, kurz bevor du sie vergisst."
+          }
+        }
+      }
+    },
+    "onboarding.setup.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Start"
+          }
+        }
+      }
+    },
+    "onboarding.setup.batch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wörter pro Lektion"
+          }
+        }
+      }
+    },
+    "onboarding.setup.reminders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen aktivieren"
+          }
+        }
+      }
+    },
+    "onboarding.setup.remindersHint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst das jederzeit in den Einstellungen ändern."
+          }
+        }
+      }
+    },
+    "onboarding.skip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        }
+      }
+    },
+    "onboarding.start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los geht's"
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

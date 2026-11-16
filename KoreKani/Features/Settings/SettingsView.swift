@@ -1,35 +1,149 @@
 import SwiftUI
 
-/// The Einstellungen tab (T6.8). Shown inside `RootView`'s `NavigationStack`; use a `Form`.
-///
-/// Must (R8, R9.4):
-/// - lesson batch size 3/5/8/10 (`AppSettings.lessonBatchSizeOptions`, `settings.lessonBatchSize`),
-/// - Korean input "Automatisch"/"Immer Silbenbausteine" (`settings.koreanInput`, `KoreanInputMode`),
-/// - "Antwort korrigieren erlauben" (`settings.allowCorrection`),
-/// - reminders: the toggle calls `Task { await model.setRemindersEnabled(newValue) }` (asks for
-///   permission when switched on, reschedules); the time is a `DatePicker(.hourAndMinute)` bound
-///   to `model.reminderTime` (reschedules itself); when `model.showsReminderPermissionHint`,
-///   a short hint and a button opening `SystemSettings.notificationSettingsURL` with
-///   `@Environment(\.openURL)` (`model.reminderAuthorization` refreshes on every activation),
-/// - "Fortschritt zurücksetzen" with two confirmations (the first says "Dein Fortschritt, deine
-///   eigenen Synonyme und Notizen werden gelöscht."), then `model.resetProgress()`,
-/// - About: `model.appVersion`, `model.contentVersion`,
-/// - in DEBUG (`#if DEBUG`) a "Debug" section linking to `DebugMenuView`.
-/// Controls whose label initializer takes a key (`Toggle("…")`, `Picker("…")`, `Section("…")`)
-/// read `Localizable` only: use their label-closure forms with `Text("…", tableName: "Settings")`.
+/// The Einstellungen tab (T6.8, R8, R9.4). Shown inside `RootView`'s `NavigationStack`.
+/// Controls use their label-closure forms because bare-key initializers read `Localizable` only.
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
+    @State private var confirmingReset = false
+    @State private var confirmingResetAgain = false
 
     var body: some View {
+        @Bindable var model = model
         Form {
-            Text(verbatim: "SettingsView")
+            learningSection(settings: model.settings)
+            remindersSection(model: model)
+            resetSection
+            aboutSection
+            #if DEBUG
+            Section {
+                NavigationLink {
+                    DebugMenuView()
+                } label: {
+                    Text("settings.debug", tableName: "Settings")
+                }
+            }
+            #endif
         }
-        .navigationTitle("tab.settings")
+        .navigationTitle(Text("tab.settings"))
+        .task { await model.refreshReminderAuthorization() }
+        .alert(Text("settings.reset.first.title", tableName: "Settings"), isPresented: $confirmingReset) {
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+            Button(role: .destructive) {
+                confirmingResetAgain = true
+            } label: { Text("common.next") }
+        } message: {
+            Text("settings.reset.first.message", tableName: "Settings")
+        }
+        .alert(Text("settings.reset.second.title", tableName: "Settings"), isPresented: $confirmingResetAgain) {
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+            Button(role: .destructive) {
+                model.resetProgress()
+            } label: { Text("settings.reset.second.confirm", tableName: "Settings") }
+        } message: {
+            Text("settings.reset.second.message", tableName: "Settings")
+        }
+    }
+
+    private func learningSection(settings: AppSettings) -> some View {
+        @Bindable var settings = settings
+        return Section {
+            Picker(selection: $settings.lessonBatchSize) {
+                ForEach(AppSettings.lessonBatchSizeOptions, id: \.self) { size in
+                    Text(size.formatted()).tag(size)
+                }
+            } label: {
+                Text("settings.batchSize", tableName: "Settings")
+            }
+            Picker(selection: $settings.koreanInput) {
+                Text("settings.koreanInput.auto", tableName: "Settings").tag(KoreanInputMode.auto)
+                Text("settings.koreanInput.tiles", tableName: "Settings").tag(KoreanInputMode.tiles)
+            } label: {
+                Text("settings.koreanInput", tableName: "Settings")
+            }
+            Toggle(isOn: $settings.allowCorrection) {
+                Text("settings.allowCorrection", tableName: "Settings")
+            }
+        } header: {
+            Text("settings.section.learning", tableName: "Settings")
+        }
+    }
+
+    private func remindersSection(model: AppModel) -> some View {
+        Section {
+            // The new value is stored right away so the switch does not snap back while the
+            // task waits for the permission prompt; `setRemindersEnabled` turns it off again
+            // when the request is declined, and reschedules.
+            Toggle(isOn: Binding(
+                get: { model.settings.remindersEnabled },
+                set: { newValue in
+                    model.settings.remindersEnabled = newValue
+                    Task { await model.setRemindersEnabled(newValue) }
+                }
+            )) {
+                Text("settings.reminders", tableName: "Settings")
+            }
+            if model.settings.remindersEnabled {
+                DatePicker(selection: Bindable(model).reminderTime, displayedComponents: .hourAndMinute) {
+                    Text("settings.reminders.time", tableName: "Settings")
+                }
+            }
+            if model.showsReminderPermissionHint {
+                Text("settings.reminders.hint", tableName: "Settings")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                Button {
+                    openURL(SystemSettings.notificationSettingsURL)
+                } label: {
+                    Label {
+                        Text("settings.reminders.openSettings", tableName: "Settings")
+                    } icon: {
+                        Image(systemName: "gear")
+                    }
+                }
+            }
+        } header: {
+            Text("settings.section.reminders", tableName: "Settings")
+        }
+    }
+
+    private var resetSection: some View {
+        Section {
+            Button(role: .destructive) {
+                confirmingReset = true
+            } label: {
+                Text("settings.reset", tableName: "Settings")
+            }
+        }
+    }
+
+    private var aboutSection: some View {
+        Section {
+            LabeledContent {
+                Text(verbatim: model.appVersion)
+            } label: {
+                Text("settings.about.appVersion", tableName: "Settings")
+            }
+            LabeledContent {
+                Text(verbatim: model.contentVersion)
+            } label: {
+                Text("settings.about.contentVersion", tableName: "Settings")
+            }
+        } header: {
+            Text("settings.section.about", tableName: "Settings")
+        }
     }
 }
 
 #if DEBUG
 #Preview {
     NavigationStack { SettingsView() }.environment(AppModel.firstLaunch)
+}
+
+/// R9.4: reminders on, notifications denied in iOS Settings.
+#Preview("Permission denied") {
+    let model = AppModel.preview(reminders: InMemoryReminderScheduler(status: .denied))
+    model.settings.remindersEnabled = true
+    return NavigationStack { SettingsView() }.environment(model)
 }
 #endif
