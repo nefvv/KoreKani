@@ -136,7 +136,12 @@ struct HomeView: View {
                 } else {
                     Text("home.forecast.title", tableName: "Home").font(.headline)
                         .accessibilityAddTraits(.isHeader)
-                    Text("home.forecast.empty", tableName: "Home").foregroundStyle(.secondary)
+                    // Reviews already due are in the primary card; say "no further" so this doesn't contradict it.
+                    if forecast.dueNow > 0 {
+                        Text("home.forecast.nomore", tableName: "Home").foregroundStyle(.secondary)
+                    } else {
+                        Text("home.forecast.empty", tableName: "Home").foregroundStyle(.secondary)
+                    }
                 }
             }
         }

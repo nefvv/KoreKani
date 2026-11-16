@@ -61,14 +61,22 @@ import Observation
     }
 
     /// The app as it runs: bundled content, the persistent store, the system clock.
+    /// DEBUG: `-uitest-reset` swaps in an empty in-memory store and wiped settings (`UITestLaunch`).
     static func live() throws -> AppModel {
         let content = try ContentLoader.loadBundled()
-        let store = ProgressStore(container: try ProgressStore.makeContainer(), content: content)
+        #if DEBUG
+        let inMemory = UITestLaunch.isActive
+        let defaults = inMemory ? UITestLaunch.freshDefaults() : .standard
+        #else
+        let inMemory = false
+        let defaults = UserDefaults.standard
+        #endif
+        let store = ProgressStore(container: try ProgressStore.makeContainer(inMemory: inMemory), content: content)
         return AppModel(
             content: content,
             store: store,
             clock: SystemClock(),
-            settings: AppSettings(),
+            settings: AppSettings(defaults: defaults),
             reminders: NotificationScheduler(),
             keyboard: KeyboardDetector(),
             randomSource: SystemRandomNumberGenerator()

@@ -1,51 +1,141 @@
 {
-  "sourceLanguage": "de",
-  "strings": {
-    "home.level %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld"
+  "sourceLanguage" : "de",
+  "strings" : {
+    "home.allLearned" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles gelernt"
           }
         }
       }
     },
-    "home.progress %lld %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld von %2$lld Wörtern gefestigt"
+    "home.allunlocked.body %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld ist geschafft. Wiederholen hält dein Wissen frisch."
           }
         }
       }
     },
-    "home.reviews.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wiederholen"
+    "home.allunlocked.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast alle Level freigeschaltet"
           }
         }
       }
     },
-    "home.reviews.count %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wort fällig"
+    "home.done.next %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Wiederholung um %@"
+          }
+        }
+      }
+    },
+    "home.done.next.date %@ %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Wiederholung am %1$@ um %2$@"
+          }
+        }
+      }
+    },
+    "home.done.next.tomorrow %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Wiederholung morgen um %@"
+          }
+        }
+      }
+    },
+    "home.done.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles erledigt 🎉"
+          }
+        }
+      }
+    },
+    "home.forecast.count" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholungen"
+          }
+        }
+      }
+    },
+    "home.forecast.empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Wiederholungen geplant"
+          }
+        }
+      }
+    },
+    "home.forecast.hour" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stunde"
+          }
+        }
+      }
+    },
+    "home.forecast.nomore" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine weiteren Wiederholungen in den nächsten 24 Stunden"
+          }
+        }
+      }
+    },
+    "home.forecast.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholungen in den nächsten 24 Stunden"
+          }
+        }
+      }
+    },
+    "home.forecast.total %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Insgesamt %lld Wort fällig"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wörter fällig"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Insgesamt %lld Wörter fällig"
                 }
               }
             }
@@ -53,31 +143,31 @@
         }
       }
     },
-    "home.lessons.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neue Wörter lernen"
+    "home.forecast.value %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld fällig, insgesamt %2$lld"
           }
         }
       }
     },
-    "home.lessons.count %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld neues Wort bereit"
+    "home.lessons.count %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neues Wort bereit"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld neue Wörter bereit"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neue Wörter bereit"
                 }
               }
             }
@@ -85,111 +175,51 @@
         }
       }
     },
-    "home.done.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles erledigt 🎉"
+    "home.lessons.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Wörter lernen"
           }
         }
       }
     },
-    "home.done.next %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nächste Wiederholung um %@"
+    "home.level %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
           }
         }
       }
     },
-    "home.allLearned": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles gelernt"
+    "home.levelup.title %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld freigeschaltet!"
           }
         }
       }
     },
-    "home.overload": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast gerade viele neue Wörter – Wiederholen festigt sie."
-          }
-        }
-      }
-    },
-    "home.forecast.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wiederholungen in den nächsten 24 Stunden"
-          }
-        }
-      }
-    },
-    "home.forecast.hour": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stunde"
-          }
-        }
-      }
-    },
-    "home.forecast.count": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wiederholungen"
-          }
-        }
-      }
-    },
-    "home.forecast.value %lld %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld fällig, insgesamt %2$lld"
-          }
-        }
-      }
-    },
-    "home.levelup.title %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld freigeschaltet!"
-          }
-        }
-      }
-    },
-    "home.levelup.words %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld neues Wort wartet auf dich"
+    "home.levelup.words %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neues Wort wartet auf dich"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld neue Wörter warten auf dich"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld neue Wörter warten auf dich"
                 }
               }
             }
@@ -197,78 +227,58 @@
         }
       }
     },
-    "home.allunlocked.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast alle Level freigeschaltet"
+    "home.overload" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast gerade viele neue Wörter – Wiederholen festigt sie."
           }
         }
       }
     },
-    "home.allunlocked.body %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld ist geschafft. Wiederholen hält dein Wissen frisch."
+    "home.progress %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld Wörtern gefestigt"
           }
         }
       }
     },
-    "home.done.next.tomorrow %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nächste Wiederholung morgen um %@"
-          }
-        }
-      }
-    },
-    "home.done.next.date %@ %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nächste Wiederholung am %1$@ um %2$@"
-          }
-        }
-      }
-    },
-    "home.forecast.empty": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine Wiederholungen geplant"
-          }
-        }
-      }
-    },
-    "home.forecast.total %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Insgesamt %lld Wort fällig"
+    "home.reviews.count %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wort fällig"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Insgesamt %lld Wörter fällig"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wörter fällig"
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "home.reviews.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholen"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

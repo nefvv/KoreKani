@@ -14,13 +14,15 @@ struct StageChip: View {
         self.stage = Stage(stageNumber: number)
     }
 
+    /// An `HStack`, not a `Label`: inside a `List` a `Label` gets the wide list icon column and
+    /// moves the row separator to its title, so separators started at the chip.
     var body: some View {
-        Label {
-            Text(stage.displayName).foregroundStyle(.primary)
-        } icon: {
+        HStack(spacing: 4) {
             // Mint and pink text would be hard to read on light backgrounds: only the icon
             // carries the color, the name stays primary (R11.5, contrast).
             Image(systemName: stage.symbolName).foregroundStyle(stage.color)
+                .accessibilityHidden(true)
+            Text(stage.displayName).foregroundStyle(.primary)
         }
         .font(.caption.weight(.semibold))
         .padding(.horizontal, 10)

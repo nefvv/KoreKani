@@ -150,4 +150,11 @@ Question previews: `Question.previewMeaning`, `.previewRecall` (`Features/Quiz/Q
   `Fixture.defaults()` (never the shared preview defaults). Test logic you put in feature view models
   (`@Observable @MainActor` classes), e.g. the summary grouping, search filtering, onboarding defaults.
 - `scripts/check-strings.py` must pass before you finish.
+- UI tests (`KoreKaniUITests/`, run with `app-build.sh <repo> uitest`) launch with `-uitest-reset`
+  (`App/UITestLaunch.swift`, DEBUG only): in-memory progress store, settings in a separate
+  `UserDefaults` suite wiped on launch (onboarding not done, clock offset 0). Under it, multiple-choice
+  options carry the identifier `mc-option-correct` / `mc-option-other` (else `mc-option`); the question
+  prompt is `question-prompt`. `FlowUITests` attaches a screenshot per step ("01-onboarding-1", …);
+  export them with `xcrun xcresulttool export attachments --path <xcresult> --output-path <dir>`.
+  Identifiers must not start with a string-key prefix (`quiz.`, `home.`, …) or check-strings flags them.
 - Small files, doc comments where the why is not obvious, no `TODO`, no `print`.

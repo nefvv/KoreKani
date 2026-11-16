@@ -115,7 +115,7 @@ private struct LessonCardPager: View {
             }
             buttons
         }
-        .padding(.bottom)
+        .padding(.vertical)
         .simultaneousGesture(
             DragGesture(minimumDistance: 40).onEnded { value in
                 guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }

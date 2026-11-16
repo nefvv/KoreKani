@@ -26,11 +26,20 @@ struct MultipleChoiceView: View {
                 .secondaryButtonStyle()
                 .tint(tint(for: option))
                 .disabled(isAnswered)
+                .accessibilityIdentifier(identifier(for: option))
             }
         }
     }
 
     private func isRight(_ option: ChoiceOption) -> Bool { option.itemID == question.itemID }
+
+    /// Says which option is right only under the UI-test launch argument (`UITestLaunch`).
+    private func identifier(for option: ChoiceOption) -> String {
+        #if DEBUG
+        if UITestLaunch.isActive { return isRight(option) ? "mc-option-correct" : "mc-option-other" }
+        #endif
+        return "mc-option"
+    }
 
     private func tint(for option: ChoiceOption) -> Color? {
         guard isAnswered else { return nil }

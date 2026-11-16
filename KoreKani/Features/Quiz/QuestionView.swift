@@ -148,6 +148,7 @@ struct QuestionView: View {
             FacetBadge(facet: question.facet)
                 .accessibilityAddTraits(.isHeader)
             prompt
+                .accessibilityIdentifier("question-prompt")
         }
         .padding(.vertical, 20)
         .padding(.horizontal, 16)

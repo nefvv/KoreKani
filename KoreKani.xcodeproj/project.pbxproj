@@ -34,9 +34,21 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A1B2C3D4E5F600000000000A /* KoreKani */ = {isa = PBXFileSystemSynchronizedRootGroup; path = KoreKani; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000000B /* KoreKaniTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = KoreKaniTests; sourceTree = "<group>"; };
-		A1B2C3D4E5F600000000000C /* KoreKaniUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = KoreKaniUITests; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000000A /* KoreKani */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KoreKani;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F600000000000B /* KoreKaniTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KoreKaniTests;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F600000000000C /* KoreKaniUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = KoreKaniUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -434,15 +446,6 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1B2C3D4E5F600000000001F /* Build configuration list for PBXProject "KoreKani" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A1B2C3D4E5F6000000000021 /* Debug */,
-				A1B2C3D4E5F6000000000022 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		A1B2C3D4E5F6000000000012 /* Build configuration list for PBXNativeTarget "KoreKani" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -466,6 +469,15 @@
 			buildConfigurations = (
 				A1B2C3D4E5F6000000000027 /* Debug */,
 				A1B2C3D4E5F6000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F600000000001F /* Build configuration list for PBXProject "KoreKani" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000000000021 /* Debug */,
+				A1B2C3D4E5F6000000000022 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
