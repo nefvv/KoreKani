@@ -1,0 +1,85 @@
+#if DEBUG
+import SwiftUI
+import KoreanCore
+
+/// Every design-system component on one screen (T6.1). DEBUG only, used by the previews below,
+/// so the section titles are not localized.
+struct DesignGallery: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                section("Stages") {
+                    ForEach(Stage.allCases, id: \.self) { StageChip(stage: $0) }
+                }
+                section("Stage groups") {
+                    ForEach(StageGroup.allCases, id: \.self) { StageGroupLabel(group: $0) }
+                }
+                section("Facets") {
+                    HStack {
+                        FacetBadge(facet: .meaning)
+                        FacetBadge(facet: .recall)
+                    }
+                }
+                section("Korean text") {
+                    KoreanText("물", size: .hero)
+                    KoreanText("감사합니다", size: .title)
+                    KoreanText("우유", size: .headline)
+                    KoreanText("안녕하세요", size: .body)
+                }
+                section("Word classes") {
+                    ForEach(WordClass.allCases, id: \.self) { WordClassChip(wordClass: $0) }
+                }
+                section("Buttons") {
+                    Button {} label: { Text("common.next") }.primaryButtonStyle()
+                    Button {} label: { Text("common.back") }.secondaryButtonStyle()
+                    HStack {
+                        Button {} label: { Text("common.check") }
+                        Button {} label: { Text("common.cancel") }
+                        Button {} label: { Text("common.close") }
+                        Button {} label: { Text("common.done") }
+                        Button {} label: { Text("common.end") }
+                    }
+                    .buttonStyle(.bordered)
+                }
+                section("Card") {
+                    Card {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("common.done").font(.headline)
+                            StageChip(stage: 3)
+                        }
+                    }
+                }
+                section("Word card") {
+                    if let item = try? ContentLoader.loadBundled(preferredLanguages: ["de"]).allItems.first {
+                        WordCard(item: item, locale: "de", examplesExpanded: true)
+                    }
+                }
+                section("Keyboard hint") {
+                    KeyboardSwitchHint()
+                }
+            }
+            .padding()
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(verbatim: title).font(.caption).foregroundStyle(.secondary).textCase(.uppercase)
+            content()
+        }
+    }
+}
+
+#Preview("Light") {
+    DesignGallery().preferredColorScheme(.light)
+}
+
+#Preview("Dark") {
+    DesignGallery().preferredColorScheme(.dark)
+}
+
+#Preview("Dynamic Type accessibility 3") {
+    DesignGallery().dynamicTypeSize(.accessibility3)
+}
+#endif

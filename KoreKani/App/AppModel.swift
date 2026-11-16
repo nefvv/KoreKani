@@ -1,0 +1,382 @@
+import Foundation
+import KoreanCore
+import Observation
+
+/// The composition root (design §1). Owns the content, the progress store, the clock, the
+/// settings and the platform services, and exposes what the screens need.
+///
+/// Views read an observed snapshot (`states`, `now`, the level flags). `refresh()` re-reads it;
+/// every mutation here calls it, and the root view calls it on scene activation and once a
+/// minute. All time comes from the injected clock (R12.2), all randomness from the injected
+/// generator, which seeds each lesson quiz and review session.
+@Observable @MainActor final class AppModel {
+    let content: Content
+    let settings: AppSettings
+    @ObservationIgnored let reminders: any ReminderScheduling
+    @ObservationIgnored let keyboard: any KeyboardDetecting
+    @ObservationIgnored private let store: any ProgressStoring
+    /// The injected clock plus the DEBUG time-travel offset (always 0 in release builds).
+    @ObservationIgnored private let clock: OffsetClock
+    @ObservationIgnored private var randomSource: any RandomNumberGenerator
+    /// For the reminder time (minutes after midnight in the learner's time zone).
+    @ObservationIgnored let calendar: Calendar
+
+    /// One state per item of an unlocked level, in content order (`ProgressStoring.allStates`).
+    private(set) var states: [ItemState] = []
+    /// The clock's time at the last `refresh()`.
+    private(set) var now: Date
+    /// Unlocked levels that exist in the content, ascending.
+    private(set) var unlockedLevels: [Int] = []
+    /// The level whose level-up sheet is waiting to be shown on Home (design §3 "Sheets").
+    private(set) var pendingLevelUp: Int?
+    /// The last level, when "Alle Level freigeschaltet" is waiting to be shown (R3.5).
+    private(set) var pendingCompletion: Int?
+    /// Notification permission as last read (R9.4). Refreshed on every scene activation and
+    /// after `setRemindersEnabled(_:)`.
+    private(set) var reminderAuthorization = ReminderAuthorizationStatus.notDetermined
+
+    init(
+        content: Content,
+        store: any ProgressStoring,
+        clock baseClock: any Clock,
+        settings: AppSettings,
+        reminders: any ReminderScheduling,
+        keyboard: any KeyboardDetecting,
+        randomSource: any RandomNumberGenerator,
+        calendar: Calendar = .current
+    ) {
+        self.content = content
+        self.store = store
+        self.settings = settings
+        self.reminders = reminders
+        self.keyboard = keyboard
+        self.randomSource = randomSource
+        self.calendar = calendar
+        #if DEBUG
+        clock = OffsetClock(base: baseClock, offset: settings.debugClockOffset)
+        #else
+        clock = OffsetClock(base: baseClock, offset: 0)
+        #endif
+        now = clock.now()
+    }
+
+    /// The app as it runs: bundled content, the persistent store, the system clock.
+    static func live() throws -> AppModel {
+        let content = try ContentLoader.loadBundled()
+        let store = ProgressStore(container: try ProgressStore.makeContainer(), content: content)
+        return AppModel(
+            content: content,
+            store: store,
+            clock: SystemClock(),
+            settings: AppSettings(),
+            reminders: NotificationScheduler(),
+            keyboard: KeyboardDetector(),
+            randomSource: SystemRandomNumberGenerator()
+        )
+    }
+
+    /// Call once before the first screen: launch reconciliation (R3.2, R3.7), snapshot, reminders.
+    func start() {
+        store.reconcile(at: clock.now())
+        progressChanged()
+    }
+
+    /// Re-reads the states, the level flags and the time.
+    func refresh() {
+        now = clock.now()
+        states = store.allStates()
+        unlockedLevels = store.unlockedLevels()
+        pendingLevelUp = store.pendingLevelUp()
+        pendingCompletion = store.pendingCompletion()
+    }
+
+    // MARK: - Home (R2)
+
+    /// Items due now (R5.1).
+    var dueCount: Int { states.filter { $0.isDue(at: now) }.count }
+
+    /// Items at stage 0.
+    var lessonReadyCount: Int { states.filter(\.isLessonReady).count }
+
+    /// R2.1, in order: reviews, lessons, waiting for the next review, all learned.
+    var homeAction: HomeAction {
+        if dueCount > 0 { return .reviews(count: dueCount) }
+        if lessonReadyCount > 0 { return .lessons(count: lessonReadyCount) }
+        if let next = nextReviewDate { return .waiting(nextReview: next) }
+        return .allLearned
+    }
+
+    /// R2.2: lessons as a secondary button next to "Wiederholen".
+    var showsSecondaryLessons: Bool { dueCount > 0 && lessonReadyCount > 0 }
+
+    /// The highest unlocked level (design §3).
+    var currentLevel: Int? { unlockedLevels.last }
+
+    /// "X von Y Wörtern gefestigt" for the current level (R2.3), Y being the unlock threshold.
+    var currentLevelProgress: LevelProgressInfo? {
+        currentLevel.flatMap { LevelUnlocker.progress(level: $0, states: states, content: content) }
+    }
+
+    /// The next 24 hours by hour (R2.4).
+    var forecast: ReviewForecast { ReviewForecast.next24h(items: states, now: now) }
+
+    /// The earliest scheduled review, also beyond 24 h. `nil` when nothing is scheduled.
+    var nextReviewDate: Date? { ReviewForecast.nextReviewDate(items: states) }
+
+    /// Items per stage group (R2.5); every group is present.
+    var stageGroupCounts: [StageGroup: Int] { StageGroup.counts(in: states) }
+
+    /// R2.6: more than 50 items in stages 1–4.
+    var showsOverloadHint: Bool { states.filter { (1...4).contains($0.stage) }.count > 50 }
+
+    // MARK: - Levels (R3)
+
+    func markLevelUpShown(level: Int) {
+        store.markLevelUpShown(level: level)
+        refresh()
+    }
+
+    func markCompletionShown(level: Int) {
+        store.markCompletionShown(level: level)
+        refresh()
+    }
+
+    // MARK: - Lessons and reviews (R4, R5)
+
+    /// The next lesson batch (R4.2): up to `lessonBatchSize` stage-0 items in content order.
+    func lessonBatch() -> [ContentItem] {
+        SessionBuilder.lessonBatch(states: states, content: content, batchSize: settings.lessonBatchSize)
+    }
+
+    /// The quiz at the end of a lesson (R4.5).
+    func makeLessonQuiz(items: [ContentItem]) -> LessonQuiz {
+        LessonQuiz(items: items, context: SessionBuilder.context(states: states, content: content), rng: nextGenerator())
+    }
+
+    /// Saves a passed lesson quiz item right away (R4.6, R4.7).
+    func passLesson(itemID: String) {
+        store.passLesson(itemID: itemID, at: clock.now())
+        progressChanged()
+    }
+
+    /// A session over every item due now (R5.2), with answer modes for the current keyboard and
+    /// the Korean input setting (R10.1).
+    func makeReviewSession() -> ReviewSession {
+        refresh()
+        let entries = SessionBuilder.reviewEntries(
+            states: states,
+            content: content,
+            now: now,
+            koreanKeyboardAvailable: koreanKeyboardAvailable,
+            preferTiles: settings.koreanInput == .tiles
+        )
+        return ReviewSession(entries: entries, context: SessionBuilder.context(states: states, content: content), rng: nextGenerator())
+    }
+
+    /// Saves one determined result right away (R5.9, R11.4); may unlock a level.
+    func save(_ result: ItemResult) {
+        store.save(result: result, at: clock.now())
+        progressChanged()
+    }
+
+    /// Checked when a session is built (design §9).
+    var koreanKeyboardAvailable: Bool { keyboard.isKoreanKeyboardActive }
+
+    /// R10.2: true when `question` is a Recall question shown as syllable tiles only because no
+    /// Korean keyboard is active (it would be typed otherwise), and the one-time hint was not
+    /// shown yet. Read it once when the question appears, keep the answer in `@State`, and call
+    /// `markKeyboardHintShown()`: afterwards this returns false.
+    func showsKeyboardHint(for question: Question) -> Bool {
+        guard !settings.keyboardHintShown,
+              settings.koreanInput == .auto,
+              question.facet == .recall,
+              question.mode == .syllableTiles,
+              !koreanKeyboardAvailable,
+              // The item is not saved before all its facets are answered, so this is still the
+              // stage the session was planned with.
+              let stage = state(for: question.itemID)?.stage
+        else { return false }
+        let typed = PlannedQuestion(facet: .recall, mode: .typingKorean)
+        return FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: true, preferTiles: false).contains(typed)
+    }
+
+    func markKeyboardHintShown() {
+        settings.keyboardHintShown = true
+    }
+
+    /// Whether "Als richtig werten" may be offered (R5.11); the session decides when.
+    var allowCorrection: Bool { settings.allowCorrection }
+
+    // MARK: - Word browser (R7)
+
+    func item(for itemID: String) -> ContentItem? {
+        content.item(id: itemID)
+    }
+
+    /// The item's progress, including the result counts of R7.3. `nil` for a locked item.
+    func state(for itemID: String) -> ItemState? {
+        states.first { $0.itemID == itemID }
+    }
+
+    /// "Wieder lernen" (R7.5). False when the item is not at stage 9.
+    @discardableResult
+    func relearn(itemID: String) -> Bool {
+        let done = store.relearn(itemID: itemID, at: clock.now())
+        if done { progressChanged() }
+        return done
+    }
+
+    func updateSynonyms(itemID: String, _ synonyms: [String]) {
+        store.updateSynonyms(itemID: itemID, synonyms, at: clock.now())
+        refresh()
+    }
+
+    func updateNote(itemID: String, _ note: String) {
+        store.updateNote(itemID: itemID, note, at: clock.now())
+        refresh()
+    }
+
+    /// Every level of the content: unlocked ones with their items, locked ones with their count.
+    var wordBrowserLevels: [WordBrowserLevel] {
+        let unlocked = Set(unlockedLevels)
+        return content.levels.map { level in
+            let isUnlocked = unlocked.contains(level.level)
+            return WordBrowserLevel(
+                level: level.level,
+                title: level.title(for: content.locale),
+                isUnlocked: isUnlocked,
+                itemCount: level.items.count,
+                items: isUnlocked ? level.items : []
+            )
+        }
+    }
+
+    // MARK: - Settings and lifecycle (R8, R9)
+
+    /// "Fortschritt zurücksetzen" (R8.2): back to the first-launch state. Settings and the
+    /// `state.` flags stay, so onboarding is not shown again.
+    func resetProgress() {
+        store.resetAll(at: clock.now())
+        progressChanged()
+    }
+
+    /// Call after a reminder setting was changed directly on `settings`.
+    /// `setRemindersEnabled(_:)` and `reminderTime` already do it.
+    func remindersSettingsChanged() {
+        rescheduleReminders()
+    }
+
+    /// The reminder toggle of onboarding (R1.5) and settings (R8.1, R9).
+    ///
+    /// Switching on asks for notification permission at that moment, only if it was never asked.
+    /// When the learner declines that request, the toggle goes back off. When permission was
+    /// denied earlier (no request possible), the choice stays on and `showsReminderPermissionHint`
+    /// becomes true; the reminders work as soon as permission is granted in iOS Settings.
+    /// Always reschedules.
+    func setRemindersEnabled(_ enabled: Bool) async {
+        settings.remindersEnabled = enabled
+        if enabled, await reminders.authorizationStatus() == .notDetermined {
+            let granted = await reminders.requestAuthorization()
+            if !granted { settings.remindersEnabled = false }
+        }
+        await refreshReminderAuthorization()
+        rescheduleReminders()
+    }
+
+    /// Re-reads the notification permission. `RootView` calls it on every scene activation, so
+    /// the hint disappears after the learner changed it in iOS Settings.
+    func refreshReminderAuthorization() async {
+        reminderAuthorization = await reminders.authorizationStatus()
+    }
+
+    /// R9.4: reminders are on but notifications are not allowed. Show a short hint with a button
+    /// that opens `SystemSettings.notificationSettingsURL`.
+    var showsReminderPermissionHint: Bool {
+        settings.remindersEnabled && reminderAuthorization == .denied
+    }
+
+    /// The reminder time as a date on the current day, for a `DatePicker` with
+    /// `.hourAndMinute`. Setting it stores the minutes after midnight and reschedules.
+    var reminderTime: Date {
+        get {
+            calendar.date(byAdding: .minute, value: settings.reminderMinutes, to: calendar.startOfDay(for: now)) ?? now
+        }
+        set {
+            let parts = calendar.dateComponents([.hour, .minute], from: newValue)
+            settings.reminderMinutes = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+            rescheduleReminders()
+        }
+    }
+
+    // MARK: - About (R8.1)
+
+    /// "0.1.0 (1)": marketing version and build number of the app.
+    var appVersion: String { Self.version(fromInfo: Bundle.main.infoDictionary ?? [:]) }
+
+    /// The bundled content's version, e.g. "0.1.0".
+    var contentVersion: String { content.manifest.contentVersion }
+
+    static func version(fromInfo info: [String: Any]) -> String {
+        let marketing = info["CFBundleShortVersionString"] as? String ?? "?"
+        guard let build = info["CFBundleVersion"] as? String, !build.isEmpty else { return marketing }
+        return "\(marketing) (\(build))"
+    }
+
+    func appDidEnterBackground() {
+        rescheduleReminders()
+    }
+
+    // MARK: - DEBUG (R12)
+
+    #if DEBUG
+    /// The current time-travel offset in seconds, kept across launches.
+    var clockOffset: TimeInterval { settings.debugClockOffset }
+
+    func timeTravel(by interval: TimeInterval) {
+        setClockOffset(clock.offset + interval)
+    }
+
+    func resetClock() {
+        setClockOffset(0)
+    }
+
+    func makeAllDue() {
+        store.makeAllDue(at: clock.now())
+        progressChanged()
+    }
+
+    func unlockNextLevel() {
+        store.unlockNextLevel(at: clock.now())
+        progressChanged()
+    }
+
+    private func setClockOffset(_ offset: TimeInterval) {
+        clock.offset = offset
+        settings.debugClockOffset = offset
+        progressChanged()
+    }
+    #endif
+
+    // MARK: - Helpers
+
+    /// After every change of progress: new snapshot, reminders recalculated (R9.3).
+    private func progressChanged() {
+        refresh()
+        rescheduleReminders()
+    }
+
+    private func rescheduleReminders() {
+        reminders.reschedule(
+            states: store.allStates(),
+            remindersEnabled: settings.remindersEnabled,
+            reminderMinutes: settings.reminderMinutes,
+            now: clock.now()
+        )
+    }
+
+    /// A fresh generator per quiz, seeded from the injected source, so sessions are random in
+    /// the app and reproducible in tests.
+    private func nextGenerator() -> SeededGenerator {
+        SeededGenerator(seed: randomSource.next())
+    }
+}

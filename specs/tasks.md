@@ -8,39 +8,39 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 ## Phase 0 – Project setup
 
 - [ ] **T0.1 Xcode project**: iOS app "KoreKani", SwiftUI, Swift 6 language mode, strict concurrency, minimum iOS 26, iPhone only, portrait only. Empty `TabView` with the 3 tabs (Start, Wörter, Einstellungen). *Refs: R11.8.* **Done when:** it builds and runs in the iOS Simulator.
-- [ ] **T0.2 KoreanCore package**: local Swift package at `Packages/KoreanCore`, Foundation only, Swift Testing test target, added as a dependency of the app. *Refs: README Engineering rules.* **Done when:** `swift test` passes from the terminal inside the package (with a placeholder test).
-- [ ] **T0.3 Resources**: String Catalog `Localizable.xcstrings` (development language `de`) in the app target. **Move** (don't copy) `specs/content/` to `Packages/KoreanCore/Sources/KoreanCore/Resources/content/` and declare it in `Package.swift` as `resources: [.copy("Resources/content")]`. Delete the duplicate `specs/level-01.json`. From here on the package folder is the only copy of the content. *Refs: R11.6, D§2, content.md.* **Done when:** a KoreanCore test finds `manifest.json` and `levels/level-01.json` through `Bundle.module`, and the app target contains no content files.
+- [x] **T0.2 KoreanCore package**: local Swift package at `Packages/KoreanCore`, Foundation only, Swift Testing test target, added as a dependency of the app. *Refs: README Engineering rules.* **Done when:** `swift test` passes from the terminal inside the package (with a placeholder test).
+- [x] **T0.3 Resources**: String Catalog `Localizable.xcstrings` (development language `de`) in the app target. **Move** (don't copy) `specs/content/` to `Packages/KoreanCore/Sources/KoreanCore/Resources/content/` and declare it in `Package.swift` as `resources: [.copy("Resources/content")]`. Delete the duplicate `specs/level-01.json`. From here on the package folder is the only copy of the content. *Refs: R11.6, D§2, content.md.* **Done when:** a KoreanCore test finds `manifest.json` and `levels/level-01.json` through `Bundle.module`, and the app target contains no content files.
 - [ ] **T0.4 CI (optional, recommended)**: GitHub Actions. Job A on `ubuntu-latest` with the Swift toolchain: `swift test` for KoreanCore. Job B on `macos-latest`: `xcodebuild test` for the app on a Simulator destination. **Done when:** both jobs are green on push.
-- [ ] **T0.5 Clock**: `Clock` protocol, `SystemClock`, `OffsetClock`, `FixedClock` (tests). *Refs: D§1, R12.2.* **Done when:** unit tests for `OffsetClock` pass.
+- [x] **T0.5 Clock**: `Clock` protocol, `SystemClock`, `OffsetClock`, `FixedClock` (tests). *Refs: D§1, R12.2.* **Done when:** unit tests for `OffsetClock` pass.
 
 ## Phase 1 – Content (KoreanCore)
 
-- [ ] **T1.1 Content models**: `ContentManifest`, `LevelRef`, `Level`, `ContentItem`, `LocalizedMeaning`, `Example`, `ItemKind`, `WordClass`, all `Codable` and `Sendable`. *Refs: D§2, content.md §2.* **Done when:** decoding `level-01.json` in a test yields 20 items.
-- [ ] **T1.2 ContentLoader**: `load(baseURL:) throws -> Content` (manifest + all level files), with locale resolution and a lookup by ID, plus `bundledBaseURL` (`Bundle.module`). *Refs: D§2.* **Done when:** tests cover a missing file, a bad JSON error, the happy path with a fixture folder, and loading from `bundledBaseURL`.
-- [ ] **T1.3 GermanNormalizer** (needed by the validator): expansion + normalization exactly as in D§7.1, and `meaningKeys(item, locale)`. **Done when:** table tests pass: umlauts, ß, articles, the single word "ein", parentheses ("ich (höflich)" → "ich", "ich hoeflich"), whitespace, punctuation; and the meaning keys of 나 and 저 from level 1 overlap on "ich" while 물 and 우유 do not overlap.
-- [ ] **T1.4 ContentValidator**: rules V1–V11, with V7 and V8 based on meaning keys. *Refs: content.md §3, D§7.1.* **Done when:** one test per rule with a broken fixture (for V7: two items "ich (a)" / "ich (b)" without `recallHint` must fail), and one test validating the **real bundled content** from `ContentLoader.bundledBaseURL` passes.
+- [x] **T1.1 Content models**: `ContentManifest`, `LevelRef`, `Level`, `ContentItem`, `LocalizedMeaning`, `Example`, `ItemKind`, `WordClass`, all `Codable` and `Sendable`. *Refs: D§2, content.md §2.* **Done when:** decoding `level-01.json` in a test yields 20 items.
+- [x] **T1.2 ContentLoader**: `load(baseURL:) throws -> Content` (manifest + all level files), with locale resolution and a lookup by ID, plus `bundledBaseURL` (`Bundle.module`). *Refs: D§2.* **Done when:** tests cover a missing file, a bad JSON error, the happy path with a fixture folder, and loading from `bundledBaseURL`.
+- [x] **T1.3 GermanNormalizer** (needed by the validator): expansion + normalization exactly as in D§7.1, and `meaningKeys(item, locale)`. **Done when:** table tests pass: umlauts, ß, articles, the single word "ein", parentheses ("ich (höflich)" → "ich", "ich hoeflich"), whitespace, punctuation; and the meaning keys of 나 and 저 from level 1 overlap on "ich" while 물 and 우유 do not overlap.
+- [x] **T1.4 ContentValidator**: rules V1–V11, with V7 and V8 based on meaning keys. *Refs: content.md §3, D§7.1.* **Done when:** one test per rule with a broken fixture (for V7: two items "ich (a)" / "ich (b)" without `recallHint` must fail), and one test validating the **real bundled content** from `ContentLoader.bundledBaseURL` passes.
 
 ## Phase 2 – SRS & unlocking (KoreanCore)
 
-- [ ] **T2.1 Stages & SRSEngine**: `Stage`, `StageGroup`, intervals, `floorToHour`, `apply(stage:incorrectAnswers:answeredAt:) -> (newStage, nextReviewAt)`. *Refs: D§3, R5.8, R4.6.* **Done when:** the table from D§3 plus interval tests for every stage pass.
-- [ ] **T2.2 ItemState & due logic**: `ItemState` (id, stage, nextReviewAt, …), `isDue(now)`, `isKnown`. *Refs: R5.1.* **Done when:** tests pass.
-- [ ] **T2.3 LevelUnlocker**: `evaluate(unlockedLevels, states, content) -> (levelsToUnlock: [Int], lastLevelComplete: Bool)`, looping. *Refs: D§3, R3.3–R3.5, R3.7.* **Done when:** tests cover 20 items (threshold 18), 15 items (threshold 14), an item dropping below 5 after unlock (level stays unlocked), the last level (complete, nothing to unlock), a multi-level jump, and content that gained a level after the last one was complete (the new level unlocks).
-- [ ] **T2.4 ReviewForecast**: due-now count + 24 hourly buckets. *Refs: R2.4.* **Done when:** tests with `FixedClock` pass, including the hour boundary.
+- [x] **T2.1 Stages & SRSEngine**: `Stage`, `StageGroup`, intervals, `floorToHour`, `apply(stage:incorrectAnswers:answeredAt:) -> (newStage, nextReviewAt)`. *Refs: D§3, R5.8, R4.6.* **Done when:** the table from D§3 plus interval tests for every stage pass.
+- [x] **T2.2 ItemState & due logic**: `ItemState` (id, stage, nextReviewAt, …), `isDue(now)`, `isKnown`. *Refs: R5.1.* **Done when:** tests pass.
+- [x] **T2.3 LevelUnlocker**: `evaluate(unlockedLevels, states, content) -> (levelsToUnlock: [Int], lastLevelComplete: Bool)`, looping. *Refs: D§3, R3.3–R3.5, R3.7.* **Done when:** tests cover 20 items (threshold 18), 15 items (threshold 14), an item dropping below 5 after unlock (level stays unlocked), the last level (complete, nothing to unlock), a multi-level jump, and content that gained a level after the last one was complete (the new level unlocks).
+- [x] **T2.4 ReviewForecast**: due-now count + 24 hourly buckets. *Refs: R2.4.* **Done when:** tests with `FixedClock` pass, including the hour boundary.
 
 ## Phase 3 – Answer checking (KoreanCore)
 
-- [ ] **T3.1 Hangul utilities**: `isHangulSyllable`, `decompose`, `syllables`, `containsLatin`. *Refs: D§7.3.* **Done when:** tests pass (가 → ㄱ ㅏ –, 한 → ㅎ ㅏ ㄴ, 읽 → ㅇ ㅣ ㄺ).
-- [ ] **T3.2 Levenshtein** (characters, after normalization). **Done when:** tests pass.
-- [ ] **T3.3 GermanAnswerChecker**: `.correct`, `.correctWithTypo(matched:)`, `.wrong`, `.wrongScript`, user synonyms, rejected. *Refs: D§7.1, R6.1–R6.3, R6.5.* **Done when:** table tests pass, including "Milc" → typo-correct for 우유 (distance 1), "mich" → wrong (rejected), "ich" for 저 → correct, "Wassr" → typo-correct, "Was" → wrong.
-- [ ] **T3.4 KoreanAnswerChecker**: `.correct`, `.wrong(diff:)`, `.wrongScript`, `.otherItem(hint:)`. *Refs: D§7.2, R6.4–R6.7.* **Done when:** tests pass, including 아뇨 for 아니요 → correct, 나 for 저 → otherItem, "mul" → wrongScript, a 1-syllable diff.
+- [x] **T3.1 Hangul utilities**: `isHangulSyllable`, `decompose`, `syllables`, `containsLatin`. *Refs: D§7.3.* **Done when:** tests pass (가 → ㄱ ㅏ –, 한 → ㅎ ㅏ ㄴ, 읽 → ㅇ ㅣ ㄺ).
+- [x] **T3.2 Levenshtein** (characters, after normalization). **Done when:** tests pass.
+- [x] **T3.3 GermanAnswerChecker**: `.correct`, `.correctWithTypo(matched:)`, `.wrong`, `.wrongScript`, user synonyms, rejected. *Refs: D§7.1, R6.1–R6.3, R6.5.* **Done when:** table tests pass, including "Milc" → typo-correct for 우유 (distance 1), "mich" → wrong (rejected), "ich" for 저 → correct, "Wassr" → typo-correct, "Was" → wrong.
+- [x] **T3.4 KoreanAnswerChecker**: `.correct`, `.wrong(diff:)`, `.wrongScript`, `.otherItem(hint:)`. *Refs: D§7.2, R6.4–R6.7.* **Done when:** tests pass, including 아뇨 for 아니요 → correct, 나 for 저 → otherItem, "mul" → wrongScript, a 1-syllable diff.
 
 ## Phase 4 – Quiz generation (KoreanCore)
 
-- [ ] **T4.1 FacetPlanner**. *Refs: D§5, R5.3, R10.1.* **Done when:** tests for stages 1–8 × keyboard on/off × preferTiles on/off pass, including stage 3 = multiple choice + tiles and stage 4 = German typing + tiles.
-- [ ] **T4.2 DistractorPicker**. *Refs: D§5, R3.6.* **Done when:** seeded tests prove: 3 distinct distractors, never locked items, never overlapping meanings (나/저), fallback when the same word class is too small.
-- [ ] **T4.3 TileGenerator**. *Refs: D§5.* **Done when:** tests prove the tile count rule, that the target syllables are included with their multiplicity (a fixture like 바나나 yields two 나 tiles with different ids), that spaces are dropped, that distractors aren't in the target and are distinct, and that it's deterministic with a seed.
-- [ ] **T4.4 ReviewSession**. *Refs: D§6, R5.2, R5.7–R5.9, R5.11, R6.5, R6.6.* **Done when:** tests cover an all-correct session, a requeue after wrong, retry without penalty for wrongScript/otherItem, "Als richtig werten" (accepted after a typed answer, refused after multiple choice or tiles), an early end (partial items not emitted), and each result emitted exactly once.
-- [ ] **T4.5 LessonQuiz**. *Refs: R4.5–R4.8.* **Done when:** tests cover the requeue and early exit.
+- [x] **T4.1 FacetPlanner**. *Refs: D§5, R5.3, R10.1.* **Done when:** tests for stages 1–8 × keyboard on/off × preferTiles on/off pass, including stage 3 = multiple choice + tiles and stage 4 = German typing + tiles.
+- [x] **T4.2 DistractorPicker**. *Refs: D§5, R3.6.* **Done when:** seeded tests prove: 3 distinct distractors, never locked items, never overlapping meanings (나/저), fallback when the same word class is too small.
+- [x] **T4.3 TileGenerator**. *Refs: D§5.* **Done when:** tests prove the tile count rule, that the target syllables are included with their multiplicity (a fixture like 바나나 yields two 나 tiles with different ids), that spaces are dropped, that distractors aren't in the target and are distinct, and that it's deterministic with a seed.
+- [x] **T4.4 ReviewSession**. *Refs: D§6, R5.2, R5.7–R5.9, R5.11, R6.5, R6.6.* **Done when:** tests cover an all-correct session, a requeue after wrong, retry without penalty for wrongScript/otherItem, "Als richtig werten" (accepted after a typed answer, refused after multiple choice or tiles), an early end (partial items not emitted), and each result emitted exactly once.
+- [x] **T4.5 LessonQuiz**. *Refs: R4.5–R4.8.* **Done when:** tests cover the requeue and early exit.
 
 ## Phase 5 – Persistence & app core
 
