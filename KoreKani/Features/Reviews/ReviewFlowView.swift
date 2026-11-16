@@ -45,7 +45,8 @@ struct ReviewFlowView: View {
                         canCorrect: flow.canCorrect,
                         submit: { flow.submit($0) },
                         onContinue: { flow.advance() },
-                        onCorrect: { flow.correct() }
+                        onCorrect: { flow.correct() },
+                        stageChange: flow.stageChange
                     )
                 } else {
                     Color.clear

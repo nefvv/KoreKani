@@ -240,4 +240,92 @@ struct ReviewFlowModelTests {
         #expect(summary.promoted.map(\.itemID) == ["a", "b"])
         #expect(summary.demoted.map(\.itemID) == ["c"])
     }
+
+    // MARK: Stage change (feedback shows the move)
+
+    /// Answers until the item completes; returns the stage change shown with the answer that did.
+    private func changeAtCompletion(_ flow: ReviewFlowModel, firstWrong: Bool) throws -> StageChange? {
+        var wrongPending = firstWrong
+        for _ in 0..<20 {
+            let question = try #require(flow.question)
+            let before = flow.results.count
+            if wrongPending {
+                wrongPending = false
+                _ = flow.submit(wrongText(for: question))
+            } else {
+                _ = flow.submit(Fixture.correctAnswer(to: question))
+            }
+            if flow.results.count > before { return flow.stageChange }
+            #expect(flow.stageChange == nil, "an answer that completes nothing shows no change")
+            flow.advance()
+            #expect(flow.stageChange == nil, "cleared with the question")
+        }
+        return nil
+    }
+
+    @Test func allCorrectCompletionMovesUp() throws {
+        let single = Fixture.content(itemsPerLevel: [1])
+        let model = appModel(stage: 1, content: single)
+        let flow = flow(model)
+        let change = try changeAtCompletion(flow, firstWrong: false)
+        #expect(change == StageChange(from: 1, to: 2))
+        #expect(model.states.first?.stage == change?.to, "shows the saved stage")
+        #expect(change?.direction == .up)
+        flow.advance()
+        #expect(flow.stageChange == nil)
+    }
+
+    @Test func partialFacetShowsNoChange() throws {
+        let single = Fixture.content(itemsPerLevel: [1])
+        let flow = flow(appModel(stage: 3, content: single))
+        let first = try #require(flow.question)
+        #expect(flow.submit(Fixture.correctAnswer(to: first)) == .correct)
+        #expect(flow.results.isEmpty)
+        #expect(flow.stageChange == nil)
+    }
+
+    @Test func mistakeThenCorrectCompletionMovesDown() throws {
+        let single = Fixture.content(itemsPerLevel: [1])
+        let model = appModel(stage: 3, content: single)
+        let flow = flow(model)
+        let change = try changeAtCompletion(flow, firstWrong: true)
+        let result = try #require(flow.results.first)
+        #expect(change == StageChange(from: 3, to: result.stageAfter))
+        #expect(model.states.first?.stage == change?.to, "shows the saved stage")
+        #expect(change?.direction == .down)
+    }
+
+    @Test func mistakeAtStageOneStaysSame() throws {
+        let single = Fixture.content(itemsPerLevel: [1])
+        let flow = flow(appModel(stage: 1, content: single))
+        let change = try changeAtCompletion(flow, firstWrong: true)
+        #expect(change == StageChange(from: 1, to: 1))
+        #expect(change?.direction == .same)
+    }
+
+    @Test func correctionCompletingAnItemShowsItsChange() throws {
+        let single = Fixture.content(itemsPerLevel: [1])
+        let model = appModel(stage: 5, content: single)
+        var saves = 0
+        let flow = flow(model) { _ in saves += 1 }
+        let first = try #require(flow.question)
+        try #require(first.mode.isTyping)
+        _ = flow.submit(wrongText(for: first))
+        flow.correct()
+        #expect(flow.stageChange == nil, "second facet still open")
+        flow.advance()
+        let second = try #require(flow.question)
+        _ = flow.submit(wrongText(for: second))
+        flow.correct()
+        #expect(flow.stageChange == StageChange(from: 5, to: 6))
+        #expect(saves == 1, "saved once, by the correction")
+        #expect(model.states.first?.stage == 6, "shows the saved stage")
+        flow.advance()
+        #expect(flow.stageChange == nil)
+    }
+
+    @Test func autoContinueDelay() {
+        #expect(StageChange.autoContinueDelay(for: nil) == .milliseconds(600))
+        #expect(StageChange.autoContinueDelay(for: StageChange(from: 1, to: 2)) == .milliseconds(1200))
+    }
 }

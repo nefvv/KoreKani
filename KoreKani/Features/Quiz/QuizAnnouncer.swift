@@ -24,12 +24,16 @@ enum QuizAnnouncer {
         }
     }
 
-    static func feedback(_ outcome: AnswerOutcome, question: Question, locale: String) {
+    static func feedback(_ outcome: AnswerOutcome, question: Question, locale: String, stageChange: StageChange? = nil) {
         switch outcome {
         case .correct:
-            post(AttributedString(localized: "quiz.feedback.correct", table: "Quiz"))
+            var text = AttributedString(localized: "quiz.feedback.correct", table: "Quiz")
+            if let stageChange { text += AttributedString(" ") + stageChangeText(stageChange) }
+            post(text)
         case .correctWithTypo(let matched):
-            post(AttributedString(localized: "quiz.feedback.typo \(matched)", table: "Quiz"))
+            var text = AttributedString(localized: "quiz.feedback.typo \(matched)", table: "Quiz")
+            if let stageChange { text += AttributedString(" ") + stageChangeText(stageChange) }
+            post(text)
         case .wrong(let diff):
             var text = AttributedString(localized: "quiz.feedback.wrong", table: "Quiz")
             text += AttributedString(". ")
@@ -47,6 +51,16 @@ enum QuizAnnouncer {
             post(text)
         case .wrongScript, .otherItem:
             break
+        }
+    }
+
+    /// "Aufgestiegen auf Keimling II." / "Jetzt auf Keimling I." / "Bleibt auf Keimling I."
+    static func stageChangeText(_ change: StageChange) -> AttributedString {
+        let name = String(localized: change.stage.displayName)
+        switch change.direction {
+        case .up: return AttributedString(localized: "quiz.stagechange.up \(name)", table: "Quiz")
+        case .down: return AttributedString(localized: "quiz.stagechange.down \(name)", table: "Quiz")
+        case .same: return AttributedString(localized: "quiz.stagechange.same \(name)", table: "Quiz")
         }
     }
 

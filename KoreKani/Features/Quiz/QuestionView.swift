@@ -28,12 +28,18 @@ import KoreanCore
 ///   typed text or placed tiles. Retries are local state of this view. After a judged outcome
 ///   this view calls `submit` no more for that question id.
 /// - `onContinue`: the flow calls `session.advance()`. Called at most once per question id:
-///   on "Weiter", on a tap on the correct banner, or **by itself** 0.6 s after `.correct`
+///   on "Weiter", on a tap on the correct banner, or **by itself** 0.6 s (1.2 s with a stage change) after `.correct`
 ///   (R5.5) – the flows run no timer. `.correctWithTypo` waits for "Weiter" so the corrected
 ///   spelling can be read (R6.2). After "Als richtig werten" the outcome turns `.correct` and
 ///   the same auto-continue applies.
 /// - `onCorrect`: "Als richtig werten"; the flow calls `session.correctLast()` and saves its
 ///   `completed`.
+///
+/// **Stage change (optional, default nil):** `stageChange` is set by the flow when the answer
+/// just judged completed its item (lesson pass 0 → 1, review result `stageBefore` → `stageAfter`,
+/// also after "Als richtig werten"). A correct or typo-correct feedback then shows the move
+/// ("↑ Keimling II") below "Richtig!", and auto-continue waits 1.2 s instead of 0.6 s.
+/// The flow clears it when the question changes (`advance()`).
 ///
 /// **Identity:** flows keep one `QuestionView` in the tree for the whole quiz and must not
 /// apply `.id(question.id)`: the `AnswerTextField` stays first responder from one typing
@@ -52,6 +58,7 @@ struct QuestionView: View {
     let submit: (Answer) -> AnswerOutcome?
     let onContinue: () -> Void
     let onCorrect: () -> Void
+    let stageChange: StageChange?
 
     @Environment(AppModel.self) private var model
 
@@ -70,7 +77,8 @@ struct QuestionView: View {
         canCorrect: Bool,
         submit: @escaping (Answer) -> AnswerOutcome?,
         onContinue: @escaping () -> Void,
-        onCorrect: @escaping () -> Void
+        onCorrect: @escaping () -> Void,
+        stageChange: StageChange? = nil
     ) {
         self.question = question
         self.outcome = outcome
@@ -78,6 +86,7 @@ struct QuestionView: View {
         self.submit = submit
         self.onContinue = onContinue
         self.onCorrect = onCorrect
+        self.stageChange = stageChange
         _stored = State(initialValue: QuizInput(question: question))
     }
 
@@ -98,7 +107,7 @@ struct QuestionView: View {
                         keyboardHint
                     }
                     if let outcome {
-                        FeedbackView(question: question, outcome: outcome, canCorrect: canCorrect, onContinue: continueOnce, onCorrect: onCorrect)
+                        FeedbackView(question: question, outcome: outcome, canCorrect: canCorrect, onContinue: continueOnce, onCorrect: onCorrect, stageChange: stageChange)
                             .id(Self.feedbackAnchor)
                     }
                 }
@@ -109,7 +118,7 @@ struct QuestionView: View {
                 guard let new else { return }
                 // With the keyboard up the feedback can sit below the fold; "Weiter" must be visible.
                 proxy.scrollTo(Self.feedbackAnchor, anchor: .bottom)
-                QuizAnnouncer.feedback(new, question: question, locale: model.content.locale)
+                QuizAnnouncer.feedback(new, question: question, locale: model.content.locale, stageChange: stageChange)
             }
         }
         .sensoryFeedback(trigger: outcome) { _, new in
@@ -122,7 +131,7 @@ struct QuestionView: View {
         .sensoryFeedback(.warning, trigger: retryCount)
         .task(id: AutoContinue(questionID: question.id, autoContinues: outcome == .correct)) {
             guard outcome == .correct else { return }
-            try? await Task.sleep(for: .milliseconds(600))
+            try? await Task.sleep(for: StageChange.autoContinueDelay(for: stageChange))
             guard !Task.isCancelled else { return }
             continueOnce()
         }
@@ -277,6 +286,42 @@ struct QuestionView: View {
 
 #Preview("Meaning, multiple choice, correct") {
     QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Stage change: up in a lesson") {
+    QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+                 stageChange: StageChange(from: 0, to: 1))
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Stage change: up in a review") {
+    QuestionView(question: Question.previewRecall, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+                 stageChange: StageChange(from: 1, to: 2))
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Stage change: down after a mistake") {
+    QuestionView(question: Question.previewTypingGerman, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+                 stageChange: StageChange(from: 6, to: 5))
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Stage change: partial facet (Richtig!)") {
+    QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+                 stageChange: nil)
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Stage change: reaching Geerntet") {
+    QuestionView(question: Question.previewRecall, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+                 stageChange: StageChange(from: 8, to: 9))
+        .environment(AppModel.firstLaunch)
+}
+
+#Preview("Stage change: typo, up") {
+    QuestionView(question: Question.previewTypingGerman, outcome: .correctWithTypo(matched: "Wasser"), canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+                 stageChange: StageChange(from: 4, to: 5))
         .environment(AppModel.firstLaunch)
 }
 

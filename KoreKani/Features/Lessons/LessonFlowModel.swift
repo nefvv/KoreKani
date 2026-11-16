@@ -26,6 +26,8 @@ final class LessonFlowModel {
     /// correct banner stays visible while the cover slides away instead of a blank screen.
     private(set) var closingQuestion: Question?
     private(set) var closingOutcome: AnswerOutcome?
+    /// 0 → 1 for the item the last answer passed; cleared on `advance()`. Kept while closing.
+    private(set) var stageChange: StageChange?
 
     init(model: AppModel) {
         self.model = model
@@ -81,16 +83,19 @@ final class LessonFlowModel {
         quiz = current
         if let id = submission.passedItemID {
             model.passLesson(itemID: id)
+            stageChange = StageChange(from: 0, to: 1)
         }
         return submission.outcome
     }
 
     func advance() {
         guard phase == .quiz, var current = quiz else { return }
+        let change = stageChange
+        stageChange = nil
         let shown = (current.current, current.lastOutcome)
         current.advance()
         quiz = current
-        if current.phase == .finished { finish(showing: shown) }
+        if current.phase == .finished { stageChange = change; finish(showing: shown) }
     }
 
     /// The "X" (R4.7): passed items are already saved, the rest stay lesson-ready.

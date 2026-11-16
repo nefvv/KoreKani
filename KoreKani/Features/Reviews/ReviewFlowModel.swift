@@ -14,6 +14,8 @@ final class ReviewFlowModel {
 
     private(set) var session: ReviewSession
     private(set) var screen: Screen = .asking
+    /// The stage move of the item the last answer completed; cleared on `advance()`.
+    private(set) var stageChange: StageChange?
     private let allowCorrection: () -> Bool
     private let save: (ItemResult) -> Void
 
@@ -37,10 +39,12 @@ final class ReviewFlowModel {
     func submit(_ answer: Answer) -> AnswerOutcome? {
         guard let submission = session.submit(answer) else { return nil }
         if let completed = submission.completed { save(completed) }
+        stageChange = submission.completed.map(StageChange.init)
         return submission.outcome
     }
 
     func advance() {
+        stageChange = nil
         session.advance()
         updateScreen()
     }
@@ -49,6 +53,7 @@ final class ReviewFlowModel {
     func correct() {
         guard canCorrect, let submission = session.correctLast() else { return }
         if let completed = submission.completed { save(completed) }
+        stageChange = submission.completed.map(StageChange.init)
     }
 
     /// The "X" (R5.9): determined results are already saved, partly answered items stay due.

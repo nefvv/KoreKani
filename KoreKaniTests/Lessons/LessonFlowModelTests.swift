@@ -194,4 +194,26 @@ struct LessonFlowModelTests {
         _ = flow.submit(Fixture.correctAnswer(to: question))
         #expect(abs(flow.progress - 0.6) < 1e-9)
     }
+
+    @Test func passedItemShowsStageChangeFromZeroToOne() throws {
+        let model = makeModel(items: 2)
+        let flow = LessonFlowModel(model: model)
+        while flow.phase == .cards { flow.nextCard() }
+        let first = try #require(flow.question)
+        #expect(flow.stageChange == nil)
+        #expect(flow.submit(wrongAnswer(to: first)) != nil)
+        #expect(flow.stageChange == nil, "a wrong answer passes nothing")
+        flow.advance()
+        while let question = flow.question {
+            _ = flow.submit(Fixture.correctAnswer(to: question))
+            let saved = try #require(model.state(for: question.itemID))
+            #expect(flow.stageChange == StageChange(from: 0, to: saved.stage), "shows the saved stage")
+            flow.advance()
+            if flow.phase == .quiz { #expect(flow.stageChange == nil, "cleared with the question") }
+        }
+        // The closing screen keeps the last feedback, change included.
+        #expect(flow.phase == .finished)
+        #expect(flow.shownOutcome == .correct)
+        #expect(flow.stageChange == StageChange(from: 0, to: 1))
+    }
 }

@@ -84,4 +84,22 @@ struct HomeSummaryTests {
         #expect(summary.labeledBucketIndices == [4])
         #expect(summary.forecastTotal == 3)
     }
+
+    @Test func perStageCountsMatchGroups() {
+        let stages = [0, 0, 1, 1, 1, 2, 4, 5, 5, 6, 7, 8, 9, 9]
+        let states = stages.enumerated().map { ItemState(itemID: "i\($0.offset)", stage: $0.element) }
+        let perStage = HomeSummary.stageCounts(in: states)
+        #expect(perStage[0] == 2 && perStage[1] == 3 && perStage[2] == 1 && perStage[3] == 0 && perStage[4] == 1)
+        #expect(perStage[5] == 2 && perStage[6] == 1 && perStage[7] == 1 && perStage[8] == 1 && perStage[9] == 2)
+        #expect(perStage.values.reduce(0, +) == states.count)
+        let groups = StageGroup.counts(in: states)
+        for group in StageGroup.allCases {
+            #expect(group.stages.reduce(0) { $0 + (perStage[$1] ?? 0) } == groups[group])
+        }
+    }
+
+    @Test func onlyMultiStageGroupsExpand() {
+        let expandable = StageGroup.allCases.filter(HomeStageCard.isExpandable)
+        #expect(expandable == [.seedling, .plant])
+    }
 }

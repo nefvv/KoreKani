@@ -278,6 +278,36 @@
           }
         }
       }
+    },
+    "home.stages.collapsed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugeklappt"
+          }
+        }
+      }
+    },
+    "home.stages.expanded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgeklappt"
+          }
+        }
+      }
+    },
+    "home.stages.hint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blendet die Anzahl pro Stufe ein oder aus."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

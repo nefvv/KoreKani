@@ -27,6 +27,15 @@ struct HomeSummary: Equatable {
     }
 }
 
+extension HomeSummary {
+    /// Items per stage number, 0...9 (every stage present), for the expandable Home stage rows.
+    static func stageCounts(in states: [ItemState]) -> [Int: Int] {
+        var counts = Dictionary(uniqueKeysWithValues: (0...9).map { ($0, 0) })
+        for state in states { counts[min(max(state.stage, 0), 9), default: 0] += 1 }
+        return counts
+    }
+}
+
 /// Which day "Nächste Wiederholung …" names (R2.1). The next review can be days away (stage 5+),
 /// so a bare time is only shown for today.
 enum HomeNextReviewDay: Equatable {

@@ -131,6 +131,36 @@
         }
       }
     },
+    "quiz.stagechange.down %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt auf %@."
+          }
+        }
+      }
+    },
+    "quiz.stagechange.same %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleibt auf %@."
+          }
+        }
+      }
+    },
+    "quiz.stagechange.up %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgestiegen auf %@."
+          }
+        }
+      }
+    },
     "quiz.tiles.addhint": {
       "localizations": {
         "de": {

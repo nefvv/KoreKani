@@ -3,8 +3,9 @@ import KoreanCore
 
 /// The feedback after an answer, shared by lessons and reviews (T6.4).
 ///
-/// - `.correct`: green, success haptics, continues by itself after ≤ 0.6 s (`QuestionView` runs
-///   the timer and calls `onContinue`) or on tap.
+/// - `.correct`: green, success haptics, continues by itself after 0.6 s, or 1.2 s with a stage
+///   change (`QuestionView` runs the timer and calls `onContinue`) or on tap. With a `stageChange`
+///   the banner shows the move (arrow + stage icon and name) below "Richtig!".
 /// - `.correctWithTypo(matched:)`: green, "Kleiner Tippfehler – richtig: <matched>" (R6.2) and
 ///   "Weiter": no auto-continue, so the corrected spelling can be read.
 /// - `.wrong(diff:)`: red, error haptics, the correct answer (Recall with the differing syllables
@@ -20,6 +21,8 @@ struct FeedbackView: View {
     let canCorrect: Bool
     let onContinue: () -> Void
     let onCorrect: () -> Void
+    /// Set when this answer completed its item; shown below "Richtig!" (owner request).
+    var stageChange: StageChange?
 
     @Environment(AppModel.self) private var model
     @ScaledMetric(relativeTo: .title) private var answerSize = 34
@@ -44,8 +47,12 @@ struct FeedbackView: View {
     /// A tap anywhere continues at once; otherwise `QuestionView` continues by itself.
     private var correct: some View {
         Button(action: onContinue) {
-            banner(symbol: "checkmark.circle.fill", color: .green) {
-                Text("quiz.feedback.correct", tableName: "Quiz")
+            if let stageChange {
+                stageBanner(stageChange) { Text("quiz.feedback.correct", tableName: "Quiz") }
+            } else {
+                banner(symbol: "checkmark.circle.fill", color: .green) {
+                    Text("quiz.feedback.correct", tableName: "Quiz")
+                }
             }
         }
         .buttonStyle(.plain)
@@ -54,10 +61,43 @@ struct FeedbackView: View {
 
     private func typo(matched: String) -> some View {
         VStack(spacing: 12) {
-            banner(symbol: "checkmark.circle.fill", color: .green) {
-                Text("quiz.feedback.typo \(matched)", tableName: "Quiz")
+            if let stageChange {
+                stageBanner(stageChange) { Text("quiz.feedback.typo \(matched)", tableName: "Quiz") }
+            } else {
+                banner(symbol: "checkmark.circle.fill", color: .green) {
+                    Text("quiz.feedback.typo \(matched)", tableName: "Quiz")
+                }
             }
             Button(action: onContinue) { Text("common.next") }.primaryButtonStyle()
+        }
+    }
+
+    /// Correct answer that completed its item: a first line "Richtig" (or the typo note) and a
+    /// second line with the move. Up: green arrow.up in the stage's color; down or same: a gentle
+    /// secondary style, no red (P5). Icon + name + arrow, never color alone.
+    private func stageBanner<Head: View>(_ change: StageChange, @ViewBuilder head: () -> Head) -> some View {
+        let stage = change.stage
+        return banner(symbol: "checkmark.circle.fill", color: .green) {
+            VStack(alignment: .leading, spacing: 8) {
+                head()
+                HStack(spacing: 8) {
+                    Image(systemName: Self.arrowSymbol(change.direction))
+                        .foregroundStyle(change.direction == .up ? Color.green : Color.secondary)
+                    Image(systemName: stage.symbolName).foregroundStyle(stage.color)
+                    Text(stage.displayName)
+                }
+                .font(.title3.weight(.semibold))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(QuizAnnouncer.stageChangeText(change)))
+            }
+        }
+    }
+
+    static func arrowSymbol(_ direction: StageChange.Direction) -> String {
+        switch direction {
+        case .up: "arrow.up.circle.fill"
+        case .down: "arrow.down.circle.fill"
+        case .same: "equal.circle.fill"
         }
     }
 
@@ -166,6 +206,21 @@ struct FeedbackView: View {
 #if DEBUG
 #Preview("Correct") {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
+        .padding().environment(AppModel.firstLaunch)
+}
+
+#Preview("Correct, up to Keimling II") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+        .padding().environment(AppModel.firstLaunch)
+}
+
+#Preview("Correct, down after a mistake") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 6, to: 5))
+        .padding().environment(AppModel.firstLaunch)
+}
+
+#Preview("Correct, unchanged at Keimling I") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 1))
         .padding().environment(AppModel.firstLaunch)
 }
 

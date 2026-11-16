@@ -148,19 +148,7 @@ struct HomeView: View {
     }
 
     private var stageCard: some View {
-        let counts = model.stageGroupCounts
-        return Card {
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(StageGroup.allCases, id: \.self) { group in
-                    HStack {
-                        StageGroupLabel(group: group)
-                        Spacer()
-                        Text(verbatim: String(counts[group] ?? 0)).monospacedDigit().foregroundStyle(.secondary)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-            }
-        }
+        HomeStageCard(groupCounts: model.stageGroupCounts, stageCounts: HomeSummary.stageCounts(in: model.states))
     }
 }
 

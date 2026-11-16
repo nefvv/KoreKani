@@ -46,6 +46,17 @@ final class FlowUITests: XCTestCase {
         waitFor(learn)
         snap(app, "home-after-lesson")
 
+        // Stage groups expand to per-stage counts (Keimling I–IV); VoiceOver value says so.
+        let seedling = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Keimling'")).firstMatch
+        for _ in 0..<3 where !seedling.isHittable { app.swipeUp() }
+        waitFor(seedling)
+        tap(seedling)
+        waitFor(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Keimling IV'")).firstMatch)
+        app.swipeUp()
+        snap(app, "home-stages-expanded")
+        tap(seedling)
+        app.swipeDown()
+
         // Debug: +8 h makes the five stage-1 words due (4 h interval).
         tap(app.tabBars.buttons["Einstellungen"])
         snap(app, "settings")
