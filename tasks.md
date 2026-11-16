@@ -1,0 +1,105 @@
+# Tasks
+
+Work top to bottom. One task = one change or commit. Tick `[x]` when **Done when** is met. Refs point to `requirements.md` (R) and `design.md` (D§).
+Logic tasks in KoreanCore: **write tests first**, then implement.
+
+---
+
+## Phase 0 – Project setup
+
+- [ ] **T0.1 Xcode project**: iOS app "KoreKani", SwiftUI, Swift 6 language mode, strict concurrency, minimum iOS 26, iPhone only, portrait only. Empty `TabView` with the 3 tabs (Start, Wörter, Einstellungen). *Refs: R11.8.* **Done when:** it builds and runs in the iOS Simulator.
+- [ ] **T0.2 KoreanCore package**: local Swift package at `Packages/KoreanCore`, Foundation only, Swift Testing test target, added as a dependency of the app. *Refs: README Engineering rules.* **Done when:** `swift test` passes from the terminal inside the package (with a placeholder test).
+- [ ] **T0.3 Resources**: String Catalog `Localizable.xcstrings` (development language `de`) in the app target. **Move** (don't copy) `specs/content/` to `Packages/KoreanCore/Sources/KoreanCore/Resources/content/` and declare it in `Package.swift` as `resources: [.copy("Resources/content")]`. Delete the duplicate `specs/level-01.json`. From here on the package folder is the only copy of the content. *Refs: R11.6, D§2, content.md.* **Done when:** a KoreanCore test finds `manifest.json` and `levels/level-01.json` through `Bundle.module`, and the app target contains no content files.
+- [ ] **T0.4 CI (optional, recommended)**: GitHub Actions. Job A on `ubuntu-latest` with the Swift toolchain: `swift test` for KoreanCore. Job B on `macos-latest`: `xcodebuild test` for the app on a Simulator destination. **Done when:** both jobs are green on push.
+- [ ] **T0.5 Clock**: `Clock` protocol, `SystemClock`, `OffsetClock`, `FixedClock` (tests). *Refs: D§1, R12.2.* **Done when:** unit tests for `OffsetClock` pass.
+
+## Phase 1 – Content (KoreanCore)
+
+- [ ] **T1.1 Content models**: `ContentManifest`, `LevelRef`, `Level`, `ContentItem`, `LocalizedMeaning`, `Example`, `ItemKind`, `WordClass`, all `Codable` and `Sendable`. *Refs: D§2, content.md §2.* **Done when:** decoding `level-01.json` in a test yields 20 items.
+- [ ] **T1.2 ContentLoader**: `load(baseURL:) throws -> Content` (manifest + all level files), with locale resolution and a lookup by ID, plus `bundledBaseURL` (`Bundle.module`). *Refs: D§2.* **Done when:** tests cover a missing file, a bad JSON error, the happy path with a fixture folder, and loading from `bundledBaseURL`.
+- [ ] **T1.3 GermanNormalizer** (needed by the validator): expansion + normalization exactly as in D§7.1, and `meaningKeys(item, locale)`. **Done when:** table tests pass: umlauts, ß, articles, the single word "ein", parentheses ("ich (höflich)" → "ich", "ich hoeflich"), whitespace, punctuation; and the meaning keys of 나 and 저 from level 1 overlap on "ich" while 물 and 우유 do not overlap.
+- [ ] **T1.4 ContentValidator**: rules V1–V11, with V7 and V8 based on meaning keys. *Refs: content.md §3, D§7.1.* **Done when:** one test per rule with a broken fixture (for V7: two items "ich (a)" / "ich (b)" without `recallHint` must fail), and one test validating the **real bundled content** from `ContentLoader.bundledBaseURL` passes.
+
+## Phase 2 – SRS & unlocking (KoreanCore)
+
+- [ ] **T2.1 Stages & SRSEngine**: `Stage`, `StageGroup`, intervals, `floorToHour`, `apply(stage:incorrectAnswers:answeredAt:) -> (newStage, nextReviewAt)`. *Refs: D§3, R5.8, R4.6.* **Done when:** the table from D§3 plus interval tests for every stage pass.
+- [ ] **T2.2 ItemState & due logic**: `ItemState` (id, stage, nextReviewAt, …), `isDue(now)`, `isKnown`. *Refs: R5.1.* **Done when:** tests pass.
+- [ ] **T2.3 LevelUnlocker**: `evaluate(unlockedLevels, states, content) -> (levelsToUnlock: [Int], lastLevelComplete: Bool)`, looping. *Refs: D§3, R3.3–R3.5, R3.7.* **Done when:** tests cover 20 items (threshold 18), 15 items (threshold 14), an item dropping below 5 after unlock (level stays unlocked), the last level (complete, nothing to unlock), a multi-level jump, and content that gained a level after the last one was complete (the new level unlocks).
+- [ ] **T2.4 ReviewForecast**: due-now count + 24 hourly buckets. *Refs: R2.4.* **Done when:** tests with `FixedClock` pass, including the hour boundary.
+
+## Phase 3 – Answer checking (KoreanCore)
+
+- [ ] **T3.1 Hangul utilities**: `isHangulSyllable`, `decompose`, `syllables`, `containsLatin`. *Refs: D§7.3.* **Done when:** tests pass (가 → ㄱ ㅏ –, 한 → ㅎ ㅏ ㄴ, 읽 → ㅇ ㅣ ㄺ).
+- [ ] **T3.2 Levenshtein** (characters, after normalization). **Done when:** tests pass.
+- [ ] **T3.3 GermanAnswerChecker**: `.correct`, `.correctWithTypo(matched:)`, `.wrong`, `.wrongScript`, user synonyms, rejected. *Refs: D§7.1, R6.1–R6.3, R6.5.* **Done when:** table tests pass, including "Milc" → typo-correct for 우유 (distance 1), "mich" → wrong (rejected), "ich" for 저 → correct, "Wassr" → typo-correct, "Was" → wrong.
+- [ ] **T3.4 KoreanAnswerChecker**: `.correct`, `.wrong(diff:)`, `.wrongScript`, `.otherItem(hint:)`. *Refs: D§7.2, R6.4–R6.7.* **Done when:** tests pass, including 아뇨 for 아니요 → correct, 나 for 저 → otherItem, "mul" → wrongScript, a 1-syllable diff.
+
+## Phase 4 – Quiz generation (KoreanCore)
+
+- [ ] **T4.1 FacetPlanner**. *Refs: D§5, R5.3, R10.1.* **Done when:** tests for stages 1–8 × keyboard on/off × preferTiles on/off pass, including stage 3 = multiple choice + tiles and stage 4 = German typing + tiles.
+- [ ] **T4.2 DistractorPicker**. *Refs: D§5, R3.6.* **Done when:** seeded tests prove: 3 distinct distractors, never locked items, never overlapping meanings (나/저), fallback when the same word class is too small.
+- [ ] **T4.3 TileGenerator**. *Refs: D§5.* **Done when:** tests prove the tile count rule, that the target syllables are included with their multiplicity (a fixture like 바나나 yields two 나 tiles with different ids), that spaces are dropped, that distractors aren't in the target and are distinct, and that it's deterministic with a seed.
+- [ ] **T4.4 ReviewSession**. *Refs: D§6, R5.2, R5.7–R5.9, R5.11, R6.5, R6.6.* **Done when:** tests cover an all-correct session, a requeue after wrong, retry without penalty for wrongScript/otherItem, "Als richtig werten" (accepted after a typed answer, refused after multiple choice or tiles), an early end (partial items not emitted), and each result emitted exactly once.
+- [ ] **T4.5 LessonQuiz**. *Refs: R4.5–R4.8.* **Done when:** tests cover the requeue and early exit.
+
+## Phase 5 – Persistence & app core
+
+- [ ] **T5.1 SwiftData models** `ItemProgress`, `LevelProgress`, `ReviewLog`, following the CloudKit rules, inside `SchemaV1` with `KoreKaniMigrationPlan`. *Refs: D§4, R11.4.* **Done when:** the app launches with a persistent container created from the versioned schema and migration plan, and a unit test with an in-memory container round-trips an object.
+- [ ] **T5.2 ProgressStore**: fetch-or-create, `reconcile(content:at:)`, `passLesson`, `save(result:)` (SRSEngine + ReviewLog + LevelUnlocker), `unlock(level:)`, `relearn`, synonyms, note, sheet flags, `resetAll`. *Refs: D§4, R3.2, R3.7, R7.5, R8.2.* **Done when:** in-memory tests pass, including dedupe, a level unlock triggered by `save`, `relearn` (9 → 1, refused at other stages), and reconciliation: first launch unlocks level 1; an item added to an unlocked level gets a stage-0 row; an orphaned row stays in the store but is not in `allStates()`; a level added after the last one was complete unlocks; running it twice changes nothing.
+- [ ] **T5.3 AppSettings + AppModel**: `AppSettings` over an injected `UserDefaults` with the keys from D§4 (no `@AppStorage` in `@Observable` classes). `AppModel` as composition root (Content, ProgressStore, Clock, AppSettings); it calls `reconcile` at launch. Derived: due count, lesson-ready count, current level + progress, forecast, stage-group counts. *Refs: D§1, D§4, R3.2, R3.7.* **Done when:** a preview and a unit test show 20 lesson-ready items on first launch, and an `AppSettings` test with `UserDefaults(suiteName:)` shows defaults, persistence, and an observation callback on change.
+- [ ] **T5.4 DEBUG developer menu**: time travel via `OffsetClock`, "Alle fälligen jetzt", "Nächstes Level freischalten", reset without confirmation. Compiled only in DEBUG. *Refs: R12.* **Done when:** in the Simulator, +4 h after a lesson makes the items due. A Release build doesn't contain the menu.
+
+## Phase 6 – UI
+
+- [ ] **T6.1 Design system**: stage-group colors/icons/names (D§3), facet colors (D§5), `KoreanText` with the `ko` language tag, primary button style, card style. Light/dark mode. *Refs: R11.5, R11.7.* **Done when:** a preview gallery shows all components in both modes and at a large Dynamic Type size.
+- [ ] **T6.2 Home**. *Refs: R2.1–R2.6.* **Done when:** previews exist for these states: first launch, reviews due + lessons, only lessons, nothing due, everything learned, overload hint.
+- [ ] **T6.3 Lesson flow**: cards, swipe/back, collapsed examples, "Quiz starten", LessonQuiz with multiple choice, passing → stage 1. *Refs: R4.* **Done when:** in the Simulator 5 words can be learned, and after leaving mid-quiz only passed items are at stage 1.
+- [ ] **T6.4 Question components**: MultipleChoiceView, TypingView (German, Korean) built on `AnswerTextField` (D§9), SyllableTilesView, FeedbackView (correct/typo/wrong with syllable diff, "Als richtig werten" after typed answers only), shake for retry (highlight with Reduce Motion). *Refs: R5.4–R5.6, R5.11, R6.2, R6.5–R6.7, R10.3, R10.4, R11.5.* **Done when:** previews exist for every mode and feedback state; and in the Simulator with a German and a Korean keyboard installed, alternating Meaning and Recall typing questions switch the keyboard without touching the globe key, and no autocorrection or suggestion bar appears (or the fallback from D§9 is in place and logged).
+- [ ] **T6.5 Review flow + summary**. *Refs: R5.* **Done when:** a full review session works in the Simulator, results are saved one by one (verified by ending early), and the summary lists the stage changes.
+- [ ] **T6.6 Level-up sheet** (shown once, confetti off with Reduce Motion) and the "Alle Level freigeschaltet" message, driven by `levelUpShown` / `completionShown`. *Refs: R3.3, R3.5, D§3.* **Done when:** the sheet appears once after the DEBUG unlock and not again after a relaunch, and the completion message appears once when the last level's threshold is met.
+- [ ] **T6.7 Wörter tab + detail**: sections, greyed locked levels, search, detail with stats, synonyms and note, "Wieder lernen" at stage 9. *Refs: R7.* **Done when:** a user synonym added in the detail is accepted in the next Meaning typing question, and "Wieder lernen" on a harvested word puts it back to stage 1 with a review in 4 hours.
+- [ ] **T6.8 Settings**. *Refs: R8.* **Done when:** all settings persist across relaunch, and reset works with double confirmation (the first one names synonyms and notes), keeps the settings, and does not show onboarding again.
+- [ ] **T6.9 Onboarding**: 3 pages, skippable, batch size, reminder toggle, illustrations built from SF Symbols. *Refs: R1.* **Done when:** first launch → onboarding → Home with "Neue Wörter lernen". The second launch skips onboarding.
+- [ ] **T6.10 KeyboardDetector + hint**. *Refs: R10.* **Done when:** with no Korean keyboard in the Simulator, Recall questions at stage 5+ use tiles and the hint appears once.
+- [ ] **T6.11 NotificationScheduler**. *Refs: R9, D§9.* **Done when:** with reminders on, the debug readout of `pendingNotificationRequests` shows one request for each of the next 7 reminder times at which reviews will be due (with that time's count), never more than 7, and none when nothing will be due or reminders are off.
+
+## Phase 7 – Quality & release prep
+
+- [ ] **T7.1 Accessibility pass**: VoiceOver labels on all controls, Korean read in Korean, Dynamic Type at the largest sizes without truncation of the main word, color-independent indicators. *Refs: R11.5.* **Done when:** a manual check with the Accessibility Inspector is noted in the Decisions log.
+- [ ] **T7.2 UI tests**: onboarding → lesson → quiz → time travel → review → summary. **Done when:** green in the Simulator.
+- [ ] **T7.3 Privacy manifest** (no data collected, no tracking), placeholder app icon, launch screen. *Refs: R11.1, R11.2.* **Done when:** an archive build validates locally.
+- [ ] **T7.4 Performance check**: content load time and time to an interactive Home screen. *Refs: R11.3.* **Done when:** measured with `os_signpost` / Instruments and noted.
+
+## Phase 8 – Content
+
+- [ ] **T8.1 Levels 2–10** following the plan and workflow in content.md §5–6. **Done when:** the validator is green for all levels, the owner has checked them, and the review status table is updated.
+
+---
+
+## Later (not v1, keep the architecture open for these)
+
+- **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
+- **L2 Audio**: `AVSpeechSynthesizer` (ko-KR) on lesson cards and after answers, or pre-generated files.
+- **L3 Grammar items** (`kind: grammar`): particles and endings as their own items, unlocked per level, with cloze-style multiple choice in example sentences.
+- **L4 Phrases** (`kind: phrase`, `requires` component items at stage ≥ 5).
+- **L5 More languages**: English UI and content (`meanings.en`, String Catalog translation).
+- **L6** iPad layout, Home Screen widget with the due count, vacation mode.
+
+---
+
+## Decisions log
+
+Agent: add a line whenever something wasn't specified and you chose an option.
+
+| Date | Task | Decision | Reason |
+|---|---|---|---|
+| 2026-11-16 | Spec review | German typing starts at stage 4, not 5 (D§5, R5.3) | Otherwise the first typed answer comes after a 1-week gap, a miss falls back to tap modes, and levels unlock without typing |
+| 2026-11-16 | Spec review | Content ships as a KoreanCore package resource, not in the app target (D§2, T0.3) | One copy only; `swift test` validates the files that ship, also on Linux |
+| 2026-11-16 | Spec review | Launch reconciliation; orphaned progress rows are ignored, never deleted (D§4, R3.7) | App updates change the content; an ID may return or still be used by a newer version on another device |
+| 2026-11-16 | Spec review | "Meanings overlap" = intersecting meaning keys, expansion included (D§7.1) | Plain normalization misses 나 / 저, which the tests for V7, distractors and `.otherItem` rely on |
+| 2026-11-16 | Spec review | `AppSettings` over `UserDefaults` instead of `@AppStorage` in `AppModel` (D§4) | `@AppStorage` does not compile inside `@Observable` classes |
+| 2026-11-16 | Spec review | Up to 7 daily reminders scheduled ahead instead of 1 (R9.2, D§9) | With 1, a single ignored reminder ends all reminders until the next launch |
+| 2026-11-16 | Spec review | `AnswerTextField` switches the keyboard per facet and disables autocorrect (R10.3, R10.4) | Alternating German/Korean typing would need a manual keyboard switch per question |
+| 2026-11-16 | Spec review | "Als richtig werten" only after typed answers (R5.11) | It exists for typos and unlisted synonyms; on multiple choice it would only be a skip button |
+| 2026-11-16 | Spec review | "Wieder lernen" for harvested words (R7.5) | Without it a forgotten word could only come back through a full reset |
+| 2026-11-16 | Spec review | Geerntet color is brown, not amber (D§3) | Amber is not a system color and sits too close to the orange of the Recall facet |

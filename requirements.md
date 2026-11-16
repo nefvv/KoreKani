@@ -1,0 +1,147 @@
+# Requirements
+
+Format: **EARS** ("WHEN <trigger>, THE app SHALL <response>"). Every requirement has an ID that `tasks.md` and tests refer to.
+UI text in quotes is the German string as shown to the user. Each one is a String Catalog entry, not a hardcoded string.
+
+Terms:
+- **Item**: one learnable unit. In v1 always a word.
+- **Stage**: SRS stage 0–9 of an item (design §3). 0 = ready for a lesson, 1–8 = in review, 9 = done ("Geerntet").
+- **Known**: an item at stage ≥ 5.
+- **Facet**: one direction of asking. **Meaning** (Korean → German) or **Recall** (German → Korean).
+
+---
+
+## R1 Onboarding
+
+- **R1.1** WHEN the app launches for the first time, THE app SHALL show at most 3 onboarding screens:
+  1. what the app does ("Lerne koreanische Wörter – Schritt für Schritt"),
+  2. how it works (levels → lessons → reviews, one sentence each, with an illustration),
+  3. a choice of lesson batch size (3/5/8/10, default 5) and an optional "Erinnerungen aktivieren" toggle.
+- **R1.2** Every onboarding screen SHALL have a "Überspringen" action. Skipping applies the defaults.
+- **R1.3** THE app SHALL NOT require an account, login or network connection at any time.
+- **R1.4** WHEN onboarding ends, THE app SHALL show the Home screen with "Neue Wörter lernen" as the primary action.
+- **R1.5** WHEN the reminder toggle is switched on in onboarding, THE app SHALL request notification permission at that moment, not before.
+
+## R2 Home screen
+
+- **R2.1** THE Home screen SHALL show exactly **one primary action**, chosen in this order:
+  1. due reviews > 0 → "Wiederholen" with the count,
+  2. else lesson-ready items > 0 → "Neue Wörter lernen" with the count,
+  3. else a status card "Alles erledigt 🎉" with the time of the next review ("Nächste Wiederholung um 14:00"). If no further reviews exist, "Alles gelernt".
+- **R2.2** WHEN reviews are due AND lesson-ready items exist, THE Home screen SHALL also show the lessons as a **secondary** (less prominent) button.
+- **R2.3** THE Home screen SHALL show the current level and progress to the next level as "X von Y Wörtern gefestigt" with a progress bar, where Y is the unlock threshold (R3.3).
+- **R2.4** THE Home screen SHALL show a review forecast for the next 24 hours, grouped by hour.
+- **R2.5** THE Home screen SHALL show the number of items per stage group (design §3) with the group's icon and name.
+- **R2.6** WHEN more than 50 items are in stages 1–4, THE Home screen SHALL show a gentle hint ("Du hast gerade viele neue Wörter – Wiederholen festigt sie."). Lessons SHALL NOT be blocked.
+
+## R3 Levels & unlocking
+
+- **R3.1** Content SHALL be organized in levels numbered from 1, each with 15–25 items.
+- **R3.2** WHEN the app starts for the first time, THE app SHALL unlock level 1 and make all its items lesson-ready (stage 0).
+- **R3.3** WHEN, in the highest unlocked level, at least `ceil(0.9 × itemCount)` items are known (stage ≥ 5), THE app SHALL unlock the next level, make its items lesson-ready, and show a level-up sheet exactly once.
+- **R3.4** An unlocked level SHALL stay unlocked even if its items drop below stage 5 again.
+- **R3.5** WHEN the last level has been reached and its threshold is met, THE app SHALL show "Du hast alle Level freigeschaltet" once instead of a level-up.
+- **R3.6** Items of locked levels SHALL NOT appear in lessons, reviews or as multiple-choice distractors.
+- **R3.7** WHEN the app launches, THE app SHALL bring stored progress in line with the bundled content before the first screen is shown (design §4), because an app update can change the content:
+  - items added to an already unlocked level become lesson-ready (stage 0),
+  - progress for items that no longer exist is ignored everywhere but not deleted,
+  - the unlock rule (R3.3) is evaluated again, so a newly added level opens with a normal level-up sheet when the previous level's threshold is already met.
+
+## R4 Lessons
+
+- **R4.1** Lessons SHALL only start when the learner taps the lesson action. The app never starts them on its own.
+- **R4.2** A lesson session SHALL take the next N lesson-ready items (N = batch size setting), ordered by level, then by their position in the content file.
+- **R4.3** For each item THE app SHALL show a lesson card with:
+  - the Korean word (large),
+  - the primary German meaning,
+  - other accepted meanings ("Auch: …"),
+  - the word class ("Nomen", "Verb", …),
+  - the optional note,
+  - up to 2 example sentences with German translation, **collapsed** behind "Beispiel anzeigen".
+- **R4.4** The learner SHALL move forward with "Weiter" or a swipe, and back with a swipe or "Zurück". A progress indicator ("2 / 5") SHALL be visible.
+- **R4.5** WHEN the last card has been shown, THE app SHALL start a lesson quiz: every item once as a Meaning question in multiple-choice mode. A wrong answer puts that question back at the end of the queue.
+- **R4.6** WHEN an item has been answered correctly in the lesson quiz, THE app SHALL move it to stage 1 and set its next review to 4 hours from now (rounded down to the full hour, design §3).
+- **R4.7** WHEN the learner leaves a lesson early, items that already passed the quiz SHALL keep stage 1, and all others SHALL stay lesson-ready (stage 0). Nothing else is lost.
+- **R4.8** Wrong answers in the lesson quiz SHALL NOT affect statistics or stages.
+
+## R5 Reviews
+
+- **R5.1** An item is **due** WHEN its stage is 1–8 AND `nextReviewAt ≤ now`.
+- **R5.2** A review session SHALL contain all items due at session start, in random order (design §6).
+- **R5.3** Required facets and answer modes per stage SHALL follow design §5. Recall is not asked in stages 1–2. An item SHALL NOT reach stage 5 ("known") without its meaning having been typed correctly at least once (typing starts at stage 4).
+- **R5.4** Each question SHALL clearly show which facet is asked, with its own color and label: "Bedeutung?" for Meaning, "Auf Koreanisch?" for Recall.
+- **R5.5** WHEN an answer is correct, THE app SHALL show green feedback with success haptics and continue automatically after a short moment (≤ 0.6 s) or on tap.
+- **R5.6** WHEN an answer is wrong, THE app SHALL show red feedback with error haptics, the correct answer, and the item's Korean word + primary meaning. It SHALL wait for "Weiter".
+- **R5.7** WHEN an answer is wrong, the same question SHALL be asked again later in the same session until it's answered correctly.
+- **R5.8** An item's result SHALL be determined when all its required facets have been answered correctly. It counts as **correct** only if no wrong answer was given for it in this session. Stage changes follow design §3.
+- **R5.9** THE learner SHALL be able to end a session at any time ("Beenden"). Items with a determined result SHALL be saved immediately. Partly answered items SHALL stay unchanged and remain due.
+- **R5.10** WHEN a session ends, THE app SHALL show a summary: number correct and wrong, plus a list of items that went up or down with their new stage group.
+- **R5.11** WHEN the setting "Antwort korrigieren erlauben" is on (default on) and a **typed** answer (German or Korean typing mode) was wrong, THE app SHALL offer "Als richtig werten" once for that question. It undoes the wrong answer as if it had been correct. It SHALL NOT be offered after multiple-choice or syllable-tile answers: it exists for typos and unlisted synonyms, which only typing can produce.
+
+## R6 Answer checking
+
+- **R6.1** German typed answers SHALL be accepted when they match any accepted meaning or a user synonym after normalization, or within typo tolerance (design §7.1).
+- **R6.2** WHEN a typed German answer was accepted only through typo tolerance, THE app SHALL count it as correct and show "Kleiner Tippfehler – richtig: <meaning>".
+- **R6.3** Answers on the item's `rejected` list SHALL always be wrong, even within typo tolerance.
+- **R6.4** Korean typed answers SHALL be accepted only when they match the Korean form or an accepted Korean alternative exactly after normalization (design §7.2). There is no typo tolerance for Korean.
+- **R6.5** WHEN the answer is in the wrong script (Hangul in a Meaning field, or Latin letters in a Recall field), THE app SHALL shake the input, show "Achte auf die Frage: <label>", and let the learner try again **without** counting it wrong.
+- **R6.6** WHEN a Recall answer is the Korean form of a **different unlocked item** that shares a meaning with the asked one (e.g. 나 instead of 저 for "ich"), THE app SHALL shake, show "Auch richtig – gesucht ist aber: <recallHint>", and let the learner try again without counting it wrong.
+- **R6.7** WHEN a wrong Korean answer differs only in single syllables, THE feedback SHALL highlight the differing syllables in the correct answer.
+
+## R7 Word browser & detail
+
+- **R7.1** A tab "Wörter" SHALL list all unlocked levels with their items. Each item shows its Korean word, primary meaning and stage-group color plus icon. Locked levels SHALL appear as a single greyed row ("Level 4 · 20 Wörter · gesperrt").
+- **R7.2** The list SHALL be searchable by Korean word or German meaning (normalized as in design §7.1).
+- **R7.3** The item detail SHALL show all lesson-card content plus: stage name, next review date and time, number of correct and wrong review results, the user's own synonyms (add/remove), and the user's own note (editable).
+- **R7.4** User synonyms SHALL be used for Meaning answer checking (R6.1).
+- **R7.5** WHEN an item is at stage 9 ("Geerntet"), THE item detail SHALL offer "Wieder lernen". After one confirmation the item returns to stage 1 with its next review in 4 hours, as after a lesson (design §3). Its statistics, synonyms and note are kept.
+
+## R8 Settings
+
+- **R8.1** A tab "Einstellungen" SHALL offer:
+  - lesson batch size (3/5/8/10),
+  - Korean answer input "Automatisch" / "Immer Silbenbausteine" (design §5),
+  - "Antwort korrigieren erlauben" (on/off),
+  - reminders on/off and time (default 18:00),
+  - "Fortschritt zurücksetzen",
+  - an About section with app version and content version.
+- **R8.2** WHEN "Fortschritt zurücksetzen" is chosen, THE app SHALL ask for confirmation twice. The first confirmation SHALL say that own synonyms and notes are deleted too ("Dein Fortschritt, deine eigenen Synonyme und Notizen werden gelöscht."). On confirmation it deletes all progress and returns to the first-launch state (onboarding not shown again). Settings are kept, and pending reminders are recalculated.
+
+## R9 Reminders
+
+- **R9.1** Reminders SHALL be **off by default**.
+- **R9.2** WHEN reminders are on, THE app SHALL keep at most one pending local notification per day for the next 7 reminder times, each only if at least 1 review will be due by that time, with the count of reviews due by then. The text is neutral, e.g. "12 Wörter warten auf dich." No guilt wording. After 7 days without opening the app, no further reminders are sent.
+- **R9.3** THE pending notifications SHALL be recalculated whenever progress changes, at launch, and when the app goes to the background.
+- **R9.4** WHEN permission is denied, THE settings SHALL show a short hint with a button that opens the iOS Settings app.
+
+## R10 Korean keyboard
+
+- **R10.1** WHEN a Recall question would use typing mode and no Korean keyboard is active on the device, THE app SHALL use syllable-tile mode instead.
+- **R10.2** In that case THE app SHALL show a one-time hint explaining how to add the Korean keyboard (Einstellungen → Allgemein → Tastatur → Tastaturen → Neue Tastatur → Koreanisch) and that tiles are used until then.
+- **R10.3** WHEN a typing question appears, THE app SHALL switch the keyboard to fit the facet: a Korean keyboard for Recall, a non-Korean keyboard for Meaning (design §9). The learner SHALL NOT have to switch keyboards by hand between questions.
+- **R10.4** Answer fields SHALL have autocorrection, autocapitalization, spell checking and predictive text switched off, so the system neither fixes nor suggests answers.
+
+## R11 Non-functional
+
+- **R11.1 Offline:** All features SHALL work without network access. The app SHALL make no network requests in v1.
+- **R11.2 Privacy:** No analytics, no tracking, no third-party SDKs. The app SHALL include a privacy manifest declaring no data collection.
+- **R11.3 Performance:** Content loading SHALL take < 200 ms, and the Home screen SHALL be interactive < 1 s after launch on a current iPhone (checked in the Simulator during development).
+- **R11.4 Persistence:** Progress SHALL be stored locally with SwiftData in a CloudKit-compatible model (design §4). Every determined review or lesson result SHALL be saved immediately.
+- **R11.5 Accessibility:**
+  - Dynamic Type up to accessibility sizes,
+  - full VoiceOver support, with Korean text tagged as Korean so VoiceOver pronounces it correctly,
+  - stage groups and facets never shown by color alone (always icon/label too),
+  - Reduce Motion respected (no shake animation; use a highlight instead).
+- **R11.6 Localization:** All UI strings SHALL come from a String Catalog. Content meanings SHALL be stored per locale. Adding a language SHALL need only new translations, not changes to logic.
+- **R11.7 Appearance:** Light and dark mode. Modern iOS look using system components and materials.
+- **R11.8 Device:** iPhone only, portrait only, minimum iOS 26.
+
+## R12 Developer tools (DEBUG builds only)
+
+- **R12.1** DEBUG builds SHALL include a developer menu, opened via a hidden gesture or a "Debug" section in Settings, with:
+  - time travel (+1 h, +8 h, +1 d, +7 d, reset to real time),
+  - "Alle fälligen jetzt" (make all items in stages 1–8 due),
+  - "Nächstes Level freischalten",
+  - "Fortschritt zurücksetzen ohne Bestätigung".
+- **R12.2** Time travel SHALL work through the injected `Clock` only. No other code path may read the system time directly.
+- **R12.3** Release builds SHALL NOT contain the developer menu.

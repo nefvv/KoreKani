@@ -1,0 +1,465 @@
+# Design
+
+## 1. Architecture
+
+```
+KoreKani (iOS app target, SwiftUI)
+├── App/            KoreKaniApp, AppModel (composition root), AppSettings, DebugMenu (#if DEBUG)
+├── Features/
+│   ├── Home/
+│   ├── Lessons/    LessonFlowView, LessonCardView
+│   ├── Quiz/       QuestionView, MultipleChoiceView, TypingView, SyllableTilesView, FeedbackView
+│   ├── Reviews/    ReviewFlowView, ReviewSummaryView
+│   ├── Browse/     WordListView, WordDetailView
+│   ├── Settings/
+│   └── Onboarding/
+├── Persistence/    SwiftData models (versioned schema), ProgressStore
+├── Platform/       NotificationScheduler, KeyboardDetector, AnswerTextField, Haptics
+├── DesignSystem/   colors, StageGroupStyle, KoreanText, buttons, cards
+└── Resources/      Localizable.xcstrings (no content files – they ship inside KoreanCore)
+        │
+        ▼ depends on
+KoreanCore (local Swift package, imports Foundation only)
+├── Content/   ContentManifest, Level, ContentItem, LocalizedMeaning, Example,
+│              ContentLoader, ContentValidator
+├── Resources/ content/ (manifest.json, levels/*.json) – the only copy of the content
+├── SRS/       Stage, StageGroup, SRSEngine, ReviewForecast
+├── Unlock/    LevelUnlocker
+├── Quiz/      Facet, AnswerMode, FacetPlanner, DistractorPicker, TileGenerator,
+│              ReviewSession, LessonQuiz
+├── Answer/    GermanNormalizer, GermanAnswerChecker, KoreanAnswerChecker, Hangul, Levenshtein
+└── Support/   Clock (protocol), SystemClock, FixedClock/OffsetClock, ItemState
+```
+
+**Rules**
+
+- KoreanCore works on plain value types (`ItemState`, `ContentItem`). It knows nothing about SwiftData or SwiftUI.
+- The app converts between SwiftData models and `ItemState` in `ProgressStore`.
+- `AppModel` is `@Observable` and `@MainActor`. It owns `Content`, `ProgressStore`, `Clock` and `AppSettings` (§4), and exposes derived state to views: due count, lesson count, current level, forecast.
+- Views get `AppModel` from the environment. Feature-level `@Observable` view models (e.g. `ReviewFlowModel`) wrap a KoreanCore session.
+
+```swift
+public protocol Clock: Sendable { func now() -> Date }
+public struct SystemClock: Clock { public func now() -> Date { Date() } }
+public final class OffsetClock: Clock, @unchecked Sendable {  // used by the DEBUG time travel
+    public var offset: TimeInterval = 0
+    public func now() -> Date { Date().addingTimeInterval(offset) }
+}
+```
+
+## 2. Content model (KoreanCore)
+
+Read-only and loaded at launch. Format details are in `content.md`.
+
+**Where the files live.** The content folder exists exactly once: `Packages/KoreanCore/Sources/KoreanCore/Resources/content/`, declared in `Package.swift` as `resources: [.copy("Resources/content")]`. The app and the package tests both reach it through `Bundle.module`, so `swift test` (also on Linux CI) validates the very files that ship. The app target contains no content files.
+
+```swift
+public enum ContentLoader {
+    public static var bundledBaseURL: URL { get }              // Bundle.module …/content
+    public static func load(baseURL: URL) throws -> Content    // tests pass fixture folders here
+}
+```
+
+```swift
+public struct ContentManifest: Codable, Sendable {
+    public let schemaVersion: Int          // 1
+    public let contentVersion: String      // semver, e.g. "0.1.0"
+    public let defaultLocale: String       // "de"
+    public let locales: [String]           // ["de"]
+    public let levels: [LevelRef]          // { number, file }
+}
+
+public struct Level: Codable, Sendable { public let level: Int; public let title: [String: String]; public let items: [ContentItem] }
+
+public struct ContentItem: Codable, Sendable, Identifiable {
+    public let id: String                  // stable forever, e.g. "w.mul"
+    public let kind: ItemKind              // .word (v1); .grammar, .phrase reserved
+    public let korean: String
+    public let acceptedKorean: [String]?   // alternative spellings / contractions
+    public let wordClass: WordClass
+    public let meanings: [String: LocalizedMeaning]   // key = locale
+    public let examples: [Example]?
+    public let requires: [String]?         // item IDs; reserved for phrases/grammar
+    public let tags: [String]?
+}
+
+public struct LocalizedMeaning: Codable, Sendable {
+    public let primary: String
+    public let accepted: [String]          // primary is accepted automatically
+    public let rejected: [String]?
+    public let recallHint: String?         // prompt shown for Recall questions
+    public let note: String?
+}
+
+public struct Example: Codable, Sendable {
+    public let ko: String
+    public let translation: [String: String]
+    public let literal: [String: String]?
+}
+
+public enum ItemKind: String, Codable, Sendable { case word, grammar, phrase }
+public enum WordClass: String, Codable, Sendable {
+    case noun, pronoun, verb, adjective, adverb, number, expression, particle, ending
+}
+```
+
+**Locale resolution:** `Content.locale` = first device language that is in `manifest.locales`, else `defaultLocale`. All meaning access goes through `item.meaning(for: locale)`. In v1 this is always `de`.
+
+## 3. SRS
+
+### Stages
+
+| Stage | Group (UI name) | Interval until next review | Icon (SF Symbol, verify availability) | Color |
+|---|---|---|---|---|
+| 0 | Neu | – (lesson-ready) | `sparkles` | gray |
+| 1 | Keimling I | 4 h | `leaf` | mint |
+| 2 | Keimling II | 8 h | `leaf` | mint |
+| 3 | Keimling III | 23 h | `leaf` | mint |
+| 4 | Keimling IV | 47 h | `leaf` | mint |
+| 5 | Pflanze I | 167 h (≈ 1 week) | `leaf.fill` | green |
+| 6 | Pflanze II | 335 h (≈ 2 weeks) | `leaf.fill` | green |
+| 7 | Baum | 719 h (≈ 1 month) | `tree` | teal |
+| 8 | Blüte | 2879 h (≈ 4 months) | `camera.macro` | pink |
+| 9 | Geerntet | – (no more reviews) | `basket` | brown |
+
+Groups: **Keimling** (1–4), **Pflanze** (5–6), **Baum** (7), **Blüte** (8), **Geerntet** (9). "Known" means stage ≥ 5.
+
+### Scheduling
+
+```
+nextReviewAt = floorToHour(answeredAt) + interval(newStage)
+```
+Rounding down to the full hour groups reviews together into batches. Stage 9 has `nextReviewAt = nil` and sets `burnedAt`.
+
+`floorToHour(t)` rounds the Unix time down to a multiple of 3600 s. It needs no calendar and equals the local full hour in every whole-hour time zone.
+
+### Stage change after a determined review result
+
+```
+if incorrectAnswers == 0:
+    newStage = min(9, stage + 1)
+else:
+    penalty  = stage >= 5 ? 2 : 1
+    steps    = ceil(incorrectAnswers / 2)
+    newStage = max(1, stage - steps * penalty)
+```
+`incorrectAnswers` = number of wrong answers across all facets of that item in the session, after "Als richtig werten" corrections.
+
+Required table tests (minimum):
+
+| stage | wrong | → new |
+|---|---|---|
+| 1 | 0 | 2 |
+| 8 | 0 | 9 |
+| 1 | 1 | 1 |
+| 3 | 1 | 2 |
+| 4 | 3 | 2 |
+| 5 | 1 | 3 |
+| 6 | 2 | 4 |
+| 8 | 4 | 4 |
+| 5 | 5 | 1 |
+
+### Relearning a harvested item (R7.5)
+
+`relearn(itemID, at)` is allowed only at stage 9. It sets `stage = 1`, `nextReviewAt = floorToHour(at) + 4 h`, `burnedAt = nil`, and writes a `ReviewLog` (9 → 1, `incorrectAnswers = 0`). Statistics, synonyms and note are kept. Unlocked levels stay unlocked (R3.4).
+
+### Level unlock (`LevelUnlocker`)
+
+```
+level L = highest unlocked level
+threshold(L) = ceil(0.9 * itemCount(L))
+if knownCount(L) >= threshold(L):
+    if L+1 exists: unlock L+1, then repeat
+    else:          L is complete → show "Du hast alle Level freigeschaltet" once (R3.5)
+```
+"Highest unlocked level" is the highest `LevelProgress.level` that exists in the current content. `itemCount` and `knownCount` always use the current content, so a content update can change a threshold; an unlocked level stays unlocked regardless (R3.4).
+
+This is evaluated after every saved result **and at every launch** (§4 Launch reconciliation), so a level added by an app update opens as soon as the previous level's threshold is already met. It runs in a loop, so a DEBUG jump can unlock several levels at once. Unlocking creates a `LevelProgress` row and `ItemProgress` rows with stage 0 for all items of the new level.
+
+**Sheets, each shown once.** Both flags live on `LevelProgress`, so they are removed by a reset and will sync later:
+
+- Level-up sheet: when Home becomes visible and a row has `levelUpShown == false`, show the sheet for that level and set the flag. The level 1 row is created with `levelUpShown = true`.
+- "Alle Level freigeschaltet": shown for the complete last level when its `completionShown == false`, then set. If a later content version adds a level, that level unlocks with a normal level-up sheet, and the new last level gets its own completion message.
+
+### Forecast
+
+`ReviewForecast.next24h(items, now)` returns 24 hourly buckets plus `dueNow`. Bucket *i* counts items with `nextReviewAt` in `[floorToHour(now) + i h, … + (i+1) h)`. Show bars in Swift Charts with cumulative labels.
+
+## 4. Persistence (SwiftData, CloudKit-ready)
+
+```swift
+@Model final class ItemProgress {
+    var itemID: String = ""
+    var stage: Int = 0
+    var unlockedAt: Date = Date.distantPast
+    var startedAt: Date?          // lesson passed
+    var nextReviewAt: Date?
+    var burnedAt: Date?
+    var correctResults: Int = 0
+    var incorrectResults: Int = 0
+    var userSynonyms: [String] = []
+    var userNote: String = ""
+    var updatedAt: Date = Date.distantPast
+    init() {}
+}
+
+@Model final class LevelProgress {
+    var level: Int = 0
+    var unlockedAt: Date = Date.distantPast
+    var levelUpShown: Bool = false
+    var completionShown: Bool = false   // "Alle Level freigeschaltet" shown for this (last) level
+    init() {}
+}
+
+@Model final class ReviewLog {
+    var itemID: String = ""
+    var reviewedAt: Date = Date.distantPast
+    var fromStage: Int = 0
+    var toStage: Int = 0
+    var incorrectAnswers: Int = 0
+    init() {}
+}
+```
+
+**Versioned schema from the first build**, so later model changes (and the CloudKit switch) have a defined starting point:
+
+```swift
+enum SchemaV1: VersionedSchema {
+    static let versionIdentifier = Schema.Version(1, 0, 0)
+    static var models: [any PersistentModel.Type] { [ItemProgress.self, LevelProgress.self, ReviewLog.self] }
+}
+enum KoreKaniMigrationPlan: SchemaMigrationPlan {
+    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
+    static var stages: [MigrationStage] { [] }
+}
+```
+The `ModelContainer` is always created with `Schema(versionedSchema: SchemaV1.self)` and `migrationPlan: KoreKaniMigrationPlan.self`.
+
+**CloudKit compatibility rules** (so sync can be switched on later without migrating data):
+
+- every property has a default value or is optional,
+- no `@Attribute(.unique)`,
+- no required relationships (v1 has none),
+- uniqueness of `itemID` / `level` is enforced in `ProgressStore`: fetch-or-create, plus a dedupe pass at launch that keeps the row with the higher stage, then the later `updatedAt`.
+
+**What is not stored:** content (comes from the bundle), locked items (no row until unlocked).
+### Launch reconciliation (R3.2, R3.7)
+
+`ProgressStore.reconcile(content:at:)` runs at every launch before the first screen is shown. It is idempotent and brings stored progress in line with the bundled content, which may have changed through an app update:
+
+```
+1. dedupe ItemProgress by itemID and LevelProgress by level (rule above)
+2. no LevelProgress row at all → unlock(level: 1)            // first launch, and after a reset
+3. for every unlocked level that exists in content:
+       create a stage-0 ItemProgress for each item without a row (unlockedAt = now)
+4. run LevelUnlocker                                          // content may have gained a level
+```
+
+**Orphans.** A progress row whose `itemID` (or `level`) is not in the current content is never deleted: the ID may come back, and with sync a newer app version on another device may still use it. Instead `allStates()` returns only states whose item exists in the content, so orphans count nowhere (due count, known count, forecast, stage groups, notifications).
+
+### Settings and one-time flags (`AppSettings`)
+
+Settings live in `UserDefaults`. `@AppStorage` is **not** used inside `@Observable` classes: the `@Observable` macro turns stored properties into computed ones, so the property wrapper does not compile there. `AppSettings` is an `@Observable @MainActor` class over an injected `UserDefaults` (tests use `UserDefaults(suiteName:)`), with computed properties that report to the observation registrar:
+
+```swift
+@Observable @MainActor final class AppSettings {
+    @ObservationIgnored private let defaults: UserDefaults
+    init(defaults: UserDefaults = .standard) { self.defaults = defaults }
+
+    var lessonBatchSize: Int {
+        get { access(keyPath: \.lessonBatchSize)
+              return defaults.object(forKey: "settings.lessonBatchSize") as? Int ?? 5 }
+        set { withMutation(keyPath: \.lessonBatchSize) { defaults.set(newValue, forKey: "settings.lessonBatchSize") } }
+    }
+    // same pattern for every key below
+}
+```
+
+| Key | Type | Default | Used by |
+|---|---|---|---|
+| `settings.lessonBatchSize` | Int (3/5/8/10) | 5 | R4.2 |
+| `settings.koreanInput` | String (`auto` / `tiles`) | `auto` | §5 |
+| `settings.allowCorrection` | Bool | true | R5.11 |
+| `settings.remindersEnabled` | Bool | false | R9 |
+| `settings.reminderMinutes` | Int (minutes after midnight) | 1080 (18:00) | R9 |
+| `state.onboardingDone` | Bool | false | R1 |
+| `state.keyboardHintShown` | Bool | false | R10.2 |
+
+Keys prefixed `settings.` can later move to `NSUbiquitousKeyValueStore`. Keys prefixed `state.` are one-time flags of this device. "Fortschritt zurücksetzen" (R8.2) changes neither group: settings stay as chosen and onboarding is not shown again.
+
+**ProgressStore API (sketch)**
+
+```swift
+@MainActor protocol ProgressStoring {
+    func reconcile(content: Content, at: Date)        // every launch, see Launch reconciliation
+    func allStates() -> [ItemState]                   // only items that exist in the content
+    func save(result: ItemResult, at: Date)           // applies SRSEngine, writes ReviewLog, runs LevelUnlocker
+    func relearn(itemID: String, at: Date)            // stage 9 → 1 (§3)
+    func markLevelUpShown(level: Int)
+    func markCompletionShown(level: Int)
+    func passLesson(itemID: String, at: Date)
+    func unlock(level: Int, at: Date)
+    func updateSynonyms(itemID: String, _ synonyms: [String])
+    func updateNote(itemID: String, _ note: String)
+    func resetAll()
+}
+```
+
+## 5. Facets & answer modes
+
+| Stage | Meaning (KO → DE) | Recall (DE → KO) |
+|---|---|---|
+| Lesson quiz | Multiple choice | – |
+| 1–2 | Multiple choice | – |
+| 3 | Multiple choice | Syllable tiles |
+| 4 | Typing (German) | Syllable tiles |
+| 5–8 | Typing (German) | Typing (Korean)¹ |
+
+¹ Uses syllable tiles instead WHEN no Korean keyboard is active (R10) or the setting is "Immer Silbenbausteine".
+
+**Why typing starts at stage 4.** A review at stage *S* comes after the interval of stage *S*. If typing started at stage 5, the first typed answer would come a full week after the last review, and a miss there drops the item to stage 3, back into tap modes that don't train what was missed. With typed Meaning at stage 4 the first typing test comes after 47 h, a miss costs one stage, and no item becomes "known" (stage 5, counts for the level unlock) without having been typed once.
+
+`FacetPlanner.plan(stage:, koreanKeyboardAvailable:, preferTiles:) -> [(Facet, AnswerMode)]` is a pure function. Test it for every stage.
+
+**Prompts**
+
+- Meaning: shows `korean` large; label "Bedeutung?"; facet color **indigo**.
+- Recall: shows `recallHint ?? primary` large; label "Auf Koreanisch?"; facet color **orange**.
+
+### Multiple choice (`DistractorPicker`)
+
+- 4 options: the correct one + 3 distractors, in random order.
+- Distractor candidates are items of the same `kind` from **unlocked** levels, tried in this order until 3 are found:
+  1. items already started (stage ≥ 1) or part of the current lesson batch, with the same `wordClass`,
+  2. the same pool with any word class,
+  3. items not yet started (stage 0) of unlocked levels.
+- Exclude any candidate whose meaning keys overlap with the target's (§7.1), so 나 and 저 are never offered against each other.
+- An option shows the candidate's **primary** meaning. No two options show the same text.
+- Deterministic with an injected RNG (tests use a seeded generator).
+
+### Syllable tiles (`TileGenerator`)
+
+- A tile is `Tile { id: Int, syllable: Character }`. The `id` is what the UI selects and removes, never the character, because a word can contain the same syllable twice (바나나 has two 나 tiles).
+- Tiles = the target's syllables **with their multiplicity** + distractor syllables, total `max(4, syllableCount + 3)`, shuffled with the injected RNG. Spaces in the Korean form are dropped and not counted.
+- Distractor syllables come from other unlocked items' Korean forms, are not contained in the target, and are distinct from each other. Prefer syllables that share the initial or medial jamo with a target syllable (meaningful difficulty), otherwise any. If too few exist, use all there are.
+- UI: tap a tile to append it to the answer row, tap a placed tile to remove it, "Prüfen" to submit. A 1-syllable word means picking 1 of 4 tiles.
+- The answer is the placed tiles' syllables joined together, checked by `KoreanAnswerChecker` like a typed answer.
+
+## 6. Review session (`ReviewSession`, state machine)
+
+```
+input: due items (ItemState + ContentItem), plan per item, rng
+state: pending questions, active window (≤ 10 items), per-item record {required facets, answered, incorrect}
+loop:
+  pick a random unanswered question from the active window,
+    preferring a different item than the last question if possible
+  submit(answer) → CheckResult
+    .correct / .correctWithTypo → facet answered
+    .wrong                       → incorrect += 1; question requeued ≥ 3 questions later if possible
+    .wrongScript / .otherItem    → no change, ask the same question again (retry)
+  correctLast() → only right after .wrong on a typing question (German or Korean typing, not
+                  multiple choice or tiles): incorrect -= 1, facet answered, remove the requeued copy
+  when all required facets of an item are answered → emit ItemResult(itemID, stageBefore, incorrect)
+  refill the active window from the remaining items
+end when no questions remain or the learner ends the session
+```
+`ItemResult`s are emitted one at a time so the app can save each one immediately (R5.9, R11.4).
+
+`LessonQuiz` is a simpler variant: one Meaning question per item in multiple-choice mode, wrong answers requeued, emits `lessonPassed(itemID)`.
+
+## 7. Answer checking
+
+### 7.1 German (`GermanNormalizer`, `GermanAnswerChecker`)
+
+Expansion (accepted answers, primary meaning and user synonyms only, **before** normalization): an answer with a parenthetical part becomes two variants, one without it ("ich") and one with it inlined ("ich höflich"). "Reis (gekocht)" → "Reis", "Reis gekocht".
+
+Normalization (applied to both the input and every expanded accepted answer):
+
+1. trim, collapse inner whitespace, lowercase using the `de` locale
+2. remove punctuation `. , ! ? ; : " ' ( )`
+3. `ß → ss`, `ä → ae`, `ö → oe`, `ü → ue`
+4. strip one leading article (`der die das den dem des ein eine einen einem einer`) or `zu ` **only if at least one more word follows**. This way "ein" alone stays "ein" and still matches the accepted "ein" for 하나.
+
+**Meaning keys.** `meaningKeys(item, locale)` is the set of all strings you get by expanding and then normalizing `primary` and every `accepted` entry. User synonyms are not part of it. Two items **overlap** when their meaning keys intersect. Example: 저 → {`ich`, `ich hoeflich`}, 나 → {`ich`, `ich informell`}, so they overlap on `ich`. This one definition is used wherever the spec says meanings overlap: `DistractorPicker` (§5), `KoreanAnswerChecker` step 4 (§7.2), and validator rules V7 and V8 (content.md §3). Normalizing without the expansion step would miss exactly the 나/저 case.
+
+Matching, in order:
+
+1. normalized input is in the `rejected` set → `.wrong`
+2. input is Hangul → `.wrongScript`
+3. exact match with accepted ∪ primary ∪ user synonyms → `.correct`
+4. Levenshtein distance ≤ tolerance against any of them → `.correctWithTypo(matched:)`
+   tolerance by length of the accepted answer: ≤ 3 → 0, 4–6 → 1, ≥ 7 → 2
+5. otherwise `.wrong`
+
+### 7.2 Korean (`KoreanAnswerChecker`)
+
+1. Unicode NFC, trim, remove all spaces and trailing `. ! ?`
+2. contains Latin letters → `.wrongScript`
+3. equals `korean` or any `acceptedKorean` (normalized the same way) → `.correct`
+4. equals the Korean form of another **unlocked** item whose meaning keys overlap with the target's (§7.1) → `.otherItem(hint:)`
+5. otherwise `.wrong(diff:)`. `diff` marks the syllable positions that differ when the lengths are equal, otherwise nil.
+
+### 7.3 Hangul utilities
+
+- `isHangulSyllable(c)`: U+AC00 … U+D7A3
+- `decompose(c) -> (initial, medial, final)`:
+  `s = scalar - 0xAC00; initial = s / 588; medial = (s % 588) / 28; final = s % 28`
+- `containsLatin(s)`, `syllables(s) -> [Character]`
+
+## 8. Screens & UI
+
+General look: modern iOS. Standard `TabView`, `NavigationStack`, toolbars and system materials (Liquid Glass comes automatically with iOS 26 components). Rounded cards, generous whitespace, one prominent button per screen (`.borderedProminent`, full width, at the bottom in the thumb zone). Korean text uses the system font; size for the main word is `.system(size: 64, weight: .semibold)` scaled with Dynamic Type via `@ScaledMetric`.
+
+`KoreanText(_:)` view: renders an `AttributedString` with `languageIdentifier = "ko"` so VoiceOver reads it in Korean (R11.5).
+
+**Tabs:** Start · Wörter · Einstellungen. Lessons and reviews open as `fullScreenCover` (focus mode, no tab bar), with an "X" (end) at the top left and a thin progress bar at the top.
+
+| Screen | Content | Primary action |
+|---|---|---|
+| Home | Level badge + progress bar "X von Y Wörtern gefestigt"; primary card (R2.1); secondary lesson button (R2.2); hint (R2.6); forecast chart; stage-group row | per R2.1 |
+| Lesson card | Korean big, meaning, "Auch: …", word-class chip, note, collapsible examples; "2 / 5" | "Weiter" (last card: "Quiz starten") |
+| Question | Facet label + color band; prompt; answer area by mode; feedback overlay | "Prüfen" (typing/tiles) or tapping an option |
+| Feedback (wrong) | correct answer (with syllable diff), Korean + meaning, "Als richtig werten" after typed answers only (R5.11) | "Weiter" |
+| Review summary | ✓/✗ counts, lists "Aufgestiegen" / "Abgestiegen" with stage chips | "Fertig" |
+| Level-up sheet | "Level 3 freigeschaltet!", number of new words, subtle confetti (off with Reduce Motion) | "Neue Wörter lernen" |
+| Wörter | Sections per level, search field, locked levels greyed | – |
+| Word detail | lesson content + stage, next review, stats, synonyms, note; at stage 9 a "Wieder lernen" button (R7.5) | – |
+| Settings | Form per R8.1 (+ Debug section in DEBUG) | – |
+| Onboarding | 3 pages, `TabView(.page)`, "Überspringen"; illustrations are compositions of SF Symbols in the stage-group colors (no image assets) | "Weiter" / "Los geht's" |
+
+**Empty/edge states:** first day with no reviews yet (the R2.1 status card with the real time from `nextReviewAt`, e.g. "Nächste Wiederholung um 18:00" – because of the hour rounding it is not always 4 hours away); all levels done; session ended with 0 answered (no summary, just close).
+
+**Typed answers** use `AnswerTextField` (§9), never a plain SwiftUI `TextField`. The field stays focused from one typing question to the next so the keyboard does not drop and rise again.
+
+**Haptics:** `.sensoryFeedback(.success)` / `.error` on feedback, `.selection` on tile taps.
+
+## 9. Platform services
+
+**NotificationScheduler** (R9)
+
+- `reschedule(states, settings, now)`: remove the pending requests with ids `reminder-0` … `reminder-6`. If reminders are enabled, take the next 7 reminder times (today's only if still ahead). For each one, count the items in stages 1–8 with `nextReviewAt ≤` that time. If the count > 0, add a non-repeating `UNCalendarNotificationTrigger` for that time with "\(n) Wörter warten auf dich." (String Catalog plural variant for n = 1: "1 Wort wartet auf dich.").
+- Why 7 and not 1: the app can only reschedule while it runs. With a single notification, one ignored reminder would end all reminders until the next launch. The counts assume no reviews are done in between, which is exactly the case in which a notification fires; any use of the app reschedules all 7. After 7 days without opening the app the reminders go quiet on their own (P5).
+- Called after each saved result, after lessons, after launch reconciliation, on `scenePhase == .background`, and when settings change.
+- Notifications fire in real time. With a DEBUG clock offset the trigger dates are not meaningful; verify through the debug readout of pending requests instead.
+
+**AnswerTextField** (R10.3, R10.4)
+
+A `UIViewRepresentable` around a small `UITextField` subclass, used for every typed answer.
+
+- It overrides `textInputMode` to pick the keyboard for the facet from `UITextInputMode.activeInputModes`: for Recall the first mode whose `primaryLanguage` starts with `ko`; for Meaning the first mode matching the content locale (`de`), else the first mode that is not `ko`. If nothing fits it returns `super.textInputMode` (keyboard unchanged).
+- When the facet changes while the field is focused, call `reloadInputViews()` so the keyboard follows.
+- `autocorrectionType = .no`, `autocapitalizationType = .none`, `spellCheckingType = .no`, `smartQuotesType = .no`, `smartDashesType = .no`, `inlinePredictionType = .no`. The return key submits ("Prüfen").
+- Fallback: if the override turns out not to switch the keyboard on iOS 26, keep everything else, show a one-line hint under the field when the active keyboard does not fit the facet ("Tastatur umstellen: 🌐"), and record it in the Decisions log.
+
+**KeyboardDetector** (R10)
+
+```swift
+UITextInputMode.activeInputModes.contains { $0.primaryLanguage?.hasPrefix("ko") == true }
+```
+Checked when a question is built. Hidden behind a protocol so it can be mocked.
+
+## 10. Testing strategy
+
+- **KoreanCore (Swift Testing, run with `swift test`):** SRS table tests (§3), intervals & hour rounding, LevelUnlocker thresholds (incl. 20 items → 18, 15 → 14), forecast buckets, FacetPlanner for all stages and flags, German checker table (exact, umlaut, ß, articles, "ein" edge case, parentheses, typos per tolerance, rejected, Hangul input), Korean checker (NFC, spaces, Latin, other item, diff), Hangul decomposition, DistractorPicker exclusions with a seeded RNG, TileGenerator counts, repeated target syllables and distinct distractors, meaning keys (나/저 overlap), ReviewSession (requeue, correction only after typed answers, early end, results emitted once), ContentValidator on the **bundled** content files (`ContentLoader.bundledBaseURL`).
+- **App:** `ProgressStore` with an in-memory `ModelContainer` (fetch-or-create, dedupe, reset, relearn, and launch reconciliation: first launch, an item added to an unlocked level, an orphaned row, a level added after the last one was complete). `AppSettings` with a `UserDefaults(suiteName:)`. A few UI tests in the Simulator: onboarding → first lesson → quiz → DEBUG time travel +4 h → review → summary.
+- **Previews:** every screen has a SwiftUI preview backed by an in-memory store and `level-01.json`.
