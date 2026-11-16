@@ -1,31 +1,196 @@
 import SwiftUI
+import KoreanCore
 
-/// A lesson session (T6.3), presented by `RootView` as a `fullScreenCover` after
-/// `startSession(.lessons)`. Close with `@Environment(\.dismiss)`.
-///
-/// Must (R4): take `model.lessonBatch()` once when it appears and keep it in `@State` (never
-/// started automatically, R4.1); show the lesson cards inside `SessionContainer`: the shared
-/// `WordCard(item:locale: model.content.locale)` (Korean, meaning, "Auch: …", word class, note,
-/// examples collapsed behind "Beispiel anzeigen"), "2 / 5", "Weiter"/swipe/"Zurück", last card
-/// "Quiz starten". Then run `model.makeLessonQuiz(items:)` (kept in `@State`) with the shared
-/// `QuestionView` (`canCorrect: false`; `submit` returns `quiz.submit(answer)?.outcome` after
-/// calling `model.passLesson(itemID:)` for its `passedItemID` right away; `onContinue` →
-/// `quiz.advance()`; never `.id(question.id)` on it). R4.5–R4.8: leaving early ("X") keeps only
-/// passed items, wrong answers change nothing. When the quiz is finished, dismiss (or show a
-/// short done state – the flow's choice).
+/// A lesson session (T6.3), presented by `RootView` as a `fullScreenCover`: the lesson cards
+/// (R4.3, R4.4), then the lesson quiz (R4.5–R4.8). Closes itself right after the last item is
+/// passed (the correct banner shows for QuestionView's 0.6 s and stays on screen while the cover
+/// slides away; Home then shows the next step, P1) and when the learner leaves with the "X".
+/// There is no way back from the quiz to the cards: the quiz is the check of what was shown.
 struct LessonFlowView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    /// Created once on appear, so the batch is taken once (R4.2), not on every view update.
+    @State private var flow: LessonFlowModel?
+    @State private var isClosing = false
 
     var body: some View {
-        SessionContainer(progress: 0, onEnd: { dismiss() }) {
-            Text(verbatim: "LessonFlowView")
+        SessionContainer(progress: flow?.progress ?? 0, onEnd: end) {
+            if let flow {
+                content(flow)
+            }
+        }
+        .onAppear {
+            if flow == nil { flow = LessonFlowModel(model: model) }
+        }
+        .onChange(of: flow?.phase) { _, phase in
+            if phase == .finished { close() }
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ flow: LessonFlowModel) -> some View {
+        switch flow.phase {
+        case .cards:
+            LessonCardPager(flow: flow)
+        case .quiz, .finished:
+            // One case for both phases: the same QuestionView stays while the flow closes.
+            if let question = flow.shownQuestion {
+                // One QuestionView for the whole quiz, never `.id(question.id)` (design §8).
+                QuestionView(
+                    question: question,
+                    outcome: flow.shownOutcome,
+                    canCorrect: false,
+                    submit: { flow.submit($0) },
+                    onContinue: { flow.advance() },
+                    onCorrect: {}
+                )
+                .allowsHitTesting(flow.phase == .quiz)
+            }
+        case .empty:
+            LessonEmptyView(onClose: close)
+        }
+    }
+
+    private func end() {
+        flow?.end()
+        close()
+    }
+
+    /// Dismisses once, whether the quiz finished or the "X" was tapped.
+    private func close() {
+        guard !isClosing else { return }
+        isClosing = true
+        dismiss()
+    }
+}
+
+/// Shown instead of closing at once when nothing is lesson-ready: dismissing a cover while it is
+/// still being presented can be dropped.
+private struct LessonEmptyView: View {
+    let onClose: () -> Void
+
+    var body: some View {
+        ContentUnavailableView {
+            Label {
+                Text("lessons.empty", tableName: "Lessons")
+            } icon: {
+                Image(systemName: "checkmark.circle")
+            }
+        } actions: {
+            Button(action: onClose) {
+                Text("common.close")
+            }
+            .primaryButtonStyle()
+            .padding(.horizontal)
+        }
+    }
+}
+
+/// The lesson cards with "2 / 5", "Zurück", "Weiter" / "Quiz starten" and swipe (R4.4).
+///
+/// The swipe is a simultaneous gesture judged only when it ends and only when clearly horizontal,
+/// so vertical scrolling of a long card is untouched. It pages between cards but never starts the
+/// quiz: that stays the explicit "Quiz starten" (no way back). VoiceOver users page with the
+/// buttons, which are always present.
+private struct LessonCardPager: View {
+    let flow: LessonFlowModel
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("lessons.progress \(flow.cardIndex + 1) \(flow.items.count)", tableName: "Lessons")
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(Text("lessons.progress.accessibility \(flow.cardIndex + 1) \(flow.items.count)", tableName: "Lessons"))
+            if let item = flow.currentCard {
+                ScrollView {
+                    WordCard(item: item, locale: model.content.locale)
+                        .padding(.horizontal)
+                        .frame(maxWidth: .infinity)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .id(item.id) // collapses the examples again on a new card
+                .transition(.opacity)
+            }
+            buttons
+        }
+        .padding(.bottom)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 40).onEnded { value in
+                guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }
+                if value.translation.width < 0 {
+                    guard !flow.isLastCard else { return }
+                    animate { flow.nextCard() }
+                } else {
+                    animate { flow.previousCard() }
+                }
+            }
+        )
+    }
+
+    private var buttons: some View {
+        VStack(spacing: 8) {
+            Button {
+                animate { flow.nextCard() }
+            } label: {
+                if flow.isLastCard {
+                    Text("lessons.startQuiz", tableName: "Lessons")
+                } else {
+                    Text("common.next")
+                }
+            }
+            .primaryButtonStyle()
+            Button {
+                animate { flow.previousCard() }
+            } label: {
+                Text("common.back")
+            }
+            .secondaryButtonStyle()
+            .disabled(flow.isFirstCard)
+        }
+        .padding(.horizontal)
+    }
+
+    /// A short cross-fade between cards; none with Reduce Motion.
+    private func animate(_ change: () -> Void) {
+        if reduceMotion {
+            change()
+        } else {
+            withAnimation(.easeInOut(duration: 0.2), change)
         }
     }
 }
 
 #if DEBUG
-#Preview {
+#Preview("Karten") {
     LessonFlowView().environment(AppModel.firstLaunch)
+}
+
+#Preview("Letzte Karte") {
+    let model = AppModel.firstLaunch
+    let flow = LessonFlowModel(model: model)
+    for _ in flow.items.dropFirst() { flow.nextCard() }
+    return SessionContainer(progress: flow.progress, onEnd: {}) {
+        LessonCardPager(flow: flow)
+    }
+    .environment(model)
+}
+
+#Preview("Quiz") {
+    let model = AppModel.firstLaunch
+    let flow = LessonFlowModel(model: model)
+    for _ in flow.items { flow.nextCard() }
+    return SessionContainer(progress: flow.progress, onEnd: {}) {
+        if let question = flow.question {
+            QuestionView(question: question, outcome: flow.outcome, canCorrect: false,
+                         submit: { flow.submit($0) }, onContinue: { flow.advance() }, onCorrect: {})
+        }
+    }
+    .environment(model)
+}
+
+#Preview("Leer") {
+    LessonFlowView().environment(AppModel.everythingLearned)
 }
 #endif

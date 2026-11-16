@@ -1,0 +1,87 @@
+import SwiftUI
+import KoreanCore
+
+/// The end-of-session summary (R5.10): ✓/✗ counts, items that went up or down with their new
+/// stage, one primary "Fertig".
+struct ReviewSummaryView: View {
+    let results: [ItemResult]
+    let onDone: () -> Void
+
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let summary = ReviewSummary(results: results)
+        List {
+            Section {
+                Label {
+                    Text("reviews.summary.correct \(summary.correct)", tableName: "Reviews")
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                }
+                Label {
+                    Text("reviews.summary.wrong \(summary.wrong)", tableName: "Reviews")
+                } icon: {
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
+                }
+            }
+            if !summary.promoted.isEmpty {
+                section(Text("reviews.summary.up", tableName: "Reviews"), summary.promoted)
+            }
+            if !summary.demoted.isEmpty {
+                section(Text("reviews.summary.down", tableName: "Reviews"), summary.demoted)
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button(action: onDone) {
+                Text("common.done").frame(maxWidth: .infinity)
+            }
+            .primaryButtonStyle()
+            .padding()
+        }
+        .navigationTitle(Text("reviews.summary.title", tableName: "Reviews"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func section(_ title: Text, _ items: [ItemResult]) -> some View {
+        Section {
+            ForEach(items) { result in
+                // At accessibility sizes the word and the chip stack, so neither gets truncated.
+                let layout = dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                    : AnyLayout(HStackLayout(spacing: 12))
+                layout {
+                    if let item = model.item(for: result.itemID) {
+                        KoreanText(item.korean, size: .headline)
+                    }
+                    if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
+                    StageChip(stage: result.stageAfter)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        } header: {
+            title
+        }
+    }
+}
+
+#if DEBUG
+#Preview("Auf und ab") {
+    let model = AppModel.reviewsAndLessons
+    let ids = model.content.allItems.prefix(4).map(\.id)
+    return NavigationStack {
+        ReviewSummaryView(results: [
+            ItemResult(itemID: ids[0], stageBefore: 1, incorrectAnswers: 0),
+            ItemResult(itemID: ids[1], stageBefore: 4, incorrectAnswers: 0),
+            ItemResult(itemID: ids[2], stageBefore: 5, incorrectAnswers: 3),
+            ItemResult(itemID: ids[3], stageBefore: 3, incorrectAnswers: 1),
+        ], onDone: {})
+    }
+    .environment(model)
+}
+
+#Preview("Leer") {
+    NavigationStack { ReviewSummaryView(results: [], onDone: {}) }
+        .environment(AppModel.reviewsAndLessons)
+}
+#endif

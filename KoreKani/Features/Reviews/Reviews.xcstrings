@@ -1,6 +1,80 @@
 {
-  "sourceLanguage" : "de",
-  "strings" : {
-  },
-  "version" : "1.0"
+  "sourceLanguage": "de",
+  "version": "1.0",
+  "strings": {
+    "reviews.summary.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammenfassung"
+          }
+        }
+      }
+    },
+    "reviews.summary.up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgestiegen"
+          }
+        }
+      }
+    },
+    "reviews.summary.down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgestiegen"
+          }
+        }
+      }
+    },
+    "reviews.summary.correct %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld richtig"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld richtig"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reviews.summary.wrong %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld falsch"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld falsch"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

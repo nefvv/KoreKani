@@ -1,34 +1,69 @@
 import SwiftUI
+import KoreanCore
 
-/// A review session (T6.5), presented by `RootView` as a `fullScreenCover` after
-/// `startSession(.reviews)`. Close with `@Environment(\.dismiss)`.
-///
-/// Must (R5): build `model.makeReviewSession()` once when it appears and keep it in `@State`;
-/// drive it inside `SessionContainer(progress: session.progress, …)` with the shared
-/// `QuestionView`: `outcome: session.lastOutcome`, `canCorrect: session.canCorrectLast &&
-/// model.allowCorrection`, `submit` calls `session.submit(answer)`, saves its `completed` with
-/// `model.save(_:)` right away (R5.9) and returns its `outcome`; `onContinue` → `advance()`;
-/// `onCorrect` → `correctLast()` and save its `completed`. Never `.id(question.id)` on it.
-/// The "X" ("Beenden") calls `session.end()`; with no result yet just dismiss (no summary),
-/// otherwise show the summary. When the session finishes by itself, show the summary too.
-///
-/// `ReviewSummaryView` (own file here, R5.10): from `session.results` (`ItemResult`:
-/// `isCorrect`, `stageBefore`, `stageAfter`; the item via `model.item(for:)`): ✓/✗ counts,
-/// "Aufgestiegen" (`stageAfter > stageBefore`) and "Abgestiegen" (`<`) lists with the Korean
-/// word and `StageChip(stage: result.stageAfter)`, primary button "Fertig" → dismiss.
+/// A review session (T6.5), presented by `RootView` as a `fullScreenCover`. Builds one session
+/// when it appears and drives the shared `QuestionView` (one instance, no `.id`, so the
+/// keyboard stays up). Ends with `ReviewSummaryView`, or closes at once when nothing was
+/// determined.
 struct ReviewFlowView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @State private var flow: ReviewFlowModel?
 
     var body: some View {
-        SessionContainer(progress: 0, onEnd: { dismiss() }) {
-            Text(verbatim: "ReviewFlowView")
+        Group {
+            if let flow {
+                content(flow)
+            } else {
+                Color.clear
+            }
+        }
+        .onAppear { if flow == nil { flow = makeFlow() } }
+    }
+
+    private func makeFlow() -> ReviewFlowModel {
+        ReviewFlowModel(
+            session: model.makeReviewSession(),
+            allowCorrection: { [model] in model.allowCorrection },
+            save: { [model] in model.save($0) }
+        )
+    }
+
+    @ViewBuilder
+    private func content(_ flow: ReviewFlowModel) -> some View {
+        switch flow.screen {
+        case .summary:
+            NavigationStack {
+                ReviewSummaryView(results: flow.results) { dismiss() }
+            }
+        case .asking, .closed:
+            SessionContainer(progress: flow.progress, onEnd: { flow.end() }) {
+                if let question = flow.question {
+                    QuestionView(
+                        question: question,
+                        outcome: flow.outcome,
+                        canCorrect: flow.canCorrect,
+                        submit: { flow.submit($0) },
+                        onContinue: { flow.advance() },
+                        onCorrect: { flow.correct() }
+                    )
+                } else {
+                    Color.clear
+                }
+            }
+            .onChange(of: flow.screen, initial: true) { _, screen in
+                if screen == .closed { dismiss() }
+            }
         }
     }
 }
 
 #if DEBUG
-#Preview {
+#Preview("Frage") {
     ReviewFlowView().environment(AppModel.reviewsAndLessons)
+}
+
+#Preview("Nichts fällig") {
+    ReviewFlowView().environment(AppModel.nothingDue)
 }
 #endif

@@ -12,6 +12,7 @@
       }
     },
     "common.back" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -42,6 +43,7 @@
       }
     },
     "common.close" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
