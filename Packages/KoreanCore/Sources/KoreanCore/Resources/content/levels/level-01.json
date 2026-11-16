@@ -61,6 +61,7 @@
       "meanings": { "de": {
         "primary": "nein",
         "accepted": ["nein"],
+        "rejected": ["ein", "neun"],
         "note": "Höfliches Nein. Gesprochen oft kurz: 아뇨."
       } },
       "examples": [
@@ -113,7 +114,8 @@
       "wordClass": "noun",
       "meanings": { "de": {
         "primary": "Name",
-        "accepted": ["Name"]
+        "accepted": ["Name"],
+        "rejected": ["nahe"]
       } },
       "examples": [
         { "ko": "이름이 뭐예요?",
@@ -129,7 +131,9 @@
       "wordClass": "noun",
       "meanings": { "de": {
         "primary": "Mensch",
-        "accepted": ["Mensch", "Person", "Leute"]
+        "accepted": ["Mensch", "Person", "Leute"],
+        "rejected": ["heute"],
+        "recallHint": "Mensch (allgemein)"
       } },
       "examples": [
         { "ko": "좋은 사람이에요.",
@@ -162,7 +166,8 @@
       "wordClass": "noun",
       "meanings": { "de": {
         "primary": "Mama",
-        "accepted": ["Mama", "Mami", "Mutti", "Mutter"]
+        "accepted": ["Mama", "Mami", "Mutti", "Mutter"],
+        "recallHint": "Mama (informell)"
       } },
       "examples": [
         { "ko": "엄마, 사랑해요!",
@@ -177,7 +182,8 @@
       "wordClass": "noun",
       "meanings": { "de": {
         "primary": "Papa",
-        "accepted": ["Papa", "Papi", "Vati", "Vater"]
+        "accepted": ["Papa", "Papi", "Vati", "Vater"],
+        "recallHint": "Papa (informell)"
       } },
       "examples": [
         { "ko": "아빠는 집에 있어요.",
@@ -193,7 +199,8 @@
       "wordClass": "noun",
       "meanings": { "de": {
         "primary": "Haus",
-        "accepted": ["Haus", "Zuhause", "Wohnung", "Heim"]
+        "accepted": ["Haus", "Zuhause", "Wohnung", "Heim"],
+        "rejected": ["wohnen"]
       } },
       "examples": [
         { "ko": "집에 가요.",
@@ -209,7 +216,8 @@
       "wordClass": "noun",
       "meanings": { "de": {
         "primary": "Schule",
-        "accepted": ["Schule"]
+        "accepted": ["Schule"],
+        "rejected": ["Schuhe"]
       } },
       "examples": [
         { "ko": "학교에 가요.",
@@ -242,6 +250,7 @@
       "meanings": { "de": {
         "primary": "Reis (gekocht)",
         "accepted": ["Reis (gekocht)", "gekochter Reis", "Essen", "Mahlzeit"],
+        "recallHint": "Reis (gekocht)",
         "note": "Gekochter Reis – oft auch allgemein für „Essen“ oder „Mahlzeit“."
       } },
       "examples": [
@@ -292,6 +301,7 @@
       "meanings": { "de": {
         "primary": "eins",
         "accepted": ["eins", "ein", "eine"],
+        "recallHint": "eins (koreanische Zahl)",
         "note": "Ur-koreanische Zahl, z. B. zum Zählen von Dingen."
       } },
       "examples": [
@@ -308,6 +318,7 @@
       "meanings": { "de": {
         "primary": "zwei",
         "accepted": ["zwei"],
+        "recallHint": "zwei (koreanische Zahl)",
         "note": "Ur-koreanische Zahl."
       } },
       "examples": [
@@ -324,6 +335,7 @@
       "meanings": { "de": {
         "primary": "drei",
         "accepted": ["drei"],
+        "recallHint": "drei (koreanische Zahl)",
         "note": "Ur-koreanische Zahl."
       } },
       "examples": [

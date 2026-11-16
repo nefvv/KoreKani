@@ -1,0 +1,362 @@
+{
+  "level": 7,
+  "title": { "de": "Häufige Verben" },
+  "items": [
+    {
+      "id": "w.gada",
+      "kind": "word",
+      "korean": "가다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "gehen",
+        "accepted": ["gehen"],
+        "rejected": ["sehen", "geben", "gegen"],
+        "note": "Bewegung vom Sprecher weg. Das Gegenstück ist 오다."
+      } },
+      "examples": [
+        { "ko": "친구 집에 가요.",
+          "translation": { "de": "Ich gehe zu einem Freund." },
+          "literal": { "de": "Freund Haus-zu gehen-(höflich)" } }
+      ],
+      "tags": ["movement"]
+    },
+    {
+      "id": "w.oda",
+      "kind": "word",
+      "korean": "오다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "kommen",
+        "accepted": ["kommen"],
+        "note": "Bewegung zum Sprecher hin. Auch für Regen: 비가 와요 = Es regnet."
+      } },
+      "examples": [
+        { "ko": "친구가 집에 와요.",
+          "translation": { "de": "Ein Freund kommt zu mir nach Hause." },
+          "literal": { "de": "Freund-(Subjekt) Haus-zu kommen-(höflich)" } }
+      ],
+      "tags": ["movement"]
+    },
+    {
+      "id": "w.hada",
+      "kind": "word",
+      "korean": "하다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "machen",
+        "accepted": ["machen", "tun"],
+        "rejected": ["lachen", "Sachen", "wachen"],
+        "note": "Das wichtigste Verb: Mit Nomen bildet es viele Verben, z. B. 공부하다 (lernen)."
+      } },
+      "examples": [
+        { "ko": "뭐 해요?",
+          "translation": { "de": "Was machst du?" },
+          "literal": { "de": "was machen-(höflich)?" } }
+      ],
+      "tags": ["basics"]
+    },
+    {
+      "id": "w.boda",
+      "kind": "word",
+      "korean": "보다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "sehen",
+        "accepted": ["sehen", "schauen", "ansehen", "anschauen", "gucken"],
+        "rejected": ["gehen", "sehnen", "schlafen", "schön", "Schauer", "zucken"]
+      } },
+      "examples": [
+        { "ko": "책을 봐요.",
+          "translation": { "de": "Ich schaue mir das Buch an." },
+          "literal": { "de": "Buch-(Objekt) schauen-(höflich)" } }
+      ],
+      "tags": ["perception"]
+    },
+    {
+      "id": "w.jada",
+      "kind": "word",
+      "korean": "자다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "schlafen",
+        "accepted": ["schlafen"],
+        "rejected": ["schlagen", "schaffen", "schauen"]
+      } },
+      "examples": [
+        { "ko": "침대에서 자요.",
+          "translation": { "de": "Ich schlafe im Bett." },
+          "literal": { "de": "Bett-in schlafen-(höflich)" } }
+      ],
+      "tags": ["daily"]
+    },
+    {
+      "id": "w.ilhada",
+      "kind": "word",
+      "korean": "일하다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "arbeiten",
+        "accepted": ["arbeiten"],
+        "rejected": ["Arbeiter", "bearbeiten"],
+        "note": "Aufgebaut aus 일 (Arbeit) und 하다 (tun)."
+      } },
+      "examples": [
+        { "ko": "아빠는 집에서 일해요.",
+          "translation": { "de": "Papa arbeitet zu Hause." },
+          "literal": { "de": "Papa-(Thema) Haus-in arbeiten-(höflich)" } }
+      ],
+      "tags": ["work"]
+    },
+    {
+      "id": "w.gongbuhada",
+      "kind": "word",
+      "korean": "공부하다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "lernen",
+        "accepted": ["lernen", "studieren", "büffeln"],
+        "rejected": ["Büffel"],
+        "recallHint": "lernen (studieren)",
+        "note": "Für das Lernen und Studieren mit Büchern. Aufgebaut aus 공부 (Lernen) und 하다."
+      } },
+      "examples": [
+        { "ko": "학교에서 공부해요.",
+          "translation": { "de": "Ich lerne in der Schule." },
+          "literal": { "de": "Schule-in lernen-(höflich)" } }
+      ],
+      "tags": ["school"]
+    },
+    {
+      "id": "w.deutda",
+      "kind": "word",
+      "korean": "듣다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "hören",
+        "accepted": ["hören", "zuhören", "anhören"],
+        "rejected": ["Hörer", "Höhen"],
+        "note": "Unregelmäßig: 듣다 wird zu 들어요."
+      } },
+      "examples": [
+        { "ko": "음악을 들어요.",
+          "translation": { "de": "Ich höre Musik." },
+          "literal": { "de": "Musik-(Objekt) hören-(höflich)" } }
+      ],
+      "tags": ["perception"]
+    },
+    {
+      "id": "w.ikda",
+      "kind": "word",
+      "korean": "읽다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "lesen",
+        "accepted": ["lesen"],
+        "rejected": ["leben", "legen", "Wesen", "Besen", "lösen"]
+      } },
+      "examples": [
+        { "ko": "책을 읽어요.",
+          "translation": { "de": "Ich lese ein Buch." },
+          "literal": { "de": "Buch-(Objekt) lesen-(höflich)" } }
+      ],
+      "tags": ["school"]
+    },
+    {
+      "id": "w.sseuda",
+      "kind": "word",
+      "korean": "쓰다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "schreiben",
+        "accepted": ["schreiben", "aufschreiben"],
+        "rejected": ["schreien", "Scheiben"],
+        "note": "Hat noch weitere Bedeutungen, z. B. „benutzen“ und „bitter sein“."
+      } },
+      "examples": [
+        { "ko": "이름을 써요.",
+          "translation": { "de": "Ich schreibe meinen Namen." },
+          "literal": { "de": "Name-(Objekt) schreiben-(höflich)" } }
+      ],
+      "tags": ["school"]
+    },
+    {
+      "id": "w.malhada",
+      "kind": "word",
+      "korean": "말하다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "sprechen",
+        "accepted": ["sprechen", "sagen", "reden"],
+        "rejected": ["brechen", "stechen", "Sprachen", "tagen", "wagen", "sägen", "Magen", "jagen", "jeden", "Regen"],
+        "note": "Aufgebaut aus 말 (Wort, Sprache) und 하다."
+      } },
+      "examples": [
+        { "ko": "한국어로 말해요.",
+          "translation": { "de": "Ich spreche Koreanisch." },
+          "literal": { "de": "Koreanisch-auf sprechen-(höflich)" } }
+      ],
+      "tags": ["communication"]
+    },
+    {
+      "id": "w.sada",
+      "kind": "word",
+      "korean": "사다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "kaufen",
+        "accepted": ["kaufen"],
+        "rejected": ["laufen", "saufen", "taufen", "raufen", "Haufen"]
+      } },
+      "examples": [
+        { "ko": "우유를 사요.",
+          "translation": { "de": "Ich kaufe Milch." },
+          "literal": { "de": "Milch-(Objekt) kaufen-(höflich)" } }
+      ],
+      "tags": ["shopping"]
+    },
+    {
+      "id": "w.mannada",
+      "kind": "word",
+      "korean": "만나다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "treffen",
+        "accepted": ["treffen", "sich treffen"],
+        "rejected": ["betreffen", "Treppen"],
+        "note": "Für Personen: 친구를 만나요 = Ich treffe einen Freund."
+      } },
+      "examples": [
+        { "ko": "친구를 만나요.",
+          "translation": { "de": "Ich treffe einen Freund." },
+          "literal": { "de": "Freund-(Objekt) treffen-(höflich)" } }
+      ],
+      "tags": ["people"]
+    },
+    {
+      "id": "w.salda",
+      "kind": "word",
+      "korean": "살다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "leben",
+        "accepted": ["leben", "wohnen"],
+        "rejected": ["lieben", "geben", "lesen", "legen", "neben", "loben", "Leber", "Bohnen"],
+        "note": "Bedeutet „leben“ und „wohnen“. Der Ort steht mit 에."
+      } },
+      "examples": [
+        { "ko": "서울에 살아요.",
+          "translation": { "de": "Ich wohne in Seoul." },
+          "literal": { "de": "Seoul-in leben-(höflich)" } }
+      ],
+      "tags": ["daily"]
+    },
+    {
+      "id": "w.alda",
+      "kind": "word",
+      "korean": "알다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "wissen",
+        "accepted": ["wissen", "kennen"],
+        "rejected": ["missen", "können", "rennen", "nennen"],
+        "note": "Bedeutet „wissen“ und „kennen“."
+      } },
+      "examples": [
+        { "ko": "이름을 알아요.",
+          "translation": { "de": "Ich kenne den Namen." },
+          "literal": { "de": "Name-(Objekt) wissen-(höflich)" } }
+      ],
+      "tags": ["mind"]
+    },
+    {
+      "id": "w.moreuda",
+      "kind": "word",
+      "korean": "모르다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "nicht wissen",
+        "accepted": ["nicht wissen", "nicht kennen"],
+        "rejected": ["nicht können"],
+        "note": "Gegenteil von 알다. Unregelmäßig: 몰라요."
+      } },
+      "examples": [
+        { "ko": "이름을 몰라요.",
+          "translation": { "de": "Ich weiß den Namen nicht." },
+          "literal": { "de": "Name-(Objekt) nicht-wissen-(höflich)" } }
+      ],
+      "tags": ["mind"]
+    },
+    {
+      "id": "w.juda",
+      "kind": "word",
+      "korean": "주다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "geben",
+        "accepted": ["geben"],
+        "rejected": ["leben", "gehen", "neben", "gegen", "heben", "Gaben"],
+        "note": "Höflich bittend: 주세요 = „Geben Sie mir bitte …“."
+      } },
+      "examples": [
+        { "ko": "친구에게 책을 줘요.",
+          "translation": { "de": "Ich gebe dem Freund ein Buch." },
+          "literal": { "de": "Freund-an Buch-(Objekt) geben-(höflich)" } }
+      ],
+      "tags": ["exchange"]
+    },
+    {
+      "id": "w.batda",
+      "kind": "word",
+      "korean": "받다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "bekommen",
+        "accepted": ["bekommen", "erhalten", "empfangen"],
+        "rejected": ["kommen", "benommen", "behalten", "enthalten", "verhalten"],
+        "note": "Gegenteil von 주다."
+      } },
+      "examples": [
+        { "ko": "엄마에게 돈을 받아요.",
+          "translation": { "de": "Ich bekomme Geld von Mama." },
+          "literal": { "de": "Mama-von Geld-(Objekt) bekommen-(höflich)" } }
+      ],
+      "tags": ["exchange"]
+    },
+    {
+      "id": "w.baeuda",
+      "kind": "word",
+      "korean": "배우다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "lernen",
+        "accepted": ["lernen", "erlernen"],
+        "recallHint": "lernen (beigebracht bekommen)",
+        "note": "Etwas von jemandem lernen, z. B. eine Sprache oder ein Instrument."
+      } },
+      "examples": [
+        { "ko": "한국어를 배워요.",
+          "translation": { "de": "Ich lerne Koreanisch." },
+          "literal": { "de": "Koreanisch-(Objekt) lernen-(höflich)" } }
+      ],
+      "tags": ["school"]
+    },
+    {
+      "id": "w.joahada",
+      "kind": "word",
+      "korean": "좋아하다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "mögen",
+        "accepted": ["mögen", "gern haben"],
+        "rejected": ["morgen"],
+        "note": "Steht mit Objekt (을/를). Nicht verwechseln mit 좋다 („gut sein“)."
+      } },
+      "examples": [
+        { "ko": "아빠는 김치를 좋아해요.",
+          "translation": { "de": "Papa mag Kimchi." },
+          "literal": { "de": "Papa-(Thema) Kimchi-(Objekt) mögen-(höflich)" } }
+      ],
+      "tags": ["feelings"]
+    }
+  ]
+}

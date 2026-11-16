@@ -1,0 +1,347 @@
+{
+  "level": 9,
+  "title": { "de": "Orte & Stadt" },
+  "items": [
+    {
+      "id": "w.gage",
+      "kind": "word",
+      "korean": "가게",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Laden",
+        "accepted": ["Laden", "Geschäft", "Shop"],
+        "rejected": ["faden", "baden", "show", "stop"],
+        "note": "Ein kleiner Laden oder Shop."
+      } },
+      "examples": [
+        { "ko": "가게에서 우유를 사요.",
+          "translation": { "de": "Ich kaufe im Laden Milch." },
+          "literal": { "de": "Laden-in Milch-(Objekt) kaufen-(höflich)" } }
+      ],
+      "tags": ["places", "shopping"]
+    },
+    {
+      "id": "w.sikdang",
+      "kind": "word",
+      "korean": "식당",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Restaurant",
+        "accepted": ["Restaurant", "Gaststätte", "Lokal"],
+        "rejected": ["vokal"]
+      } },
+      "examples": [
+        { "ko": "식당에서 밥을 먹어요.",
+          "translation": { "de": "Ich esse im Restaurant." },
+          "literal": { "de": "Restaurant-in Reis-(Objekt) essen-(höflich)" } }
+      ],
+      "tags": ["places", "food"]
+    },
+    {
+      "id": "w.yeok",
+      "kind": "word",
+      "korean": "역",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Bahnhof",
+        "accepted": ["Bahnhof", "Station"],
+        "note": "Auch für U-Bahn-Stationen."
+      } },
+      "examples": [
+        { "ko": "역이 가까워요.",
+          "translation": { "de": "Der Bahnhof ist nah." },
+          "literal": { "de": "Bahnhof-(Subjekt) nah-(höflich)" } }
+      ],
+      "tags": ["places", "transport"]
+    },
+    {
+      "id": "w.byeongwon",
+      "kind": "word",
+      "korean": "병원",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Krankenhaus",
+        "accepted": ["Krankenhaus", "Klinik", "Arztpraxis"],
+        "note": "Auch für eine Arztpraxis."
+      } },
+      "examples": [
+        { "ko": "엄마는 병원에 있어요.",
+          "translation": { "de": "Mama ist im Krankenhaus." },
+          "literal": { "de": "Mama-(Thema) Krankenhaus-in sein-(höflich)" } }
+      ],
+      "tags": ["places"]
+    },
+    {
+      "id": "w.hwajangsil",
+      "kind": "word",
+      "korean": "화장실",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Toilette",
+        "accepted": ["Toilette", "WC", "Klo", "Badezimmer"],
+        "note": "Wörtlich „Schminkraum“. Das übliche Wort für Toilette, zu Hause auch für das Badezimmer."
+      } },
+      "examples": [
+        { "ko": "화장실이 어디예요?",
+          "translation": { "de": "Wo ist die Toilette?" },
+          "literal": { "de": "Toilette-(Subjekt) wo-ist-(höflich)" } }
+      ],
+      "tags": ["places"]
+    },
+    {
+      "id": "w.eunhaeng",
+      "kind": "word",
+      "korean": "은행",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Bank",
+        "accepted": ["Bank"],
+        "rejected": ["bahn", "band", "bang", "dank", "krank"],
+        "note": "Bank im Sinne von Geldinstitut."
+      } },
+      "examples": [
+        { "ko": "돈이 은행에 있어요.",
+          "translation": { "de": "Das Geld ist auf der Bank." },
+          "literal": { "de": "Geld-(Subjekt) Bank-in sein-(höflich)" } }
+      ],
+      "tags": ["places", "money"]
+    },
+    {
+      "id": "w.sijang",
+      "kind": "word",
+      "korean": "시장",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Markt",
+        "accepted": ["Markt"],
+        "rejected": ["mark", "marke"],
+        "note": "Auch für traditionelle Märkte mit vielen kleinen Ständen."
+      } },
+      "examples": [
+        { "ko": "시장에서 과일을 사요.",
+          "translation": { "de": "Ich kaufe auf dem Markt Obst." },
+          "literal": { "de": "Markt-auf Obst-(Objekt) kaufen-(höflich)" } }
+      ],
+      "tags": ["places", "shopping"]
+    },
+    {
+      "id": "w.gongwon",
+      "kind": "word",
+      "korean": "공원",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Park",
+        "accepted": ["Park"],
+        "rejected": ["mark", "pack", "bark", "part"]
+      } },
+      "examples": [
+        { "ko": "공원에서 친구를 만나요.",
+          "translation": { "de": "Ich treffe einen Freund im Park." },
+          "literal": { "de": "Park-in Freund-(Objekt) treffen-(höflich)" } }
+      ],
+      "tags": ["places"]
+    },
+    {
+      "id": "w.kape",
+      "kind": "word",
+      "korean": "카페",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Café",
+        "accepted": ["Café"],
+        "note": "Cafés sind in Korea sehr beliebt, auch zum Lernen und Arbeiten."
+      } },
+      "examples": [
+        { "ko": "카페에서 커피를 마셔요.",
+          "translation": { "de": "Ich trinke im Café Kaffee." },
+          "literal": { "de": "Café-in Kaffee-(Objekt) trinken-(höflich)" } }
+      ],
+      "tags": ["places", "food"]
+    },
+    {
+      "id": "w.hoesa",
+      "kind": "word",
+      "korean": "회사",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Firma",
+        "accepted": ["Firma", "Unternehmen", "Betrieb"],
+        "note": "Auch für den Arbeitsplatz: 회사에 가요 = „Ich gehe zur Arbeit“."
+      } },
+      "examples": [
+        { "ko": "아빠는 회사에서 일해요.",
+          "translation": { "de": "Papa arbeitet in der Firma." },
+          "literal": { "de": "Papa-(Thema) Firma-in arbeiten-(höflich)" } }
+      ],
+      "tags": ["places", "work"]
+    },
+    {
+      "id": "w.doseogwan",
+      "kind": "word",
+      "korean": "도서관",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Bibliothek",
+        "accepted": ["Bibliothek", "Bücherei"]
+      } },
+      "examples": [
+        { "ko": "도서관에서 책을 읽어요.",
+          "translation": { "de": "Ich lese in der Bibliothek ein Buch." },
+          "literal": { "de": "Bibliothek-in Buch-(Objekt) lesen-(höflich)" } }
+      ],
+      "tags": ["places"]
+    },
+    {
+      "id": "w.yakguk",
+      "kind": "word",
+      "korean": "약국",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Apotheke",
+        "accepted": ["Apotheke"]
+      } },
+      "examples": [
+        { "ko": "약국에 가요.",
+          "translation": { "de": "Ich gehe zur Apotheke." },
+          "literal": { "de": "Apotheke-zu gehen-(höflich)" } }
+      ],
+      "tags": ["places"]
+    },
+    {
+      "id": "w.hotel",
+      "kind": "word",
+      "korean": "호텔",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Hotel",
+        "accepted": ["Hotel"],
+        "rejected": ["motel", "hostel"]
+      } },
+      "examples": [
+        { "ko": "호텔이 커요.",
+          "translation": { "de": "Das Hotel ist groß." },
+          "literal": { "de": "Hotel-(Subjekt) groß-(höflich)" } }
+      ],
+      "tags": ["places", "travel"]
+    },
+    {
+      "id": "w.gonghang",
+      "kind": "word",
+      "korean": "공항",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Flughafen",
+        "accepted": ["Flughafen"]
+      } },
+      "examples": [
+        { "ko": "공항이 멀어요.",
+          "translation": { "de": "Der Flughafen ist weit weg." },
+          "literal": { "de": "Flughafen-(Subjekt) weit-(höflich)" } }
+      ],
+      "tags": ["places", "transport"]
+    },
+    {
+      "id": "w.gil",
+      "kind": "word",
+      "korean": "길",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Weg",
+        "accepted": ["Weg", "Straße"],
+        "rejected": ["strafe", "strauße", "stress", "Tasse"],
+        "note": "Weg oder Straße. Auch der Weg zu einem Ort: 길을 몰라요 = „Ich kenne den Weg nicht“."
+      } },
+      "examples": [
+        { "ko": "이 길은 짧아요.",
+          "translation": { "de": "Dieser Weg ist kurz." },
+          "literal": { "de": "dieser Weg-(Thema) kurz-(höflich)" } }
+      ],
+      "tags": ["places", "transport"]
+    },
+    {
+      "id": "w.beoseu",
+      "kind": "word",
+      "korean": "버스",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Bus",
+        "accepted": ["Bus"]
+      } },
+      "examples": [
+        { "ko": "버스가 와요.",
+          "translation": { "de": "Der Bus kommt." },
+          "literal": { "de": "Bus-(Subjekt) kommen-(höflich)" } }
+      ],
+      "tags": ["transport"]
+    },
+    {
+      "id": "w.jihacheol",
+      "kind": "word",
+      "korean": "지하철",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "U-Bahn",
+        "accepted": ["U-Bahn", "Untergrundbahn", "Metro"],
+        "note": "Wörtlich „Untergrund-Eisen“. Sehr verbreitet in Seoul."
+      } },
+      "examples": [
+        { "ko": "지하철이 빨라요.",
+          "translation": { "de": "Die U-Bahn ist schnell." },
+          "literal": { "de": "U-Bahn-(Subjekt) schnell-(höflich)" } }
+      ],
+      "tags": ["transport"]
+    },
+    {
+      "id": "w.taeksi",
+      "kind": "word",
+      "korean": "택시",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Taxi",
+        "accepted": ["Taxi"]
+      } },
+      "examples": [
+        { "ko": "택시가 비싸요.",
+          "translation": { "de": "Das Taxi ist teuer." },
+          "literal": { "de": "Taxi-(Subjekt) teuer-(höflich)" } }
+      ],
+      "tags": ["transport"]
+    },
+    {
+      "id": "w.jadongcha",
+      "kind": "word",
+      "korean": "자동차",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Auto",
+        "accepted": ["Auto", "Wagen", "Fahrzeug", "PKW"],
+        "rejected": ["aus", "aula", "magen", "sagen", "wegen"],
+        "note": "Im Alltag oft kurz 차 – dasselbe Wort wie für „Tee“."
+      } },
+      "examples": [
+        { "ko": "자동차가 작아요.",
+          "translation": { "de": "Das Auto ist klein." },
+          "literal": { "de": "Auto-(Subjekt) klein-(höflich)" } }
+      ],
+      "tags": ["transport"]
+    },
+    {
+      "id": "w.dosi",
+      "kind": "word",
+      "korean": "도시",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Stadt",
+        "accepted": ["Stadt"],
+        "rejected": ["staat", "statt", "start"],
+        "note": "Die Stadt als Ort, besonders die Großstadt."
+      } },
+      "examples": [
+        { "ko": "서울은 큰 도시예요.",
+          "translation": { "de": "Seoul ist eine große Stadt." },
+          "literal": { "de": "Seoul-(Thema) große Stadt-ist-(höflich)" } }
+      ],
+      "tags": ["places"]
+    }
+  ]
+}

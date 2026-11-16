@@ -1,0 +1,355 @@
+{
+  "level": 5,
+  "title": { "de": "Zuhause & Dinge" },
+  "items": [
+    {
+      "id": "w.bang",
+      "kind": "word",
+      "korean": "방",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Zimmer",
+        "accepted": ["Zimmer", "Raum"],
+        "rejected": ["immer", "Baum", "Traum", "Saum", "Raub", "Rahm"]
+      } },
+      "examples": [
+        { "ko": "제 방이에요.",
+          "translation": { "de": "Das ist mein Zimmer." },
+          "literal": { "de": "mein Zimmer-ist-(höflich)" } }
+      ],
+      "tags": ["home"]
+    },
+    {
+      "id": "w.mun",
+      "kind": "word",
+      "korean": "문",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Tür",
+        "accepted": ["Tür"],
+        "rejected": ["Tier", "Teer", "teuer"],
+        "note": "Gilt auch für Tore und Eingänge."
+      } },
+      "examples": [
+        { "ko": "방에 문이 하나 있어요.",
+          "translation": { "de": "Das Zimmer hat eine Tür." },
+          "literal": { "de": "Zimmer-in Tür-(Subjekt) eins vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["home"]
+    },
+    {
+      "id": "w.changmun",
+      "kind": "word",
+      "korean": "창문",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Fenster",
+        "accepted": ["Fenster"],
+        "rejected": ["finster"]
+      } },
+      "examples": [
+        { "ko": "방에 창문이 둘 있어요.",
+          "translation": { "de": "Im Zimmer sind zwei Fenster." },
+          "literal": { "de": "Zimmer-in Fenster-(Subjekt) zwei vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["home"]
+    },
+    {
+      "id": "w.chaeksang",
+      "kind": "word",
+      "korean": "책상",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Schreibtisch",
+        "accepted": ["Schreibtisch", "Tisch"],
+        "rejected": ["Fisch"],
+        "note": "Der Tisch zum Lernen und Arbeiten. Ein Esstisch heißt anders."
+      } },
+      "examples": [
+        { "ko": "책상에 책이 있어요.",
+          "translation": { "de": "Auf dem Schreibtisch liegt ein Buch." },
+          "literal": { "de": "Schreibtisch-auf Buch-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["home", "objects"]
+    },
+    {
+      "id": "w.uija",
+      "kind": "word",
+      "korean": "의자",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Stuhl",
+        "accepted": ["Stuhl"],
+        "rejected": ["Stahl"]
+      } },
+      "examples": [
+        { "ko": "의자가 둘 있어요.",
+          "translation": { "de": "Es gibt zwei Stühle." },
+          "literal": { "de": "Stuhl-(Subjekt) zwei vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["home", "objects"]
+    },
+    {
+      "id": "w.chimdae",
+      "kind": "word",
+      "korean": "침대",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Bett",
+        "accepted": ["Bett"],
+        "rejected": ["Beet", "Brett", "Bete", "Fett", "nett"]
+      } },
+      "examples": [
+        { "ko": "침대는 방에 있어요.",
+          "translation": { "de": "Das Bett ist im Zimmer." },
+          "literal": { "de": "Bett-(Thema) Zimmer-in sein-(höflich)" } }
+      ],
+      "tags": ["home", "objects"]
+    },
+    {
+      "id": "w.bueok",
+      "kind": "word",
+      "korean": "부엌",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Küche",
+        "accepted": ["Küche"],
+        "rejected": ["Kühe"],
+        "note": "Nur der Raum – nicht „Küche“ im Sinne von Kochkunst."
+      } },
+      "examples": [
+        { "ko": "엄마는 부엌에 있어요.",
+          "translation": { "de": "Mama ist in der Küche." },
+          "literal": { "de": "Mama-(Thema) Küche-in sein-(höflich)" } }
+      ],
+      "tags": ["home"]
+    },
+    {
+      "id": "w.geosil",
+      "kind": "word",
+      "korean": "거실",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Wohnzimmer",
+        "accepted": ["Wohnzimmer"]
+      } },
+      "examples": [
+        { "ko": "아빠는 거실에 있어요.",
+          "translation": { "de": "Papa ist im Wohnzimmer." },
+          "literal": { "de": "Papa-(Thema) Wohnzimmer-in sein-(höflich)" } }
+      ],
+      "tags": ["home"]
+    },
+    {
+      "id": "w.chaek",
+      "kind": "word",
+      "korean": "책",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Buch",
+        "accepted": ["Buch"],
+        "rejected": ["Bach", "Bauch", "Bucht", "Tuch", "Buche", "auch"]
+      } },
+      "examples": [
+        { "ko": "책이 집에 있어요.",
+          "translation": { "de": "Das Buch ist zu Hause." },
+          "literal": { "de": "Buch-(Subjekt) Haus-in sein-(höflich)" } }
+      ],
+      "tags": ["objects"]
+    },
+    {
+      "id": "w.gabang",
+      "kind": "word",
+      "korean": "가방",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Tasche",
+        "accepted": ["Tasche", "Rucksack", "Schultasche"],
+        "rejected": ["Asche", "Masche", "Lasche"],
+        "note": "Allgemeines Wort für Taschen aller Art, auch für Rucksack und Schulranzen."
+      } },
+      "examples": [
+        { "ko": "가방에 책이 있어요.",
+          "translation": { "de": "In der Tasche ist ein Buch." },
+          "literal": { "de": "Tasche-in Buch-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["objects"]
+    },
+    {
+      "id": "w.hyudaepon",
+      "kind": "word",
+      "korean": "휴대폰",
+      "acceptedKorean": ["휴대전화"],
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Handy",
+        "accepted": ["Handy", "Smartphone", "Mobiltelefon"],
+        "rejected": ["Hand"],
+        "note": "Im Alltag sagt man auch oft 핸드폰."
+      } },
+      "examples": [
+        { "ko": "제 휴대폰이 없어요.",
+          "translation": { "de": "Mein Handy ist nicht da." },
+          "literal": { "de": "mein Handy-(Subjekt) nicht-vorhanden-(höflich)" } }
+      ],
+      "tags": ["objects", "technology"]
+    },
+    {
+      "id": "w.keompyuteo",
+      "kind": "word",
+      "korean": "컴퓨터",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Computer",
+        "accepted": ["Computer", "Rechner", "PC"],
+        "rejected": ["rechnen", "Rechte"]
+      } },
+      "examples": [
+        { "ko": "집에 컴퓨터가 있어요.",
+          "translation": { "de": "Zu Hause gibt es einen Computer." },
+          "literal": { "de": "Haus-in Computer-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["objects", "technology"]
+    },
+    {
+      "id": "w.sigye",
+      "kind": "word",
+      "korean": "시계",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Uhr",
+        "accepted": ["Uhr", "Armbanduhr", "Wanduhr"],
+        "recallHint": "Uhr (Gegenstand)",
+        "note": "Der Gegenstand Uhr, nicht die Uhrzeit."
+      } },
+      "examples": [
+        { "ko": "방에 시계가 없어요.",
+          "translation": { "de": "Im Zimmer gibt es keine Uhr." },
+          "literal": { "de": "Zimmer-in Uhr-(Subjekt) nicht-vorhanden-(höflich)" } }
+      ],
+      "tags": ["objects"]
+    },
+    {
+      "id": "w.ot",
+      "kind": "word",
+      "korean": "옷",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Kleidung",
+        "accepted": ["Kleidung", "Kleider", "Klamotten"],
+        "rejected": ["Kleid", "leider", "Leitung"],
+        "note": "Allgemeines Wort für Kleidung – nicht speziell ein Kleid."
+      } },
+      "examples": [
+        { "ko": "엄마 옷이에요.",
+          "translation": { "de": "Das ist Mamas Kleidung." },
+          "literal": { "de": "Mama Kleidung-ist-(höflich)" } }
+      ],
+      "tags": ["clothes"]
+    },
+    {
+      "id": "w.sinbal",
+      "kind": "word",
+      "korean": "신발",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Schuhe",
+        "accepted": ["Schuhe", "Schuh"],
+        "rejected": ["Schule"]
+      } },
+      "examples": [
+        { "ko": "아빠 신발이에요.",
+          "translation": { "de": "Das sind Papas Schuhe." },
+          "literal": { "de": "Papa Schuhe-ist-(höflich)" } }
+      ],
+      "tags": ["clothes"]
+    },
+    {
+      "id": "w.don",
+      "kind": "word",
+      "korean": "돈",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Geld",
+        "accepted": ["Geld"],
+        "rejected": ["Gold", "Held", "Feld", "Gelb"]
+      } },
+      "examples": [
+        { "ko": "제 돈이에요.",
+          "translation": { "de": "Das ist mein Geld." },
+          "literal": { "de": "mein Geld-ist-(höflich)" } }
+      ],
+      "tags": ["money"]
+    },
+    {
+      "id": "w.yeolsoe",
+      "kind": "word",
+      "korean": "열쇠",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Schlüssel",
+        "accepted": ["Schlüssel"],
+        "rejected": ["Schüssel", "Schlüsse"]
+      } },
+      "examples": [
+        { "ko": "열쇠가 가방에 있어요.",
+          "translation": { "de": "Der Schlüssel ist in der Tasche." },
+          "literal": { "de": "Schlüssel-(Subjekt) Tasche-in vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["objects"]
+    },
+    {
+      "id": "w.mulgeon",
+      "kind": "word",
+      "korean": "물건",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Ding",
+        "accepted": ["Ding", "Sache", "Gegenstand"],
+        "rejected": ["Ring", "ging", "Suche", "Rache", "Wache"],
+        "note": "Allgemeines Wort für Gegenstände und Waren."
+      } },
+      "examples": [
+        { "ko": "제 물건이에요.",
+          "translation": { "de": "Das sind meine Sachen." },
+          "literal": { "de": "mein Ding-ist-(höflich)" } }
+      ],
+      "tags": ["objects"]
+    },
+    {
+      "id": "w.itda",
+      "kind": "word",
+      "korean": "있다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "vorhanden sein",
+        "accepted": ["vorhanden sein", "da sein", "es gibt", "haben", "sich befinden"],
+        "rejected": ["nah sein", "Raben", "Gaben", "Hafen", "Haken", "Hasen"],
+        "note": "Bedeutet „da sein“ und „haben“ – für Dinge und Personen. Mit Ort: 집에 있어요 = Ich bin zu Hause."
+      } },
+      "examples": [
+        { "ko": "방에 책이 있어요.",
+          "translation": { "de": "Im Zimmer ist ein Buch." },
+          "literal": { "de": "Zimmer-in Buch-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["basics", "existence"]
+    },
+    {
+      "id": "w.eopda",
+      "kind": "word",
+      "korean": "없다",
+      "wordClass": "verb",
+      "meanings": { "de": {
+        "primary": "nicht vorhanden sein",
+        "accepted": ["nicht vorhanden sein", "nicht da sein", "nicht haben", "fehlen", "nicht existieren", "es gibt nicht"],
+        "note": "Gegenteil von 있다. Oft „nicht haben“: 돈이 없어요 = Ich habe kein Geld."
+      } },
+      "examples": [
+        { "ko": "집에 우유가 없어요.",
+          "translation": { "de": "Zu Hause ist keine Milch." },
+          "literal": { "de": "Haus-in Milch-(Subjekt) nicht-vorhanden-(höflich)" } }
+      ],
+      "tags": ["basics", "existence"]
+    }
+  ]
+}

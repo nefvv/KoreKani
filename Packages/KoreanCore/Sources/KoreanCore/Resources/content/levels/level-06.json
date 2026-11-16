@@ -1,0 +1,357 @@
+{
+  "level": 6,
+  "title": { "de": "Zeit & Tage" },
+  "items": [
+    {
+      "id": "w.oneul",
+      "kind": "word",
+      "korean": "오늘",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "heute",
+        "accepted": ["heute"],
+        "rejected": ["Leute", "Meute"],
+        "note": "Steht meist ohne Partikel am Satzanfang: 오늘 가요 = Ich gehe heute."
+      } },
+      "examples": [
+        { "ko": "오늘 집에 있어요.",
+          "translation": { "de": "Heute bin ich zu Hause." },
+          "literal": { "de": "heute Haus-in sein-(höflich)" } }
+      ],
+      "tags": ["time"]
+    },
+    {
+      "id": "w.naeil",
+      "kind": "word",
+      "korean": "내일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "morgen",
+        "accepted": ["morgen"],
+        "rejected": ["mögen", "sorgen", "borgen"],
+        "note": "Bedeutet „morgen“ im Sinne von „der nächste Tag“, nicht den Morgen als Tageszeit."
+      } },
+      "examples": [
+        { "ko": "내일 학교에 가요.",
+          "translation": { "de": "Morgen gehe ich zur Schule." },
+          "literal": { "de": "morgen Schule-zu gehen-(höflich)" } }
+      ],
+      "tags": ["time"]
+    },
+    {
+      "id": "w.eoje",
+      "kind": "word",
+      "korean": "어제",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "gestern",
+        "accepted": ["gestern"],
+        "rejected": ["Eltern", "Gesten", "Westen"]
+      } },
+      "examples": [
+        { "ko": "어제 학교에 갔어요.",
+          "translation": { "de": "Gestern war ich in der Schule." },
+          "literal": { "de": "gestern Schule-zu gehen-(Vergangenheit)-(höflich)" } }
+      ],
+      "tags": ["time"]
+    },
+    {
+      "id": "w.woryoil",
+      "kind": "word",
+      "korean": "월요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Montag",
+        "accepted": ["Montag"],
+        "note": "Wörtlich „Mond-Tag“."
+      } },
+      "examples": [
+        { "ko": "월요일에 학교에 가요.",
+          "translation": { "de": "Am Montag gehe ich zur Schule." },
+          "literal": { "de": "Montag-am Schule-zu gehen-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.hwayoil",
+      "kind": "word",
+      "korean": "화요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Dienstag",
+        "accepted": ["Dienstag"],
+        "rejected": ["Dienst"],
+        "note": "Wörtlich „Feuer-Tag“."
+      } },
+      "examples": [
+        { "ko": "오늘은 화요일이에요.",
+          "translation": { "de": "Heute ist Dienstag." },
+          "literal": { "de": "heute-(Thema) Dienstag-ist-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.suyoil",
+      "kind": "word",
+      "korean": "수요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Mittwoch",
+        "accepted": ["Mittwoch"],
+        "note": "Wörtlich „Wasser-Tag“."
+      } },
+      "examples": [
+        { "ko": "내일은 수요일이에요.",
+          "translation": { "de": "Morgen ist Mittwoch." },
+          "literal": { "de": "morgen-(Thema) Mittwoch-ist-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.mogyoil",
+      "kind": "word",
+      "korean": "목요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Donnerstag",
+        "accepted": ["Donnerstag"],
+        "note": "Wörtlich „Holz-Tag“."
+      } },
+      "examples": [
+        { "ko": "목요일에 집에 있어요.",
+          "translation": { "de": "Am Donnerstag bin ich zu Hause." },
+          "literal": { "de": "Donnerstag-am Haus-in sein-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.geumyoil",
+      "kind": "word",
+      "korean": "금요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Freitag",
+        "accepted": ["Freitag"],
+        "note": "Wörtlich „Gold-Tag“."
+      } },
+      "examples": [
+        { "ko": "금요일에 친구 집에 가요.",
+          "translation": { "de": "Am Freitag gehe ich zu einem Freund." },
+          "literal": { "de": "Freitag-am Freund Haus-zu gehen-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.toyoil",
+      "kind": "word",
+      "korean": "토요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Samstag",
+        "accepted": ["Samstag", "Sonnabend"],
+        "note": "Wörtlich „Erde-Tag“."
+      } },
+      "examples": [
+        { "ko": "토요일에 커피를 마셔요.",
+          "translation": { "de": "Am Samstag trinke ich Kaffee." },
+          "literal": { "de": "Samstag-am Kaffee-(Objekt) trinken-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.iryoil",
+      "kind": "word",
+      "korean": "일요일",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Sonntag",
+        "accepted": ["Sonntag"],
+        "rejected": ["Montag"],
+        "note": "Wörtlich „Sonne-Tag“."
+      } },
+      "examples": [
+        { "ko": "일요일에 아빠는 집에 있어요.",
+          "translation": { "de": "Am Sonntag ist Papa zu Hause." },
+          "literal": { "de": "Sonntag-am Papa-(Thema) Haus-in sein-(höflich)" } }
+      ],
+      "tags": ["time", "weekdays"]
+    },
+    {
+      "id": "w.il",
+      "kind": "word",
+      "korean": "일",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "eins",
+        "accepted": ["eins"],
+        "rejected": ["Eis"],
+        "recallHint": "eins (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl: für Datum, Telefonnummern, Geld und Minuten. 일 bedeutet auch „Arbeit“ und „Tag“."
+      } },
+      "examples": [
+        { "ko": "일, 이, 삼!",
+          "translation": { "de": "Eins, zwei, drei!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.i",
+      "kind": "word",
+      "korean": "이",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "zwei",
+        "accepted": ["zwei"],
+        "recallHint": "zwei (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl. Als Wort vor einem Nomen heißt 이 auch „dieser“."
+      } },
+      "examples": [
+        { "ko": "이, 사, 육!",
+          "translation": { "de": "Zwei, vier, sechs!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.sam",
+      "kind": "word",
+      "korean": "삼",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "drei",
+        "accepted": ["drei"],
+        "rejected": ["frei", "Brei"],
+        "recallHint": "drei (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "삼, 육, 구!",
+          "translation": { "de": "Drei, sechs, neun!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.sa",
+      "kind": "word",
+      "korean": "사",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "vier",
+        "accepted": ["vier"],
+        "rejected": ["Bier", "Tier", "hier", "viel", "Vieh", "Eier"],
+        "recallHint": "vier (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl. Klingt wie das Wort für „Tod“ und gilt deshalb als Unglückszahl."
+      } },
+      "examples": [
+        { "ko": "사, 오, 육!",
+          "translation": { "de": "Vier, fünf, sechs!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.o",
+      "kind": "word",
+      "korean": "오",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "fünf",
+        "accepted": ["fünf"],
+        "recallHint": "fünf (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "삼, 사, 오!",
+          "translation": { "de": "Drei, vier, fünf!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.yuk",
+      "kind": "word",
+      "korean": "육",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "sechs",
+        "accepted": ["sechs"],
+        "recallHint": "sechs (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "육, 칠, 팔!",
+          "translation": { "de": "Sechs, sieben, acht!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.chil",
+      "kind": "word",
+      "korean": "칠",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "sieben",
+        "accepted": ["sieben"],
+        "rejected": ["lieben", "sieden"],
+        "recallHint": "sieben (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "칠, 팔, 구!",
+          "translation": { "de": "Sieben, acht, neun!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.pal",
+      "kind": "word",
+      "korean": "팔",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "acht",
+        "accepted": ["acht"],
+        "rejected": ["Nacht", "Macht", "echt"],
+        "recallHint": "acht (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl. 팔 heißt auch „Arm“."
+      } },
+      "examples": [
+        { "ko": "팔, 구, 십!",
+          "translation": { "de": "Acht, neun, zehn!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.gu",
+      "kind": "word",
+      "korean": "구",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "neun",
+        "accepted": ["neun"],
+        "rejected": ["nein", "nun", "neu", "neue"],
+        "recallHint": "neun (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "구, 팔, 칠!",
+          "translation": { "de": "Neun, acht, sieben!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.sip",
+      "kind": "word",
+      "korean": "십",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "zehn",
+        "accepted": ["zehn"],
+        "rejected": ["Zahn", "Zeh", "Zehe"],
+        "recallHint": "zehn (sinokoreanische Zahl)",
+        "note": "Sino-koreanische Zahl. 십일 = 11, 이십 = 20."
+      } },
+      "examples": [
+        { "ko": "십, 구, 팔!",
+          "translation": { "de": "Zehn, neun, acht!" } }
+      ],
+      "tags": ["numbers"]
+    }
+  ]
+}

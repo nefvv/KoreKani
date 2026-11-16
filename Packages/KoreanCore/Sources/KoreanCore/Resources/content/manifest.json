@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "0.2.0",
+  "defaultLocale": "de",
+  "locales": ["de"],
+  "levels": [
+    { "number": 1, "file": "levels/level-01.json" },
+    { "number": 2, "file": "levels/level-02.json" },
+    { "number": 3, "file": "levels/level-03.json" },
+    { "number": 4, "file": "levels/level-04.json" },
+    { "number": 5, "file": "levels/level-05.json" },
+    { "number": 6, "file": "levels/level-06.json" },
+    { "number": 7, "file": "levels/level-07.json" },
+    { "number": 8, "file": "levels/level-08.json" },
+    { "number": 9, "file": "levels/level-09.json" },
+    { "number": 10, "file": "levels/level-10.json" }
+  ]
+}

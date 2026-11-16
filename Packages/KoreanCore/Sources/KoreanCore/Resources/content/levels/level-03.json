@@ -1,0 +1,358 @@
+{
+  "level": 3,
+  "title": { "de": "Menschen & Familie" },
+  "items": [
+    {
+      "id": "w.gajok",
+      "kind": "word",
+      "korean": "가족",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Familie",
+        "accepted": ["Familie"]
+      } },
+      "examples": [
+        { "ko": "우리 가족이에요.",
+          "translation": { "de": "Das ist meine Familie." },
+          "literal": { "de": "unsere Familie-ist-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.eomeoni",
+      "kind": "word",
+      "korean": "어머니",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Mutter",
+        "accepted": ["Mutter"],
+        "rejected": ["Butter", "Futter", "Muster"],
+        "recallHint": "Mutter (höflich)",
+        "note": "Höflichere, förmlichere Form als 엄마. Passt auch, wenn man über die Mutter anderer spricht."
+      } },
+      "examples": [
+        { "ko": "어머니는 선생님이에요.",
+          "translation": { "de": "Meine Mutter ist Lehrerin." },
+          "literal": { "de": "Mutter-(Thema) Lehrer-ist-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.abeoji",
+      "kind": "word",
+      "korean": "아버지",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Vater",
+        "accepted": ["Vater"],
+        "rejected": ["Kater"],
+        "recallHint": "Vater (höflich)",
+        "note": "Höflichere, förmlichere Form als 아빠."
+      } },
+      "examples": [
+        { "ko": "아버지는 집에 있어요.",
+          "translation": { "de": "Mein Vater ist zu Hause." },
+          "literal": { "de": "Vater-(Thema) Haus-in sein-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.bumonim",
+      "kind": "word",
+      "korean": "부모님",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Eltern",
+        "accepted": ["Eltern"],
+        "rejected": ["altern"],
+        "note": "Höfliche Form. Die Endung -님 drückt Respekt aus."
+      } },
+      "examples": [
+        { "ko": "제 부모님이에요.",
+          "translation": { "de": "Das sind meine Eltern." },
+          "literal": { "de": "meine Eltern-sind-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.hyeong",
+      "kind": "word",
+      "korean": "형",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "älterer Bruder (eines Mannes)",
+        "accepted": ["älterer Bruder (eines Mannes)", "älterer Bruder", "großer Bruder"],
+        "recallHint": "älterer Bruder (eines Mannes)",
+        "note": "So nennt ein Mann seinen älteren Bruder – oder einen älteren männlichen Freund."
+      } },
+      "examples": [
+        { "ko": "형이 있어요.",
+          "translation": { "de": "Ich habe einen älteren Bruder." },
+          "literal": { "de": "älterer-Bruder-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.oppa",
+      "kind": "word",
+      "korean": "오빠",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "älterer Bruder (einer Frau)",
+        "accepted": ["älterer Bruder (einer Frau)", "älterer Bruder", "großer Bruder"],
+        "recallHint": "älterer Bruder (einer Frau)",
+        "note": "So nennt eine Frau ihren älteren Bruder – oder einen älteren männlichen Freund."
+      } },
+      "examples": [
+        { "ko": "오빠는 학생이에요.",
+          "translation": { "de": "Mein älterer Bruder ist Student." },
+          "literal": { "de": "älterer-Bruder-(Thema) Student-ist-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.nuna",
+      "kind": "word",
+      "korean": "누나",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "ältere Schwester (eines Mannes)",
+        "accepted": ["ältere Schwester (eines Mannes)", "ältere Schwester", "große Schwester"],
+        "recallHint": "ältere Schwester (eines Mannes)",
+        "note": "So nennt ein Mann seine ältere Schwester – oder eine ältere weibliche Freundin."
+      } },
+      "examples": [
+        { "ko": "누나가 있어요.",
+          "translation": { "de": "Ich habe eine ältere Schwester." },
+          "literal": { "de": "ältere-Schwester-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.eonni",
+      "kind": "word",
+      "korean": "언니",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "ältere Schwester (einer Frau)",
+        "accepted": ["ältere Schwester (einer Frau)", "ältere Schwester", "große Schwester"],
+        "recallHint": "ältere Schwester (einer Frau)",
+        "note": "So nennt eine Frau ihre ältere Schwester – oder eine ältere weibliche Freundin."
+      } },
+      "examples": [
+        { "ko": "언니는 선생님이에요.",
+          "translation": { "de": "Meine ältere Schwester ist Lehrerin." },
+          "literal": { "de": "ältere-Schwester-(Thema) Lehrer-ist-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.dongsaeng",
+      "kind": "word",
+      "korean": "동생",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "jüngeres Geschwister",
+        "accepted": ["jüngeres Geschwister", "jüngerer Bruder", "jüngere Schwester", "kleiner Bruder", "kleine Schwester"],
+        "note": "Gilt für Bruder und Schwester, solange sie jünger sind. Welches gemeint ist, zeigt der Zusammenhang."
+      } },
+      "examples": [
+        { "ko": "동생은 학생이에요.",
+          "translation": { "de": "Mein jüngerer Bruder ist Schüler." },
+          "literal": { "de": "jüngeres-Geschwister-(Thema) Schüler-ist-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.halmeoni",
+      "kind": "word",
+      "korean": "할머니",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Großmutter",
+        "accepted": ["Großmutter", "Oma"],
+        "note": "Auch höfliche Anrede für ältere Frauen."
+      } },
+      "examples": [
+        { "ko": "할머니는 물을 마셔요.",
+          "translation": { "de": "Oma trinkt Wasser." },
+          "literal": { "de": "Großmutter-(Thema) Wasser-(Objekt) trinken-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.harabeoji",
+      "kind": "word",
+      "korean": "할아버지",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Großvater",
+        "accepted": ["Großvater", "Opa"],
+        "note": "Auch höfliche Anrede für ältere Männer."
+      } },
+      "examples": [
+        { "ko": "할아버지는 차를 마셔요.",
+          "translation": { "de": "Opa trinkt Tee." },
+          "literal": { "de": "Großvater-(Thema) Tee-(Objekt) trinken-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.adeul",
+      "kind": "word",
+      "korean": "아들",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Sohn",
+        "accepted": ["Sohn"],
+        "rejected": ["Lohn", "Mohn"]
+      } },
+      "examples": [
+        { "ko": "아들이 있어요.",
+          "translation": { "de": "Ich habe einen Sohn." },
+          "literal": { "de": "Sohn-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.ttal",
+      "kind": "word",
+      "korean": "딸",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Tochter",
+        "accepted": ["Tochter"]
+      } },
+      "examples": [
+        { "ko": "딸이 있어요.",
+          "translation": { "de": "Ich habe eine Tochter." },
+          "literal": { "de": "Tochter-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["family"]
+    },
+    {
+      "id": "w.ai",
+      "kind": "word",
+      "korean": "아이",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Kind",
+        "accepted": ["Kind"],
+        "rejected": ["Kinn", "Wind", "Rind", "Kino"]
+      } },
+      "examples": [
+        { "ko": "아이가 학교에 가요.",
+          "translation": { "de": "Das Kind geht zur Schule." },
+          "literal": { "de": "Kind-(Subjekt) Schule-zu gehen-(höflich)" } }
+      ],
+      "tags": ["people", "family"]
+    },
+    {
+      "id": "w.namja",
+      "kind": "word",
+      "korean": "남자",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Mann",
+        "accepted": ["Mann"],
+        "rejected": ["man", "kann", "wann", "dann"],
+        "note": "Bedeutet auch „männlich“."
+      } },
+      "examples": [
+        { "ko": "저는 남자예요.",
+          "translation": { "de": "Ich bin ein Mann." },
+          "literal": { "de": "ich-(Thema) Mann-bin-(höflich)" } }
+      ],
+      "tags": ["people"]
+    },
+    {
+      "id": "w.yeoja",
+      "kind": "word",
+      "korean": "여자",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Frau",
+        "accepted": ["Frau"],
+        "rejected": ["grau"],
+        "note": "Bedeutet auch „weiblich“."
+      } },
+      "examples": [
+        { "ko": "여자 친구가 있어요.",
+          "translation": { "de": "Ich habe eine feste Freundin." },
+          "literal": { "de": "Frau Freund-(Subjekt) vorhanden-sein-(höflich)" } }
+      ],
+      "tags": ["people"]
+    },
+    {
+      "id": "w.seonsaengnim",
+      "kind": "word",
+      "korean": "선생님",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Lehrer",
+        "accepted": ["Lehrer", "Lehrerin"],
+        "rejected": ["leerer", "Lehre"],
+        "note": "Auch die höfliche Anrede für Lehrer und Ärzte. Wegen -님 nie für sich selbst benutzen."
+      } },
+      "examples": [
+        { "ko": "우리 선생님이에요.",
+          "translation": { "de": "Das ist unser Lehrer." },
+          "literal": { "de": "unser Lehrer-ist-(höflich)" } }
+      ],
+      "tags": ["people"]
+    },
+    {
+      "id": "w.haksaeng",
+      "kind": "word",
+      "korean": "학생",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Schüler",
+        "accepted": ["Schüler", "Schülerin", "Student", "Studentin"],
+        "rejected": ["Schule"],
+        "note": "Gilt für Schüler und Studenten."
+      } },
+      "examples": [
+        { "ko": "저는 학생이에요.",
+          "translation": { "de": "Ich bin Schüler." },
+          "literal": { "de": "ich-(Thema) Schüler-bin-(höflich)" } }
+      ],
+      "tags": ["people"]
+    },
+    {
+      "id": "w.uri",
+      "kind": "word",
+      "korean": "우리",
+      "wordClass": "pronoun",
+      "meanings": { "de": {
+        "primary": "wir",
+        "accepted": ["wir", "unser"],
+        "rejected": ["unter"],
+        "note": "Heißt auch „unser“: 우리 집 = unser Haus. Koreaner sagen oft 우리 statt „mein“, z. B. 우리 엄마."
+      } },
+      "examples": [
+        { "ko": "우리는 친구예요.",
+          "translation": { "de": "Wir sind Freunde." },
+          "literal": { "de": "wir-(Thema) Freund-sind-(höflich)" } }
+      ],
+      "tags": ["pronoun"]
+    },
+    {
+      "id": "w.nugu",
+      "kind": "word",
+      "korean": "누구",
+      "wordClass": "pronoun",
+      "meanings": { "de": {
+        "primary": "wer",
+        "accepted": ["wer"],
+        "note": "Je nach Satz auch „wen“ oder „wem“."
+      } },
+      "examples": [
+        { "ko": "누구예요?",
+          "translation": { "de": "Wer ist das?" },
+          "literal": { "de": "wer-ist-(höflich)?" } }
+      ],
+      "tags": ["pronoun"]
+    }
+  ]
+}

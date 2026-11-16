@@ -1,0 +1,370 @@
+{
+  "level": 4,
+  "title": { "de": "Zahlen I" },
+  "items": [
+    {
+      "id": "w.net",
+      "kind": "word",
+      "korean": "넷",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "vier",
+        "accepted": ["vier"],
+        "rejected": ["Bier", "Tier", "hier", "Eier", "viel"],
+        "recallHint": "vier (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl. Vor Zählwörtern wird daraus 네: 네 개."
+      } },
+      "examples": [
+        { "ko": "셋, 넷, 다섯!",
+          "translation": { "de": "Drei, vier, fünf!" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.daseot",
+      "kind": "word",
+      "korean": "다섯",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "fünf",
+        "accepted": ["fünf"],
+        "recallHint": "fünf (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "사과가 다섯 개예요.",
+          "translation": { "de": "Das sind fünf Äpfel." },
+          "literal": { "de": "Apfel-(Subjekt) fünf Stück-sind-(höflich)" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.yeoseot",
+      "kind": "word",
+      "korean": "여섯",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "sechs",
+        "accepted": ["sechs"],
+        "recallHint": "sechs (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "빵 여섯 개 주세요.",
+          "translation": { "de": "Sechs Brötchen, bitte." },
+          "literal": { "de": "Brot sechs Stück geben-Sie-bitte" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.ilgop",
+      "kind": "word",
+      "korean": "일곱",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "sieben",
+        "accepted": ["sieben"],
+        "rejected": ["sieden", "lieben", "siegen"],
+        "recallHint": "sieben (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "일곱 시예요.",
+          "translation": { "de": "Es ist sieben Uhr." },
+          "literal": { "de": "sieben Uhr-ist-(höflich)" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.yeodeol",
+      "kind": "word",
+      "korean": "여덟",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "acht",
+        "accepted": ["acht"],
+        "rejected": ["echt", "macht", "nacht"],
+        "recallHint": "acht (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "아이가 여덟 명이에요.",
+          "translation": { "de": "Es sind acht Kinder." },
+          "literal": { "de": "Kind-(Subjekt) acht Personen-sind-(höflich)" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.ahop",
+      "kind": "word",
+      "korean": "아홉",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "neun",
+        "accepted": ["neun"],
+        "rejected": ["nein", "neu", "nun"],
+        "recallHint": "neun (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl."
+      } },
+      "examples": [
+        { "ko": "아홉 시에 학교에 가요.",
+          "translation": { "de": "Um neun Uhr gehe ich zur Schule." },
+          "literal": { "de": "neun Uhr-um Schule-zu gehen-(höflich)" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.yeol",
+      "kind": "word",
+      "korean": "열",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "zehn",
+        "accepted": ["zehn"],
+        "rejected": ["Zehe", "Zeh", "Zahn"],
+        "recallHint": "zehn (koreanische Zahl)",
+        "note": "Ur-koreanische Zahl. Vor Zählwörtern bleibt sie 열: 열 개."
+      } },
+      "examples": [
+        { "ko": "우리는 열 명이에요.",
+          "translation": { "de": "Wir sind zehn." },
+          "literal": { "de": "wir-(Thema) zehn Personen-sind-(höflich)" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.myeot",
+      "kind": "word",
+      "korean": "몇",
+      "wordClass": "number",
+      "meanings": { "de": {
+        "primary": "wie viele",
+        "accepted": ["wie viele", "wie viel"],
+        "note": "Fragt nach einer Anzahl und steht vor einem Zählwort: 몇 개, 몇 명."
+      } },
+      "examples": [
+        { "ko": "사과가 몇 개예요?",
+          "translation": { "de": "Wie viele Äpfel sind es?" },
+          "literal": { "de": "Apfel-(Subjekt) wie-viele Stück-sind-(höflich)?" } }
+      ],
+      "tags": ["numbers", "question"]
+    },
+    {
+      "id": "w.gae",
+      "kind": "word",
+      "korean": "개",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Stück",
+        "accepted": ["Stück"],
+        "note": "Allgemeines Zählwort für Dinge. Steht nach der Zahl: 하나 → 한 개 (ein Stück)."
+      } },
+      "examples": [
+        { "ko": "사과 열 개 주세요.",
+          "translation": { "de": "Zehn Äpfel, bitte." },
+          "literal": { "de": "Apfel zehn Stück geben-Sie-bitte" } }
+      ],
+      "tags": ["counter"]
+    },
+    {
+      "id": "w.myeong",
+      "kind": "word",
+      "korean": "명",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Person (Zählwort)",
+        "accepted": ["Person (Zählwort)", "Person"],
+        "recallHint": "Person (Zählwort)",
+        "note": "Zählwort für Personen. Steht nach der Zahl: 다섯 명 = fünf Personen."
+      } },
+      "examples": [
+        { "ko": "몇 명이에요?",
+          "translation": { "de": "Wie viele Personen sind es?" },
+          "literal": { "de": "wie-viele Personen-sind-(höflich)?" } }
+      ],
+      "tags": ["counter", "people"]
+    },
+    {
+      "id": "w.sal",
+      "kind": "word",
+      "korean": "살",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Jahr (Alter)",
+        "accepted": ["Jahr (Alter)", "Jahre (Alter)", "Jahre alt"],
+        "rejected": ["wahr"],
+        "note": "Zählwort für das Alter: nur für Lebensjahre, nicht für „Jahr“ als Zeitraum."
+      } },
+      "examples": [
+        { "ko": "아이가 여덟 살이에요.",
+          "translation": { "de": "Das Kind ist acht Jahre alt." },
+          "literal": { "de": "Kind-(Subjekt) acht Jahre-ist-(höflich)" } }
+      ],
+      "tags": ["counter", "age"]
+    },
+    {
+      "id": "w.si",
+      "kind": "word",
+      "korean": "시",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Uhr (Uhrzeit)",
+        "accepted": ["Uhr (Uhrzeit)", "Uhr"],
+        "recallHint": "Uhr (Uhrzeit)",
+        "note": "Zählwort für die Stunde. Davor steht eine ur-koreanische Zahl: 일곱 시 = sieben Uhr."
+      } },
+      "examples": [
+        { "ko": "몇 시예요?",
+          "translation": { "de": "Wie spät ist es?" },
+          "literal": { "de": "wie-viele Uhr-ist-(höflich)?" } }
+      ],
+      "tags": ["counter", "time"]
+    },
+    {
+      "id": "w.beon",
+      "kind": "word",
+      "korean": "번",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Mal (Zählwort)",
+        "accepted": ["Mal (Zählwort)", "Mal", "Nummer"],
+        "rejected": ["Kummer", "Hummer"],
+        "note": "Zählwort für „Mal“ (한 번 = einmal). Hinter einer Zahl kann es auch „Nummer“ bedeuten."
+      } },
+      "examples": [
+        { "ko": "몇 번 먹어요?",
+          "translation": { "de": "Wie oft isst du?" },
+          "literal": { "de": "wie-viele Mal essen-(höflich)?" } }
+      ],
+      "tags": ["counter"]
+    },
+    {
+      "id": "w.jan",
+      "kind": "word",
+      "korean": "잔",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Glas (Zählwort)",
+        "accepted": ["Glas (Zählwort)", "Glas", "Tasse"],
+        "rejected": ["Gras", "Gas", "Kasse", "Masse", "Gasse", "Rasse"],
+        "note": "Zählwort für Getränke in Glas oder Tasse."
+      } },
+      "examples": [
+        { "ko": "커피 몇 잔 마셔요?",
+          "translation": { "de": "Wie viele Tassen Kaffee trinkst du?" },
+          "literal": { "de": "Kaffee wie-viele Glas trinken-(höflich)?" } }
+      ],
+      "tags": ["counter", "drink"]
+    },
+    {
+      "id": "w.byeong",
+      "kind": "word",
+      "korean": "병",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Flasche",
+        "accepted": ["Flasche"],
+        "rejected": ["Tasche", "Fläche", "Asche"],
+        "note": "Wort und Zählwort für Flaschen: 맥주 한 병. Achtung: 병 heißt auch „Krankheit“."
+      } },
+      "examples": [
+        { "ko": "물 몇 병 마셔요?",
+          "translation": { "de": "Wie viele Flaschen Wasser trinkst du?" },
+          "literal": { "de": "Wasser wie-viele Flasche trinken-(höflich)?" } }
+      ],
+      "tags": ["counter", "drink"]
+    },
+    {
+      "id": "w.mari",
+      "kind": "word",
+      "korean": "마리",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Tier (Zählwort)",
+        "accepted": ["Tier (Zählwort)", "Tier"],
+        "rejected": ["Bier", "vier", "hier", "Tür", "Eier"],
+        "note": "Zählwort für Tiere, auch für Fische."
+      } },
+      "examples": [
+        { "ko": "생선 다섯 마리 주세요.",
+          "translation": { "de": "Fünf Fische, bitte." },
+          "literal": { "de": "Fisch fünf Tier geben-Sie-bitte" } }
+      ],
+      "tags": ["counter", "animals"]
+    },
+    {
+      "id": "w.sutja",
+      "kind": "word",
+      "korean": "숫자",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Zahl",
+        "accepted": ["Zahl", "Ziffer"],
+        "rejected": ["Zahn", "Wahl"]
+      } },
+      "examples": [
+        { "ko": "하나, 둘, 셋은 숫자예요.",
+          "translation": { "de": "Eins, zwei, drei sind Zahlen." },
+          "literal": { "de": "eins, zwei, drei-(Thema) Zahlen-sind-(höflich)" } }
+      ],
+      "tags": ["numbers"]
+    },
+    {
+      "id": "w.nai",
+      "kind": "word",
+      "korean": "나이",
+      "wordClass": "noun",
+      "meanings": { "de": {
+        "primary": "Alter",
+        "accepted": ["Alter", "Lebensalter"],
+        "rejected": ["Altar", "Halter", "älter"],
+        "note": "Das Alter ist in Korea wichtig: Es bestimmt, wie höflich man miteinander spricht."
+      } },
+      "examples": [
+        { "ko": "나이가 몇 살이에요?",
+          "translation": { "de": "Wie alt bist du?" },
+          "literal": { "de": "Alter-(Subjekt) wie-viele Jahre-ist-(höflich)?" } }
+      ],
+      "tags": ["age"]
+    },
+    {
+      "id": "w.jogeum",
+      "kind": "word",
+      "korean": "조금",
+      "acceptedKorean": ["좀"],
+      "wordClass": "adverb",
+      "meanings": { "de": {
+        "primary": "ein bisschen",
+        "accepted": ["ein bisschen", "ein wenig", "etwas"],
+        "rejected": ["etwa"],
+        "recallHint": "ein bisschen (Adverb)",
+        "note": "Gesprochen oft kurz: 좀. Das Gegenteil ist 많이."
+      } },
+      "examples": [
+        { "ko": "조금 먹어요.",
+          "translation": { "de": "Ich esse ein bisschen." },
+          "literal": { "de": "ein-bisschen essen-(höflich)" } }
+      ],
+      "tags": ["adverb", "quantity"]
+    },
+    {
+      "id": "w.mani",
+      "kind": "word",
+      "korean": "많이",
+      "wordClass": "adverb",
+      "meanings": { "de": {
+        "primary": "viel",
+        "accepted": ["viel", "sehr viel"],
+        "rejected": ["Ziel", "fiel", "vier"],
+        "recallHint": "viel (Adverb)",
+        "note": "Steht vor dem Verb: viel essen, viel trinken."
+      } },
+      "examples": [
+        { "ko": "많이 먹어요.",
+          "translation": { "de": "Ich esse viel." },
+          "literal": { "de": "viel essen-(höflich)" } }
+      ],
+      "tags": ["adverb", "quantity"]
+    }
+  ]
+}

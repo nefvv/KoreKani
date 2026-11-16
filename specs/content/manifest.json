@@ -1,9 +1,0 @@
-{
-  "schemaVersion": 1,
-  "contentVersion": "0.1.0",
-  "defaultLocale": "de",
-  "locales": ["de"],
-  "levels": [
-    { "number": 1, "file": "levels/level-01.json" }
-  ]
-}
