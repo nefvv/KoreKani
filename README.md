@@ -4,4 +4,6 @@ A Korean vocabulary app for iPhone, made for German speakers who can already rea
 
 ## Where to start
 
+Working on the code (human or agent)? Start with [`Agent.md`](Agent.md): current state, tools, rules and backlog.
+
 The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/README.md): it gives the reading order for the other documents and the working rules for implementing the app.

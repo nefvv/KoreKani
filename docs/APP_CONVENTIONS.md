@@ -142,7 +142,7 @@ Question previews: `Question.previewMeaning`, `.previewRecall` (`Features/Quiz/Q
 
 ## Build, test, check
 - Only through the script, one build at a time (it queues):
-  `<scratchpad>/bin/app-build.sh <repo> build | release | test`. Release must build too (DEBUG-only code stays in `#if DEBUG`).
+  `scripts/build.sh build | release | test | uitest`. Release must build too (DEBUG-only code stays in `#if DEBUG`).
 - Unit tests: Swift Testing in your own folder `KoreKaniTests/<Name>/` (picked up automatically), suite named
   `<Name>…Tests`, `@MainActor` for anything touching `AppModel`. Use `Fixture` (`TestFixtures.swift`: small
   content, states, `Fixture.defaults()`, `Fixture.correctAnswer(to:)`) and
@@ -150,7 +150,7 @@ Question previews: `Question.previewMeaning`, `.previewRecall` (`Features/Quiz/Q
   `Fixture.defaults()` (never the shared preview defaults). Test logic you put in feature view models
   (`@Observable @MainActor` classes), e.g. the summary grouping, search filtering, onboarding defaults.
 - `scripts/check-strings.py` must pass before you finish.
-- UI tests (`KoreKaniUITests/`, run with `app-build.sh <repo> uitest`) launch with `-uitest-reset`
+- UI tests (`KoreKaniUITests/`, run with `scripts/build.sh uitest`; export screenshots with `scripts/screenshots.sh`) launch with `-uitest-reset`
   (`App/UITestLaunch.swift`, DEBUG only): in-memory progress store, settings in a separate
   `UserDefaults` suite wiped on launch (onboarding not done, clock offset 0). Under it, multiple-choice
   options carry the identifier `mc-option-correct` / `mc-option-other` (else `mc-option`); the question
