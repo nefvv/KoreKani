@@ -1,0 +1,146 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "placement.level %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstufungstest · Level %lld"
+          }
+        }
+      }
+    },
+    "placement.intro.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstufungstest"
+          }
+        }
+      }
+    },
+    "placement.intro.how": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wir fragen dich pro Level 5 Wörter. Kennst du 4 davon, gilt das Level als bekannt und es geht mit dem nächsten weiter."
+          }
+        }
+      }
+    },
+    "placement.intro.modes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuerst tippst du die richtige Bedeutung an. Nach 3 richtigen Antworten in Folge schreibst du die Bedeutung selbst."
+          }
+        }
+      }
+    },
+    "placement.intro.stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst jederzeit aufhören. Erst am Ende entscheidest du, ob das Ergebnis übernommen wird."
+          }
+        }
+      }
+    },
+    "placement.intro.start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test starten"
+          }
+        }
+      }
+    },
+    "placement.result.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis"
+          }
+        }
+      }
+    },
+    "placement.result.start %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du startest bei Level %lld"
+          }
+        }
+      }
+    },
+    "placement.result.all": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kennst alle Level"
+          }
+        }
+      }
+    },
+    "placement.result.detail %lld %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level 1–%1$lld mit %2$lld Wörtern werden als bekannt markiert. Sie gelten als geerntet und kommen nicht mehr in Wiederholungen."
+          }
+        }
+      }
+    },
+    "placement.result.none": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du startest bei Level 1. Es wird nichts verändert."
+          }
+        }
+      }
+    },
+    "placement.result.accept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernehmen"
+          }
+        }
+      }
+    },
+    "placement.result.discard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwerfen"
+          }
+        }
+      }
+    },
+    "placement.result.detail.first %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level 1 mit %lld Wörtern wird als bekannt markiert. Die Wörter gelten als geerntet und kommen nicht mehr in Wiederholungen."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

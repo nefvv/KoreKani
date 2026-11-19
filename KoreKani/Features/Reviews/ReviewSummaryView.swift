@@ -2,9 +2,11 @@ import SwiftUI
 import KoreanCore
 
 /// The end-of-session summary (R5.10): ✓/✗ counts, items that went up or down with their new
-/// stage, one primary "Fertig".
+/// stage, one primary "Fertig". After practice (R15.3) only the counts and a note that stages
+/// stay unchanged.
 struct ReviewSummaryView: View {
     let results: [ItemResult]
+    var isPractice = false
     let onDone: () -> Void
 
     @Environment(AppModel.self) private var model
@@ -25,11 +27,13 @@ struct ReviewSummaryView: View {
                     Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
                 }
             }
-            if !summary.promoted.isEmpty {
-                section(Text("reviews.summary.up", tableName: "Reviews"), summary.promoted)
-            }
-            if !summary.demoted.isEmpty {
-                section(Text("reviews.summary.down", tableName: "Reviews"), summary.demoted)
+            if isPractice {
+                Section {
+                    Text("reviews.practice.unchanged", tableName: "Reviews")
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                stageSections(summary)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -41,6 +45,16 @@ struct ReviewSummaryView: View {
         }
         .navigationTitle(Text("reviews.summary.title", tableName: "Reviews"))
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private func stageSections(_ summary: ReviewSummary) -> some View {
+        if !summary.promoted.isEmpty {
+            section(Text("reviews.summary.up", tableName: "Reviews"), summary.promoted)
+        }
+        if !summary.demoted.isEmpty {
+            section(Text("reviews.summary.down", tableName: "Reviews"), summary.demoted)
+        }
     }
 
     private func section(_ title: Text, _ items: [ItemResult]) -> some View {

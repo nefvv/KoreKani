@@ -14,6 +14,7 @@ struct SettingsView: View {
             learningSection(settings: model.settings)
             remindersSection(model: model)
             resetSection
+            knownSection
             aboutSection
             #if DEBUG
             Section {
@@ -114,6 +115,19 @@ struct SettingsView: View {
             } label: {
                 Text("settings.reset", tableName: "Settings")
             }
+        }
+    }
+
+    /// R13.1: findable, but in its own section near the end and not on Home or in onboarding.
+    private var knownSection: some View {
+        Section {
+            NavigationLink {
+                KnownWordsView()
+            } label: {
+                Text("settings.known", tableName: "Settings")
+            }
+        } footer: {
+            Text("settings.known.footer", tableName: "Settings")
         }
     }
 

@@ -120,6 +120,16 @@
           }
         }
       }
+    },
+    "onboarding.placement": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich kenne schon Wörter – Einstufungstest"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

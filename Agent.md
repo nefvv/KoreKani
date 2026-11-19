@@ -18,8 +18,8 @@ add a row for every new one.
 - All v1 features are built: KoreanCore logic + 10 content levels (200 words), persistence,
   Home, lessons, reviews, quiz components, Wörter tab, Settings + DEBUG menu, onboarding,
   reminders. Every feature was built by one agent and reviewed by another.
-- Tests: 403 in KoreanCore (`swift test`), 129 app unit tests, 3 UI tests (end-to-end
-  walkthrough with screenshots). Debug and Release build. `scripts/check-strings.py` clean.
+- Tests: 425 in KoreanCore (`swift test`), 140 app unit tests, 5 UI tests (end-to-end
+  walkthrough + placement/practice/skip, with screenshots). Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
 - Open tasks in `specs/tasks.md` are mostly the "Done when" checks that need a human or a real
@@ -77,13 +77,12 @@ stage change shown on correct answers (↑/↓ + stage, 1.2 s auto-continue), Ho
 expand to Keimling I–IV / Pflanze I–II. Simulator log noise ("cannot add handler…",
 "System gesture gate timed out") is not from the app.
 
-Requested next (from `KoreKani-human-findings2.md`, not started, needs spec work first —
-write requirements and design additions before code and confirm open choices with the owner):
-1. Skip levels/words the learner already knows: a setting that is findable but not prominent.
-2. Placement test that scores the learner to a level; words below it count as known and are not
-   tested. Offered at the start and later in Settings. Starts as multiple choice and switches to
-   typing the meaning after a few correct answers.
-3. Study mode when no reviews are left: practise recent lessons again without changing stages,
-   and practise harvested (fully learned) words.
-Points to settle with the owner: which stage "known" words get (e.g. Pflanze I vs. Geerntet),
-whether they still come back in reviews, and how the placement test decides the level.
+Findings 2 (built 2026-11-19 on branch `app-v1-findings2`, spec R13–R15, design §11, tasks T9):
+1. "Vorwissen" in Settings (own section before About): skip levels 1–n or single words ("Kenne ich").
+2. Placement test (`KoreanCore/Quiz/PlacementTest`, `Features/Placement/`): from onboarding page 3
+   (secondary action) and from "Vorwissen". 5 words per level, 4 right passes, typing after 3
+   right in a row; applied only on "Übernehmen".
+3. Practice ("Üben" card on Home when nothing is due): recent lessons (7 days) or harvested
+   words, max 20, via `ReviewFlowView(practice:)`; nothing is saved.
+Owner choices: known/skipped words go to stage 9 "Geerntet" (no reviews, "Wieder lernen" brings
+them back). Open: T9.4 owner check on a device. Item 4 of findings 2 was empty.

@@ -40,6 +40,15 @@ import KoreanCore
     @discardableResult
     func relearn(itemID: String, at date: Date) -> Bool
 
+    /// Marks unlocked items as known (R13.4, R13.5): stage 9 with a `ReviewLog` to 9, then the
+    /// level unlock runs. Items without a row (locked) or already at stage 9 are skipped.
+    func markKnown(itemIDs: [String], at date: Date)
+
+    /// Skips levels 1…`level` (R13.3, R14.5, design §11): unlocks each without a level-up
+    /// sheet, marks all its items known, then runs the level unlock, which opens the next
+    /// level with a normal sheet.
+    func markLevelsKnown(through level: Int, at date: Date)
+
     /// Creates the level's row (level 1 with `levelUpShown = true`) and a stage-0 row for each
     /// of its items that has none yet. Does nothing for a level missing from the content.
     func unlock(level: Int, at date: Date)

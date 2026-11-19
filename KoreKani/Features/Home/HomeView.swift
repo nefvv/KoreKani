@@ -14,6 +14,9 @@ struct HomeView: View {
             VStack(spacing: 16) {
                 levelCard
                 primaryCard
+                if model.showsPractice {
+                    HomePracticeCard()
+                }
                 if model.showsSecondaryLessons {
                     Button { startSession(.lessons) } label: {
                         Text("home.lessons.title", tableName: "Home")

@@ -76,6 +76,9 @@ struct RootView: View {
             switch kind {
             case .lessons: LessonFlowView()
             case .reviews: ReviewFlowView()
+            case .placement: PlacementFlowView()
+            case .practiceRecent: ReviewFlowView(practice: .recentLessons)
+            case .practiceHarvested: ReviewFlowView(practice: .harvested)
             }
         }
         .sheet(item: $sheet, onDismiss: sheetDismissed) { kind in

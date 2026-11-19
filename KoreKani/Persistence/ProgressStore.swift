@@ -121,6 +121,26 @@ import SwiftData
         return true
     }
 
+    func markKnown(itemIDs: [String], at date: Date) {
+        markKnownRows(itemIDs: itemIDs, at: date)
+        runLevelUnlocker(at: date)
+        persist()
+    }
+
+    func markLevelsKnown(through level: Int, at date: Date) {
+        let skipped = content.levels.filter { $0.level <= level }
+        guard !skipped.isEmpty else { return }
+        for levelModel in skipped {
+            unlock(level: levelModel.level, at: date)
+            for row in levelRows() where row.level == levelModel.level {
+                row.levelUpShown = true
+            }
+            markKnownRows(itemIDs: levelModel.items.map(\.id), at: date)
+        }
+        runLevelUnlocker(at: date)
+        persist()
+    }
+
     func unlock(level: Int, at date: Date) {
         guard content.level(number: level) != nil else { return }
         if levelRows().allSatisfy({ $0.level != level }) {
@@ -205,6 +225,15 @@ import SwiftData
         let evaluation = LevelUnlocker.evaluate(unlockedLevels: Set(unlockedLevels()), states: allStates(), content: content)
         for level in evaluation.levelsToUnlock {
             unlock(level: level, at: date)
+        }
+    }
+
+    private func markKnownRows(itemIDs: [String], at date: Date) {
+        for itemID in itemIDs {
+            guard let row = itemRow(itemID), let known = SRSEngine.markKnown(row.state, at: date) else { continue }
+            let before = row.stage
+            row.apply(known, at: date)
+            insertLog(itemID: itemID, from: before, to: 9, incorrectAnswers: 0, at: date)
         }
     }
 

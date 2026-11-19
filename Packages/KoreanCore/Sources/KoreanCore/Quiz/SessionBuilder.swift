@@ -54,3 +54,60 @@ public enum SessionBuilder {
         }
     }
 }
+
+/// The two practice sets of R15.1.
+public enum PracticeKind: String, Sendable, CaseIterable {
+    /// Words whose lesson was passed in the last 7 days and that are still in review.
+    case recentLessons
+    /// Words at stage 9, skipped ones included.
+    case harvested
+}
+
+extension SessionBuilder {
+    /// How far back "Letzte Lektionen" reaches (R15.1).
+    public static let recentLessonWindow: TimeInterval = 7 * 86_400
+
+    /// Default size of a practice session (R15.2).
+    public static let practiceLimit = 20
+
+    /// The states a practice session of `kind` draws from (R15.1), in the order given.
+    public static func practiceCandidates(kind: PracticeKind, states: [ItemState], now: Date) -> [ItemState] {
+        switch kind {
+        case .recentLessons:
+            let since = now.addingTimeInterval(-recentLessonWindow)
+            return states.filter { state in
+                guard state.isInReview, let started = state.startedAt else { return false }
+                return started >= since
+            }
+        case .harvested:
+            return states.filter(\.isHarvested)
+        }
+    }
+
+    /// Up to `limit` practice entries chosen with `rng` (R15.2, design §11), each with the
+    /// review plan of its stage; harvested words use the stage 8 plan. Results of a practice
+    /// session are never saved, so `state` only provides the user synonyms.
+    public static func practiceEntries<R: RandomNumberGenerator>(
+        kind: PracticeKind,
+        states: [ItemState],
+        content: Content,
+        now: Date,
+        koreanKeyboardAvailable: Bool,
+        preferTiles: Bool,
+        limit: Int = practiceLimit,
+        using rng: inout R
+    ) -> [ReviewEntry] {
+        var candidates = practiceCandidates(kind: kind, states: states, now: now).compactMap { state in
+            content.item(id: state.itemID).map { (item: $0, state: state) }
+        }
+        candidates.shuffle(using: &rng)
+        return candidates.prefix(max(0, limit)).map { pair in
+            let plan = FacetPlanner.plan(
+                stage: min(pair.state.stage, 8),
+                koreanKeyboardAvailable: koreanKeyboardAvailable,
+                preferTiles: preferTiles
+            )
+            return ReviewEntry(item: pair.item, state: pair.state, plan: plan)
+        }
+    }
+}

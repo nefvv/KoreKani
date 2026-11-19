@@ -463,3 +463,59 @@ Checked when a question is built. Hidden behind a protocol so it can be mocked.
 - **KoreanCore (Swift Testing, run with `swift test`):** SRS table tests (§3), intervals & hour rounding, LevelUnlocker thresholds (incl. 20 items → 18, 15 → 14), forecast buckets, FacetPlanner for all stages and flags, German checker table (exact, umlaut, ß, articles, "ein" edge case, parentheses, typos per tolerance, rejected, Hangul input), Korean checker (NFC, spaces, Latin, other item, diff), Hangul decomposition, DistractorPicker exclusions with a seeded RNG, TileGenerator counts, repeated target syllables and distinct distractors, meaning keys (나/저 overlap), ReviewSession (requeue, correction only after typed answers, early end, results emitted once), ContentValidator on the **bundled** content files (`ContentLoader.bundledBaseURL`).
 - **App:** `ProgressStore` with an in-memory `ModelContainer` (fetch-or-create, dedupe, reset, relearn, and launch reconciliation: first launch, an item added to an unlocked level, an orphaned row, a level added after the last one was complete). `AppSettings` with a `UserDefaults(suiteName:)`. A few UI tests in the Simulator: onboarding → first lesson → quiz → DEBUG time travel +4 h → review → summary.
 - **Previews:** every screen has a SwiftUI preview backed by an in-memory store and `level-01.json`.
+
+## 11. Known words, placement test, practice (R13–R15)
+
+### Marking words as known (`SRSEngine.markKnown`)
+
+`markKnown(state, at)` → stage 9, `nextReviewAt = nil`, `burnedAt = at`. `startedAt`, statistics,
+synonyms and note are kept. Returns `nil` when the item is already at stage 9. The store writes a
+`ReviewLog` (`fromStage → 9`, `incorrectAnswers = 0`) so the history shows the skip.
+
+```swift
+// ProgressStoring additions
+func markKnown(itemIDs: [String], at: Date)          // unlocked items only; then LevelUnlocker
+func markLevelsKnown(through level: Int, at: Date)   // levels 1…level of the content
+```
+`markLevelsKnown(through: n)`: for every content level ≤ n, unlock it (creating stage-0 rows),
+set `levelUpShown = true` (no sheet for a skipped level), mark all its items known. Then run
+`LevelUnlocker`, which opens level n + 1 with a normal level-up sheet (or flags the completion
+message when n is the last level). "Wieder lernen" (R7.5) works on skipped words unchanged.
+
+### `PlacementTest` (KoreanCore, state machine)
+
+```
+input: content levels in order, locale, rng
+per level: sample = 5 random items of the level (all if fewer); correct = 0, wrong = 0
+  passMark = min(4, sample.count); failAt = sample.count - passMark + 1
+question: next sample item as Meaning; mode = typing ? .typingGerman : .multipleChoice
+  multiple choice: DistractorPicker over the items of levels ≤ current (all as "lesson batch")
+submit:
+  .choice → right iff itemID matches; .text → GermanAnswerChecker (no user synonyms)
+  .wrongScript → retry, nothing counted
+  right → correct += 1, streak += 1; streak == 3 → typing = true (stays on)
+  wrong → wrong += 1, streak = 0
+advance:
+  correct == passMark → level passed → next level, or finished when none is left
+  wrong == failAt     → level failed → finished
+  else next question of the sample
+end(): finished; passedLevels keep what was decided
+result: passedLevels (always 1…k), startLevel = k + 1 (nil when every level passed)
+```
+Answers are never requeued (it is a test, not practice). The test knows nothing about progress.
+
+### Practice (`SessionBuilder.practiceEntries`)
+
+```
+recent    = states with stage 1–8 and startedAt ≥ now − 7 days
+harvested = states with stage 9
+entries   = up to 20 of them, chosen with the rng; plan = FacetPlanner.plan(min(stage, 8), …)
+```
+The app runs them through a normal `ReviewSession` and simply does not save the results
+(`ReviewFlowView(practice:)`); the feedback shows no stage change, and the summary only the counts.
+
+### Presentation
+
+`SessionKind` gains `.placement`, `.practiceRecent`, `.practiceHarvested`; `RootView` presents them
+in the same `fullScreenCover`. Onboarding's secondary action sets `onboardingDone` and starts
+`.placement` in the same step.

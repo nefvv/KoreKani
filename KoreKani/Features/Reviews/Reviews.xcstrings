@@ -75,6 +75,16 @@
           }
         }
       }
+    },
+    "reviews.practice.unchanged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Üben bleiben die Stufen unverändert."
+          }
+        }
+      }
     }
   }
 }

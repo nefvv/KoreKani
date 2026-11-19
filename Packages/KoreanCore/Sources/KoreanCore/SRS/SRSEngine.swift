@@ -90,6 +90,18 @@ public enum SRSEngine {
         return result
     }
 
+    /// Marking a word as known (R13.5, design §11): from any stage below 9 to stage 9 with no
+    /// next review and `burnedAt = at`. `startedAt`, statistics, synonyms and note are kept.
+    /// Returns `nil` when the item is already harvested.
+    public static func markKnown(_ state: ItemState, at date: Date) -> ItemState? {
+        guard !state.isHarvested else { return nil }
+        var result = state
+        result.stage = 9
+        result.nextReviewAt = nil
+        result.burnedAt = date
+        return result
+    }
+
     /// Relearning a harvested item (R7.5, design §3): allowed only at stage 9. Sets stage 1,
     /// `nextReviewAt = floorToHour(at) + 4 h`, `burnedAt = nil`; statistics, synonyms and note
     /// are kept. Returns `nil` at any other stage.

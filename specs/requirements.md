@@ -104,6 +104,7 @@ Terms:
   - "Antwort korrigieren erlauben" (on/off),
   - reminders on/off and time (default 18:00),
   - "Fortschritt zurücksetzen",
+  - "Vorwissen": skipping known words and the placement test (R13, R14),
   - an About section with app version and content version.
 - **R8.2** WHEN "Fortschritt zurücksetzen" is chosen, THE app SHALL ask for confirmation twice. The first confirmation SHALL say that own synonyms and notes are deleted too ("Dein Fortschritt, deine eigenen Synonyme und Notizen werden gelöscht."). On confirmation it deletes all progress and returns to the first-launch state (onboarding not shown again). Settings are kept, and pending reminders are recalculated.
 
@@ -145,3 +146,28 @@ Terms:
   - "Fortschritt zurücksetzen ohne Bestätigung".
 - **R12.2** Time travel SHALL work through the injected `Clock` only. No other code path may read the system time directly.
 - **R12.3** Release builds SHALL NOT contain the developer menu.
+
+## R13 Skipping known words (owner request, findings 2 #1)
+
+- **R13.1** Settings SHALL offer a screen "Vorwissen" in its own section at the end of the form (before About), with a footer that explains it is meant for learners who already know Korean words. It SHALL NOT appear on Home, in onboarding or in the word browser, so beginners don't stumble on it.
+- **R13.2** The screen SHALL explain in one short paragraph that skipped words count as harvested ("Geerntet"), are no longer asked in reviews, and can be brought back with "Wieder lernen" (R7.5).
+- **R13.3** The screen SHALL list every level with how many of its words are harvested. A level's page SHALL offer "Level 1–n überspringen" (just "Level 1 überspringen" for level 1), which after one confirmation marks every word of levels 1 to n as known (R13.5).
+- **R13.4** A level's page SHALL list its words. For each word of an unlocked level that is not harvested yet, it SHALL offer "Kenne ich", which marks that one word as known without a confirmation. Words of locked levels are listed without the action.
+- **R13.5** Marking a word as known SHALL set it to stage 9 ("Geerntet") with no next review, from whatever stage it had. Its statistics, synonyms and note are kept. Skipped levels are unlocked without a level-up sheet; the unlock rule (R3.3) then runs, so the level after the skipped ones opens with a normal level-up sheet.
+
+## R14 Placement test (owner request, findings 2 #2)
+
+- **R14.1** The last onboarding page SHALL offer a secondary action "Ich kenne schon Wörter – Einstufungstest", which ends onboarding and starts the placement test. The "Vorwissen" screen (R13.1) SHALL offer "Einstufungstest starten" at any later time.
+- **R14.2** The test SHALL go through the levels in order, starting at level 1. Per level it asks 5 randomly chosen words of that level (all of them if the level has fewer) as Meaning questions. A level is **passed** with 4 correct answers out of 5 and **failed** with 2 wrong ones; the test moves on as soon as one of them is reached.
+- **R14.3** The test SHALL start in multiple-choice mode. After 3 correct answers in a row it SHALL switch to typing the German meaning for the rest of the test. Typo tolerance and the wrong-script retry apply as in reviews (R6.1–R6.3, R6.5). "Als richtig werten" is not offered.
+- **R14.4** The test SHALL end at the first failed level, after the last level, or when the learner taps "X". It SHALL then show the result: the level the learner starts at, and how many words of the passed levels will be marked as known.
+- **R14.5** Only after the learner confirms the result ("Übernehmen") SHALL the words of every passed level be marked as known (R13.5). "Verwerfen" changes nothing. When no level was passed, the result says the learner starts at level 1 and only offers "Fertig".
+- **R14.6** Answers in the placement test SHALL NOT change stages or statistics of any word. Words of locked levels may appear in the test (as questions and distractors); this is the only exception to R3.6.
+
+## R15 Practice mode (owner request, findings 2 #3)
+
+- **R15.1** WHEN no reviews are due, THE Home screen SHALL show a card "Üben" below the primary card with up to two secondary buttons, each only when it has words:
+  - "Letzte Lektionen üben" – words whose lesson was passed in the last 7 days and that are in stages 1–8,
+  - "Geerntete Wörter üben" – words at stage 9 (including skipped ones).
+- **R15.2** A practice session SHALL ask up to 20 randomly chosen words of that set with the facets and answer modes of a review at the word's stage (design §5; harvested words use the stage 8 plan). It works like a review session (requeue after wrong answers, retries, "Als richtig werten").
+- **R15.3** Practice SHALL NOT change stages, schedules, statistics or the level unlock, and SHALL NOT show stage changes after answers. Its summary SHALL show the ✓/✗ counts and say that stages stay unchanged ("Beim Üben bleiben die Stufen unverändert."), without the up/down lists.

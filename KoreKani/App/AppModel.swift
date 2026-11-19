@@ -259,6 +259,66 @@ import Observation
         }
     }
 
+    // MARK: - Known words and placement (R13, R14)
+
+    /// "Kenne ich" (R13.4): the word goes to stage 9. Ignored for locked or harvested words.
+    func markKnown(itemID: String) {
+        store.markKnown(itemIDs: [itemID], at: clock.now())
+        progressChanged()
+    }
+
+    /// "Level 1–n überspringen" (R13.3) and an accepted placement result (R14.5).
+    func markLevelsKnown(through level: Int) {
+        store.markLevelsKnown(through: level, at: clock.now())
+        progressChanged()
+    }
+
+    /// Harvested words of a level and its size, for the "Vorwissen" list (R13.3). Words of a
+    /// locked level have no state and count as not harvested.
+    func harvestedCount(level: Int) -> Int {
+        guard let levelModel = content.level(number: level) else { return 0 }
+        let harvested = Set(states.filter(\.isHarvested).map(\.itemID))
+        return levelModel.items.filter { harvested.contains($0.id) }.count
+    }
+
+    /// A placement test over every level of the content (R14.2).
+    func makePlacementTest() -> PlacementTest {
+        PlacementTest(levels: content.levels, locale: content.locale, rng: nextGenerator())
+    }
+
+    /// Words of levels 1…`level`, for the confirmation texts of R13.3 and R14.4.
+    func wordCount(throughLevel level: Int) -> Int {
+        content.levels.filter { $0.level <= level }.reduce(0) { $0 + $1.items.count }
+    }
+
+    // MARK: - Practice (R15)
+
+    /// R15.1: the "Üben" card shows only when no reviews are due.
+    var showsPractice: Bool {
+        dueCount == 0 && PracticeKind.allCases.contains { practiceCount($0) > 0 }
+    }
+
+    /// Words available for a practice session of `kind` (before the cap of R15.2).
+    func practiceCount(_ kind: PracticeKind) -> Int {
+        SessionBuilder.practiceCandidates(kind: kind, states: states, now: now).count
+    }
+
+    /// A review session over up to 20 practice words (R15.2). Its results must not be saved.
+    func makePracticeSession(_ kind: PracticeKind) -> ReviewSession {
+        refresh()
+        var rng = nextGenerator()
+        let entries = SessionBuilder.practiceEntries(
+            kind: kind,
+            states: states,
+            content: content,
+            now: now,
+            koreanKeyboardAvailable: koreanKeyboardAvailable,
+            preferTiles: settings.koreanInput == .tiles,
+            using: &rng
+        )
+        return ReviewSession(entries: entries, context: SessionBuilder.context(states: states, content: content), rng: rng)
+    }
+
     // MARK: - Settings and lifecycle (R8, R9)
 
     /// "Fortschritt zurücksetzen" (R8.2): back to the first-launch state. Settings and the

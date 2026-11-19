@@ -3,6 +3,8 @@ import Observation
 
 /// Local state of one review session (R5): wraps the `ReviewSession`, saves every determined
 /// result right away and decides what the flow shows. Kept apart from the view to be testable.
+///
+/// In practice mode (R15.3) nothing is saved and no stage change is shown.
 @Observable @MainActor
 final class ReviewFlowModel {
     enum Screen: Equatable {
@@ -18,14 +20,18 @@ final class ReviewFlowModel {
     private(set) var stageChange: StageChange?
     private let allowCorrection: () -> Bool
     private let save: (ItemResult) -> Void
+    /// Practice (R15): results are neither saved nor shown as stage changes.
+    let isPractice: Bool
 
     /// - Parameters:
     ///   - allowCorrection: reads the "Antwort korrigieren erlauben" setting when asked.
-    ///   - save: persists one determined result (`AppModel.save(_:)`).
-    init(session: ReviewSession, allowCorrection: @escaping () -> Bool, save: @escaping (ItemResult) -> Void) {
+    ///   - save: persists one determined result (`AppModel.save(_:)`). Never called in practice.
+    ///   - isPractice: a practice session (R15.3).
+    init(session: ReviewSession, allowCorrection: @escaping () -> Bool, save: @escaping (ItemResult) -> Void, isPractice: Bool = false) {
         self.session = session
         self.allowCorrection = allowCorrection
         self.save = save
+        self.isPractice = isPractice
         updateScreen()
     }
 
@@ -38,8 +44,7 @@ final class ReviewFlowModel {
     /// Judges an answer; a completed item is saved before this returns. Nil when refused.
     func submit(_ answer: Answer) -> AnswerOutcome? {
         guard let submission = session.submit(answer) else { return nil }
-        if let completed = submission.completed { save(completed) }
-        stageChange = submission.completed.map(StageChange.init)
+        record(submission.completed)
         return submission.outcome
     }
 
@@ -52,14 +57,19 @@ final class ReviewFlowModel {
     /// "Als richtig werten" (R5.11), only when `canCorrect`.
     func correct() {
         guard canCorrect, let submission = session.correctLast() else { return }
-        if let completed = submission.completed { save(completed) }
-        stageChange = submission.completed.map(StageChange.init)
+        record(submission.completed)
     }
 
     /// The "X" (R5.9): determined results are already saved, partly answered items stay due.
     func end() {
         session.end()
         updateScreen()
+    }
+
+    private func record(_ completed: ItemResult?) {
+        guard !isPractice else { return }
+        if let completed { save(completed) }
+        stageChange = completed.map(StageChange.init)
     }
 
     private func updateScreen() {

@@ -15,6 +15,7 @@ You work on exactly one feature and change nothing outside these paths:
 | Quiz | `KoreKani/Features/Quiz/**` (`QuestionView`, `FeedbackView`, answer areas, `Quiz.xcstrings`) | `KoreKaniTests/Quiz/**` |
 | Browse | `KoreKani/Features/Browse/**` (`WordListView`, `WordDetailView`, `Browse.xcstrings`) | `KoreKaniTests/Browse/**` |
 | Settings | `KoreKani/Features/Settings/**` (`SettingsView`, `DebugMenuView`, `Settings.xcstrings`) | `KoreKaniTests/Settings/**` |
+| Placement | `KoreKani/Features/Placement/**` (`PlacementFlowView`, `Placement.xcstrings`) | `KoreKaniTests/Placement/**` |
 | Onboarding | `KoreKani/Features/Onboarding/**` (`OnboardingView`, `Onboarding.xcstrings`) | `KoreKaniTests/Onboarding/**` |
 
 - Keep the **name and initializer of every stub** as it is: other features and `RootView` call them
@@ -49,6 +50,9 @@ You work on exactly one feature and change nothing outside these paths:
 - Lessons: `lessonBatch()`, `makeLessonQuiz(items:)`, `passLesson(itemID:)`.
 - Reviews: `makeReviewSession()`, `save(_ result:)` (call for each `Submission.completed`).
 - Browse: `item(for:)`, `state(for:)`, `relearn(itemID:)`, `updateSynonyms`, `updateNote`.
+- Known words / placement (R13, R14): `markKnown(itemID:)`, `markLevelsKnown(through:)`,
+  `harvestedCount(level:)`, `wordCount(throughLevel:)`, `makePlacementTest()`.
+- Practice (R15): `showsPractice`, `practiceCount(_:)`, `makePracticeSession(_:)` (never save its results).
 - Quiz: `showsKeyboardHint(for:)` + `markKeyboardHintShown()` (R10.2), `koreanKeyboardAvailable`,
   `allowCorrection`, `content.locale`.
 - Browse: `wordBrowserLevels` (`level`, `title`, `isUnlocked`, `itemCount`, `items`).
@@ -65,7 +69,7 @@ You work on exactly one feature and change nothing outside these paths:
 
 ## Presenting lessons, reviews and sheets
 - `RootView` owns all presentation state. Start a session with
-  `@Environment(\.startSession) private var startSession` then `startSession(.lessons)` or `(.reviews)`.
+  `@Environment(\.startSession) private var startSession` then `startSession(.lessons)`, `(.reviews)`, `(.placement)`, `(.practiceRecent)` or `(.practiceHarvested)`.
 - `LessonFlowView` / `ReviewFlowView` are shown as `fullScreenCover`; they close with `@Environment(\.dismiss)`.
   Wrap their content in `SessionContainer(progress:onEnd:)` (X at top left, thin progress bar).
 - Level-up sheet and "Alle Level freigeschaltet": `RootView` shows `LevelUpSheet(kind:onStartLessons:)` when

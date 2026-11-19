@@ -4,11 +4,17 @@ import KoreanCore
 /// A review session (T6.5), presented by `RootView` as a `fullScreenCover`. Builds one session
 /// when it appears and drives the shared `QuestionView` (one instance, no `.id`, so the
 /// keyboard stays up). Ends with `ReviewSummaryView`, or closes at once when nothing was
-/// determined.
+/// determined. With `practice` set it runs a practice session instead (R15): same questions,
+/// nothing saved, a summary without stage changes.
 struct ReviewFlowView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var flow: ReviewFlowModel?
+    private let practice: PracticeKind?
+
+    init(practice: PracticeKind? = nil) {
+        self.practice = practice
+    }
 
     var body: some View {
         Group {
@@ -22,7 +28,15 @@ struct ReviewFlowView: View {
     }
 
     private func makeFlow() -> ReviewFlowModel {
-        ReviewFlowModel(
+        if let practice {
+            return ReviewFlowModel(
+                session: model.makePracticeSession(practice),
+                allowCorrection: { [model] in model.allowCorrection },
+                save: { _ in },
+                isPractice: true
+            )
+        }
+        return ReviewFlowModel(
             session: model.makeReviewSession(),
             allowCorrection: { [model] in model.allowCorrection },
             save: { [model] in model.save($0) }
@@ -34,7 +48,7 @@ struct ReviewFlowView: View {
         switch flow.screen {
         case .summary:
             NavigationStack {
-                ReviewSummaryView(results: flow.results) { dismiss() }
+                ReviewSummaryView(results: flow.results, isPractice: flow.isPractice) { dismiss() }
             }
         case .asking, .closed:
             SessionContainer(progress: flow.progress, onEnd: { flow.end() }) {
@@ -62,6 +76,10 @@ struct ReviewFlowView: View {
 #if DEBUG
 #Preview("Frage") {
     ReviewFlowView().environment(AppModel.reviewsAndLessons)
+}
+
+#Preview("Üben") {
+    ReviewFlowView(practice: .harvested).environment(AppModel.everythingLearned)
 }
 
 #Preview("Nichts fällig") {

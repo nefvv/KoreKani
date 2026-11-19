@@ -74,6 +74,13 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 
 - [ ] **T8.1 Levels 2–10** following the plan and workflow in content.md §5–6. **Done when:** the validator is green for all levels, the owner has checked them, and the review status table is updated.
 
+## Phase 9 – Owner requests (findings 2)
+
+- [x] **T9.1 Mark known** (core + store): `SRSEngine.markKnown`, `ProgressStore.markKnown(itemIDs:)`, `markLevelsKnown(through:)`. *Refs: R13.5, D§11.* **Done when:** tests show stage 9 from any stage with statistics kept, skipped levels unlocked without sheets, and the next level unlocking with a sheet.
+- [x] **T9.2 PlacementTest** (core). *Refs: R14.2–R14.4, D§11.* **Done when:** seeded tests cover pass with 4/5, fail on the 2nd wrong answer, the switch to typing after 3 right in a row, wrong-script retry, early end, a level with fewer than 5 items, and passing every level.
+- [x] **T9.3 Practice entries** (core) and the practice flow (app). *Refs: R15, D§11.* **Done when:** tests show the 7-day window, harvested words with the stage 8 plan, the cap of 20, and that a practice session saves nothing.
+- [ ] **T9.4 UI**: "Vorwissen" screen in Settings, placement flow + result, onboarding action, Home "Üben" card. *Refs: R13, R14, R15.* **Done when:** the UI walkthrough covers the placement test from onboarding and a practice session, and the owner has tried it.
+
 ---
 
 ## Later (not v1, keep the architecture open for these)
@@ -114,3 +121,7 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-11-16 | T7.2 | `StageChip` is an `HStack`, not a `Label` | Inside a `List` a `Label` takes the list icon column and moves the row separator to the chip, seen in the walkthrough screenshots |
 | 2026-11-16 | T6.4 | Correct answers that complete an item show the stage change (↑/↓ + stage); auto-continue 1.2 s when shown | Owner request; deviates from R5.5's ≤ 0.6 s. Down/unchanged moves use a gentle gray arrow (P5); a correct answer that leaves a facet open still says "Richtig!" |
 | 2026-11-16 | T6.2 | Home stage groups expand to per-stage counts (Keimling I–IV, Pflanze I–II) on tap; the one-stage groups do not expand | Owner request |
+| 2026-11-19 | T9 | Known/skipped words go to stage 9 "Geerntet" (no reviews); placement: 5 words per level, 4 right passes; "recent lessons" = lesson passed in the last 7 days | Owner choices for findings 2 |
+| 2026-11-19 | T9.2 | Placement switches to typing after 3 right in a row and stays there; no requeue, no "Als richtig werten" | Simplest rule matching "after being right a few times"; a test that let you correct yourself would not measure |
+| 2026-11-19 | T9.3 | Practice sessions are capped at 20 random words | Harvested words can be 200+; a practice round should stay short |
+| 2026-11-19 | T9.1 | Skipped levels get no level-up sheet; only the level after them does | A sheet per skipped level would stack up to 10 sheets |

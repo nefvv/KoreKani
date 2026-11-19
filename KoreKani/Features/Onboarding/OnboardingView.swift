@@ -7,6 +7,7 @@ import KoreanCore
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.startSession) private var startSession
     @State private var flow: OnboardingFlow
 
     /// `startPage` exists for previews; `OnboardingView()` starts on the first page.
@@ -40,10 +41,22 @@ struct OnboardingView: View {
 
     @ViewBuilder private var primaryButton: some View {
         if flow.isLastPage {
-            Button { flow.finish(model: model) } label: {
-                Text("onboarding.start", tableName: "Onboarding")
+            VStack(spacing: 8) {
+                Button { flow.finish(model: model) } label: {
+                    Text("onboarding.start", tableName: "Onboarding")
+                }
+                .primaryButtonStyle()
+                // R14.1: a quiet secondary action, so beginners take the main path.
+                Button {
+                    flow.finish(model: model)
+                    startSession(.placement)
+                } label: {
+                    Text("onboarding.placement", tableName: "Onboarding")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderless)
+                .controlSize(.large)
             }
-            .primaryButtonStyle()
         } else {
             Button {
                 withAnimation(reduceMotion ? nil : .default) { flow.next() }
