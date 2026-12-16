@@ -39,9 +39,12 @@ add a row for every new one.
   (`settings.speedMode`, ⚡ in `SessionContainer`, `QuizSpeedMode` decision, `QuizSpeedToast`).
   Built by Sonnet, reviewed by Opus (3 fixes: no feedback flash in speed mode, first lesson-quiz prompt
   no longer cut off, launch-argument override of auto-play).
+  Answer field enlarged (`.title2`, ≥ 64 pt scaled with Dynamic Type, `TypingFieldUITests` screenshots).
+  Keyboard lag measured in the Simulator (UI test, autoplay on/off, ±0.1 s): no difference from speech;
+  first keyboard per launch ~0.4 s slower = Simulator. Script kept out of the repo (8 min).
   Practice crash (#2) not reproduced in the Simulator (`PracticeAfterFirstLessonsTests` cover the
   owner's path); needs the owner's Xcode error line or backtrace.
-- Tests: 432 in KoreanCore (`swift test`), 190 app unit tests, 18 UI tests (end-to-end
+- Tests: 432 in KoreanCore (`swift test`), 190 app unit tests, 20 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

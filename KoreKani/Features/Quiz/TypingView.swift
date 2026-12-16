@@ -24,7 +24,7 @@ struct TypingView: View {
                 accessibilityLabel: String(localized: "quiz.typing.label", table: "Quiz"),
                 onSubmit: { if !isAnswered { onSubmit() } }
             )
-            .frame(height: 52)
+            .frame(maxWidth: .infinity)
             .retryShake(trigger: shake)
             if !keyboardFits {
                 KeyboardSwitchHint().frame(maxWidth: .infinity, alignment: .leading)

@@ -42,8 +42,8 @@ struct AnswerTextField: UIViewRepresentable {
         field.inlinePredictionType = .no
         field.returnKeyType = .go
         field.enablesReturnKeyAutomatically = true
-        field.borderStyle = .roundedRect
-        field.font = .preferredFont(forTextStyle: .title3)
+        field.borderStyle = .none
+        field.font = .preferredFont(forTextStyle: .title2)
         field.adjustsFontForContentSizeCategory = true
         field.setContentHuggingPriority(.defaultHigh, for: .vertical)
         field.addTarget(context.coordinator, action: #selector(Coordinator.textChanged(_:)), for: .editingChanged)
@@ -103,9 +103,43 @@ final class AnswerUITextField: UITextField {
     var facet: Facet = .meaning
     var locale = "de"
     var onModeChange: (() -> Void)?
+    /// Smallest height at the default text size; scales with Dynamic Type.
+    private static let minimumHeight: CGFloat = 64
+    private static let horizontalInset: CGFloat = 18
     /// Whether the field should take focus as soon as it is in a window.
     var wantsFocus = true
     private var observing = false
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        // Semantic fill and outline: visible on both the light and the dark background.
+        backgroundColor = .secondarySystemFill
+        layer.cornerRadius = 16
+        layer.cornerCurve = .continuous
+        layer.borderWidth = 1
+        layer.borderColor = UIColor.separator.cgColor
+        registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitPreferredContentSizeCategory.self]) { (field: AnswerUITextField, _) in
+            field.layer.borderColor = UIColor.separator.resolvedColor(with: field.traitCollection).cgColor
+            field.invalidateIntrinsicContentSize()
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not used")
+    }
+
+    /// At least `minimumHeight`, scaled with the title2 text style, so large Dynamic Type grows it.
+    override var intrinsicContentSize: CGSize {
+        var size = super.intrinsicContentSize
+        let scaled = UIFontMetrics(forTextStyle: .title2).scaledValue(for: Self.minimumHeight, compatibleWith: traitCollection)
+        size.height = max(size.height + 24, scaled)
+        return size
+    }
+
+    private var insets: UIEdgeInsets { UIEdgeInsets(top: 0, left: Self.horizontalInset, bottom: 0, right: Self.horizontalInset) }
+    override func textRect(forBounds bounds: CGRect) -> CGRect { bounds.inset(by: insets) }
+    override func editingRect(forBounds bounds: CGRect) -> CGRect { bounds.inset(by: insets) }
+    override func placeholderRect(forBounds bounds: CGRect) -> CGRect { bounds.inset(by: insets) }
 
     override var textInputMode: UITextInputMode? {
         let modes = UITextInputMode.activeInputModes

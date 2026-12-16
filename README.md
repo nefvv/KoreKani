@@ -4,13 +4,16 @@ A Korean vocabulary app for iPhone, made for German speakers who can already rea
 
 > **Status (December 2026):** feature-complete for v1 and running on a real iPhone.
 > **5,016 words in 100 levels**, all automated checks green. New since v1: pronunciation
-> (system Korean voice) and a vacation mode. Open: checks that need a person
+> (system Korean voice, spoken automatically), vacation mode, speed mode (⚡) and DEBUG test
+> profiles for trying the app as different learners. Open: checks that need a person
 > or a device (keyboard switching, notifications, accessibility, a native check of the words)
 > and the release preparation.
 
 ## Where to start
 
 Working on the code (human or agent)? Start with [`Agent.md`](Agent.md): current state, tools, rules and backlog. Several agents at once: [`docs/agents/`](docs/agents/README.md). Is everything green? `scripts/check.sh`.
+Want to try the app as a beginner, a level-50 learner or someone back after 4 months? Load a test
+profile (Debug builds only): [`docs/TEST_PROFILES.md`](docs/TEST_PROFILES.md).
 
 The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/README.md): it gives the reading order for the other documents and the working rules for implementing the app.
 
@@ -26,7 +29,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
 | App unit tests | **190** ✅ |
-| UI tests (Simulator, end-to-end) | **18** ✅ |
+| UI tests (Simulator, end-to-end) | **20** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -43,9 +46,10 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Skipping known words and levels ("Vorwissen") | ✅ built |
 | Placement test (jumps ahead, ~50 questions to reach level 90) | ✅ built |
 | Practice mode for recent lessons and harvested words | ✅ built |
-| Pronunciation: speaker button on cards, examples and feedback; optional auto-play | ✅ built, device check open |
+| Pronunciation: speaker button on cards, examples and feedback; shown words spoken automatically (can be turned off) | ✅ built, device check open |
 | Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
 | Speed mode (⚡): correct answers continue at once with a floating stage notice | ✅ built, owner check open |
+| Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
 | Checks that need a person or a real device | 🟡 open (see below) |
 | iCloud sync, recorded audio, grammar items, widgets | ⏳ later |
 
@@ -144,8 +148,10 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
 
 - [ ] Device checks: keyboard switching, notifications, relaunch persistence, accessibility pass
 - [ ] Owner spot-check of the new vocabulary (levels 7–100)
-- [ ] Owner check of pronunciation and vacation mode on a device
+- [ ] Owner check on a device: pronunciation, vacation mode, speed mode, the bigger answer field; keyboard
+      lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
+- [ ] Open observations from the test profiles: no overload hint for a big overdue pile, forecast text
+      under a pile, Wörter list always starts at level 1
 - [ ] Practice crash (findings 3 #2): needs the Xcode error line / backtrace; not reproducible in the Simulator
-- [ ] Owner check of speed mode and auto-spoken words
 - [ ] Release preparation: archive build, performance measurement, CI
 - [ ] Later: iCloud sync, recorded audio, grammar items, widgets
