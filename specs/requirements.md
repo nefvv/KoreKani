@@ -36,7 +36,7 @@ Terms:
 
 ## R3 Levels & unlocking
 
-- **R3.1** Content SHALL be organized in levels numbered from 1, each with 15–25 items.
+- **R3.1** Content SHALL be organized in levels numbered from 1, each with 20–60 items (plan v2: 30 at level 1 rising to 52 from level 15 on, 100 levels, content.md §5).
 - **R3.2** WHEN the app starts for the first time, THE app SHALL unlock level 1 and make all its items lesson-ready (stage 0).
 - **R3.3** WHEN, in the highest unlocked level, at least `ceil(0.9 × itemCount)` items are known (stage ≥ 5), THE app SHALL unlock the next level, make its items lesson-ready, and show a level-up sheet exactly once.
 - **R3.4** An unlocked level SHALL stay unlocked even if its items drop below stage 5 again.
@@ -105,7 +105,7 @@ Terms:
   - reminders on/off and time (default 18:00),
   - "Fortschritt zurücksetzen",
   - "Vorwissen": skipping known words and the placement test (R13, R14),
-  - an About section with app version and content version.
+  - an About section with app version and content version, and the source of the word list (content.md §5).
 - **R8.2** WHEN "Fortschritt zurücksetzen" is chosen, THE app SHALL ask for confirmation twice. The first confirmation SHALL say that own synonyms and notes are deleted too ("Dein Fortschritt, deine eigenen Synonyme und Notizen werden gelöscht."). On confirmation it deletes all progress and returns to the first-launch state (onboarding not shown again). Settings are kept, and pending reminders are recalculated.
 
 ## R9 Reminders
@@ -158,9 +158,9 @@ Terms:
 ## R14 Placement test (owner request, findings 2 #2)
 
 - **R14.1** The last onboarding page SHALL offer a secondary action "Ich kenne schon Wörter – Einstufungstest", which ends onboarding and starts the placement test. The "Vorwissen" screen (R13.1) SHALL offer "Einstufungstest starten" at any later time.
-- **R14.2** The test SHALL go through the levels in order, starting at level 1. Per level it asks 5 randomly chosen words of that level (all of them if the level has fewer) as Meaning questions. A level is **passed** with 4 correct answers out of 5 and **failed** with 2 wrong ones; the test moves on as soon as one of them is reached.
+- **R14.2** The test SHALL probe single levels: per probe it asks 5 randomly chosen words of that level (all of them if the level has fewer) as Meaning questions. A probe is **passed** with 4 correct answers out of 5 and **failed** with 2 wrong ones; it ends as soon as one of them is reached. Which level comes next follows design §11: it jumps ahead (levels 1, 2, 4, 8, 16, … and the last level) while probes pass, then narrows down between the highest passed and the lowest failed level. With 100 levels it SHALL need at most about 60 questions; a learner who knows nothing is done after 2. Every level up to the highest passed one counts as passed, also levels that were jumped over.
 - **R14.3** The test SHALL start in multiple-choice mode. After 3 correct answers in a row it SHALL switch to typing the German meaning for the rest of the test. Typo tolerance and the wrong-script retry apply as in reviews (R6.1–R6.3, R6.5). "Als richtig werten" is not offered.
-- **R14.4** The test SHALL end at the first failed level, after the last level, or when the learner taps "X". It SHALL then show the result: the level the learner starts at, and how many words of the passed levels will be marked as known.
+- **R14.4** The test SHALL end when the search is done (design §11), after passing the last level, or when the learner taps "X". It SHALL then show the result: the level the learner starts at, and how many words of the passed levels will be marked as known.
 - **R14.5** Only after the learner confirms the result ("Übernehmen") SHALL the words of every passed level be marked as known (R13.5). "Verwerfen" changes nothing. When no level was passed, the result says the learner starts at level 1 and only offers "Fertig".
 - **R14.6** Answers in the placement test SHALL NOT change stages or statistics of any word. Words of locked levels may appear in the test (as questions and distractors); this is the only exception to R3.6.
 

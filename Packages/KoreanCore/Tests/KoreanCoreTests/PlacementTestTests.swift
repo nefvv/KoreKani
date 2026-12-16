@@ -195,4 +195,62 @@ import Foundation
         #expect(test.phase == .finished)
         #expect(test.startLevel == nil)
     }
+
+    // MARK: Search over many levels
+
+    /// 100 levels of 6 words each.
+    private static let hundred: Content = {
+        let all = TestSupport.fillerWords(600, prefix: "h")
+        return TestSupport.content(levels: (0..<100).map { Array(all[$0 * 6..<($0 + 1) * 6]) })
+    }()
+
+    /// A learner who knows every word up to level `known` and none above. Returns the test
+    /// after it finished and the number of questions it asked.
+    private func run(knowing known: Int, seed: UInt64 = 1) throws -> (PlacementTest, Int) {
+        var test = PlacementTest(levels: Self.hundred.levels, locale: "de", rng: SeededGenerator(seed: seed))
+        var asked = 0
+        while let question = test.current {
+            asked += 1
+            let level = try #require(Self.hundred.levelNumber(ofItem: question.itemID))
+            test.submit(level <= known ? rightAnswer(question) : try wrongAnswer(question))
+            test.advance()
+        }
+        return (test, asked)
+    }
+
+    @Test(arguments: [0, 1, 3, 10, 37, 64, 90, 99, 100])
+    func findsTheLevelWithinPrecision(known: Int) throws {
+        let (test, asked) = try run(knowing: known)
+        let passed = test.passedLevels.last ?? 0
+        #expect(passed <= known, "never more than the learner knows")
+        #expect(known - passed <= PlacementTest.precision - 1 || passed == known)
+        #expect(test.passedLevels == Array(stride(from: 1, through: passed, by: 1)))
+        #expect(test.startLevel == (passed == 100 ? nil : passed + 1))
+        #expect(asked <= 70, "asked \(asked) questions")
+    }
+
+    @Test func reachingLevelNinetyTakesAboutADozenProbes() throws {
+        let (test, asked) = try run(knowing: 90)
+        #expect(test.passedLevels.last ?? 0 >= 89)
+        // 4 right answers per passed probe, 2 wrong per failed one.
+        #expect(asked <= 55, "asked \(asked) questions")
+    }
+
+    @Test func aBeginnerIsDoneAfterTwoQuestions() throws {
+        let (test, asked) = try run(knowing: 0)
+        #expect(asked == 2)
+        #expect(test.startLevel == 1)
+        #expect(test.passedLevels.isEmpty)
+    }
+
+    @Test func probesJumpByDoubling() throws {
+        var test = PlacementTest(levels: Self.hundred.levels, locale: "de", rng: SeededGenerator(seed: 2))
+        var probed: [Int] = []
+        while let question = test.current, probed.count < 8 {
+            if probed.last != test.currentLevel { probed.append(test.currentLevel!) }
+            test.submit(rightAnswer(question))
+            test.advance()
+        }
+        #expect(probed == [1, 2, 4, 8, 16, 32, 64, 100])
+    }
 }

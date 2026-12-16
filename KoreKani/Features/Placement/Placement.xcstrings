@@ -26,7 +26,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wir fragen dich pro Level 5 Wörter. Kennst du 4 davon, gilt das Level als bekannt und es geht mit dem nächsten weiter."
+            "value": "Wir fragen dich jeweils 5 Wörter aus einem Level. Kennst du 4 davon, springen wir weiter: Level 1, 2, 4, 8, 16 … So bist du auch bei Level 90 nach etwa 50 Fragen angekommen. Danach grenzen wir dein Level genauer ein."
           }
         }
       }

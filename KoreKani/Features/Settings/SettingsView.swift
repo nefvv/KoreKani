@@ -145,6 +145,9 @@ struct SettingsView: View {
             }
         } header: {
             Text("settings.section.about", tableName: "Settings")
+        } footer: {
+            // KOGL Type 1 asks for the source (content.md §5).
+            Text("settings.about.wordSource", tableName: "Settings")
         }
     }
 }

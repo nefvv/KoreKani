@@ -9,11 +9,18 @@ public struct QuizContext: Sendable {
     public let unlockedItems: [ContentItem]
     /// Current stage per item ID for `unlockedItems`. A missing ID counts as stage 0.
     public let stages: [String: Int]
+    /// Meaning keys (design §7.1) of every unlocked item, computed once per session: with
+    /// thousands of words, computing them per question made multiple choice slow.
+    public let meaningKeys: [String: Set<String>]
 
     public init(locale: String, unlockedItems: [ContentItem], stages: [String: Int]) {
         self.locale = locale
         self.unlockedItems = unlockedItems
         self.stages = stages
+        meaningKeys = Dictionary(
+            unlockedItems.map { ($0.id, GermanNormalizer.meaningKeys($0, locale: locale)) },
+            uniquingKeysWith: { first, _ in first }
+        )
     }
 }
 

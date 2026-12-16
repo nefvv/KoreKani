@@ -538,6 +538,16 @@
           }
         }
       }
+    },
+    "settings.about.wordSource": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wortauswahl nach: 국립국어원 (National Institute of Korean Language), „한국어 학습용 어휘 목록“ (2003), Lizenz KOGL Typ 1. Bedeutungen und Beispiele: eigene Inhalte."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

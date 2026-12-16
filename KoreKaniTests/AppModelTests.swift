@@ -23,20 +23,20 @@ struct AppModelTests {
 
     // MARK: - First launch
 
-    @Test func firstLaunchHasTwentyLessonReadyItems() {
+    @Test func firstLaunchHasThirtyLessonReadyItems() {
         let model = AppModel.preview(defaults: Fixture.defaults())
-        #expect(model.lessonReadyCount == 20)
-        #expect(model.homeAction == .lessons(count: 20))
+        #expect(model.lessonReadyCount == 30)
+        #expect(model.homeAction == .lessons(count: 30))
         #expect(model.currentLevel == 1)
         #expect(model.currentLevelProgress?.knownCount == 0)
-        #expect(model.currentLevelProgress?.threshold == 18)
+        #expect(model.currentLevelProgress?.threshold == 27)
         #expect(model.dueCount == 0)
         #expect(model.pendingLevelUp == nil)
         #expect(model.lessonBatch().count == 5)
     }
 
     @Test func previewPresetsBuild() {
-        #expect(AppModel.firstLaunch.homeAction == .lessons(count: 20))
+        #expect(AppModel.firstLaunch.homeAction == .lessons(count: 30))
         if case .reviews = AppModel.reviewsAndLessons.homeAction {} else { Issue.record("expected reviews") }
         #expect(AppModel.reviewsAndLessons.showsSecondaryLessons)
         if case .lessons = AppModel.onlyLessons.homeAction {} else { Issue.record("expected lessons") }

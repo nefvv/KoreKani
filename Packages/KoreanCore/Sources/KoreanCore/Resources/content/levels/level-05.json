@@ -1,355 +1,1299 @@
 {
   "level": 5,
-  "title": { "de": "Zuhause & Dinge" },
+  "title": {
+    "de": "Verben & Eigenschaften"
+  },
   "items": [
     {
-      "id": "w.bang",
+      "id": "w.malhada",
       "kind": "word",
-      "korean": "방",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Zimmer",
-        "accepted": ["Zimmer", "Raum"],
-        "rejected": ["immer", "Baum", "Traum", "Saum", "Raub", "Rahm"]
-      } },
-      "examples": [
-        { "ko": "제 방이에요.",
-          "translation": { "de": "Das ist mein Zimmer." },
-          "literal": { "de": "mein Zimmer-ist-(höflich)" } }
-      ],
-      "tags": ["home"]
-    },
-    {
-      "id": "w.mun",
-      "kind": "word",
-      "korean": "문",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Tür",
-        "accepted": ["Tür"],
-        "rejected": ["Tier", "Teer", "teuer"],
-        "note": "Gilt auch für Tore und Eingänge."
-      } },
-      "examples": [
-        { "ko": "방에 문이 하나 있어요.",
-          "translation": { "de": "Das Zimmer hat eine Tür." },
-          "literal": { "de": "Zimmer-in Tür-(Subjekt) eins vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["home"]
-    },
-    {
-      "id": "w.changmun",
-      "kind": "word",
-      "korean": "창문",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Fenster",
-        "accepted": ["Fenster"],
-        "rejected": ["finster"]
-      } },
-      "examples": [
-        { "ko": "방에 창문이 둘 있어요.",
-          "translation": { "de": "Im Zimmer sind zwei Fenster." },
-          "literal": { "de": "Zimmer-in Fenster-(Subjekt) zwei vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["home"]
-    },
-    {
-      "id": "w.chaeksang",
-      "kind": "word",
-      "korean": "책상",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Schreibtisch",
-        "accepted": ["Schreibtisch", "Tisch"],
-        "rejected": ["Fisch"],
-        "note": "Der Tisch zum Lernen und Arbeiten. Ein Esstisch heißt anders."
-      } },
-      "examples": [
-        { "ko": "책상에 책이 있어요.",
-          "translation": { "de": "Auf dem Schreibtisch liegt ein Buch." },
-          "literal": { "de": "Schreibtisch-auf Buch-(Subjekt) vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["home", "objects"]
-    },
-    {
-      "id": "w.uija",
-      "kind": "word",
-      "korean": "의자",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Stuhl",
-        "accepted": ["Stuhl"],
-        "rejected": ["Stahl"]
-      } },
-      "examples": [
-        { "ko": "의자가 둘 있어요.",
-          "translation": { "de": "Es gibt zwei Stühle." },
-          "literal": { "de": "Stuhl-(Subjekt) zwei vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["home", "objects"]
-    },
-    {
-      "id": "w.chimdae",
-      "kind": "word",
-      "korean": "침대",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Bett",
-        "accepted": ["Bett"],
-        "rejected": ["Beet", "Brett", "Bete", "Fett", "nett"]
-      } },
-      "examples": [
-        { "ko": "침대는 방에 있어요.",
-          "translation": { "de": "Das Bett ist im Zimmer." },
-          "literal": { "de": "Bett-(Thema) Zimmer-in sein-(höflich)" } }
-      ],
-      "tags": ["home", "objects"]
-    },
-    {
-      "id": "w.bueok",
-      "kind": "word",
-      "korean": "부엌",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Küche",
-        "accepted": ["Küche"],
-        "rejected": ["Kühe"],
-        "note": "Nur der Raum – nicht „Küche“ im Sinne von Kochkunst."
-      } },
-      "examples": [
-        { "ko": "엄마는 부엌에 있어요.",
-          "translation": { "de": "Mama ist in der Küche." },
-          "literal": { "de": "Mama-(Thema) Küche-in sein-(höflich)" } }
-      ],
-      "tags": ["home"]
-    },
-    {
-      "id": "w.geosil",
-      "kind": "word",
-      "korean": "거실",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Wohnzimmer",
-        "accepted": ["Wohnzimmer"]
-      } },
-      "examples": [
-        { "ko": "아빠는 거실에 있어요.",
-          "translation": { "de": "Papa ist im Wohnzimmer." },
-          "literal": { "de": "Papa-(Thema) Wohnzimmer-in sein-(höflich)" } }
-      ],
-      "tags": ["home"]
-    },
-    {
-      "id": "w.chaek",
-      "kind": "word",
-      "korean": "책",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Buch",
-        "accepted": ["Buch"],
-        "rejected": ["Bach", "Bauch", "Bucht", "Tuch", "Buche", "auch"]
-      } },
-      "examples": [
-        { "ko": "책이 집에 있어요.",
-          "translation": { "de": "Das Buch ist zu Hause." },
-          "literal": { "de": "Buch-(Subjekt) Haus-in sein-(höflich)" } }
-      ],
-      "tags": ["objects"]
-    },
-    {
-      "id": "w.gabang",
-      "kind": "word",
-      "korean": "가방",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Tasche",
-        "accepted": ["Tasche", "Rucksack", "Schultasche"],
-        "rejected": ["Asche", "Masche", "Lasche"],
-        "note": "Allgemeines Wort für Taschen aller Art, auch für Rucksack und Schulranzen."
-      } },
-      "examples": [
-        { "ko": "가방에 책이 있어요.",
-          "translation": { "de": "In der Tasche ist ein Buch." },
-          "literal": { "de": "Tasche-in Buch-(Subjekt) vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["objects"]
-    },
-    {
-      "id": "w.hyudaepon",
-      "kind": "word",
-      "korean": "휴대폰",
-      "acceptedKorean": ["휴대전화"],
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Handy",
-        "accepted": ["Handy", "Smartphone", "Mobiltelefon"],
-        "rejected": ["Hand"],
-        "note": "Im Alltag sagt man auch oft 핸드폰."
-      } },
-      "examples": [
-        { "ko": "제 휴대폰이 없어요.",
-          "translation": { "de": "Mein Handy ist nicht da." },
-          "literal": { "de": "mein Handy-(Subjekt) nicht-vorhanden-(höflich)" } }
-      ],
-      "tags": ["objects", "technology"]
-    },
-    {
-      "id": "w.keompyuteo",
-      "kind": "word",
-      "korean": "컴퓨터",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Computer",
-        "accepted": ["Computer", "Rechner", "PC"],
-        "rejected": ["rechnen", "Rechte"]
-      } },
-      "examples": [
-        { "ko": "집에 컴퓨터가 있어요.",
-          "translation": { "de": "Zu Hause gibt es einen Computer." },
-          "literal": { "de": "Haus-in Computer-(Subjekt) vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["objects", "technology"]
-    },
-    {
-      "id": "w.sigye",
-      "kind": "word",
-      "korean": "시계",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Uhr",
-        "accepted": ["Uhr", "Armbanduhr", "Wanduhr"],
-        "recallHint": "Uhr (Gegenstand)",
-        "note": "Der Gegenstand Uhr, nicht die Uhrzeit."
-      } },
-      "examples": [
-        { "ko": "방에 시계가 없어요.",
-          "translation": { "de": "Im Zimmer gibt es keine Uhr." },
-          "literal": { "de": "Zimmer-in Uhr-(Subjekt) nicht-vorhanden-(höflich)" } }
-      ],
-      "tags": ["objects"]
-    },
-    {
-      "id": "w.ot",
-      "kind": "word",
-      "korean": "옷",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Kleidung",
-        "accepted": ["Kleidung", "Kleider", "Klamotten"],
-        "rejected": ["Kleid", "leider", "Leitung"],
-        "note": "Allgemeines Wort für Kleidung – nicht speziell ein Kleid."
-      } },
-      "examples": [
-        { "ko": "엄마 옷이에요.",
-          "translation": { "de": "Das ist Mamas Kleidung." },
-          "literal": { "de": "Mama Kleidung-ist-(höflich)" } }
-      ],
-      "tags": ["clothes"]
-    },
-    {
-      "id": "w.sinbal",
-      "kind": "word",
-      "korean": "신발",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Schuhe",
-        "accepted": ["Schuhe", "Schuh"],
-        "rejected": ["Schule"]
-      } },
-      "examples": [
-        { "ko": "아빠 신발이에요.",
-          "translation": { "de": "Das sind Papas Schuhe." },
-          "literal": { "de": "Papa Schuhe-ist-(höflich)" } }
-      ],
-      "tags": ["clothes"]
-    },
-    {
-      "id": "w.don",
-      "kind": "word",
-      "korean": "돈",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Geld",
-        "accepted": ["Geld"],
-        "rejected": ["Gold", "Held", "Feld", "Gelb"]
-      } },
-      "examples": [
-        { "ko": "제 돈이에요.",
-          "translation": { "de": "Das ist mein Geld." },
-          "literal": { "de": "mein Geld-ist-(höflich)" } }
-      ],
-      "tags": ["money"]
-    },
-    {
-      "id": "w.yeolsoe",
-      "kind": "word",
-      "korean": "열쇠",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Schlüssel",
-        "accepted": ["Schlüssel"],
-        "rejected": ["Schüssel", "Schlüsse"]
-      } },
-      "examples": [
-        { "ko": "열쇠가 가방에 있어요.",
-          "translation": { "de": "Der Schlüssel ist in der Tasche." },
-          "literal": { "de": "Schlüssel-(Subjekt) Tasche-in vorhanden-sein-(höflich)" } }
-      ],
-      "tags": ["objects"]
-    },
-    {
-      "id": "w.mulgeon",
-      "kind": "word",
-      "korean": "물건",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Ding",
-        "accepted": ["Ding", "Sache", "Gegenstand"],
-        "rejected": ["Ring", "ging", "Suche", "Rache", "Wache"],
-        "note": "Allgemeines Wort für Gegenstände und Waren."
-      } },
-      "examples": [
-        { "ko": "제 물건이에요.",
-          "translation": { "de": "Das sind meine Sachen." },
-          "literal": { "de": "mein Ding-ist-(höflich)" } }
-      ],
-      "tags": ["objects"]
-    },
-    {
-      "id": "w.itda",
-      "kind": "word",
-      "korean": "있다",
+      "korean": "말하다",
       "wordClass": "verb",
-      "meanings": { "de": {
-        "primary": "vorhanden sein",
-        "accepted": ["vorhanden sein", "da sein", "es gibt", "haben", "sich befinden"],
-        "rejected": ["nah sein", "Raben", "Gaben", "Hafen", "Haken", "Hasen"],
-        "note": "Bedeutet „da sein“ und „haben“ – für Dinge und Personen. Mit Ort: 집에 있어요 = Ich bin zu Hause."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "sprechen",
+          "accepted": [
+            "sprechen",
+            "sagen",
+            "reden"
+          ],
+          "rejected": [
+            "brechen",
+            "stechen",
+            "Sprachen",
+            "tagen",
+            "wagen",
+            "sägen",
+            "Magen",
+            "jagen",
+            "jeden",
+            "Regen"
+          ],
+          "recallHint": "sprechen, sagen (allgemein)",
+          "note": "Aufgebaut aus 말 (Wort, Sprache) und 하다."
+        }
+      },
       "examples": [
-        { "ko": "방에 책이 있어요.",
-          "translation": { "de": "Im Zimmer ist ein Buch." },
-          "literal": { "de": "Zimmer-in Buch-(Subjekt) vorhanden-sein-(höflich)" } }
+        {
+          "ko": "한국어로 말해요.",
+          "translation": {
+            "de": "Ich spreche Koreanisch."
+          },
+          "literal": {
+            "de": "Koreanisch-auf sprechen-(höflich)"
+          }
+        }
       ],
-      "tags": ["basics", "existence"]
+      "tags": [
+        "communication"
+      ]
     },
     {
-      "id": "w.eopda",
+      "id": "w.sada",
       "kind": "word",
-      "korean": "없다",
+      "korean": "사다",
       "wordClass": "verb",
-      "meanings": { "de": {
-        "primary": "nicht vorhanden sein",
-        "accepted": ["nicht vorhanden sein", "nicht da sein", "nicht haben", "fehlen", "nicht existieren", "es gibt nicht"],
-        "note": "Gegenteil von 있다. Oft „nicht haben“: 돈이 없어요 = Ich habe kein Geld."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "kaufen",
+          "accepted": [
+            "kaufen"
+          ],
+          "rejected": [
+            "laufen",
+            "saufen",
+            "taufen",
+            "raufen",
+            "Haufen"
+          ],
+          "recallHint": "kaufen (alltäglich)"
+        }
+      },
       "examples": [
-        { "ko": "집에 우유가 없어요.",
-          "translation": { "de": "Zu Hause ist keine Milch." },
-          "literal": { "de": "Haus-in Milch-(Subjekt) nicht-vorhanden-(höflich)" } }
+        {
+          "ko": "우유를 사요.",
+          "translation": {
+            "de": "Ich kaufe Milch."
+          },
+          "literal": {
+            "de": "Milch-(Objekt) kaufen-(höflich)"
+          }
+        }
       ],
-      "tags": ["basics", "existence"]
+      "tags": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "w.mannada",
+      "kind": "word",
+      "korean": "만나다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "treffen",
+          "accepted": [
+            "treffen",
+            "sich treffen"
+          ],
+          "rejected": [
+            "betreffen",
+            "Treppen"
+          ],
+          "recallHint": "treffen (jemanden, Verb)",
+          "note": "Für Personen: 친구를 만나요 = Ich treffe einen Freund."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구를 만나요.",
+          "translation": {
+            "de": "Ich treffe einen Freund."
+          },
+          "literal": {
+            "de": "Freund-(Objekt) treffen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "w.salda",
+      "kind": "word",
+      "korean": "살다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "leben",
+          "accepted": [
+            "leben",
+            "wohnen"
+          ],
+          "rejected": [
+            "lieben",
+            "geben",
+            "lesen",
+            "legen",
+            "neben",
+            "loben",
+            "Leber",
+            "Bohnen"
+          ],
+          "recallHint": "leben, wohnen (Verb)",
+          "note": "Bedeutet „leben“ und „wohnen“. Der Ort steht mit 에."
+        }
+      },
+      "examples": [
+        {
+          "ko": "서울에 살아요.",
+          "translation": {
+            "de": "Ich wohne in Seoul."
+          },
+          "literal": {
+            "de": "Seoul-in leben-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "daily"
+      ]
+    },
+    {
+      "id": "w.alda",
+      "kind": "word",
+      "korean": "알다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "wissen",
+          "accepted": [
+            "wissen",
+            "kennen"
+          ],
+          "rejected": [
+            "missen",
+            "können",
+            "rennen",
+            "nennen"
+          ],
+          "recallHint": "wissen, kennen (Verb)",
+          "note": "Bedeutet „wissen“ und „kennen“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이름을 알아요.",
+          "translation": {
+            "de": "Ich kenne den Namen."
+          },
+          "literal": {
+            "de": "Name-(Objekt) wissen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "mind"
+      ]
+    },
+    {
+      "id": "w.moreuda",
+      "kind": "word",
+      "korean": "모르다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "nicht wissen",
+          "accepted": [
+            "nicht wissen",
+            "nicht kennen"
+          ],
+          "rejected": [
+            "nicht können"
+          ],
+          "note": "Gegenteil von 알다. Unregelmäßig: 몰라요."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이름을 몰라요.",
+          "translation": {
+            "de": "Ich weiß den Namen nicht."
+          },
+          "literal": {
+            "de": "Name-(Objekt) nicht-wissen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "mind"
+      ]
+    },
+    {
+      "id": "w.juda",
+      "kind": "word",
+      "korean": "주다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "geben",
+          "accepted": [
+            "geben"
+          ],
+          "rejected": [
+            "leben",
+            "gehen",
+            "neben",
+            "gegen",
+            "heben",
+            "Gaben"
+          ],
+          "recallHint": "geben (allgemein)",
+          "note": "Höflich bittend: 주세요 = „Geben Sie mir bitte …“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구에게 책을 줘요.",
+          "translation": {
+            "de": "Ich gebe dem Freund ein Buch."
+          },
+          "literal": {
+            "de": "Freund-an Buch-(Objekt) geben-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "exchange"
+      ]
+    },
+    {
+      "id": "w.batda",
+      "kind": "word",
+      "korean": "받다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "bekommen",
+          "accepted": [
+            "bekommen",
+            "erhalten"
+          ],
+          "rejected": [
+            "kommen",
+            "benommen",
+            "behalten",
+            "enthalten",
+            "verhalten"
+          ],
+          "recallHint": "bekommen (erhalten)",
+          "note": "Gegenteil von 주다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "엄마에게 돈을 받아요.",
+          "translation": {
+            "de": "Ich bekomme Geld von Mama."
+          },
+          "literal": {
+            "de": "Mama-von Geld-(Objekt) bekommen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "exchange"
+      ]
+    },
+    {
+      "id": "w.baeuda",
+      "kind": "word",
+      "korean": "배우다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "lernen",
+          "accepted": [
+            "lernen",
+            "erlernen"
+          ],
+          "recallHint": "lernen (beigebracht bekommen)",
+          "note": "Etwas von jemandem lernen, z. B. eine Sprache oder ein Instrument."
+        }
+      },
+      "examples": [
+        {
+          "ko": "한국어를 배워요.",
+          "translation": {
+            "de": "Ich lerne Koreanisch."
+          },
+          "literal": {
+            "de": "Koreanisch-(Objekt) lernen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "school"
+      ]
+    },
+    {
+      "id": "w.joahada",
+      "kind": "word",
+      "korean": "좋아하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "mögen",
+          "accepted": [
+            "mögen",
+            "gern haben"
+          ],
+          "rejected": [
+            "morgen"
+          ],
+          "note": "Steht mit Objekt (을/를). Nicht verwechseln mit 좋다 („gut sein“)."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠는 김치를 좋아해요.",
+          "translation": {
+            "de": "Papa mag Kimchi."
+          },
+          "literal": {
+            "de": "Papa-(Thema) Kimchi-(Objekt) mögen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.jota",
+      "kind": "word",
+      "korean": "좋다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "gut sein",
+          "accepted": [
+            "gut sein",
+            "gut"
+          ],
+          "recallHint": "gut sein",
+          "note": "Auch als Zustimmung: 좋아요 heißt „gut“ oder „gern“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이 책이 좋아요.",
+          "translation": {
+            "de": "Dieses Buch ist gut."
+          },
+          "literal": {
+            "de": "dieses Buch-(Subjekt) gut-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "quality"
+      ]
+    },
+    {
+      "id": "w.nappeuda",
+      "kind": "word",
+      "korean": "나쁘다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "schlecht sein",
+          "accepted": [
+            "schlecht sein",
+            "schlecht"
+          ],
+          "rejected": [
+            "schlicht",
+            "schlamm"
+          ],
+          "note": "Auch für Menschen: „böse“ oder „gemein“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "나쁜 사람이에요.",
+          "translation": {
+            "de": "Das ist ein schlechter Mensch."
+          },
+          "literal": {
+            "de": "schlechter Mensch-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "quality"
+      ]
+    },
+    {
+      "id": "w.keuda",
+      "kind": "word",
+      "korean": "크다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "groß sein",
+          "accepted": [
+            "groß sein",
+            "groß"
+          ],
+          "rejected": [
+            "grob",
+            "gruß"
+          ],
+          "recallHint": "groß sein (Größe)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "집이 커요.",
+          "translation": {
+            "de": "Das Haus ist groß."
+          },
+          "literal": {
+            "de": "Haus-(Subjekt) groß-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "size"
+      ]
+    },
+    {
+      "id": "w.jakda",
+      "kind": "word",
+      "korean": "작다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "klein sein",
+          "accepted": [
+            "klein sein",
+            "klein"
+          ],
+          "rejected": [
+            "kleid",
+            "kein"
+          ],
+          "recallHint": "klein sein (Größe)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "방이 작아요.",
+          "translation": {
+            "de": "Das Zimmer ist klein."
+          },
+          "literal": {
+            "de": "Zimmer-(Subjekt) klein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "size"
+      ]
+    },
+    {
+      "id": "w.manta",
+      "kind": "word",
+      "korean": "많다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "viel sein",
+          "accepted": [
+            "viel sein",
+            "viel"
+          ],
+          "rejected": [
+            "fiel",
+            "vier",
+            "ziel",
+            "vieh"
+          ],
+          "recallHint": "viel sein (Adjektiv)",
+          "note": "Beschreibt eine große Menge: 사람이 많아요 = „Es sind viele Leute da“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "사람이 많아요.",
+          "translation": {
+            "de": "Es sind viele Leute da."
+          },
+          "literal": {
+            "de": "Mensch-(Subjekt) viel-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "quantity"
+      ]
+    },
+    {
+      "id": "w.jeokda",
+      "kind": "word",
+      "korean": "적다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "wenig sein",
+          "accepted": [
+            "wenig sein",
+            "wenig",
+            "gering sein",
+            "gering"
+          ],
+          "rejected": [
+            "hering",
+            "weit sein"
+          ],
+          "recallHint": "wenig sein (Adjektiv)",
+          "note": "Das Gegenteil von 많다. Für „ein bisschen“ sagt man meist 조금."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 사람이 적어요.",
+          "translation": {
+            "de": "Heute sind wenige Leute da."
+          },
+          "literal": {
+            "de": "heute-(Thema) Mensch-(Subjekt) wenig-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "quantity"
+      ]
+    },
+    {
+      "id": "w.bissada",
+      "kind": "word",
+      "korean": "비싸다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "teuer sein",
+          "accepted": [
+            "teuer sein",
+            "teuer"
+          ],
+          "rejected": [
+            "euer",
+            "feuer",
+            "steuer",
+            "Tür",
+            "sauer sein"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "커피가 비싸요.",
+          "translation": {
+            "de": "Der Kaffee ist teuer."
+          },
+          "literal": {
+            "de": "Kaffee-(Subjekt) teuer-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "price"
+      ]
+    },
+    {
+      "id": "w.ssada",
+      "kind": "word",
+      "korean": "싸다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "billig sein",
+          "accepted": [
+            "billig sein",
+            "billig",
+            "günstig sein",
+            "günstig"
+          ],
+          "rejected": [
+            "willig"
+          ],
+          "note": "Das Gegenteil von 비싸다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "옷이 싸요.",
+          "translation": {
+            "de": "Die Kleidung ist billig."
+          },
+          "literal": {
+            "de": "Kleidung-(Subjekt) billig-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "price"
+      ]
+    },
+    {
+      "id": "w.deopda",
+      "kind": "word",
+      "korean": "덥다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "heiß sein",
+          "accepted": [
+            "heiß sein",
+            "heiß"
+          ],
+          "rejected": [
+            "weiß",
+            "heißt"
+          ],
+          "recallHint": "heiß sein (Wetter, Raum)",
+          "note": "Für Wetter und Raumtemperatur: 더워요 = „Es ist heiß“ oder „Mir ist heiß“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 더워요.",
+          "translation": {
+            "de": "Heute ist es heiß."
+          },
+          "literal": {
+            "de": "heute-(Thema) heiß-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "weather"
+      ]
+    },
+    {
+      "id": "w.chupda",
+      "kind": "word",
+      "korean": "춥다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "kalt sein",
+          "accepted": [
+            "kalt sein",
+            "kalt",
+            "frieren"
+          ],
+          "rejected": [
+            "alt",
+            "halt",
+            "alt sein",
+            "kult",
+            "frieden"
+          ],
+          "recallHint": "kalt sein (Wetter, Raum)",
+          "note": "추워요 heißt „Es ist kalt“ oder „Mir ist kalt“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "내일은 추워요.",
+          "translation": {
+            "de": "Morgen ist es kalt."
+          },
+          "literal": {
+            "de": "morgen-(Thema) kalt-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "weather"
+      ]
+    },
+    {
+      "id": "w.gilda",
+      "kind": "word",
+      "korean": "길다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "lang sein",
+          "accepted": [
+            "lang sein",
+            "lang"
+          ],
+          "rejected": [
+            "land",
+            "gang",
+            "hang",
+            "klang"
+          ],
+          "recallHint": "lang sein (Länge)",
+          "note": "Für Länge und Dauer."
+        }
+      },
+      "examples": [
+        {
+          "ko": "김밥이 길어요.",
+          "translation": {
+            "de": "Die Kimbap-Rolle ist lang."
+          },
+          "literal": {
+            "de": "Kimbap-(Subjekt) lang-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "length"
+      ]
+    },
+    {
+      "id": "w.jjalda",
+      "kind": "word",
+      "korean": "짧다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "kurz sein",
+          "accepted": [
+            "kurz sein",
+            "kurz"
+          ],
+          "rejected": [
+            "kurs"
+          ],
+          "recallHint": "kurz sein (Länge, Dauer)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이름이 짧아요.",
+          "translation": {
+            "de": "Der Name ist kurz."
+          },
+          "literal": {
+            "de": "Name-(Subjekt) kurz-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "length"
+      ]
+    },
+    {
+      "id": "w.swipda",
+      "kind": "word",
+      "korean": "쉽다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "einfach sein",
+          "accepted": [
+            "einfach sein",
+            "einfach",
+            "leicht sein",
+            "leicht"
+          ],
+          "rejected": [
+            "licht",
+            "seicht"
+          ],
+          "recallHint": "einfach / leicht sein (nicht schwierig)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이 책은 쉬워요.",
+          "translation": {
+            "de": "Dieses Buch ist einfach."
+          },
+          "literal": {
+            "de": "dieses Buch-(Thema) einfach-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "difficulty"
+      ]
+    },
+    {
+      "id": "w.eoryeopda",
+      "kind": "word",
+      "korean": "어렵다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "schwierig sein",
+          "accepted": [
+            "schwierig sein",
+            "schwierig",
+            "schwer sein",
+            "schwer"
+          ],
+          "rejected": [
+            "schmierig",
+            "schwert",
+            "schön sein"
+          ],
+          "recallHint": "schwierig sein (nicht einfach)",
+          "note": "Für Aufgaben und Themen, nicht für Gewicht."
+        }
+      },
+      "examples": [
+        {
+          "ko": "공부가 어려워요.",
+          "translation": {
+            "de": "Das Lernen ist schwer."
+          },
+          "literal": {
+            "de": "Lernen-(Subjekt) schwierig-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "difficulty"
+      ]
+    },
+    {
+      "id": "w.ppareuda",
+      "kind": "word",
+      "korean": "빠르다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "schnell sein",
+          "accepted": [
+            "schnell sein",
+            "schnell"
+          ],
+          "rejected": [
+            "schnee"
+          ],
+          "recallHint": "schnell sein (Adjektiv)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "컴퓨터가 빨라요.",
+          "translation": {
+            "de": "Der Computer ist schnell."
+          },
+          "literal": {
+            "de": "Computer-(Subjekt) schnell-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "speed"
+      ]
+    },
+    {
+      "id": "w.neurida",
+      "kind": "word",
+      "korean": "느리다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "langsam sein",
+          "accepted": [
+            "langsam sein",
+            "langsam"
+          ],
+          "recallHint": "langsam sein (Adjektiv)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "휴대폰이 느려요.",
+          "translation": {
+            "de": "Das Handy ist langsam."
+          },
+          "literal": {
+            "de": "Handy-(Subjekt) langsam-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "speed"
+      ]
+    },
+    {
+      "id": "w.meolda",
+      "kind": "word",
+      "korean": "멀다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "weit sein",
+          "accepted": [
+            "weit sein",
+            "weit",
+            "fern sein",
+            "fern",
+            "entfernt"
+          ],
+          "rejected": [
+            "weil",
+            "fein",
+            "kern",
+            "gern",
+            "zeit",
+            "welt",
+            "breit",
+            "wenig sein"
+          ],
+          "recallHint": "weit sein (Entfernung)",
+          "note": "Entfernung: 멀어요 = „Es ist weit weg“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "집이 멀어요.",
+          "translation": {
+            "de": "Ich wohne weit weg."
+          },
+          "literal": {
+            "de": "Haus-(Subjekt) weit-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "distance"
+      ]
+    },
+    {
+      "id": "w.gakkapda",
+      "kind": "word",
+      "korean": "가깝다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "nah sein",
+          "accepted": [
+            "nah sein",
+            "nah",
+            "nahe sein",
+            "nahe"
+          ],
+          "rejected": [
+            "name",
+            "nase",
+            "da sein"
+          ],
+          "recallHint": "nah sein (Entfernung, Adjektiv)",
+          "note": "Das Gegenteil von 멀다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "학교가 가까워요.",
+          "translation": {
+            "de": "Die Schule ist nah."
+          },
+          "literal": {
+            "de": "Schule-(Subjekt) nah-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "distance"
+      ]
+    },
+    {
+      "id": "w.yeppeuda",
+      "kind": "word",
+      "korean": "예쁘다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "hübsch sein",
+          "accepted": [
+            "hübsch sein",
+            "hübsch",
+            "schön sein",
+            "schön"
+          ],
+          "rejected": [
+            "schon",
+            "schwer sein"
+          ],
+          "recallHint": "hübsch sein (Menschen, Dinge)",
+          "note": "Für Dinge und Menschen, besonders für Frauen und Mädchen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "가방이 예뻐요.",
+          "translation": {
+            "de": "Die Tasche ist schön."
+          },
+          "literal": {
+            "de": "Tasche-(Subjekt) hübsch-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "appearance"
+      ]
+    },
+    {
+      "id": "w.jaemiitda",
+      "kind": "word",
+      "korean": "재미있다",
+      "acceptedKorean": [
+        "재밌다"
+      ],
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "interessant sein",
+          "accepted": [
+            "interessant sein",
+            "interessant",
+            "lustig sein",
+            "lustig",
+            "spannend",
+            "Spaß machen",
+            "macht Spaß"
+          ],
+          "rejected": [
+            "listig"
+          ],
+          "recallHint": "interessant / lustig sein (macht Spaß)",
+          "note": "Bedeutet „Spaß machen“, „lustig“ und „spannend“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "책이 재미있어요.",
+          "translation": {
+            "de": "Das Buch ist spannend."
+          },
+          "literal": {
+            "de": "Buch-(Subjekt) spannend-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "opinion"
+      ]
+    },
+    {
+      "id": "w.gage",
+      "kind": "word",
+      "korean": "가게",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Laden",
+          "accepted": [
+            "Laden",
+            "Geschäft",
+            "Shop"
+          ],
+          "rejected": [
+            "faden",
+            "baden",
+            "show",
+            "stop"
+          ],
+          "recallHint": "Laden (kleines Geschäft)",
+          "note": "Ein kleiner Laden oder Shop."
+        }
+      },
+      "examples": [
+        {
+          "ko": "가게에서 우유를 사요.",
+          "translation": {
+            "de": "Ich kaufe im Laden Milch."
+          },
+          "literal": {
+            "de": "Laden-in Milch-(Objekt) kaufen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "shopping"
+      ]
+    },
+    {
+      "id": "w.sikdang",
+      "kind": "word",
+      "korean": "식당",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Restaurant",
+          "accepted": [
+            "Restaurant",
+            "Gaststätte",
+            "Lokal"
+          ],
+          "rejected": [
+            "vokal"
+          ],
+          "recallHint": "Restaurant (alltäglich, einfach)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "식당에서 밥을 먹어요.",
+          "translation": {
+            "de": "Ich esse im Restaurant."
+          },
+          "literal": {
+            "de": "Restaurant-in Reis-(Objekt) essen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "food"
+      ]
+    },
+    {
+      "id": "w.yeok",
+      "kind": "word",
+      "korean": "역",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bahnhof",
+          "accepted": [
+            "Bahnhof",
+            "Station"
+          ],
+          "recallHint": "Bahnhof (Bahn- oder U-Bahn-Station)",
+          "note": "Auch für U-Bahn-Stationen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "역이 가까워요.",
+          "translation": {
+            "de": "Der Bahnhof ist nah."
+          },
+          "literal": {
+            "de": "Bahnhof-(Subjekt) nah-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "transport"
+      ]
+    },
+    {
+      "id": "w.byeongwon",
+      "kind": "word",
+      "korean": "병원",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Krankenhaus",
+          "accepted": [
+            "Krankenhaus",
+            "Klinik",
+            "Arztpraxis"
+          ],
+          "note": "Auch für eine Arztpraxis."
+        }
+      },
+      "examples": [
+        {
+          "ko": "엄마는 병원에 있어요.",
+          "translation": {
+            "de": "Mama ist im Krankenhaus."
+          },
+          "literal": {
+            "de": "Mama-(Thema) Krankenhaus-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places"
+      ]
+    },
+    {
+      "id": "w.hwajangsil",
+      "kind": "word",
+      "korean": "화장실",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Toilette",
+          "accepted": [
+            "Toilette",
+            "WC",
+            "Klo"
+          ],
+          "note": "Wörtlich „Schminkraum“. Das übliche Wort für Toilette, zu Hause auch für das Badezimmer."
+        }
+      },
+      "examples": [
+        {
+          "ko": "화장실이 어디예요?",
+          "translation": {
+            "de": "Wo ist die Toilette?"
+          },
+          "literal": {
+            "de": "Toilette-(Subjekt) wo-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places"
+      ]
+    },
+    {
+      "id": "w.eunhaeng",
+      "kind": "word",
+      "korean": "은행",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bank",
+          "accepted": [
+            "Bank"
+          ],
+          "rejected": [
+            "bahn",
+            "band",
+            "bang",
+            "dank",
+            "krank"
+          ],
+          "note": "Bank im Sinne von Geldinstitut."
+        }
+      },
+      "examples": [
+        {
+          "ko": "돈이 은행에 있어요.",
+          "translation": {
+            "de": "Das Geld ist auf der Bank."
+          },
+          "literal": {
+            "de": "Geld-(Subjekt) Bank-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "money"
+      ]
     }
   ]
 }

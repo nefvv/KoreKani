@@ -1,0 +1,1276 @@
+{
+  "level": 21,
+  "title": {
+    "de": "Zahlen, Farben & Essen"
+  },
+  "items": [
+    {
+      "id": "w.gonghyuil",
+      "kind": "word",
+      "korean": "공휴일",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Feiertag",
+          "accepted": [
+            "Feiertag",
+            "gesetzlicher Feiertag"
+          ],
+          "recallHint": "gesetzlicher Feiertag (offiziell arbeitsfrei)",
+          "note": "Arbeits- und schulfreier Tag."
+        }
+      },
+      "examples": [
+        {
+          "ko": "내일은 공휴일이에요.",
+          "translation": {
+            "de": "Morgen ist Feiertag."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.maheun",
+      "kind": "word",
+      "korean": "마흔",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "vierzig",
+          "accepted": [
+            "vierzig",
+            "40"
+          ],
+          "recallHint": "vierzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아버지는 마흔 살이에요.",
+          "translation": {
+            "de": "Mein Vater ist vierzig Jahre alt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bolpen",
+      "kind": "word",
+      "korean": "볼펜",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kugelschreiber",
+          "accepted": [
+            "Kugelschreiber",
+            "Kuli"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "볼펜으로 써요.",
+          "translation": {
+            "de": "Ich schreibe mit einem Kugelschreiber."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ppalgansaek",
+      "kind": "word",
+      "korean": "빨간색",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Rot (Farbe)",
+          "accepted": [
+            "Rot"
+          ],
+          "recallHint": "Rot als Farbname (Substantiv)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "빨간색 가방이 예뻐요.",
+          "translation": {
+            "de": "Die rote Tasche ist hübsch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.seumul",
+      "kind": "word",
+      "korean": "스물",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "zwanzig",
+          "accepted": [
+            "zwanzig",
+            "20"
+          ],
+          "recallHint": "zwanzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "제 동생은 스물이에요.",
+          "translation": {
+            "de": "Mein jüngerer Bruder ist zwanzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.cheongbaji",
+      "kind": "word",
+      "korean": "청바지",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Jeans",
+          "accepted": [
+            "Jeans",
+            "Jeanshose"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "청바지를 입어요.",
+          "translation": {
+            "de": "Ich trage Jeans."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.haendeupon",
+      "kind": "word",
+      "korean": "핸드폰",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Handy",
+          "accepted": [
+            "Handy",
+            "Mobiltelefon"
+          ],
+          "recallHint": "Handy (Lehnwort aus „hand“ und „phone“)",
+          "note": "Alltagswort; Lehnwort aus dem Englischen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "핸드폰이 없어요.",
+          "translation": {
+            "de": "Ich habe kein Handy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hyujitong",
+      "kind": "word",
+      "korean": "휴지통",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Papierkorb",
+          "accepted": [
+            "Papierkorb",
+            "Mülleimer"
+          ],
+          "recallHint": "Papierkorb (für Papiertücher und Papier)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "휴지통에 버려요.",
+          "translation": {
+            "de": "Ich werfe es in den Papierkorb."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.chilpan",
+      "kind": "word",
+      "korean": "칠판",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tafel",
+          "accepted": [
+            "Tafel",
+            "Schultafel"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "칠판에 써요.",
+          "translation": {
+            "de": "Ich schreibe an die Tafel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.keuriseumaseu",
+      "kind": "word",
+      "korean": "크리스마스",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Weihnachten",
+          "accepted": [
+            "Weihnachten"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "크리스마스에 뭐 해요?",
+          "translation": {
+            "de": "Was machst du an Weihnachten?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jiugae",
+      "kind": "word",
+      "korean": "지우개",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Radiergummi",
+          "accepted": [
+            "Radiergummi",
+            "Radierer"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "지우개 있어요?",
+          "translation": {
+            "de": "Hast du einen Radiergummi?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.suyeongjang",
+      "kind": "word",
+      "korean": "수영장",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schwimmbad",
+          "accepted": [
+            "Schwimmbad",
+            "Schwimmhalle"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "수영장에 가요.",
+          "translation": {
+            "de": "Ich gehe ins Schwimmbad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ilboneo",
+      "kind": "word",
+      "korean": "일본어",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Japanisch (Sprache)",
+          "accepted": [
+            "Japanisch",
+            "japanische Sprache"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "일본어를 공부해요.",
+          "translation": {
+            "de": "Ich lerne Japanisch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.galbi",
+      "kind": "word",
+      "korean": "갈비",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Rippchen",
+          "accepted": [
+            "Rippchen",
+            "Rippenfleisch",
+            "Rippe"
+          ],
+          "note": "Meist gegrillte Rippchen vom Rind oder Schwein."
+        }
+      },
+      "examples": [
+        {
+          "ko": "갈비를 먹어요.",
+          "translation": {
+            "de": "Ich esse Rippchen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.seoreun",
+      "kind": "word",
+      "korean": "서른",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "dreißig",
+          "accepted": [
+            "dreißig",
+            "30"
+          ],
+          "recallHint": "dreißig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 서른 살이에요.",
+          "translation": {
+            "de": "Ich bin dreißig Jahre alt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jangmi",
+      "kind": "word",
+      "korean": "장미",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Rose",
+          "accepted": [
+            "Rose"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "장미가 예뻐요.",
+          "translation": {
+            "de": "Die Rose ist schön."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.paransaek",
+      "kind": "word",
+      "korean": "파란색",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Blau (Farbe)",
+          "accepted": [
+            "Blau"
+          ],
+          "recallHint": "Blau als Farbname (Substantiv)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "파란색 옷을 입어요.",
+          "translation": {
+            "de": "Ich trage blaue Kleidung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.naengmyeon",
+      "kind": "word",
+      "korean": "냉면",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "kalte Nudeln",
+          "accepted": [
+            "kalte Nudeln",
+            "kalte Nudelsuppe"
+          ],
+          "note": "Nudeln in kalter Brühe, ein Sommergericht."
+        }
+      },
+      "examples": [
+        {
+          "ko": "여름에 냉면을 먹어요.",
+          "translation": {
+            "de": "Im Sommer esse ich kalte Nudeln."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bibimbap",
+      "kind": "word",
+      "korean": "비빔밥",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bibimbap",
+          "accepted": [
+            "Bibimbap",
+            "gemischter Reis"
+          ],
+          "note": "Reis mit Gemüse, Fleisch und Ei."
+        }
+      },
+      "examples": [
+        {
+          "ko": "비빔밥이 맛있어요.",
+          "translation": {
+            "de": "Bibimbap ist lecker."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeodeun",
+      "kind": "word",
+      "korean": "여든",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "achtzig",
+          "accepted": [
+            "achtzig",
+            "80"
+          ],
+          "recallHint": "achtzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할머니는 여든이세요.",
+          "translation": {
+            "de": "Meine Großmutter ist achtzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ilheun",
+      "kind": "word",
+      "korean": "일흔",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "siebzig",
+          "accepted": [
+            "siebzig",
+            "70"
+          ],
+          "recallHint": "siebzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할아버지는 일흔이세요.",
+          "translation": {
+            "de": "Mein Großvater ist siebzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.seonmulhada",
+      "kind": "word",
+      "korean": "선물하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "schenken",
+          "accepted": [
+            "schenken"
+          ],
+          "note": "Auch: Geschenk machen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구에게 책을 선물해요.",
+          "translation": {
+            "de": "Ich schenke meinem Freund ein Buch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.aiseukeurim",
+      "kind": "word",
+      "korean": "아이스크림",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Eis",
+          "accepted": [
+            "Eis",
+            "Speiseeis",
+            "Eiscreme"
+          ],
+          "recallHint": "Eis (Speiseeis, Dessert)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아이스크림을 좋아해요.",
+          "translation": {
+            "de": "Ich mag Eis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yorihada",
+      "kind": "word",
+      "korean": "요리하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "kochen",
+          "accepted": [
+            "kochen",
+            "zubereiten"
+          ],
+          "recallHint": "kochen (ein Gericht zubereiten)",
+          "note": "Ein Gericht zubereiten, nicht Wasser kochen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "엄마가 요리해요.",
+          "translation": {
+            "de": "Mama kocht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.daseotjjae",
+      "kind": "word",
+      "korean": "다섯째",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "fünfter",
+          "accepted": [
+            "fünfter",
+            "fünfte"
+          ],
+          "note": "Ordnungszahl: 다섯째 날 = der fünfte Tag."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 다섯째 날이에요.",
+          "translation": {
+            "de": "Heute ist der fünfte Tag."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sasip",
+      "kind": "word",
+      "korean": "사십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "vierzig",
+          "accepted": [
+            "vierzig",
+            "40"
+          ],
+          "recallHint": "vierzig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "사십 분 걸려요.",
+          "translation": {
+            "de": "Es dauert vierzig Minuten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.silryehada",
+      "kind": "word",
+      "korean": "실례하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "stören (höflich)",
+          "accepted": [
+            "stören",
+            "unhöflich sein",
+            "sich entschuldigen"
+          ],
+          "recallHint": "höflich ankündigen, dass man stört oder geht",
+          "note": "Höflich beim Stören oder Gehen: 실례합니다, 먼저 실례할게요."
+        }
+      },
+      "examples": [
+        {
+          "ko": "먼저 실례할게요.",
+          "translation": {
+            "de": "Entschuldigen Sie, ich gehe schon mal."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.samsip",
+      "kind": "word",
+      "korean": "삼십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "dreißig",
+          "accepted": [
+            "dreißig",
+            "30"
+          ],
+          "recallHint": "dreißig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "삼십 분 걸려요.",
+          "translation": {
+            "de": "Es dauert dreißig Minuten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.osip",
+      "kind": "word",
+      "korean": "오십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "fünfzig",
+          "accepted": [
+            "fünfzig",
+            "50"
+          ],
+          "recallHint": "fünfzig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오십 명이 있어요.",
+          "translation": {
+            "de": "Es sind fünfzig Personen da."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.junggukeo",
+      "kind": "word",
+      "korean": "중국어",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Chinesisch (Sprache)",
+          "accepted": [
+            "Chinesisch",
+            "chinesische Sprache"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "중국어는 어려워요.",
+          "translation": {
+            "de": "Chinesisch ist schwer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.chilsip",
+      "kind": "word",
+      "korean": "칠십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "siebzig",
+          "accepted": [
+            "siebzig",
+            "70"
+          ],
+          "recallHint": "siebzig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "칠십 명이 와요.",
+          "translation": {
+            "de": "Es kommen siebzig Personen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.satang",
+      "kind": "word",
+      "korean": "사탕",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bonbon",
+          "accepted": [
+            "Bonbon",
+            "Lutscher"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "사탕을 먹어요.",
+          "translation": {
+            "de": "Ich esse ein Bonbon."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yesun",
+      "kind": "word",
+      "korean": "예순",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "sechzig",
+          "accepted": [
+            "sechzig",
+            "60"
+          ],
+          "recallHint": "sechzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할머니는 예순이세요.",
+          "translation": {
+            "de": "Meine Großmutter ist sechzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.swin",
+      "kind": "word",
+      "korean": "쉰",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "fünfzig",
+          "accepted": [
+            "fünfzig",
+            "50"
+          ],
+          "recallHint": "fünfzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리 아버지는 쉰이에요.",
+          "translation": {
+            "de": "Mein Vater ist fünfzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yuksip",
+      "kind": "word",
+      "korean": "육십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "sechzig",
+          "accepted": [
+            "sechzig",
+            "60"
+          ],
+          "recallHint": "sechzig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "육십 분 걸려요.",
+          "translation": {
+            "de": "Es dauert sechzig Minuten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.palsip",
+      "kind": "word",
+      "korean": "팔십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "achtzig",
+          "accepted": [
+            "achtzig",
+            "80"
+          ],
+          "recallHint": "achtzig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "팔십 명이 있어요.",
+          "translation": {
+            "de": "Es sind achtzig Personen da."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.aheun",
+      "kind": "word",
+      "korean": "아흔",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "neunzig",
+          "accepted": [
+            "neunzig",
+            "90"
+          ],
+          "recallHint": "neunzig (koreanische Zahlreihe, z. B. für Alter und Stückzahl)",
+          "note": "Rein koreanisches Zahlwort, z. B. fürs Alter."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할아버지는 아흔이세요.",
+          "translation": {
+            "de": "Mein Großvater ist neunzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.isip",
+      "kind": "word",
+      "korean": "이십",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "zwanzig",
+          "accepted": [
+            "zwanzig",
+            "20"
+          ],
+          "recallHint": "zwanzig (sino-koreanische Zahlreihe, z. B. für Minuten, Datum, Preise)",
+          "note": "Sino-koreanisches Zahlwort, z. B. für Minuten, Preise und Datum."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이십 분 걸려요.",
+          "translation": {
+            "de": "Es dauert zwanzig Minuten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jeogot",
+      "kind": "word",
+      "korean": "저곳",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "dort drüben (Ort)",
+          "accepted": [
+            "dort drüben",
+            "jener Ort",
+            "da hinten"
+          ],
+          "recallHint": "jener Ort dort drüben, weit vom Sprecher",
+          "note": "Ort weit vom Sprecher und Hörer entfernt."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저곳이 우리 학교예요.",
+          "translation": {
+            "de": "Das dort drüben ist unsere Schule."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.deung",
+      "kind": "word",
+      "korean": "등",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "usw.",
+          "accepted": [
+            "usw.",
+            "und so weiter",
+            "etc."
+          ],
+          "note": "Steht nach einer Aufzählung: 사과, 배 등.",
+          "recallHint": "usw. (nach einer Aufzählung)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "사과, 배 등을 샀어요.",
+          "translation": {
+            "de": "Ich habe Äpfel, Birnen usw. gekauft."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.daehada",
+      "kind": "word",
+      "korean": "대하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "behandeln (jemanden)",
+          "accepted": [
+            "behandeln",
+            "umgehen mit",
+            "sich verhalten gegenüber"
+          ],
+          "note": "Meist als 에 대해(서) = „über, zum Thema“.",
+          "recallHint": "jemanden behandeln, mit ihm umgehen"
+        }
+      },
+      "examples": [
+        {
+          "ko": "한국에 대해 공부해요.",
+          "translation": {
+            "de": "Ich lerne etwas über Korea."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.wihada",
+      "kind": "word",
+      "korean": "위하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "sich einsetzen für",
+          "accepted": [
+            "sich einsetzen für",
+            "für jemanden da sein",
+            "zugunsten von"
+          ],
+          "note": "Meist als 위해(서) = „für, um zu“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "가족을 위해 일해요.",
+          "translation": {
+            "de": "Ich arbeite für meine Familie."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sahoe",
+      "kind": "word",
+      "korean": "사회",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gesellschaft",
+          "accepted": [
+            "Gesellschaft"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "사회가 변해요.",
+          "translation": {
+            "de": "Die Gesellschaft verändert sich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ttareuda",
+      "kind": "word",
+      "korean": "따르다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "folgen",
+          "accepted": [
+            "folgen",
+            "hinterhergehen"
+          ],
+          "recallHint": "folgen (hinter jemandem her)",
+          "note": "Auch: Regeln befolgen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "강아지가 저를 따라요.",
+          "translation": {
+            "de": "Der Hund folgt mir."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geureon",
+      "kind": "word",
+      "korean": "그런",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "solch",
+          "accepted": [
+            "solch",
+            "solche",
+            "so ein",
+            "so eine"
+          ],
+          "recallHint": "so ein … (wie das, wovon ihr gerade sprecht)",
+          "note": "Steht vor einem Nomen: 그런 사람 = so ein Mensch."
+        }
+      },
+      "examples": [
+        {
+          "ko": "그런 사람이 좋아요.",
+          "translation": {
+            "de": "Solche Menschen mag ich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.de",
+      "kind": "word",
+      "korean": "데",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stelle",
+          "accepted": [
+            "Stelle",
+            "Ort"
+          ],
+          "recallHint": "Stelle oder Ort nach einem Verb (z. B. „ein Ort, wo man hingehen kann“)",
+          "note": "Steht nach einem Verb: 아픈 데 = die schmerzende Stelle."
+        }
+      },
+      "examples": [
+        {
+          "ko": "갈 데가 없어요.",
+          "translation": {
+            "de": "Ich habe keinen Ort, wo ich hingehen kann."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gyeongu",
+      "kind": "word",
+      "korean": "경우",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Fall",
+          "accepted": [
+            "Fall",
+            "Umstand"
+          ],
+          "recallHint": "Fall (Situation, in der etwas eintritt)",
+          "note": "Oft: ~ㄹ 경우에는 = „im Fall, dass …“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이런 경우에는 전화하세요.",
+          "translation": {
+            "de": "In so einem Fall rufen Sie bitte an."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jung",
+      "kind": "word",
+      "korean": "중",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "während",
+          "accepted": [
+            "während",
+            "mitten in"
+          ],
+          "recallHint": "mitten in … (nach einem Nomen, z. B. mitten in der Besprechung)",
+          "note": "Nach Nomen: 회의 중 = in der Besprechung."
+        }
+      },
+      "examples": [
+        {
+          "ko": "지금 회의 중이에요.",
+          "translation": {
+            "de": "Wir sind gerade in einer Besprechung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jasin",
+      "kind": "word",
+      "korean": "자신",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "selbst",
+          "accepted": [
+            "selbst",
+            "sich selbst"
+          ],
+          "recallHint": "selbst (die eigene Person, betont)",
+          "note": "Betont die eigene Person: 자신을 믿다 = an sich selbst glauben."
+        }
+      },
+      "examples": [
+        {
+          "ko": "자신을 믿어요.",
+          "translation": {
+            "de": "Ich glaube an mich selbst."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.munhwa",
+      "kind": "word",
+      "korean": "문화",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kultur",
+          "accepted": [
+            "Kultur"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "한국 문화가 재미있어요.",
+          "translation": {
+            "de": "Die koreanische Kultur ist interessant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.tonghada",
+      "kind": "word",
+      "korean": "통하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "sich verständigen",
+          "accepted": [
+            "sich verständigen",
+            "sich verstehen",
+            "durchgehen"
+          ],
+          "note": "말이 통하다 = sich gut verständigen; ~을 통해 = „durch, mittels“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리는 말이 잘 통해요.",
+          "translation": {
+            "de": "Wir verstehen uns gut."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sori",
+      "kind": "word",
+      "korean": "소리",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Geräusch",
+          "accepted": [
+            "Geräusch",
+            "Klang",
+            "Laut"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "이상한 소리가 나요.",
+          "translation": {
+            "de": "Ich höre ein seltsames Geräusch."
+          }
+        }
+      ]
+    }
+  ],
+  "dropped": []
+}

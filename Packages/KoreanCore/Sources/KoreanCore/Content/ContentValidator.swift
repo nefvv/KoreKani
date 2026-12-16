@@ -111,13 +111,16 @@ public enum ContentValidator {
 
     // MARK: - V2–V11
 
+    /// V2 (content.md §3, plan v2: 30 words at level 1 rising to 52).
+    public static let levelSizeRange = 20...60
+
     private static func contentIssues(manifest: ContentManifest, levels: [Level]) -> [ContentIssue] {
         var issues: [ContentIssue] = []
         for level in levels {
-            if !(15...25).contains(level.items.count) {
+            if !levelSizeRange.contains(level.items.count) {
                 issues.append(ContentIssue(
                     rule: .v2,
-                    message: "a level needs 15–25 items, this one has \(level.items.count)",
+                    message: "a level needs \(levelSizeRange.lowerBound)–\(levelSizeRange.upperBound) items, this one has \(level.items.count)",
                     level: level.level
                 ))
             }
@@ -199,18 +202,22 @@ public enum ContentValidator {
         var issues: [ContentIssue] = []
         for locale in locales {
             let candidates = entries.filter { $0.item.meanings[locale] != nil }
+            // Index by meaning key so only items that share a key are compared (5000 words would
+            // otherwise mean 25 million pairs).
+            let keys = candidates.map { GermanNormalizer.meaningKeys($0.item, locale: locale) }
+            var byKey: [String: [Int]] = [:]
+            for (index, itemKeys) in keys.enumerated() {
+                for key in itemKeys { byKey[key, default: []].append(index) }
+            }
             for (index, entry) in candidates.enumerated() {
+                let others = Set(keys[index].flatMap { byKey[$0] ?? [] }).subtracting([index]).sorted()
+                guard !others.isEmpty else { continue }
                 let hint = entry.item.meanings[locale]?.recallHint
                 var reason: String?
-                for (otherIndex, other) in candidates.enumerated() where otherIndex != index {
-                    guard GermanNormalizer.meaningsOverlap(entry.item, other.item, locale: locale) else { continue }
-                    let otherHint = other.item.meanings[locale]?.recallHint
-                    if hint == nil {
-                        reason = "shares a meaning with \(other.item.id) but has no recallHint"
-                    } else if hint == otherHint {
-                        reason = "has the same recallHint as \(other.item.id), which shares a meaning with it"
-                    }
-                    if reason != nil { break }
+                if hint == nil {
+                    reason = "shares a meaning with \(candidates[others[0]].item.id) but has no recallHint"
+                } else if let same = others.first(where: { candidates[$0].item.meanings[locale]?.recallHint == hint }) {
+                    reason = "has the same recallHint as \(candidates[same].item.id), which shares a meaning with it"
                 }
                 if let reason {
                     issues.append(ContentIssue(

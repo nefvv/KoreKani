@@ -1,356 +1,1066 @@
 {
   "level": 2,
-  "title": { "de": "Essen & Trinken" },
+  "title": {
+    "de": "Essen & Familie"
+  },
   "items": [
-    {
-      "id": "w.eumsik",
-      "kind": "word",
-      "korean": "음식",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Essen",
-        "accepted": ["Essen", "Speise", "Gericht", "Nahrung"],
-        "rejected": ["Gesicht", "Gerücht", "Währung", "messen", "leicht"],
-        "recallHint": "Essen (Speisen)",
-        "note": "Allgemein für Essen und Speisen. Gekochten Reis nennt man 밥."
-      } },
-      "examples": [
-        { "ko": "음식이 맛있어요.",
-          "translation": { "de": "Das Essen ist lecker." },
-          "literal": { "de": "Essen-(Subjekt) lecker-sein-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.ppang",
-      "kind": "word",
-      "korean": "빵",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Brot",
-        "accepted": ["Brot", "Brötchen"],
-        "rejected": ["Boot", "rot"],
-        "note": "Steht auch für Gebäck und Brötchen."
-      } },
-      "examples": [
-        { "ko": "아빠는 빵을 먹어요.",
-          "translation": { "de": "Papa isst Brot." },
-          "literal": { "de": "Papa-(Thema) Brot-(Objekt) essen-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.gogi",
-      "kind": "word",
-      "korean": "고기",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Fleisch",
-        "accepted": ["Fleisch"],
-        "rejected": ["Fleiß", "Fisch"]
-      } },
-      "examples": [
-        { "ko": "고기를 좋아해요.",
-          "translation": { "de": "Ich mag Fleisch." },
-          "literal": { "de": "Fleisch-(Objekt) mögen-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.saengseon",
-      "kind": "word",
-      "korean": "생선",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Fisch",
-        "accepted": ["Fisch"],
-        "rejected": ["frisch", "Tisch"],
-        "note": "Fisch als Lebensmittel. Ein lebender Fisch heißt 물고기."
-      } },
-      "examples": [
-        { "ko": "생선을 먹어요.",
-          "translation": { "de": "Ich esse Fisch." },
-          "literal": { "de": "Fisch-(Objekt) essen-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.gimchi",
-      "kind": "word",
-      "korean": "김치",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Kimchi",
-        "accepted": ["Kimchi"],
-        "note": "Eingelegter, meist scharfer Kohl – gehört zu fast jeder koreanischen Mahlzeit."
-      } },
-      "examples": [
-        { "ko": "김치 주세요.",
-          "translation": { "de": "Kimchi, bitte." },
-          "literal": { "de": "Kimchi geben-Sie-bitte" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.gwail",
-      "kind": "word",
-      "korean": "과일",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Obst",
-        "accepted": ["Obst", "Frucht", "Früchte"],
-        "rejected": ["Ost", "Flucht"]
-      } },
-      "examples": [
-        { "ko": "과일을 좋아해요.",
-          "translation": { "de": "Ich mag Obst." },
-          "literal": { "de": "Obst-(Objekt) mögen-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.sagwa",
-      "kind": "word",
-      "korean": "사과",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Apfel",
-        "accepted": ["Apfel"],
-        "note": "사과 bedeutet auch „Entschuldigung“ – der Satz zeigt, welches gemeint ist."
-      } },
-      "examples": [
-        { "ko": "사과가 맛있어요.",
-          "translation": { "de": "Der Apfel ist lecker." },
-          "literal": { "de": "Apfel-(Subjekt) lecker-sein-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.chaeso",
-      "kind": "word",
-      "korean": "채소",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Gemüse",
-        "accepted": ["Gemüse"],
-        "rejected": ["Gemüt"],
-        "note": "Auch 야채 ist üblich."
-      } },
-      "examples": [
-        { "ko": "저는 채소를 좋아해요.",
-          "translation": { "de": "Ich mag Gemüse." },
-          "literal": { "de": "ich-(Thema) Gemüse-(Objekt) mögen-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.gyeran",
-      "kind": "word",
-      "korean": "계란",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Ei",
-        "accepted": ["Ei", "Eier"],
-        "rejected": ["Bier", "vier", "Eimer", "Feier", "Tier"],
-        "note": "Gleichbedeutend ist das ur-koreanische Wort 달걀."
-      } },
-      "examples": [
-        { "ko": "계란 하나 주세요.",
-          "translation": { "de": "Ein Ei, bitte." },
-          "literal": { "de": "Ei eins geben-Sie-bitte" } }
-      ],
-      "tags": ["food"]
-    },
-    {
-      "id": "w.ramyeon",
-      "kind": "word",
-      "korean": "라면",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Instantnudeln",
-        "accepted": ["Instantnudeln", "Ramen"],
-        "rejected": ["Rahmen", "Namen"],
-        "note": "Beliebte koreanische Instantnudeln, meist scharf und in Suppe."
-      } },
-      "examples": [
-        { "ko": "라면을 먹어요.",
-          "translation": { "de": "Ich esse Instantnudeln." },
-          "literal": { "de": "Instantnudeln-(Objekt) essen-(höflich)" } }
-      ],
-      "tags": ["food"]
-    },
     {
       "id": "w.gimbap",
       "kind": "word",
       "korean": "김밥",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Kimbap",
-        "accepted": ["Kimbap", "Gimbap", "Reisrolle"],
-        "note": "Reisrolle in Seetang mit Gemüse, Ei und oft Fleisch oder Fisch. Ähnelt Sushi, wird aber mit Sesamöl statt Essig gewürzt."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Kimbap",
+          "accepted": [
+            "Kimbap",
+            "Gimbap",
+            "Reisrolle"
+          ],
+          "note": "Reisrolle in Seetang mit Gemüse, Ei und oft Fleisch oder Fisch. Ähnelt Sushi, wird aber mit Sesamöl statt Essig gewürzt."
+        }
+      },
       "examples": [
-        { "ko": "김밥 주세요.",
-          "translation": { "de": "Kimbap, bitte." },
-          "literal": { "de": "Kimbap geben-Sie-bitte" } }
+        {
+          "ko": "김밥 주세요.",
+          "translation": {
+            "de": "Kimbap, bitte."
+          },
+          "literal": {
+            "de": "Kimbap geben-Sie-bitte"
+          }
+        }
       ],
-      "tags": ["food"]
+      "tags": [
+        "food"
+      ]
     },
     {
       "id": "w.cha",
       "kind": "word",
       "korean": "차",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Tee",
-        "accepted": ["Tee"],
-        "note": "차 bedeutet auch „Auto“ – hier geht es um Tee."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Tee",
+          "accepted": [
+            "Tee"
+          ],
+          "note": "차 bedeutet auch „Auto“ – hier geht es um Tee."
+        }
+      },
       "examples": [
-        { "ko": "차를 마셔요.",
-          "translation": { "de": "Ich trinke Tee." },
-          "literal": { "de": "Tee-(Objekt) trinken-(höflich)" } }
+        {
+          "ko": "차를 마셔요.",
+          "translation": {
+            "de": "Ich trinke Tee."
+          },
+          "literal": {
+            "de": "Tee-(Objekt) trinken-(höflich)"
+          }
+        }
       ],
-      "tags": ["drink"]
+      "tags": [
+        "drink"
+      ]
     },
     {
       "id": "w.juseu",
       "kind": "word",
       "korean": "주스",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Saft",
-        "accepted": ["Saft", "Fruchtsaft", "Juice"],
-        "rejected": ["sanft", "Saat"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Saft",
+          "accepted": [
+            "Saft",
+            "Fruchtsaft",
+            "Juice"
+          ],
+          "rejected": [
+            "sanft",
+            "Saat"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "주스를 좋아해요.",
-          "translation": { "de": "Ich mag Saft." },
-          "literal": { "de": "Saft-(Objekt) mögen-(höflich)" } }
+        {
+          "ko": "주스를 좋아해요.",
+          "translation": {
+            "de": "Ich mag Saft."
+          },
+          "literal": {
+            "de": "Saft-(Objekt) mögen-(höflich)"
+          }
+        }
       ],
-      "tags": ["drink"]
+      "tags": [
+        "drink"
+      ]
     },
     {
       "id": "w.maekju",
       "kind": "word",
       "korean": "맥주",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Bier",
-        "accepted": ["Bier"],
-        "rejected": ["vier", "Tier", "hier", "Eier"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Bier",
+          "accepted": [
+            "Bier"
+          ],
+          "rejected": [
+            "vier",
+            "Tier",
+            "hier",
+            "Eier"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "맥주 주세요.",
-          "translation": { "de": "Ein Bier, bitte." },
-          "literal": { "de": "Bier geben-Sie-bitte" } }
+        {
+          "ko": "맥주 주세요.",
+          "translation": {
+            "de": "Ein Bier, bitte."
+          },
+          "literal": {
+            "de": "Bier geben-Sie-bitte"
+          }
+        }
       ],
-      "tags": ["drink"]
+      "tags": [
+        "drink"
+      ]
     },
     {
       "id": "w.sul",
       "kind": "word",
       "korean": "술",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Alkohol",
-        "accepted": ["Alkohol", "alkoholisches Getränk", "alkoholische Getränke"],
-        "note": "Sammelwort für alle alkoholischen Getränke – Bier, Wein oder Schnaps."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Alkohol",
+          "accepted": [
+            "Alkohol",
+            "alkoholisches Getränk",
+            "alkoholische Getränke"
+          ],
+          "note": "Sammelwort für alle alkoholischen Getränke – Bier, Wein oder Schnaps."
+        }
+      },
       "examples": [
-        { "ko": "술을 마셔요?",
-          "translation": { "de": "Trinkst du Alkohol?" },
-          "literal": { "de": "Alkohol-(Objekt) trinken-(höflich)?" } }
+        {
+          "ko": "술을 마셔요?",
+          "translation": {
+            "de": "Trinkst du Alkohol?"
+          },
+          "literal": {
+            "de": "Alkohol-(Objekt) trinken-(höflich)?"
+          }
+        }
       ],
-      "tags": ["drink"]
+      "tags": [
+        "drink"
+      ]
     },
     {
       "id": "w.meokda",
       "kind": "word",
       "korean": "먹다",
       "wordClass": "verb",
-      "meanings": { "de": {
-        "primary": "essen",
-        "accepted": ["essen"],
-        "rejected": ["messen", "eisen"],
-        "recallHint": "essen (Verb)"
-      } },
+      "meanings": {
+        "de": {
+          "primary": "essen",
+          "accepted": [
+            "essen"
+          ],
+          "rejected": [
+            "messen",
+            "eisen"
+          ],
+          "recallHint": "essen (Verb)"
+        }
+      },
       "examples": [
-        { "ko": "사과를 먹어요.",
-          "translation": { "de": "Ich esse einen Apfel." },
-          "literal": { "de": "Apfel-(Objekt) essen-(höflich)" } }
+        {
+          "ko": "사과를 먹어요.",
+          "translation": {
+            "de": "Ich esse einen Apfel."
+          },
+          "literal": {
+            "de": "Apfel-(Objekt) essen-(höflich)"
+          }
+        }
       ],
-      "tags": ["verb", "food"]
+      "tags": [
+        "verb",
+        "food"
+      ]
     },
     {
       "id": "w.masida",
       "kind": "word",
       "korean": "마시다",
       "wordClass": "verb",
-      "meanings": { "de": {
-        "primary": "trinken",
-        "accepted": ["trinken"],
-        "rejected": ["tanken", "stinken", "sinken", "winken", "blinken", "ertrinken"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "trinken",
+          "accepted": [
+            "trinken"
+          ],
+          "rejected": [
+            "tanken",
+            "stinken",
+            "sinken",
+            "winken",
+            "blinken",
+            "ertrinken"
+          ],
+          "recallHint": "trinken (allgemein)"
+        }
+      },
       "examples": [
-        { "ko": "물을 마셔요.",
-          "translation": { "de": "Ich trinke Wasser." },
-          "literal": { "de": "Wasser-(Objekt) trinken-(höflich)" } }
+        {
+          "ko": "물을 마셔요.",
+          "translation": {
+            "de": "Ich trinke Wasser."
+          },
+          "literal": {
+            "de": "Wasser-(Objekt) trinken-(höflich)"
+          }
+        }
       ],
-      "tags": ["verb", "drink"]
+      "tags": [
+        "verb",
+        "drink"
+      ]
     },
     {
       "id": "w.masitda",
       "kind": "word",
       "korean": "맛있다",
       "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "lecker sein",
-        "accepted": ["lecker sein", "lecker", "gut schmecken", "köstlich"],
-        "rejected": ["locker", "locker sein"],
-        "note": "Wörtlich „Geschmack haben“. Das Gegenteil ist 맛없다."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "lecker sein",
+          "accepted": [
+            "lecker sein",
+            "lecker",
+            "gut schmecken",
+            "köstlich"
+          ],
+          "rejected": [
+            "locker",
+            "locker sein"
+          ],
+          "note": "Wörtlich „Geschmack haben“. Das Gegenteil ist 맛없다."
+        }
+      },
       "examples": [
-        { "ko": "김치가 맛있어요.",
-          "translation": { "de": "Der Kimchi ist lecker." },
-          "literal": { "de": "Kimchi-(Subjekt) lecker-sein-(höflich)" } }
+        {
+          "ko": "김치가 맛있어요.",
+          "translation": {
+            "de": "Der Kimchi ist lecker."
+          },
+          "literal": {
+            "de": "Kimchi-(Subjekt) lecker-sein-(höflich)"
+          }
+        }
       ],
-      "tags": ["adjective", "food"]
+      "tags": [
+        "adjective",
+        "food"
+      ]
     },
     {
       "id": "w.madeopda",
       "kind": "word",
       "korean": "맛없다",
       "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "nicht lecker sein",
-        "accepted": ["nicht lecker sein", "nicht lecker", "schlecht schmecken", "nicht schmecken"],
-        "rejected": ["nicht locker", "nicht locker sein"],
-        "note": "Wörtlich „keinen Geschmack haben“ – gemeint ist „schmeckt nicht“."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "nicht lecker sein",
+          "accepted": [
+            "nicht lecker sein",
+            "nicht lecker",
+            "schlecht schmecken",
+            "nicht schmecken"
+          ],
+          "rejected": [
+            "nicht locker",
+            "nicht locker sein"
+          ],
+          "note": "Wörtlich „keinen Geschmack haben“ – gemeint ist „schmeckt nicht“."
+        }
+      },
       "examples": [
-        { "ko": "커피가 맛없어요.",
-          "translation": { "de": "Der Kaffee schmeckt nicht." },
-          "literal": { "de": "Kaffee-(Subjekt) nicht-lecker-sein-(höflich)" } }
+        {
+          "ko": "커피가 맛없어요.",
+          "translation": {
+            "de": "Der Kaffee schmeckt nicht."
+          },
+          "literal": {
+            "de": "Kaffee-(Subjekt) nicht-lecker-sein-(höflich)"
+          }
+        }
       ],
-      "tags": ["adjective", "food"]
+      "tags": [
+        "adjective",
+        "food"
+      ]
     },
     {
       "id": "w.baegopeuda",
       "kind": "word",
       "korean": "배고프다",
       "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "hungrig sein",
-        "accepted": ["hungrig sein", "hungrig", "Hunger haben"],
-        "note": "Wörtlich etwa „der Bauch ist leer“. Im Deutschen sagt man meist „Ich habe Hunger“."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "hungrig sein",
+          "accepted": [
+            "hungrig sein",
+            "hungrig",
+            "Hunger haben"
+          ],
+          "recallHint": "hungrig sein (Standardausdruck)",
+          "note": "Wörtlich etwa „der Bauch ist leer“. Im Deutschen sagt man meist „Ich habe Hunger“."
+        }
+      },
       "examples": [
-        { "ko": "저는 배고파요.",
-          "translation": { "de": "Ich habe Hunger." },
-          "literal": { "de": "ich-(Thema) hungrig-sein-(höflich)" } }
+        {
+          "ko": "저는 배고파요.",
+          "translation": {
+            "de": "Ich habe Hunger."
+          },
+          "literal": {
+            "de": "ich-(Thema) hungrig-sein-(höflich)"
+          }
+        }
       ],
-      "tags": ["adjective", "food"]
+      "tags": [
+        "adjective",
+        "food"
+      ]
+    },
+    {
+      "id": "w.gajok",
+      "kind": "word",
+      "korean": "가족",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Familie",
+          "accepted": [
+            "Familie"
+          ],
+          "recallHint": "Familie (Angehörige)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리 가족이에요.",
+          "translation": {
+            "de": "Das ist meine Familie."
+          },
+          "literal": {
+            "de": "unsere Familie-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.eomeoni",
+      "kind": "word",
+      "korean": "어머니",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mutter",
+          "accepted": [
+            "Mutter"
+          ],
+          "rejected": [
+            "Butter",
+            "Futter",
+            "Muster"
+          ],
+          "recallHint": "Mutter (höflich)",
+          "note": "Höflichere, förmlichere Form als 엄마. Passt auch, wenn man über die Mutter anderer spricht."
+        }
+      },
+      "examples": [
+        {
+          "ko": "어머니는 선생님이에요.",
+          "translation": {
+            "de": "Meine Mutter ist Lehrerin."
+          },
+          "literal": {
+            "de": "Mutter-(Thema) Lehrer-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.abeoji",
+      "kind": "word",
+      "korean": "아버지",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Vater",
+          "accepted": [
+            "Vater"
+          ],
+          "rejected": [
+            "Kater"
+          ],
+          "recallHint": "Vater (höflich)",
+          "note": "Höflichere, förmlichere Form als 아빠."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아버지는 집에 있어요.",
+          "translation": {
+            "de": "Mein Vater ist zu Hause."
+          },
+          "literal": {
+            "de": "Vater-(Thema) Haus-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.bumonim",
+      "kind": "word",
+      "korean": "부모님",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Eltern",
+          "accepted": [
+            "Eltern"
+          ],
+          "rejected": [
+            "altern"
+          ],
+          "recallHint": "Eltern (respektvoll)",
+          "note": "Höfliche Form. Die Endung -님 drückt Respekt aus."
+        }
+      },
+      "examples": [
+        {
+          "ko": "제 부모님이에요.",
+          "translation": {
+            "de": "Das sind meine Eltern."
+          },
+          "literal": {
+            "de": "meine Eltern-sind-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.hyeong",
+      "kind": "word",
+      "korean": "형",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "älterer Bruder (eines Mannes)",
+          "accepted": [
+            "älterer Bruder (eines Mannes)",
+            "älterer Bruder",
+            "großer Bruder"
+          ],
+          "recallHint": "älterer Bruder (eines Mannes)",
+          "note": "So nennt ein Mann seinen älteren Bruder – oder einen älteren männlichen Freund."
+        }
+      },
+      "examples": [
+        {
+          "ko": "형이 있어요.",
+          "translation": {
+            "de": "Ich habe einen älteren Bruder."
+          },
+          "literal": {
+            "de": "älterer-Bruder-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.oppa",
+      "kind": "word",
+      "korean": "오빠",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "älterer Bruder (einer Frau)",
+          "accepted": [
+            "älterer Bruder (einer Frau)",
+            "älterer Bruder",
+            "großer Bruder"
+          ],
+          "recallHint": "älterer Bruder (einer Frau)",
+          "note": "So nennt eine Frau ihren älteren Bruder – oder einen älteren männlichen Freund."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오빠는 학생이에요.",
+          "translation": {
+            "de": "Mein älterer Bruder ist Student."
+          },
+          "literal": {
+            "de": "älterer-Bruder-(Thema) Student-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.nuna",
+      "kind": "word",
+      "korean": "누나",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "ältere Schwester (eines Mannes)",
+          "accepted": [
+            "ältere Schwester (eines Mannes)",
+            "ältere Schwester",
+            "große Schwester"
+          ],
+          "recallHint": "ältere Schwester (eines Mannes)",
+          "note": "So nennt ein Mann seine ältere Schwester – oder eine ältere weibliche Freundin."
+        }
+      },
+      "examples": [
+        {
+          "ko": "누나가 있어요.",
+          "translation": {
+            "de": "Ich habe eine ältere Schwester."
+          },
+          "literal": {
+            "de": "ältere-Schwester-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.eonni",
+      "kind": "word",
+      "korean": "언니",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "ältere Schwester (einer Frau)",
+          "accepted": [
+            "ältere Schwester (einer Frau)",
+            "ältere Schwester",
+            "große Schwester"
+          ],
+          "recallHint": "ältere Schwester (einer Frau)",
+          "note": "So nennt eine Frau ihre ältere Schwester – oder eine ältere weibliche Freundin."
+        }
+      },
+      "examples": [
+        {
+          "ko": "언니는 선생님이에요.",
+          "translation": {
+            "de": "Meine ältere Schwester ist Lehrerin."
+          },
+          "literal": {
+            "de": "ältere-Schwester-(Thema) Lehrer-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.dongsaeng",
+      "kind": "word",
+      "korean": "동생",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "jüngeres Geschwister",
+          "accepted": [
+            "jüngeres Geschwister",
+            "jüngerer Bruder",
+            "jüngere Schwester",
+            "kleiner Bruder",
+            "kleine Schwester"
+          ],
+          "recallHint": "jüngeres Geschwister (Bruder oder Schwester)",
+          "note": "Gilt für Bruder und Schwester, solange sie jünger sind. Welches gemeint ist, zeigt der Zusammenhang."
+        }
+      },
+      "examples": [
+        {
+          "ko": "동생은 학생이에요.",
+          "translation": {
+            "de": "Mein jüngerer Bruder ist Schüler."
+          },
+          "literal": {
+            "de": "jüngeres-Geschwister-(Thema) Schüler-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.halmeoni",
+      "kind": "word",
+      "korean": "할머니",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Großmutter",
+          "accepted": [
+            "Großmutter",
+            "Oma"
+          ],
+          "note": "Auch höfliche Anrede für ältere Frauen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할머니는 물을 마셔요.",
+          "translation": {
+            "de": "Oma trinkt Wasser."
+          },
+          "literal": {
+            "de": "Großmutter-(Thema) Wasser-(Objekt) trinken-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.harabeoji",
+      "kind": "word",
+      "korean": "할아버지",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Großvater",
+          "accepted": [
+            "Großvater",
+            "Opa"
+          ],
+          "note": "Auch höfliche Anrede für ältere Männer."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할아버지는 차를 마셔요.",
+          "translation": {
+            "de": "Opa trinkt Tee."
+          },
+          "literal": {
+            "de": "Großvater-(Thema) Tee-(Objekt) trinken-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.adeul",
+      "kind": "word",
+      "korean": "아들",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Sohn",
+          "accepted": [
+            "Sohn"
+          ],
+          "rejected": [
+            "Lohn",
+            "Mohn"
+          ],
+          "recallHint": "Sohn (männliches Kind)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아들이 있어요.",
+          "translation": {
+            "de": "Ich habe einen Sohn."
+          },
+          "literal": {
+            "de": "Sohn-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.ttal",
+      "kind": "word",
+      "korean": "딸",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tochter",
+          "accepted": [
+            "Tochter"
+          ],
+          "recallHint": "Tochter (weibliches Kind)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "딸이 있어요.",
+          "translation": {
+            "de": "Ich habe eine Tochter."
+          },
+          "literal": {
+            "de": "Tochter-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "w.ai",
+      "kind": "word",
+      "korean": "아이",
+      "acceptedKorean": [
+        "애"
+      ],
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kind",
+          "accepted": [
+            "Kind"
+          ],
+          "rejected": [
+            "Kinn",
+            "Wind",
+            "Rind",
+            "Kino"
+          ],
+          "recallHint": "Kind (allgemein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아이가 학교에 가요.",
+          "translation": {
+            "de": "Das Kind geht zur Schule."
+          },
+          "literal": {
+            "de": "Kind-(Subjekt) Schule-zu gehen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "people",
+        "family"
+      ]
+    },
+    {
+      "id": "w.namja",
+      "kind": "word",
+      "korean": "남자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mann",
+          "accepted": [
+            "Mann"
+          ],
+          "rejected": [
+            "man",
+            "kann",
+            "wann",
+            "dann"
+          ],
+          "recallHint": "Mann (männliche Person)",
+          "note": "Bedeutet auch „männlich“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 남자예요.",
+          "translation": {
+            "de": "Ich bin ein Mann."
+          },
+          "literal": {
+            "de": "ich-(Thema) Mann-bin-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "w.yeoja",
+      "kind": "word",
+      "korean": "여자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Frau",
+          "accepted": [
+            "Frau"
+          ],
+          "rejected": [
+            "grau"
+          ],
+          "recallHint": "Frau (weibliche Person)",
+          "note": "Bedeutet auch „weiblich“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "여자 친구가 있어요.",
+          "translation": {
+            "de": "Ich habe eine feste Freundin."
+          },
+          "literal": {
+            "de": "Frau Freund-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "w.seonsaengnim",
+      "kind": "word",
+      "korean": "선생님",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Lehrer",
+          "accepted": [
+            "Lehrer",
+            "Lehrerin"
+          ],
+          "rejected": [
+            "leerer",
+            "Lehre"
+          ],
+          "recallHint": "Lehrer (respektvoll, auch als Anrede)",
+          "note": "Auch die höfliche Anrede für Lehrer und Ärzte. Wegen -님 nie für sich selbst benutzen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리 선생님이에요.",
+          "translation": {
+            "de": "Das ist unser Lehrer."
+          },
+          "literal": {
+            "de": "unser Lehrer-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "w.haksaeng",
+      "kind": "word",
+      "korean": "학생",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schüler",
+          "accepted": [
+            "Schüler",
+            "Schülerin",
+            "Student",
+            "Studentin"
+          ],
+          "rejected": [
+            "Schule"
+          ],
+          "recallHint": "Schüler, Student (allgemein)",
+          "note": "Gilt für Schüler und Studenten."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 학생이에요.",
+          "translation": {
+            "de": "Ich bin Schüler."
+          },
+          "literal": {
+            "de": "ich-(Thema) Schüler-bin-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "w.uri",
+      "kind": "word",
+      "korean": "우리",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "wir",
+          "accepted": [
+            "wir",
+            "unser"
+          ],
+          "rejected": [
+            "unter"
+          ],
+          "recallHint": "wir / unser (alltäglich)",
+          "note": "Heißt auch „unser“: 우리 집 = unser Haus. Koreaner sagen oft 우리 statt „mein“, z. B. 우리 엄마."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리는 친구예요.",
+          "translation": {
+            "de": "Wir sind Freunde."
+          },
+          "literal": {
+            "de": "wir-(Thema) Freund-sind-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "pronoun"
+      ]
+    },
+    {
+      "id": "w.nugu",
+      "kind": "word",
+      "korean": "누구",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "wer",
+          "accepted": [
+            "wer"
+          ],
+          "note": "Je nach Satz auch „wen“ oder „wem“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "누구예요?",
+          "translation": {
+            "de": "Wer ist das?"
+          },
+          "literal": {
+            "de": "wer-ist-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "pronoun"
+      ]
+    },
+    {
+      "id": "w.net",
+      "kind": "word",
+      "korean": "넷",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "vier",
+          "accepted": [
+            "vier"
+          ],
+          "rejected": [
+            "Bier",
+            "Tier",
+            "hier",
+            "Eier",
+            "viel"
+          ],
+          "recallHint": "vier (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl. Vor Zählwörtern wird daraus 네: 네 개."
+        }
+      },
+      "examples": [
+        {
+          "ko": "셋, 넷, 다섯!",
+          "translation": {
+            "de": "Drei, vier, fünf!"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.daseot",
+      "kind": "word",
+      "korean": "다섯",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "fünf",
+          "accepted": [
+            "fünf"
+          ],
+          "recallHint": "fünf (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
+      "examples": [
+        {
+          "ko": "사과가 다섯 개예요.",
+          "translation": {
+            "de": "Das sind fünf Äpfel."
+          },
+          "literal": {
+            "de": "Apfel-(Subjekt) fünf Stück-sind-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
     }
   ]
 }

@@ -139,5 +139,5 @@ public enum ItemKind: String, Codable, Sendable, CaseIterable {
 }
 
 public enum WordClass: String, Codable, Sendable, CaseIterable {
-    case noun, pronoun, verb, adjective, adverb, number, expression, particle, ending
+    case noun, pronoun, verb, adjective, adverb, number, determiner, expression, particle, ending
 }

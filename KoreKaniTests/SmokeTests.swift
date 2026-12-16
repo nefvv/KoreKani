@@ -6,6 +6,6 @@ import KoreanCore
 struct SmokeTests {
     @Test func bundledContentLoads() throws {
         let content = try ContentLoader.loadBundled(preferredLanguages: ["de"])
-        #expect(content.levels.first?.items.count == 20)
+        #expect(content.levels.first?.items.count == 30)
     }
 }

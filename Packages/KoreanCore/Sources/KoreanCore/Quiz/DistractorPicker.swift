@@ -32,23 +32,27 @@ public enum DistractorPicker {
     ///   - unlockedItems: all items of unlocked levels (R3.6). May contain the target.
     ///   - stages: current stage per item ID; a missing ID counts as stage 0.
     ///   - lessonBatch: IDs of the items of the running lesson, empty in reviews.
+    ///   - meaningKeys: precomputed meaning keys by item ID (`QuizContext.meaningKeys`); missing
+    ///     ones are computed.
     public static func options<R: RandomNumberGenerator>(
         for target: ContentItem,
         unlockedItems: [ContentItem],
         stages: [String: Int],
         lessonBatch: Set<String> = [],
         locale: String,
+        meaningKeys: [String: Set<String>] = [:],
         using rng: inout R
     ) -> [ChoiceOption] {
+        let keys = { (item: ContentItem) in meaningKeys[item.id] ?? GermanNormalizer.meaningKeys(item, locale: locale) }
         let correct = option(for: target, locale: locale)
         var chosen = [correct]
         var readTexts: Set<String> = [GermanNormalizer.normalize(correct.text)]
-        let targetKeys = GermanNormalizer.meaningKeys(target, locale: locale)
+        let targetKeys = keys(target)
 
         let candidates = unlockedItems.filter {
             $0.id != target.id
                 && $0.kind == target.kind
-                && GermanNormalizer.meaningKeys($0, locale: locale).isDisjoint(with: targetKeys)
+                && keys($0).isDisjoint(with: targetKeys)
         }
         let isStarted = { (item: ContentItem) in (stages[item.id] ?? 0) >= 1 || lessonBatch.contains(item.id) }
         let pool = candidates.filter(isStarted)

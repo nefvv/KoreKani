@@ -102,6 +102,7 @@ public struct LessonQuiz: Sendable {
             stages: context.stages,
             lessonBatch: lessonBatch,
             locale: context.locale,
+            meaningKeys: context.meaningKeys,
             using: &rng
         )
         presentedCount += 1

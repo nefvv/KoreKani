@@ -1,0 +1,1280 @@
+{
+  "level": 6,
+  "title": {
+    "de": "Orte & Gefühle"
+  },
+  "items": [
+    {
+      "id": "w.sijang",
+      "kind": "word",
+      "korean": "시장",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Markt",
+          "accepted": [
+            "Markt"
+          ],
+          "rejected": [
+            "mark",
+            "marke"
+          ],
+          "note": "Auch für traditionelle Märkte mit vielen kleinen Ständen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "시장에서 과일을 사요.",
+          "translation": {
+            "de": "Ich kaufe auf dem Markt Obst."
+          },
+          "literal": {
+            "de": "Markt-auf Obst-(Objekt) kaufen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "shopping"
+      ]
+    },
+    {
+      "id": "w.gongwon",
+      "kind": "word",
+      "korean": "공원",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Park",
+          "accepted": [
+            "Park"
+          ],
+          "rejected": [
+            "mark",
+            "pack",
+            "bark",
+            "part"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "공원에서 친구를 만나요.",
+          "translation": {
+            "de": "Ich treffe einen Freund im Park."
+          },
+          "literal": {
+            "de": "Park-in Freund-(Objekt) treffen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places"
+      ]
+    },
+    {
+      "id": "w.kape",
+      "kind": "word",
+      "korean": "카페",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Café",
+          "accepted": [
+            "Café"
+          ],
+          "note": "Cafés sind in Korea sehr beliebt, auch zum Lernen und Arbeiten."
+        }
+      },
+      "examples": [
+        {
+          "ko": "카페에서 커피를 마셔요.",
+          "translation": {
+            "de": "Ich trinke im Café Kaffee."
+          },
+          "literal": {
+            "de": "Café-in Kaffee-(Objekt) trinken-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "food"
+      ]
+    },
+    {
+      "id": "w.hoesa",
+      "kind": "word",
+      "korean": "회사",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Firma",
+          "accepted": [
+            "Firma",
+            "Unternehmen",
+            "Betrieb"
+          ],
+          "note": "Auch für den Arbeitsplatz: 회사에 가요 = „Ich gehe zur Arbeit“.",
+          "recallHint": "Firma (Arbeitsplatz)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠는 회사에서 일해요.",
+          "translation": {
+            "de": "Papa arbeitet in der Firma."
+          },
+          "literal": {
+            "de": "Papa-(Thema) Firma-in arbeiten-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "work"
+      ]
+    },
+    {
+      "id": "w.doseogwan",
+      "kind": "word",
+      "korean": "도서관",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bibliothek",
+          "accepted": [
+            "Bibliothek",
+            "Bücherei"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "도서관에서 책을 읽어요.",
+          "translation": {
+            "de": "Ich lese in der Bibliothek ein Buch."
+          },
+          "literal": {
+            "de": "Bibliothek-in Buch-(Objekt) lesen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places"
+      ]
+    },
+    {
+      "id": "w.yakguk",
+      "kind": "word",
+      "korean": "약국",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Apotheke",
+          "accepted": [
+            "Apotheke"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "약국에 가요.",
+          "translation": {
+            "de": "Ich gehe zur Apotheke."
+          },
+          "literal": {
+            "de": "Apotheke-zu gehen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places"
+      ]
+    },
+    {
+      "id": "w.hotel",
+      "kind": "word",
+      "korean": "호텔",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Hotel",
+          "accepted": [
+            "Hotel"
+          ],
+          "rejected": [
+            "motel",
+            "hostel"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "호텔이 커요.",
+          "translation": {
+            "de": "Das Hotel ist groß."
+          },
+          "literal": {
+            "de": "Hotel-(Subjekt) groß-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "travel"
+      ]
+    },
+    {
+      "id": "w.gonghang",
+      "kind": "word",
+      "korean": "공항",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Flughafen",
+          "accepted": [
+            "Flughafen"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "공항이 멀어요.",
+          "translation": {
+            "de": "Der Flughafen ist weit weg."
+          },
+          "literal": {
+            "de": "Flughafen-(Subjekt) weit-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "transport"
+      ]
+    },
+    {
+      "id": "w.gil",
+      "kind": "word",
+      "korean": "길",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Weg",
+          "accepted": [
+            "Weg",
+            "Straße"
+          ],
+          "rejected": [
+            "strafe",
+            "strauße",
+            "stress",
+            "Tasse"
+          ],
+          "note": "Weg oder Straße. Auch der Weg zu einem Ort: 길을 몰라요 = „Ich kenne den Weg nicht“.",
+          "recallHint": "Weg, Straße (allgemein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이 길은 짧아요.",
+          "translation": {
+            "de": "Dieser Weg ist kurz."
+          },
+          "literal": {
+            "de": "dieser Weg-(Thema) kurz-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places",
+        "transport"
+      ]
+    },
+    {
+      "id": "w.beoseu",
+      "kind": "word",
+      "korean": "버스",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bus",
+          "accepted": [
+            "Bus"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "버스가 와요.",
+          "translation": {
+            "de": "Der Bus kommt."
+          },
+          "literal": {
+            "de": "Bus-(Subjekt) kommen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "transport"
+      ]
+    },
+    {
+      "id": "w.jihacheol",
+      "kind": "word",
+      "korean": "지하철",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "U-Bahn",
+          "accepted": [
+            "U-Bahn",
+            "Untergrundbahn",
+            "Metro"
+          ],
+          "note": "Wörtlich „Untergrund-Eisen“. Sehr verbreitet in Seoul.",
+          "recallHint": "U-Bahn (übliches Wort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "지하철이 빨라요.",
+          "translation": {
+            "de": "Die U-Bahn ist schnell."
+          },
+          "literal": {
+            "de": "U-Bahn-(Subjekt) schnell-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "transport"
+      ]
+    },
+    {
+      "id": "w.taeksi",
+      "kind": "word",
+      "korean": "택시",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Taxi",
+          "accepted": [
+            "Taxi"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "택시가 비싸요.",
+          "translation": {
+            "de": "Das Taxi ist teuer."
+          },
+          "literal": {
+            "de": "Taxi-(Subjekt) teuer-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "transport"
+      ]
+    },
+    {
+      "id": "w.jadongcha",
+      "kind": "word",
+      "korean": "자동차",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Auto",
+          "accepted": [
+            "Auto",
+            "Wagen",
+            "Fahrzeug",
+            "PKW"
+          ],
+          "rejected": [
+            "aus",
+            "aula",
+            "magen",
+            "sagen",
+            "wegen"
+          ],
+          "note": "Im Alltag oft kurz 차 – dasselbe Wort wie für „Tee“.",
+          "recallHint": "Auto (volles Wort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "자동차가 작아요.",
+          "translation": {
+            "de": "Das Auto ist klein."
+          },
+          "literal": {
+            "de": "Auto-(Subjekt) klein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "transport"
+      ]
+    },
+    {
+      "id": "w.dosi",
+      "kind": "word",
+      "korean": "도시",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stadt",
+          "accepted": [
+            "Stadt"
+          ],
+          "rejected": [
+            "staat",
+            "statt",
+            "start"
+          ],
+          "note": "Die Stadt als Ort, besonders die Großstadt.",
+          "recallHint": "Stadt (Großstadt, Ort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "서울은 큰 도시예요.",
+          "translation": {
+            "de": "Seoul ist eine große Stadt."
+          },
+          "literal": {
+            "de": "Seoul-(Thema) große Stadt-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "places"
+      ]
+    },
+    {
+      "id": "w.haengbokada",
+      "kind": "word",
+      "korean": "행복하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "glücklich sein",
+          "accepted": [
+            "glücklich sein",
+            "glücklich"
+          ],
+          "note": "Eher für tiefes Glück als für gute Laune."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 행복해요.",
+          "translation": {
+            "de": "Ich bin glücklich."
+          },
+          "literal": {
+            "de": "ich-(Thema) glücklich-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.gippeuda",
+      "kind": "word",
+      "korean": "기쁘다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "froh sein",
+          "accepted": [
+            "froh sein",
+            "froh",
+            "erfreut sein",
+            "erfreut",
+            "sich freuen"
+          ],
+          "rejected": [
+            "fror",
+            "floh"
+          ],
+          "note": "Freude über etwas Konkretes, zum Beispiel eine gute Nachricht.",
+          "recallHint": "froh sein (über etwas)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "정말 기뻐요.",
+          "translation": {
+            "de": "Ich freue mich sehr."
+          },
+          "literal": {
+            "de": "wirklich froh-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.seulpeuda",
+      "kind": "word",
+      "korean": "슬프다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "traurig sein",
+          "accepted": [
+            "traurig sein",
+            "traurig"
+          ],
+          "rejected": [
+            "trauring"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 슬퍼요.",
+          "translation": {
+            "de": "Heute bin ich traurig."
+          },
+          "literal": {
+            "de": "heute-(Thema) traurig-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.pigonhada",
+      "kind": "word",
+      "korean": "피곤하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "müde sein",
+          "accepted": [
+            "müde sein",
+            "müde",
+            "erschöpft sein",
+            "erschöpft"
+          ],
+          "rejected": [
+            "mühe"
+          ],
+          "note": "Müde im Sinne von erschöpft, z. B. nach der Arbeit – nicht „schläfrig“.",
+          "recallHint": "müde sein (erschöpft)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 피곤해요.",
+          "translation": {
+            "de": "Heute bin ich müde."
+          },
+          "literal": {
+            "de": "heute-(Thema) müde-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings",
+        "body"
+      ]
+    },
+    {
+      "id": "w.apeuda",
+      "kind": "word",
+      "korean": "아프다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "krank sein",
+          "accepted": [
+            "krank sein",
+            "krank",
+            "wehtun",
+            "weh tun",
+            "schmerzen",
+            "Schmerzen haben"
+          ],
+          "rejected": [
+            "kranz"
+          ],
+          "note": "Bedeutet „krank sein“ und „wehtun“.",
+          "recallHint": "krank sein / wehtun"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠가 아파요.",
+          "translation": {
+            "de": "Papa ist krank."
+          },
+          "literal": {
+            "de": "Papa-(Subjekt) krank-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "body",
+        "health"
+      ]
+    },
+    {
+      "id": "w.bappeuda",
+      "kind": "word",
+      "korean": "바쁘다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "beschäftigt sein",
+          "accepted": [
+            "beschäftigt sein",
+            "beschäftigt",
+            "viel zu tun haben"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "내일은 바빠요.",
+          "translation": {
+            "de": "Morgen bin ich beschäftigt."
+          },
+          "literal": {
+            "de": "morgen-(Thema) beschäftigt-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings",
+        "daily"
+      ]
+    },
+    {
+      "id": "w.gwaenchanta",
+      "kind": "word",
+      "korean": "괜찮다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "in Ordnung sein",
+          "accepted": [
+            "in Ordnung sein",
+            "in Ordnung",
+            "schon gut",
+            "kein Problem"
+          ],
+          "note": "Vielseitig: „in Ordnung“, „schon gut“, „kein Problem“ oder „nein danke“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "괜찮아요?",
+          "translation": {
+            "de": "Ist alles in Ordnung?"
+          },
+          "literal": {
+            "de": "in-Ordnung-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "feelings",
+        "basics"
+      ]
+    },
+    {
+      "id": "w.museopda",
+      "kind": "word",
+      "korean": "무섭다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "gruselig sein",
+          "accepted": [
+            "gruselig sein",
+            "gruselig",
+            "unheimlich sein",
+            "unheimlich",
+            "furchterregend",
+            "beängstigend",
+            "Angst haben",
+            "Angst machen"
+          ],
+          "note": "Beschreibt, was Angst macht. Im Alltag heißt 무서워요 auch „Ich habe Angst“.",
+          "recallHint": "gruselig sein / Angst haben (vor etwas)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 선생님이 무서워요.",
+          "translation": {
+            "de": "Ich habe Angst vor dem Lehrer."
+          },
+          "literal": {
+            "de": "ich-(Thema) Lehrer-(Subjekt) Angst-machen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.simsimhada",
+      "kind": "word",
+      "korean": "심심하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "gelangweilt sein",
+          "accepted": [
+            "gelangweilt sein",
+            "gelangweilt",
+            "sich langweilen",
+            "langweilig sein",
+            "langweilig",
+            "Langeweile haben"
+          ],
+          "note": "Man hat nichts zu tun: 심심해요 = „Mir ist langweilig“.",
+          "recallHint": "gelangweilt sein (nichts zu tun)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 심심해요.",
+          "translation": {
+            "de": "Mir ist langweilig."
+          },
+          "literal": {
+            "de": "ich-(Thema) gelangweilt-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.hwanada",
+      "kind": "word",
+      "korean": "화나다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "wütend werden",
+          "accepted": [
+            "wütend werden",
+            "wütend sein",
+            "wütend",
+            "sauer sein",
+            "sauer",
+            "sich ärgern"
+          ],
+          "rejected": [
+            "bauer",
+            "mauer",
+            "dauer",
+            "sauber",
+            "teuer sein"
+          ],
+          "note": "Ein Verb („wütend werden“), darum meist in der Vergangenheit: 화났어요 = „Ich bin wütend“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠가 화났어요.",
+          "translation": {
+            "de": "Papa ist wütend."
+          },
+          "literal": {
+            "de": "Papa-(Subjekt) wütend-geworden-(Vergangenheit)-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.saranghada",
+      "kind": "word",
+      "korean": "사랑하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "lieben",
+          "accepted": [
+            "lieben",
+            "liebhaben",
+            "lieb haben"
+          ],
+          "rejected": [
+            "leben",
+            "liegen",
+            "lieber",
+            "sieben"
+          ],
+          "note": "Stärker als 좋아하다 („mögen“). Für Familie, Partner und große Gefühle."
+        }
+      },
+      "examples": [
+        {
+          "ko": "엄마를 사랑해요.",
+          "translation": {
+            "de": "Ich liebe Mama."
+          },
+          "literal": {
+            "de": "Mama-(Objekt) lieben-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.sireohada",
+      "kind": "word",
+      "korean": "싫어하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "nicht mögen",
+          "accepted": [
+            "nicht mögen",
+            "nicht leiden können"
+          ],
+          "note": "Das Gegenteil von 좋아하다. Nicht so stark wie „hassen“.",
+          "recallHint": "nicht mögen (Verb mit Objekt)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 커피를 싫어해요.",
+          "translation": {
+            "de": "Ich mag keinen Kaffee."
+          },
+          "literal": {
+            "de": "ich-(Thema) Kaffee-(Objekt) nicht-mögen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.utda",
+      "kind": "word",
+      "korean": "웃다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "lachen",
+          "accepted": [
+            "lachen",
+            "lächeln"
+          ],
+          "rejected": [
+            "machen",
+            "wachen",
+            "sachen",
+            "rachen"
+          ],
+          "note": "Auch für „lächeln“.",
+          "recallHint": "lachen (Verb)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠가 웃어요.",
+          "translation": {
+            "de": "Papa lacht."
+          },
+          "literal": {
+            "de": "Papa-(Subjekt) lachen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings",
+        "body"
+      ]
+    },
+    {
+      "id": "w.ulda",
+      "kind": "word",
+      "korean": "울다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "weinen",
+          "accepted": [
+            "weinen",
+            "heulen"
+          ],
+          "rejected": [
+            "meinen",
+            "keinen",
+            "reinen",
+            "feinen",
+            "heilen"
+          ],
+          "recallHint": "weinen (Verb)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아이가 울어요.",
+          "translation": {
+            "de": "Das Kind weint."
+          },
+          "literal": {
+            "de": "Kind-(Subjekt) weinen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings",
+        "body"
+      ]
+    },
+    {
+      "id": "w.swida",
+      "kind": "word",
+      "korean": "쉬다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "sich ausruhen",
+          "accepted": [
+            "sich ausruhen",
+            "ausruhen",
+            "ruhen",
+            "Pause machen",
+            "pausieren"
+          ],
+          "rejected": [
+            "rufen"
+          ],
+          "note": "Auch für „Pause machen“ und „frei haben“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "집에서 쉬어요.",
+          "translation": {
+            "de": "Ich ruhe mich zu Hause aus."
+          },
+          "literal": {
+            "de": "Haus-in ausruhen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "daily"
+      ]
+    },
+    {
+      "id": "w.ireonada",
+      "kind": "word",
+      "korean": "일어나다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "aufstehen",
+          "accepted": [
+            "aufstehen",
+            "aufwachen"
+          ],
+          "rejected": [
+            "aufmachen"
+          ],
+          "note": "Aus dem Bett aufstehen, oft auch „aufwachen“.",
+          "recallHint": "aufstehen (aus dem Bett)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "일곱 시에 일어나요.",
+          "translation": {
+            "de": "Ich stehe um sieben Uhr auf."
+          },
+          "literal": {
+            "de": "sieben Uhr-um aufstehen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "daily"
+      ]
+    },
+    {
+      "id": "w.ssitda",
+      "kind": "word",
+      "korean": "씻다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "waschen",
+          "accepted": [
+            "waschen",
+            "sich waschen"
+          ],
+          "rejected": [
+            "naschen",
+            "taschen",
+            "flaschen",
+            "wachen",
+            "wäsche",
+            "wischen",
+            "Tasche",
+            "machen",
+            "lachen"
+          ],
+          "note": "Für Hände, Gesicht und Körper, nicht für Wäsche.",
+          "recallHint": "waschen (Körper, Hände)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "물로 씻어요.",
+          "translation": {
+            "de": "Ich wasche mich mit Wasser."
+          },
+          "literal": {
+            "de": "Wasser-mit waschen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "daily"
+      ]
+    },
+    {
+      "id": "w.undonghada",
+      "kind": "word",
+      "korean": "운동하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "Sport treiben",
+          "accepted": [
+            "Sport treiben",
+            "Sport machen",
+            "trainieren"
+          ],
+          "rejected": [
+            "spott"
+          ],
+          "note": "Wörtlich „Bewegung machen“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "공원에서 운동해요.",
+          "translation": {
+            "de": "Ich mache im Park Sport."
+          },
+          "literal": {
+            "de": "Park-in Sport-treiben-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "daily",
+        "health"
+      ]
+    },
+    {
+      "id": "w.gibun",
+      "kind": "word",
+      "korean": "기분",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stimmung",
+          "accepted": [
+            "Stimmung",
+            "Laune"
+          ],
+          "rejected": [
+            "stimmen",
+            "gefiel"
+          ],
+          "note": "Wie man sich gerade fühlt: 기분이 좋아요 = „Ich bin gut gelaunt“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "기분이 좋아요.",
+          "translation": {
+            "de": "Ich bin gut gelaunt."
+          },
+          "literal": {
+            "de": "Stimmung-(Subjekt) gut-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "w.nalssi",
+      "kind": "word",
+      "korean": "날씨",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Wetter",
+          "accepted": [
+            "Wetter"
+          ],
+          "rejected": [
+            "wetten",
+            "retter",
+            "vetter",
+            "fetter",
+            "weiter"
+          ],
+          "recallHint": "Wetter (allgemein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘 날씨가 좋아요.",
+          "translation": {
+            "de": "Heute ist das Wetter gut."
+          },
+          "literal": {
+            "de": "heute Wetter-(Subjekt) gut-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "weather"
+      ]
+    },
+    {
+      "id": "w.geot",
+      "kind": "word",
+      "korean": "것",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ding",
+          "accepted": [
+            "Ding",
+            "Sache"
+          ],
+          "note": "Sehr häufig, oft in festen Ausdrücken. Gesprochen meist 거.",
+          "recallHint": "Ding, Sache (ganz allgemein)"
+        }
+      },
+      "acceptedKorean": [
+        "거"
+      ],
+      "examples": [
+        {
+          "ko": "그 가방은 제 것이에요.",
+          "translation": {
+            "de": "Die Tasche gehört mir."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.doeda",
+      "kind": "word",
+      "korean": "되다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "werden",
+          "accepted": [
+            "werden"
+          ],
+          "note": "Auch: klappen, fertig sein (다 됐어요 = Es ist fertig)."
+        }
+      },
+      "examples": [
+        {
+          "ko": "의사가 되고 싶어요.",
+          "translation": {
+            "de": "Ich möchte Arzt werden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.su",
+      "kind": "word",
+      "korean": "수",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Möglichkeit",
+          "accepted": [
+            "Möglichkeit",
+            "Mittel"
+          ],
+          "note": "Meist in -(으)ㄹ 수 있다 = „können“ und -(으)ㄹ 수 없다 = „nicht können“.",
+          "recallHint": "Möglichkeit (in „können“)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "한국어를 할 수 있어요.",
+          "translation": {
+            "de": "Ich kann Koreanisch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geu",
+      "kind": "word",
+      "korean": "그",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "der (da)",
+          "accepted": [
+            "der",
+            "die",
+            "das",
+            "dieser",
+            "diese",
+            "dieses",
+            "jener"
+          ],
+          "recallHint": "der / die / das (beim Gesprächspartner oder schon erwähnt)",
+          "note": "Zeigt auf etwas beim Gesprächspartner oder schon Erwähntes: 그 사람 = diese Person."
+        }
+      },
+      "examples": [
+        {
+          "ko": "그 책 재미있어요?",
+          "translation": {
+            "de": "Ist das Buch spannend?"
+          }
+        }
+      ]
+    }
+  ],
+  "dropped": []
+}

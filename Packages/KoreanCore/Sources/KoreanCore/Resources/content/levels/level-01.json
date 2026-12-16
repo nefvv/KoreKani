@@ -1,348 +1,964 @@
 {
   "level": 1,
-  "title": { "de": "Erste Wörter" },
+  "title": {
+    "de": "Erste Wörter"
+  },
   "items": [
     {
       "id": "w.annyeonghaseyo",
       "kind": "word",
       "korean": "안녕하세요",
       "wordClass": "expression",
-      "meanings": { "de": {
-        "primary": "Hallo",
-        "accepted": ["Hallo", "Guten Tag", "Guten Morgen", "Guten Abend"],
-        "note": "Höfliche Begrüßung – passt zu jeder Tageszeit."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Hallo",
+          "accepted": [
+            "Hallo",
+            "Guten Tag",
+            "Guten Morgen",
+            "Guten Abend"
+          ],
+          "recallHint": "Hallo (Begrüßung)",
+          "note": "Höfliche Begrüßung – passt zu jeder Tageszeit."
+        }
+      },
       "examples": [
-        { "ko": "안녕하세요, 저는 민수예요.",
-          "translation": { "de": "Hallo, ich bin Minsu." } }
+        {
+          "ko": "안녕하세요, 저는 민수예요.",
+          "translation": {
+            "de": "Hallo, ich bin Minsu."
+          }
+        }
       ],
-      "tags": ["greeting"]
+      "tags": [
+        "greeting"
+      ]
     },
     {
       "id": "w.gamsahamnida",
       "kind": "word",
       "korean": "감사합니다",
       "wordClass": "expression",
-      "meanings": { "de": {
-        "primary": "Danke",
-        "accepted": ["Danke", "Vielen Dank", "Danke schön", "Dankeschön"],
-        "note": "Sehr höflich. Wird überall benutzt – im Laden, im Restaurant, bei Fremden."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Danke",
+          "accepted": [
+            "Danke",
+            "Vielen Dank",
+            "Danke schön",
+            "Dankeschön"
+          ],
+          "note": "Sehr höflich. Wird überall benutzt – im Laden, im Restaurant, bei Fremden."
+        }
+      },
       "examples": [
-        { "ko": "정말 감사합니다!",
-          "translation": { "de": "Vielen herzlichen Dank!" },
-          "literal": { "de": "wirklich-danke" } }
+        {
+          "ko": "정말 감사합니다!",
+          "translation": {
+            "de": "Vielen herzlichen Dank!"
+          },
+          "literal": {
+            "de": "wirklich-danke"
+          }
+        }
       ],
-      "tags": ["greeting"]
+      "tags": [
+        "greeting"
+      ]
     },
     {
       "id": "w.ne",
       "kind": "word",
       "korean": "네",
       "wordClass": "expression",
-      "meanings": { "de": {
-        "primary": "ja",
-        "accepted": ["ja", "okay", "ok"],
-        "note": "Höfliches Ja. Bedeutet oft auch „okay“ oder „verstanden“."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "ja",
+          "accepted": [
+            "ja",
+            "okay",
+            "ok"
+          ],
+          "recallHint": "ja (höflich, alltäglich)",
+          "note": "Höfliches Ja. Bedeutet oft auch „okay“ oder „verstanden“."
+        }
+      },
       "examples": [
-        { "ko": "네, 좋아요.",
-          "translation": { "de": "Ja, gern." },
-          "literal": { "de": "ja, gut-(höflich)" } }
+        {
+          "ko": "네, 좋아요.",
+          "translation": {
+            "de": "Ja, gern."
+          },
+          "literal": {
+            "de": "ja, gut-(höflich)"
+          }
+        }
       ],
-      "tags": ["basics"]
+      "tags": [
+        "basics"
+      ]
     },
     {
       "id": "w.aniyo",
       "kind": "word",
       "korean": "아니요",
-      "acceptedKorean": ["아뇨"],
-      "wordClass": "expression",
-      "meanings": { "de": {
-        "primary": "nein",
-        "accepted": ["nein"],
-        "rejected": ["ein", "neun"],
-        "note": "Höfliches Nein. Gesprochen oft kurz: 아뇨."
-      } },
-      "examples": [
-        { "ko": "아니요, 괜찮아요.",
-          "translation": { "de": "Nein, schon gut." },
-          "literal": { "de": "nein, in-Ordnung-(höflich)" } }
+      "acceptedKorean": [
+        "아뇨"
       ],
-      "tags": ["basics"]
+      "wordClass": "expression",
+      "meanings": {
+        "de": {
+          "primary": "nein",
+          "accepted": [
+            "nein"
+          ],
+          "rejected": [
+            "ein",
+            "neun"
+          ],
+          "recallHint": "nein (höflich)",
+          "note": "Höfliches Nein. Gesprochen oft kurz: 아뇨."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아니요, 괜찮아요.",
+          "translation": {
+            "de": "Nein, schon gut."
+          },
+          "literal": {
+            "de": "nein, in-Ordnung-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "basics"
+      ]
     },
     {
       "id": "w.jeo",
       "kind": "word",
       "korean": "저",
       "wordClass": "pronoun",
-      "meanings": { "de": {
-        "primary": "ich (höflich)",
-        "accepted": ["ich (höflich)"],
-        "recallHint": "ich (höflich)",
-        "note": "Höfliche Form von „ich“ – gegenüber Fremden und Älteren."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "ich (höflich)",
+          "accepted": [
+            "ich (höflich)"
+          ],
+          "recallHint": "ich (höflich)",
+          "note": "Höfliche Form von „ich“ – gegenüber Fremden und Älteren."
+        }
+      },
       "examples": [
-        { "ko": "저는 커피를 좋아해요.",
-          "translation": { "de": "Ich mag Kaffee." },
-          "literal": { "de": "ich-(Thema) Kaffee-(Objekt) mögen-(höflich)" } }
+        {
+          "ko": "저는 커피를 좋아해요.",
+          "translation": {
+            "de": "Ich mag Kaffee."
+          },
+          "literal": {
+            "de": "ich-(Thema) Kaffee-(Objekt) mögen-(höflich)"
+          }
+        }
       ],
-      "tags": ["pronoun"]
+      "tags": [
+        "pronoun"
+      ]
     },
     {
       "id": "w.na",
       "kind": "word",
       "korean": "나",
       "wordClass": "pronoun",
-      "meanings": { "de": {
-        "primary": "ich (informell)",
-        "accepted": ["ich (informell)"],
-        "recallHint": "ich (informell)",
-        "note": "Lockere Form von „ich“ – unter Freunden und gegenüber Jüngeren."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "ich (informell)",
+          "accepted": [
+            "ich (informell)"
+          ],
+          "recallHint": "ich (informell)",
+          "note": "Lockere Form von „ich“ – unter Freunden und gegenüber Jüngeren."
+        }
+      },
       "examples": [
-        { "ko": "나는 커피를 좋아해.",
-          "translation": { "de": "Ich mag Kaffee. (locker)" },
-          "literal": { "de": "ich-(Thema) Kaffee-(Objekt) mögen" } }
+        {
+          "ko": "나는 커피를 좋아해.",
+          "translation": {
+            "de": "Ich mag Kaffee. (locker)"
+          },
+          "literal": {
+            "de": "ich-(Thema) Kaffee-(Objekt) mögen"
+          }
+        }
       ],
-      "tags": ["pronoun"]
+      "tags": [
+        "pronoun"
+      ]
     },
     {
       "id": "w.ireum",
       "kind": "word",
       "korean": "이름",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Name",
-        "accepted": ["Name"],
-        "rejected": ["nahe"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Name",
+          "accepted": [
+            "Name"
+          ],
+          "rejected": [
+            "nahe"
+          ],
+          "recallHint": "Name (allgemein)"
+        }
+      },
       "examples": [
-        { "ko": "이름이 뭐예요?",
-          "translation": { "de": "Wie heißt du?" },
-          "literal": { "de": "Name-(Subjekt) was-ist-(höflich)" } }
+        {
+          "ko": "이름이 뭐예요?",
+          "translation": {
+            "de": "Wie heißt du?"
+          },
+          "literal": {
+            "de": "Name-(Subjekt) was-ist-(höflich)"
+          }
+        }
       ],
-      "tags": ["basics"]
+      "tags": [
+        "basics"
+      ]
     },
     {
       "id": "w.saram",
       "kind": "word",
       "korean": "사람",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Mensch",
-        "accepted": ["Mensch", "Person", "Leute"],
-        "rejected": ["heute"],
-        "recallHint": "Mensch (allgemein)"
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Mensch",
+          "accepted": [
+            "Mensch",
+            "Person",
+            "Leute"
+          ],
+          "rejected": [
+            "heute"
+          ],
+          "recallHint": "Mensch (allgemein)"
+        }
+      },
       "examples": [
-        { "ko": "좋은 사람이에요.",
-          "translation": { "de": "Das ist ein guter Mensch." },
-          "literal": { "de": "guter Mensch-ist-(höflich)" } }
+        {
+          "ko": "좋은 사람이에요.",
+          "translation": {
+            "de": "Das ist ein guter Mensch."
+          },
+          "literal": {
+            "de": "guter Mensch-ist-(höflich)"
+          }
+        }
       ],
-      "tags": ["people"]
+      "tags": [
+        "people"
+      ]
     },
     {
       "id": "w.chingu",
       "kind": "word",
       "korean": "친구",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Freund",
-        "accepted": ["Freund", "Freundin", "Kumpel"],
-        "note": "Freund oder Freundin im Sinne von Bekanntschaft – nicht Partner."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Freund",
+          "accepted": [
+            "Freund",
+            "Freundin",
+            "Kumpel"
+          ],
+          "note": "Freund oder Freundin im Sinne von Bekanntschaft – nicht Partner."
+        }
+      },
       "examples": [
-        { "ko": "제 친구예요.",
-          "translation": { "de": "Das ist mein Freund." },
-          "literal": { "de": "mein Freund-ist-(höflich)" } }
+        {
+          "ko": "제 친구예요.",
+          "translation": {
+            "de": "Das ist mein Freund."
+          },
+          "literal": {
+            "de": "mein Freund-ist-(höflich)"
+          }
+        }
       ],
-      "tags": ["people"]
+      "tags": [
+        "people"
+      ]
     },
     {
       "id": "w.eomma",
       "kind": "word",
       "korean": "엄마",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Mama",
-        "accepted": ["Mama", "Mami", "Mutti", "Mutter"],
-        "recallHint": "Mama (informell)"
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Mama",
+          "accepted": [
+            "Mama",
+            "Mami",
+            "Mutti",
+            "Mutter"
+          ],
+          "recallHint": "Mama (informell)"
+        }
+      },
       "examples": [
-        { "ko": "엄마, 사랑해요!",
-          "translation": { "de": "Mama, ich hab dich lieb!" } }
+        {
+          "ko": "엄마, 사랑해요!",
+          "translation": {
+            "de": "Mama, ich hab dich lieb!"
+          }
+        }
       ],
-      "tags": ["family"]
+      "tags": [
+        "family"
+      ]
     },
     {
       "id": "w.appa",
       "kind": "word",
       "korean": "아빠",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Papa",
-        "accepted": ["Papa", "Papi", "Vati", "Vater"],
-        "recallHint": "Papa (informell)"
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Papa",
+          "accepted": [
+            "Papa",
+            "Papi",
+            "Vati",
+            "Vater"
+          ],
+          "recallHint": "Papa (informell)"
+        }
+      },
       "examples": [
-        { "ko": "아빠는 집에 있어요.",
-          "translation": { "de": "Papa ist zu Hause." },
-          "literal": { "de": "Papa-(Thema) Haus-in sein-(höflich)" } }
+        {
+          "ko": "아빠는 집에 있어요.",
+          "translation": {
+            "de": "Papa ist zu Hause."
+          },
+          "literal": {
+            "de": "Papa-(Thema) Haus-in sein-(höflich)"
+          }
+        }
       ],
-      "tags": ["family"]
+      "tags": [
+        "family"
+      ]
     },
     {
       "id": "w.jip",
       "kind": "word",
       "korean": "집",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Haus",
-        "accepted": ["Haus", "Zuhause", "Wohnung", "Heim"],
-        "rejected": ["wohnen"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Haus",
+          "accepted": [
+            "Haus",
+            "Zuhause",
+            "Wohnung",
+            "Heim"
+          ],
+          "rejected": [
+            "wohnen"
+          ],
+          "recallHint": "Haus, Zuhause (allgemein)"
+        }
+      },
       "examples": [
-        { "ko": "집에 가요.",
-          "translation": { "de": "Ich gehe nach Hause." },
-          "literal": { "de": "Haus-zu gehen-(höflich)" } }
+        {
+          "ko": "집에 가요.",
+          "translation": {
+            "de": "Ich gehe nach Hause."
+          },
+          "literal": {
+            "de": "Haus-zu gehen-(höflich)"
+          }
+        }
       ],
-      "tags": ["home"]
+      "tags": [
+        "home"
+      ]
     },
     {
       "id": "w.hakgyo",
       "kind": "word",
       "korean": "학교",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Schule",
-        "accepted": ["Schule"],
-        "rejected": ["Schuhe"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Schule",
+          "accepted": [
+            "Schule"
+          ],
+          "rejected": [
+            "Schuhe"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "학교에 가요.",
-          "translation": { "de": "Ich gehe zur Schule." },
-          "literal": { "de": "Schule-zu gehen-(höflich)" } }
+        {
+          "ko": "학교에 가요.",
+          "translation": {
+            "de": "Ich gehe zur Schule."
+          },
+          "literal": {
+            "de": "Schule-zu gehen-(höflich)"
+          }
+        }
       ],
-      "tags": ["places"]
+      "tags": [
+        "places"
+      ]
     },
     {
       "id": "w.mul",
       "kind": "word",
       "korean": "물",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Wasser",
-        "accepted": ["Wasser"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Wasser",
+          "accepted": [
+            "Wasser"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "물 주세요.",
-          "translation": { "de": "Wasser, bitte." },
-          "literal": { "de": "Wasser geben-Sie-bitte" } }
+        {
+          "ko": "물 주세요.",
+          "translation": {
+            "de": "Wasser, bitte."
+          },
+          "literal": {
+            "de": "Wasser geben-Sie-bitte"
+          }
+        }
       ],
-      "tags": ["food"]
+      "tags": [
+        "food"
+      ]
     },
     {
       "id": "w.bap",
       "kind": "word",
       "korean": "밥",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Reis (gekocht)",
-        "accepted": ["Reis (gekocht)", "gekochter Reis", "Essen", "Mahlzeit"],
-        "recallHint": "Reis (gekocht)",
-        "note": "Gekochter Reis – oft auch allgemein für „Essen“ oder „Mahlzeit“."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Reis (gekocht)",
+          "accepted": [
+            "Reis (gekocht)",
+            "gekochter Reis",
+            "Essen",
+            "Mahlzeit"
+          ],
+          "recallHint": "Reis (gekocht)",
+          "note": "Gekochter Reis – oft auch allgemein für „Essen“ oder „Mahlzeit“."
+        }
+      },
       "examples": [
-        { "ko": "밥 먹었어요?",
-          "translation": { "de": "Hast du schon gegessen?" },
-          "literal": { "de": "Reis essen-(Vergangenheit)-(höflich)?" } }
+        {
+          "ko": "밥 먹었어요?",
+          "translation": {
+            "de": "Hast du schon gegessen?"
+          },
+          "literal": {
+            "de": "Reis essen-(Vergangenheit)-(höflich)?"
+          }
+        }
       ],
-      "tags": ["food"]
+      "tags": [
+        "food"
+      ]
     },
     {
       "id": "w.keopi",
       "kind": "word",
       "korean": "커피",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Kaffee",
-        "accepted": ["Kaffee"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Kaffee",
+          "accepted": [
+            "Kaffee"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "커피 주세요.",
-          "translation": { "de": "Einen Kaffee, bitte." },
-          "literal": { "de": "Kaffee geben-Sie-bitte" } }
+        {
+          "ko": "커피 주세요.",
+          "translation": {
+            "de": "Einen Kaffee, bitte."
+          },
+          "literal": {
+            "de": "Kaffee geben-Sie-bitte"
+          }
+        }
       ],
-      "tags": ["food"]
+      "tags": [
+        "food"
+      ]
     },
     {
       "id": "w.uyu",
       "kind": "word",
       "korean": "우유",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Milch",
-        "accepted": ["Milch"],
-        "rejected": ["mich"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Milch",
+          "accepted": [
+            "Milch"
+          ],
+          "rejected": [
+            "mich"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "우유 있어요?",
-          "translation": { "de": "Gibt es Milch?" },
-          "literal": { "de": "Milch vorhanden-sein-(höflich)?" } }
+        {
+          "ko": "우유 있어요?",
+          "translation": {
+            "de": "Gibt es Milch?"
+          },
+          "literal": {
+            "de": "Milch vorhanden-sein-(höflich)?"
+          }
+        }
       ],
-      "tags": ["food"]
+      "tags": [
+        "food"
+      ]
     },
     {
       "id": "w.hana",
       "kind": "word",
       "korean": "하나",
       "wordClass": "number",
-      "meanings": { "de": {
-        "primary": "eins",
-        "accepted": ["eins", "ein", "eine"],
-        "recallHint": "eins (koreanische Zahl)",
-        "note": "Ur-koreanische Zahl, z. B. zum Zählen von Dingen."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "eins",
+          "accepted": [
+            "eins",
+            "ein",
+            "eine"
+          ],
+          "recallHint": "eins (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl, z. B. zum Zählen von Dingen."
+        }
+      },
       "examples": [
-        { "ko": "하나, 둘, 셋!",
-          "translation": { "de": "Eins, zwei, drei!" } }
+        {
+          "ko": "하나, 둘, 셋!",
+          "translation": {
+            "de": "Eins, zwei, drei!"
+          }
+        }
       ],
-      "tags": ["numbers"]
+      "tags": [
+        "numbers"
+      ]
     },
     {
       "id": "w.dul",
       "kind": "word",
       "korean": "둘",
       "wordClass": "number",
-      "meanings": { "de": {
-        "primary": "zwei",
-        "accepted": ["zwei"],
-        "recallHint": "zwei (koreanische Zahl)",
-        "note": "Ur-koreanische Zahl."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "zwei",
+          "accepted": [
+            "zwei"
+          ],
+          "recallHint": "zwei (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
       "examples": [
-        { "ko": "하나, 둘, 셋!",
-          "translation": { "de": "Eins, zwei, drei!" } }
+        {
+          "ko": "하나, 둘, 셋!",
+          "translation": {
+            "de": "Eins, zwei, drei!"
+          }
+        }
       ],
-      "tags": ["numbers"]
+      "tags": [
+        "numbers"
+      ]
     },
     {
       "id": "w.set",
       "kind": "word",
       "korean": "셋",
       "wordClass": "number",
-      "meanings": { "de": {
-        "primary": "drei",
-        "accepted": ["drei"],
-        "recallHint": "drei (koreanische Zahl)",
-        "note": "Ur-koreanische Zahl."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "drei",
+          "accepted": [
+            "drei"
+          ],
+          "recallHint": "drei (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
       "examples": [
-        { "ko": "하나, 둘, 셋!",
-          "translation": { "de": "Eins, zwei, drei!" } }
+        {
+          "ko": "하나, 둘, 셋!",
+          "translation": {
+            "de": "Eins, zwei, drei!"
+          }
+        }
       ],
-      "tags": ["numbers"]
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.eumsik",
+      "kind": "word",
+      "korean": "음식",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Essen",
+          "accepted": [
+            "Essen",
+            "Speise",
+            "Gericht",
+            "Nahrung"
+          ],
+          "rejected": [
+            "Gesicht",
+            "Gerücht",
+            "Währung",
+            "messen",
+            "leicht"
+          ],
+          "recallHint": "Essen (Speisen)",
+          "note": "Allgemein für Essen und Speisen. Gekochten Reis nennt man 밥."
+        }
+      },
+      "examples": [
+        {
+          "ko": "음식이 맛있어요.",
+          "translation": {
+            "de": "Das Essen ist lecker."
+          },
+          "literal": {
+            "de": "Essen-(Subjekt) lecker-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.ppang",
+      "kind": "word",
+      "korean": "빵",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Brot",
+          "accepted": [
+            "Brot",
+            "Brötchen"
+          ],
+          "rejected": [
+            "Boot",
+            "rot"
+          ],
+          "note": "Steht auch für Gebäck und Brötchen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠는 빵을 먹어요.",
+          "translation": {
+            "de": "Papa isst Brot."
+          },
+          "literal": {
+            "de": "Papa-(Thema) Brot-(Objekt) essen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.gogi",
+      "kind": "word",
+      "korean": "고기",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Fleisch",
+          "accepted": [
+            "Fleisch"
+          ],
+          "rejected": [
+            "Fleiß",
+            "Fisch"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "고기를 좋아해요.",
+          "translation": {
+            "de": "Ich mag Fleisch."
+          },
+          "literal": {
+            "de": "Fleisch-(Objekt) mögen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.saengseon",
+      "kind": "word",
+      "korean": "생선",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Fisch",
+          "accepted": [
+            "Fisch"
+          ],
+          "rejected": [
+            "frisch",
+            "Tisch"
+          ],
+          "recallHint": "Fisch (als Essen)",
+          "note": "Fisch als Lebensmittel. Ein lebender Fisch heißt 물고기."
+        }
+      },
+      "examples": [
+        {
+          "ko": "생선을 먹어요.",
+          "translation": {
+            "de": "Ich esse Fisch."
+          },
+          "literal": {
+            "de": "Fisch-(Objekt) essen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.gimchi",
+      "kind": "word",
+      "korean": "김치",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kimchi",
+          "accepted": [
+            "Kimchi"
+          ],
+          "note": "Eingelegter, meist scharfer Kohl – gehört zu fast jeder koreanischen Mahlzeit."
+        }
+      },
+      "examples": [
+        {
+          "ko": "김치 주세요.",
+          "translation": {
+            "de": "Kimchi, bitte."
+          },
+          "literal": {
+            "de": "Kimchi geben-Sie-bitte"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.gwail",
+      "kind": "word",
+      "korean": "과일",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Obst",
+          "accepted": [
+            "Obst",
+            "Frucht",
+            "Früchte"
+          ],
+          "rejected": [
+            "Ost",
+            "Flucht"
+          ],
+          "recallHint": "Obst (zum Essen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "과일을 좋아해요.",
+          "translation": {
+            "de": "Ich mag Obst."
+          },
+          "literal": {
+            "de": "Obst-(Objekt) mögen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.sagwa",
+      "kind": "word",
+      "korean": "사과",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Apfel",
+          "accepted": [
+            "Apfel"
+          ],
+          "note": "사과 bedeutet auch „Entschuldigung“ – der Satz zeigt, welches gemeint ist."
+        }
+      },
+      "examples": [
+        {
+          "ko": "사과가 맛있어요.",
+          "translation": {
+            "de": "Der Apfel ist lecker."
+          },
+          "literal": {
+            "de": "Apfel-(Subjekt) lecker-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.chaeso",
+      "kind": "word",
+      "korean": "채소",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gemüse",
+          "accepted": [
+            "Gemüse"
+          ],
+          "rejected": [
+            "Gemüt"
+          ],
+          "recallHint": "Gemüse (Standardwort)",
+          "note": "Auch 야채 ist üblich."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 채소를 좋아해요.",
+          "translation": {
+            "de": "Ich mag Gemüse."
+          },
+          "literal": {
+            "de": "ich-(Thema) Gemüse-(Objekt) mögen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.gyeran",
+      "kind": "word",
+      "korean": "계란",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ei",
+          "accepted": [
+            "Ei",
+            "Eier"
+          ],
+          "rejected": [
+            "Bier",
+            "vier",
+            "Eimer",
+            "Feier",
+            "Tier"
+          ],
+          "recallHint": "Ei (Hühnerei, zum Essen)",
+          "note": "Gleichbedeutend ist das ur-koreanische Wort 달걀."
+        }
+      },
+      "examples": [
+        {
+          "ko": "계란 하나 주세요.",
+          "translation": {
+            "de": "Ein Ei, bitte."
+          },
+          "literal": {
+            "de": "Ei eins geben-Sie-bitte"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "w.ramyeon",
+      "kind": "word",
+      "korean": "라면",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Instantnudeln",
+          "accepted": [
+            "Instantnudeln",
+            "Ramen"
+          ],
+          "rejected": [
+            "Rahmen",
+            "Namen"
+          ],
+          "note": "Beliebte koreanische Instantnudeln, meist scharf und in Suppe."
+        }
+      },
+      "examples": [
+        {
+          "ko": "라면을 먹어요.",
+          "translation": {
+            "de": "Ich esse Instantnudeln."
+          },
+          "literal": {
+            "de": "Instantnudeln-(Objekt) essen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "food"
+      ]
     }
   ]
 }

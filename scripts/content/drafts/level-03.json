@@ -1,0 +1,1151 @@
+{
+  "level": 3,
+  "title": {
+    "de": "Zahlen & Zuhause"
+  },
+  "items": [
+    {
+      "id": "w.yeoseot",
+      "kind": "word",
+      "korean": "여섯",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "sechs",
+          "accepted": [
+            "sechs"
+          ],
+          "recallHint": "sechs (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
+      "examples": [
+        {
+          "ko": "빵 여섯 개 주세요.",
+          "translation": {
+            "de": "Sechs Brötchen, bitte."
+          },
+          "literal": {
+            "de": "Brot sechs Stück geben-Sie-bitte"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.ilgop",
+      "kind": "word",
+      "korean": "일곱",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "sieben",
+          "accepted": [
+            "sieben"
+          ],
+          "rejected": [
+            "sieden",
+            "lieben",
+            "siegen"
+          ],
+          "recallHint": "sieben (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
+      "examples": [
+        {
+          "ko": "일곱 시예요.",
+          "translation": {
+            "de": "Es ist sieben Uhr."
+          },
+          "literal": {
+            "de": "sieben Uhr-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.yeodeol",
+      "kind": "word",
+      "korean": "여덟",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "acht",
+          "accepted": [
+            "acht"
+          ],
+          "rejected": [
+            "echt",
+            "macht",
+            "nacht"
+          ],
+          "recallHint": "acht (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아이가 여덟 명이에요.",
+          "translation": {
+            "de": "Es sind acht Kinder."
+          },
+          "literal": {
+            "de": "Kind-(Subjekt) acht Personen-sind-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.ahop",
+      "kind": "word",
+      "korean": "아홉",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "neun",
+          "accepted": [
+            "neun"
+          ],
+          "rejected": [
+            "nein",
+            "neu",
+            "nun"
+          ],
+          "recallHint": "neun (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아홉 시에 학교에 가요.",
+          "translation": {
+            "de": "Um neun Uhr gehe ich zur Schule."
+          },
+          "literal": {
+            "de": "neun Uhr-um Schule-zu gehen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.yeol",
+      "kind": "word",
+      "korean": "열",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "zehn",
+          "accepted": [
+            "zehn"
+          ],
+          "rejected": [
+            "Zehe",
+            "Zeh",
+            "Zahn"
+          ],
+          "recallHint": "zehn (koreanische Zahl)",
+          "note": "Ur-koreanische Zahl. Vor Zählwörtern bleibt sie 열: 열 개."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리는 열 명이에요.",
+          "translation": {
+            "de": "Wir sind zehn."
+          },
+          "literal": {
+            "de": "wir-(Thema) zehn Personen-sind-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.myeot",
+      "kind": "word",
+      "korean": "몇",
+      "wordClass": "number",
+      "meanings": {
+        "de": {
+          "primary": "wie viele",
+          "accepted": [
+            "wie viele",
+            "wie viel"
+          ],
+          "note": "Fragt nach einer Anzahl und steht vor einem Zählwort: 몇 개, 몇 명.",
+          "recallHint": "wie viele (Anzahl, vor einem Zählwort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "사과가 몇 개예요?",
+          "translation": {
+            "de": "Wie viele Äpfel sind es?"
+          },
+          "literal": {
+            "de": "Apfel-(Subjekt) wie-viele Stück-sind-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "numbers",
+        "question"
+      ]
+    },
+    {
+      "id": "w.gae",
+      "kind": "word",
+      "korean": "개",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stück",
+          "accepted": [
+            "Stück"
+          ],
+          "note": "Allgemeines Zählwort für Dinge. Steht nach der Zahl: 하나 → 한 개 (ein Stück).",
+          "recallHint": "Stück (Zählwort für Dinge)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "사과 열 개 주세요.",
+          "translation": {
+            "de": "Zehn Äpfel, bitte."
+          },
+          "literal": {
+            "de": "Apfel zehn Stück geben-Sie-bitte"
+          }
+        }
+      ],
+      "tags": [
+        "counter"
+      ]
+    },
+    {
+      "id": "w.myeong",
+      "kind": "word",
+      "korean": "명",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Person (Zählwort)",
+          "accepted": [
+            "Person (Zählwort)",
+            "Person"
+          ],
+          "recallHint": "Person (Zählwort)",
+          "note": "Zählwort für Personen. Steht nach der Zahl: 다섯 명 = fünf Personen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "몇 명이에요?",
+          "translation": {
+            "de": "Wie viele Personen sind es?"
+          },
+          "literal": {
+            "de": "wie-viele Personen-sind-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "counter",
+        "people"
+      ]
+    },
+    {
+      "id": "w.sal",
+      "kind": "word",
+      "korean": "살",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Jahr (Alter)",
+          "accepted": [
+            "Jahr (Alter)",
+            "Jahre (Alter)",
+            "Jahre alt"
+          ],
+          "rejected": [
+            "wahr"
+          ],
+          "note": "Zählwort für das Alter: nur für Lebensjahre, nicht für „Jahr“ als Zeitraum.",
+          "recallHint": "Jahr (Lebensalter)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아이가 여덟 살이에요.",
+          "translation": {
+            "de": "Das Kind ist acht Jahre alt."
+          },
+          "literal": {
+            "de": "Kind-(Subjekt) acht Jahre-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "counter",
+        "age"
+      ]
+    },
+    {
+      "id": "w.si",
+      "kind": "word",
+      "korean": "시",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Uhr (Uhrzeit)",
+          "accepted": [
+            "Uhr (Uhrzeit)",
+            "Uhr"
+          ],
+          "recallHint": "Uhr (Uhrzeit)",
+          "note": "Zählwort für die Stunde. Davor steht eine ur-koreanische Zahl: 일곱 시 = sieben Uhr."
+        }
+      },
+      "examples": [
+        {
+          "ko": "몇 시예요?",
+          "translation": {
+            "de": "Wie spät ist es?"
+          },
+          "literal": {
+            "de": "wie-viele Uhr-ist-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "counter",
+        "time"
+      ]
+    },
+    {
+      "id": "w.beon",
+      "kind": "word",
+      "korean": "번",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mal (Zählwort)",
+          "accepted": [
+            "Mal (Zählwort)",
+            "Mal",
+            "Nummer"
+          ],
+          "rejected": [
+            "Kummer",
+            "Hummer"
+          ],
+          "note": "Zählwort für „Mal“ (한 번 = einmal). Hinter einer Zahl kann es auch „Nummer“ bedeuten.",
+          "recallHint": "Mal (Zählwort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "몇 번 먹어요?",
+          "translation": {
+            "de": "Wie oft isst du?"
+          },
+          "literal": {
+            "de": "wie-viele Mal essen-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "counter"
+      ]
+    },
+    {
+      "id": "w.jan",
+      "kind": "word",
+      "korean": "잔",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Glas (Zählwort)",
+          "accepted": [
+            "Glas (Zählwort)",
+            "Glas",
+            "Tasse"
+          ],
+          "rejected": [
+            "Gras",
+            "Gas",
+            "Kasse",
+            "Masse",
+            "Gasse",
+            "Rasse"
+          ],
+          "note": "Zählwort für Getränke in Glas oder Tasse.",
+          "recallHint": "Glas / Tasse (Zählwort für Getränke)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "커피 몇 잔 마셔요?",
+          "translation": {
+            "de": "Wie viele Tassen Kaffee trinkst du?"
+          },
+          "literal": {
+            "de": "Kaffee wie-viele Glas trinken-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "counter",
+        "drink"
+      ]
+    },
+    {
+      "id": "w.byeong",
+      "kind": "word",
+      "korean": "병",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Flasche",
+          "accepted": [
+            "Flasche"
+          ],
+          "rejected": [
+            "Tasche",
+            "Fläche",
+            "Asche"
+          ],
+          "note": "Wort und Zählwort für Flaschen: 맥주 한 병. Achtung: 병 heißt auch „Krankheit“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "물 몇 병 마셔요?",
+          "translation": {
+            "de": "Wie viele Flaschen Wasser trinkst du?"
+          },
+          "literal": {
+            "de": "Wasser wie-viele Flasche trinken-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "counter",
+        "drink"
+      ]
+    },
+    {
+      "id": "w.mari",
+      "kind": "word",
+      "korean": "마리",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tier (Zählwort)",
+          "accepted": [
+            "Tier (Zählwort)",
+            "Tier"
+          ],
+          "rejected": [
+            "Bier",
+            "vier",
+            "hier",
+            "Tür",
+            "Eier"
+          ],
+          "note": "Zählwort für Tiere, auch für Fische.",
+          "recallHint": "Tier (Zählwort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "생선 다섯 마리 주세요.",
+          "translation": {
+            "de": "Fünf Fische, bitte."
+          },
+          "literal": {
+            "de": "Fisch fünf Tier geben-Sie-bitte"
+          }
+        }
+      ],
+      "tags": [
+        "counter",
+        "animals"
+      ]
+    },
+    {
+      "id": "w.sutja",
+      "kind": "word",
+      "korean": "숫자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Zahl",
+          "accepted": [
+            "Zahl",
+            "Ziffer"
+          ],
+          "rejected": [
+            "Zahn",
+            "Wahl"
+          ],
+          "recallHint": "Zahl (Ziffer)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "하나, 둘, 셋은 숫자예요.",
+          "translation": {
+            "de": "Eins, zwei, drei sind Zahlen."
+          },
+          "literal": {
+            "de": "eins, zwei, drei-(Thema) Zahlen-sind-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "w.nai",
+      "kind": "word",
+      "korean": "나이",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Alter",
+          "accepted": [
+            "Alter",
+            "Lebensalter"
+          ],
+          "rejected": [
+            "Altar",
+            "Halter",
+            "älter"
+          ],
+          "note": "Das Alter ist in Korea wichtig: Es bestimmt, wie höflich man miteinander spricht.",
+          "recallHint": "Alter (Lebensalter)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "나이가 몇 살이에요?",
+          "translation": {
+            "de": "Wie alt bist du?"
+          },
+          "literal": {
+            "de": "Alter-(Subjekt) wie-viele Jahre-ist-(höflich)?"
+          }
+        }
+      ],
+      "tags": [
+        "age"
+      ]
+    },
+    {
+      "id": "w.jogeum",
+      "kind": "word",
+      "korean": "조금",
+      "acceptedKorean": [
+        "좀"
+      ],
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "ein bisschen",
+          "accepted": [
+            "ein bisschen",
+            "ein wenig",
+            "etwas"
+          ],
+          "rejected": [
+            "etwa"
+          ],
+          "recallHint": "ein bisschen (Adverb)",
+          "note": "Gesprochen oft kurz: 좀. Das Gegenteil ist 많이."
+        }
+      },
+      "examples": [
+        {
+          "ko": "조금 먹어요.",
+          "translation": {
+            "de": "Ich esse ein bisschen."
+          },
+          "literal": {
+            "de": "ein-bisschen essen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "adverb",
+        "quantity"
+      ]
+    },
+    {
+      "id": "w.mani",
+      "kind": "word",
+      "korean": "많이",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "viel",
+          "accepted": [
+            "viel",
+            "sehr viel"
+          ],
+          "rejected": [
+            "Ziel",
+            "fiel",
+            "vier"
+          ],
+          "recallHint": "viel (Adverb)",
+          "note": "Steht vor dem Verb: viel essen, viel trinken."
+        }
+      },
+      "examples": [
+        {
+          "ko": "많이 먹어요.",
+          "translation": {
+            "de": "Ich esse viel."
+          },
+          "literal": {
+            "de": "viel essen-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "adverb",
+        "quantity"
+      ]
+    },
+    {
+      "id": "w.bang",
+      "kind": "word",
+      "korean": "방",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Zimmer",
+          "accepted": [
+            "Zimmer",
+            "Raum"
+          ],
+          "rejected": [
+            "immer",
+            "Baum",
+            "Traum",
+            "Saum",
+            "Raub",
+            "Rahm"
+          ],
+          "recallHint": "Zimmer (Raum in der Wohnung)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "제 방이에요.",
+          "translation": {
+            "de": "Das ist mein Zimmer."
+          },
+          "literal": {
+            "de": "mein Zimmer-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "id": "w.mun",
+      "kind": "word",
+      "korean": "문",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tür",
+          "accepted": [
+            "Tür"
+          ],
+          "rejected": [
+            "Tier",
+            "Teer",
+            "teuer"
+          ],
+          "note": "Gilt auch für Tore und Eingänge."
+        }
+      },
+      "examples": [
+        {
+          "ko": "방에 문이 하나 있어요.",
+          "translation": {
+            "de": "Das Zimmer hat eine Tür."
+          },
+          "literal": {
+            "de": "Zimmer-in Tür-(Subjekt) eins vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "id": "w.changmun",
+      "kind": "word",
+      "korean": "창문",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Fenster",
+          "accepted": [
+            "Fenster"
+          ],
+          "rejected": [
+            "finster"
+          ],
+          "recallHint": "Fenster (übliches Wort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "방에 창문이 둘 있어요.",
+          "translation": {
+            "de": "Im Zimmer sind zwei Fenster."
+          },
+          "literal": {
+            "de": "Zimmer-in Fenster-(Subjekt) zwei vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "id": "w.chaeksang",
+      "kind": "word",
+      "korean": "책상",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schreibtisch",
+          "accepted": [
+            "Schreibtisch"
+          ],
+          "rejected": [
+            "Fisch"
+          ],
+          "note": "Der Tisch zum Lernen und Arbeiten. Ein Esstisch heißt anders."
+        }
+      },
+      "examples": [
+        {
+          "ko": "책상에 책이 있어요.",
+          "translation": {
+            "de": "Auf dem Schreibtisch liegt ein Buch."
+          },
+          "literal": {
+            "de": "Schreibtisch-auf Buch-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home",
+        "objects"
+      ]
+    },
+    {
+      "id": "w.uija",
+      "kind": "word",
+      "korean": "의자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stuhl",
+          "accepted": [
+            "Stuhl"
+          ],
+          "rejected": [
+            "Stahl"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "의자가 둘 있어요.",
+          "translation": {
+            "de": "Es gibt zwei Stühle."
+          },
+          "literal": {
+            "de": "Stuhl-(Subjekt) zwei vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home",
+        "objects"
+      ]
+    },
+    {
+      "id": "w.chimdae",
+      "kind": "word",
+      "korean": "침대",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bett",
+          "accepted": [
+            "Bett"
+          ],
+          "rejected": [
+            "Beet",
+            "Brett",
+            "Bete",
+            "Fett",
+            "nett"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "침대는 방에 있어요.",
+          "translation": {
+            "de": "Das Bett ist im Zimmer."
+          },
+          "literal": {
+            "de": "Bett-(Thema) Zimmer-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home",
+        "objects"
+      ]
+    },
+    {
+      "id": "w.bueok",
+      "kind": "word",
+      "korean": "부엌",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Küche",
+          "accepted": [
+            "Küche"
+          ],
+          "rejected": [
+            "Kühe"
+          ],
+          "note": "Nur der Raum – nicht „Küche“ im Sinne von Kochkunst.",
+          "recallHint": "Küche (zu Hause)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "엄마는 부엌에 있어요.",
+          "translation": {
+            "de": "Mama ist in der Küche."
+          },
+          "literal": {
+            "de": "Mama-(Thema) Küche-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "id": "w.geosil",
+      "kind": "word",
+      "korean": "거실",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Wohnzimmer",
+          "accepted": [
+            "Wohnzimmer"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠는 거실에 있어요.",
+          "translation": {
+            "de": "Papa ist im Wohnzimmer."
+          },
+          "literal": {
+            "de": "Papa-(Thema) Wohnzimmer-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "home"
+      ]
+    },
+    {
+      "id": "w.chaek",
+      "kind": "word",
+      "korean": "책",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Buch",
+          "accepted": [
+            "Buch"
+          ],
+          "rejected": [
+            "Bach",
+            "Bauch",
+            "Bucht",
+            "Tuch",
+            "Buche",
+            "auch"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "책이 집에 있어요.",
+          "translation": {
+            "de": "Das Buch ist zu Hause."
+          },
+          "literal": {
+            "de": "Buch-(Subjekt) Haus-in sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "objects"
+      ]
+    },
+    {
+      "id": "w.gabang",
+      "kind": "word",
+      "korean": "가방",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tasche",
+          "accepted": [
+            "Tasche",
+            "Rucksack"
+          ],
+          "rejected": [
+            "Asche",
+            "Masche",
+            "Lasche"
+          ],
+          "note": "Allgemeines Wort für Taschen aller Art, auch für Rucksack und Schulranzen.",
+          "recallHint": "Tasche (zum Tragen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "가방에 책이 있어요.",
+          "translation": {
+            "de": "In der Tasche ist ein Buch."
+          },
+          "literal": {
+            "de": "Tasche-in Buch-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "objects"
+      ]
+    },
+    {
+      "id": "w.hyudaepon",
+      "kind": "word",
+      "korean": "휴대폰",
+      "acceptedKorean": [
+        "휴대전화"
+      ],
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Handy",
+          "accepted": [
+            "Handy",
+            "Smartphone",
+            "Mobiltelefon"
+          ],
+          "rejected": [
+            "Hand"
+          ],
+          "note": "Im Alltag sagt man auch oft 핸드폰.",
+          "recallHint": "Handy (Standardwort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "제 휴대폰이 없어요.",
+          "translation": {
+            "de": "Mein Handy ist nicht da."
+          },
+          "literal": {
+            "de": "mein Handy-(Subjekt) nicht-vorhanden-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "objects",
+        "technology"
+      ]
+    },
+    {
+      "id": "w.keompyuteo",
+      "kind": "word",
+      "korean": "컴퓨터",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Computer",
+          "accepted": [
+            "Computer",
+            "Rechner"
+          ],
+          "rejected": [
+            "rechnen",
+            "Rechte"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "집에 컴퓨터가 있어요.",
+          "translation": {
+            "de": "Zu Hause gibt es einen Computer."
+          },
+          "literal": {
+            "de": "Haus-in Computer-(Subjekt) vorhanden-sein-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "objects",
+        "technology"
+      ]
+    },
+    {
+      "id": "w.sigye",
+      "kind": "word",
+      "korean": "시계",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Uhr",
+          "accepted": [
+            "Uhr",
+            "Armbanduhr",
+            "Wanduhr"
+          ],
+          "recallHint": "Uhr (Gegenstand)",
+          "note": "Der Gegenstand Uhr, nicht die Uhrzeit."
+        }
+      },
+      "examples": [
+        {
+          "ko": "방에 시계가 없어요.",
+          "translation": {
+            "de": "Im Zimmer gibt es keine Uhr."
+          },
+          "literal": {
+            "de": "Zimmer-in Uhr-(Subjekt) nicht-vorhanden-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "objects"
+      ]
+    },
+    {
+      "id": "w.ot",
+      "kind": "word",
+      "korean": "옷",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kleidung",
+          "accepted": [
+            "Kleidung",
+            "Kleider",
+            "Klamotten"
+          ],
+          "rejected": [
+            "Kleid",
+            "leider",
+            "Leitung"
+          ],
+          "note": "Allgemeines Wort für Kleidung – nicht speziell ein Kleid.",
+          "recallHint": "Kleidung (Alltagswort)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "엄마 옷이에요.",
+          "translation": {
+            "de": "Das ist Mamas Kleidung."
+          },
+          "literal": {
+            "de": "Mama Kleidung-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "w.sinbal",
+      "kind": "word",
+      "korean": "신발",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schuhe",
+          "accepted": [
+            "Schuhe",
+            "Schuh"
+          ],
+          "rejected": [
+            "Schule"
+          ],
+          "recallHint": "Schuhe (allgemein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아빠 신발이에요.",
+          "translation": {
+            "de": "Das sind Papas Schuhe."
+          },
+          "literal": {
+            "de": "Papa Schuhe-ist-(höflich)"
+          }
+        }
+      ],
+      "tags": [
+        "clothes"
+      ]
+    }
+  ],
+  "dropped": []
+}

@@ -18,8 +18,8 @@ add a row for every new one.
 - All v1 features are built: KoreanCore logic + 10 content levels (200 words), persistence,
   Home, lessons, reviews, quiz components, Wörter tab, Settings + DEBUG menu, onboarding,
   reminders. Every feature was built by one agent and reviewed by another.
-- Tests: 425 in KoreanCore (`swift test`), 140 app unit tests, 5 UI tests (end-to-end
-  walkthrough + placement/practice/skip, with screenshots). Debug and Release build. `scripts/check-strings.py` clean.
+- Tests: 432 in KoreanCore (`swift test`), 141 app unit tests, 5 UI tests (end-to-end
+  walkthrough + placement/practice/skip, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
 - Open tasks in `specs/tasks.md` are mostly the "Done when" checks that need a human or a real
@@ -65,14 +65,15 @@ add a row for every new one.
   `Toggle`/`Picker`/`.navigationTitle` table trap). Run `check-strings.py`.
 - `QuestionView` is mounted once per quiz; never put `.id(question.id)` on it (keeps the keyboard
   up). Its contract is in its doc comment.
-- Content edits: run the validator test (`swift test --filter ContentValidatorTests`); never
+- Content: never edit the shipped level files; edit `scripts/content/drafts/` and run
+  `scripts/content/build_levels.py build <version>`. Run the validator test (`swift test --filter ContentValidatorTests`); never
   change or reuse an item `id` (progress is keyed by it).
 - Owner preferences: show diffs before changing Claude Code configuration; subagents get an
   explicit cheaper model (Sonnet to build, Opus to review), never inherit the main model.
 
 ## Owner feedback and backlog
 
-The owner writes findings to `../KoreKani-human-findings*.md` (outside the repo). Done so far:
+The owner writes findings to `../KoreKani-human/KoreKani-human-findings*.md` (outside the repo). Done so far:
 stage change shown on correct answers (↑/↓ + stage, 1.2 s auto-continue), Home stage groups
 expand to Keimling I–IV / Pflanze I–II. Simulator log noise ("cannot add handler…",
 "System gesture gate timed out") is not from the app.
@@ -84,5 +85,8 @@ Findings 2 (built 2026-11-19 on branch `app-v1-findings2`, spec R13–R15, desig
    right in a row; applied only on "Übernehmen".
 3. Practice ("Üben" card on Home when nothing is due): recent lessons (7 days) or harvested
    words, max 20, via `ReviewFlowView(practice:)`; nothing is saved.
+Findings 2 #4 (content v2, about 5000 words): plan and pipeline in `scripts/content/` (README
+there), spec content.md §5–6, tasks T10. All 100 levels are built (content 1.0.0, 5016 words, drafted and
+AI-reviewed); the owner's spot-check is open (T10.5). The placement test now jumps and bisects (design §11).
 Owner choices: known/skipped words go to stage 9 "Geerntet" (no reviews, "Wieder lernen" brings
 them back). Open: T9.4 owner check on a device. Item 4 of findings 2 was empty.

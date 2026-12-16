@@ -1,0 +1,1177 @@
+{
+  "level": 13,
+  "title": {
+    "de": "Jahreszeiten & Alltag"
+  },
+  "items": [
+    {
+      "id": "w.ilda",
+      "kind": "word",
+      "korean": "잃다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "verlieren",
+          "accepted": [
+            "verlieren"
+          ],
+          "recallHint": "verlieren (allgemein, auch Weg, Mut)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "지갑을 잃었어요.",
+          "translation": {
+            "de": "Ich habe meine Geldbörse verloren."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.biseuthada",
+      "kind": "word",
+      "korean": "비슷하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "ähnlich sein",
+          "accepted": [
+            "ähnlich sein",
+            "ähnlich"
+          ],
+          "recallHint": "ähnlich sein (nicht ganz gleich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "두 사람은 비슷해요.",
+          "translation": {
+            "de": "Die beiden sind sich ähnlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dalreo",
+      "kind": "word",
+      "korean": "달러",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Dollar",
+          "accepted": [
+            "Dollar"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "이건 십 달러예요.",
+          "translation": {
+            "de": "Das kostet zehn Dollar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeoreum",
+      "kind": "word",
+      "korean": "여름",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Sommer",
+          "accepted": [
+            "Sommer"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "여름은 더워요.",
+          "translation": {
+            "de": "Der Sommer ist heiß."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.silda",
+      "kind": "word",
+      "korean": "싫다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "nicht mögen",
+          "accepted": [
+            "nicht mögen",
+            "unangenehm sein",
+            "zuwider sein"
+          ],
+          "recallHint": "nicht mögen (etwas ist einem zuwider)",
+          "note": "싫어요 = Ich mag das nicht."
+        }
+      },
+      "examples": [
+        {
+          "ko": "공부는 싫어요.",
+          "translation": {
+            "de": "Lernen mag ich nicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geureonikka",
+      "kind": "word",
+      "korean": "그러니까",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "also (deshalb)",
+          "accepted": [
+            "also",
+            "deshalb",
+            "darum"
+          ],
+          "recallHint": "also, deshalb (Folgerung aus dem Gesagten)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "그러니까 가지 마세요.",
+          "translation": {
+            "de": "Deshalb geh bitte nicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gap",
+      "kind": "word",
+      "korean": "값",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Preis",
+          "accepted": [
+            "Preis",
+            "Wert"
+          ],
+          "recallHint": "Preis (Wert einer Sache)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "값이 비싸요.",
+          "translation": {
+            "de": "Der Preis ist hoch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eonjena",
+      "kind": "word",
+      "korean": "언제나",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "immer (jederzeit)",
+          "accepted": [
+            "immer (jederzeit)",
+            "immer",
+            "jederzeit"
+          ],
+          "recallHint": "immer (zu jeder Zeit, „wann auch immer“)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "언제나 여기 있어요.",
+          "translation": {
+            "de": "Ich bin immer hier."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gaewol",
+      "kind": "word",
+      "korean": "개월",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Monate (Dauer)",
+          "accepted": [
+            "Monate"
+          ],
+          "recallHint": "Monate (Zählwort für die Dauer, z. B. drei …)",
+          "note": "Zählwort für Monatsdauer: 삼 개월 = drei Monate."
+        }
+      },
+      "examples": [
+        {
+          "ko": "삼 개월 배웠어요.",
+          "translation": {
+            "de": "Ich habe drei Monate gelernt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eorini",
+      "kind": "word",
+      "korean": "어린이",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kind (Grundschulalter)",
+          "accepted": [
+            "Kind"
+          ],
+          "recallHint": "Kind (bis etwa Grundschulalter)",
+          "note": "Für Kinder bis etwa zur Grundschule."
+        }
+      },
+      "examples": [
+        {
+          "ko": "어린이가 놀아요.",
+          "translation": {
+            "de": "Ein Kind spielt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dakda",
+      "kind": "word",
+      "korean": "닦다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "abwischen",
+          "accepted": [
+            "abwischen",
+            "putzen",
+            "wischen"
+          ],
+          "recallHint": "abwischen, putzen (Tisch, Zähne)",
+          "note": "이를 닦다 = Zähne putzen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "책상을 닦아요.",
+          "translation": {
+            "de": "Ich wische den Tisch ab."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.malsseum",
+      "kind": "word",
+      "korean": "말씀",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Worte (ehrerbietig)",
+          "accepted": [
+            "Worte"
+          ],
+          "recallHint": "Worte, Rede (ehrerbietig, über Höhergestellte)",
+          "note": "Ehrerbietige Form von 말 für Höherstehende."
+        }
+      },
+      "examples": [
+        {
+          "ko": "선생님 말씀이 맞아요.",
+          "translation": {
+            "de": "Was der Lehrer sagt, stimmt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.nunmul",
+      "kind": "word",
+      "korean": "눈물",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Träne",
+          "accepted": [
+            "Träne",
+            "Tränen"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "눈물이 나요.",
+          "translation": {
+            "de": "Mir kommen die Tränen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ani",
+      "kind": "word",
+      "korean": "아니",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "nein (informell)",
+          "accepted": [
+            "nein",
+            "nee"
+          ],
+          "recallHint": "nein (informell, als Einwurf)",
+          "note": "Unter Vertrauten, als Widerspruch."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아니, 그게 아니에요.",
+          "translation": {
+            "de": "Nein, das ist es nicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.juin",
+      "kind": "word",
+      "korean": "주인",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Besitzer",
+          "accepted": [
+            "Besitzer",
+            "Eigentümer",
+            "Inhaber"
+          ],
+          "recallHint": "Besitzer (eines Hauses, Ladens)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "집 주인이 와요.",
+          "translation": {
+            "de": "Der Hausbesitzer kommt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ban",
+      "kind": "word",
+      "korean": "반",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Hälfte",
+          "accepted": [
+            "Hälfte",
+            "halb"
+          ],
+          "recallHint": "Hälfte (z. B. ein halbes …)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "빵을 반 먹었어요.",
+          "translation": {
+            "de": "Ich habe die Hälfte des Brotes gegessen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gwi",
+      "kind": "word",
+      "korean": "귀",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ohr",
+          "accepted": [
+            "Ohr"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "귀가 아파요.",
+          "translation": {
+            "de": "Mein Ohr tut weh."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.miteo",
+      "kind": "word",
+      "korean": "미터",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Meter",
+          "accepted": [
+            "Meter"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "백 미터 가요.",
+          "translation": {
+            "de": "Ich gehe hundert Meter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eotteohada",
+      "kind": "word",
+      "korean": "어떠하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "wie sein",
+          "accepted": [
+            "wie sein",
+            "wie beschaffen sein"
+          ],
+          "recallHint": "wie beschaffen sein (volle Grundform)",
+          "note": "Meist als 어때요 oder 어떤 verwendet."
+        }
+      },
+      "examples": [
+        {
+          "ko": "날씨가 어때요?",
+          "translation": {
+            "de": "Wie ist das Wetter?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bae-2",
+      "kind": "word",
+      "korean": "배",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bauch",
+          "accepted": [
+            "Bauch"
+          ],
+          "recallHint": "Bauch (Körperteil)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "배가 아파요.",
+          "translation": {
+            "de": "Mir tut der Bauch weh."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.apateu",
+      "kind": "word",
+      "korean": "아파트",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Apartment (im Wohnblock)",
+          "accepted": [
+            "Apartment (im Wohnblock)",
+            "Apartment",
+            "Wohnblock",
+            "Hochhauswohnung"
+          ],
+          "note": "Ein Wohnblock mit vielen Wohnungen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리 집은 아파트예요.",
+          "translation": {
+            "de": "Wir wohnen in einem Wohnblock."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gakkeum",
+      "kind": "word",
+      "korean": "가끔",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "manchmal",
+          "accepted": [
+            "manchmal",
+            "gelegentlich",
+            "ab und zu"
+          ],
+          "recallHint": "manchmal (ab und zu)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "가끔 영화를 봐요.",
+          "translation": {
+            "de": "Manchmal sehe ich einen Film."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sul-2",
+      "kind": "word",
+      "korean": "술",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Löffelvoll",
+          "accepted": [
+            "Löffelvoll"
+          ],
+          "recallHint": "Löffelvoll (Zählwort, z. B. bei Reis)",
+          "note": "Zählwort für Löffelportionen: 밥 한 술."
+        }
+      },
+      "examples": [
+        {
+          "ko": "밥 한 술만 먹어요.",
+          "translation": {
+            "de": "Ich esse nur einen Löffel Reis."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gomapda",
+      "kind": "word",
+      "korean": "고맙다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "dankbar sein",
+          "accepted": [
+            "dankbar sein",
+            "dankbar"
+          ],
+          "recallHint": "dankbar sein (alltäglich, freundlich)",
+          "note": "고마워요 = Danke (locker)."
+        }
+      },
+      "examples": [
+        {
+          "ko": "도와줘서 고마워요.",
+          "translation": {
+            "de": "Danke, dass du mir geholfen hast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geugot",
+      "kind": "word",
+      "korean": "그곳",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "dort",
+          "accepted": [
+            "dort",
+            "jener Ort"
+          ],
+          "recallHint": "dort (förmlich, „jener Ort“)",
+          "note": "Etwas förmlicher als 거기."
+        }
+      },
+      "examples": [
+        {
+          "ko": "그곳은 멀어요.",
+          "translation": {
+            "de": "Dort ist es weit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.boda-2",
+      "kind": "word",
+      "korean": "보다",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "noch mehr",
+          "accepted": [
+            "noch mehr"
+          ],
+          "recallHint": "noch mehr, besser (steigernd vor Adjektiv)",
+          "note": "Vor Adjektiven: 보다 좋은 = besser, noch besser."
+        }
+      },
+      "examples": [
+        {
+          "ko": "보다 좋은 집을 찾아요.",
+          "translation": {
+            "de": "Ich suche ein besseres Haus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geim",
+      "kind": "word",
+      "korean": "게임",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Spiel (Videospiel)",
+          "accepted": [
+            "Videospiel",
+            "Computerspiel",
+            "Spiel"
+          ],
+          "recallHint": "Spiel (Videospiel, Lehnwort aus dem Englischen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "게임을 해요.",
+          "translation": {
+            "de": "Ich spiele ein Videospiel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eonje",
+      "kind": "word",
+      "korean": "언제",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "wann",
+          "accepted": [
+            "wann"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "언제 가요?",
+          "translation": {
+            "de": "Wann gehst du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.naeryeooda",
+      "kind": "word",
+      "korean": "내려오다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "herunterkommen",
+          "accepted": [
+            "herunterkommen",
+            "herabkommen"
+          ],
+          "note": "Die Bewegung geht zum Sprecher hin."
+        }
+      },
+      "examples": [
+        {
+          "ko": "일 층으로 내려오세요.",
+          "translation": {
+            "de": "Kommen Sie bitte ins Erdgeschoss herunter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sonnim",
+      "kind": "word",
+      "korean": "손님",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gast",
+          "accepted": [
+            "Gast",
+            "Kunde",
+            "Kundin"
+          ],
+          "recallHint": "Gast (auch Kunde im Laden)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "손님이 왔어요.",
+          "translation": {
+            "de": "Ein Gast ist gekommen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.nyuseu",
+      "kind": "word",
+      "korean": "뉴스",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Nachrichten",
+          "accepted": [
+            "Nachrichten",
+            "News"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "뉴스를 봐요.",
+          "translation": {
+            "de": "Ich sehe die Nachrichten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sueop",
+      "kind": "word",
+      "korean": "수업",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Unterricht",
+          "accepted": [
+            "Unterricht",
+            "Unterrichtsstunde"
+          ],
+          "recallHint": "Unterricht (Unterrichtsstunde)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "수업이 재미있어요.",
+          "translation": {
+            "de": "Der Unterricht macht Spaß."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gyeoul",
+      "kind": "word",
+      "korean": "겨울",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Winter",
+          "accepted": [
+            "Winter"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "겨울에 눈이 와요.",
+          "translation": {
+            "de": "Im Winter schneit es."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.cheung",
+      "kind": "word",
+      "korean": "층",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stockwerk",
+          "accepted": [
+            "Stockwerk",
+            "Etage",
+            "Stock"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "삼 층에 있어요.",
+          "translation": {
+            "de": "Es ist im dritten Stock."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jang",
+      "kind": "word",
+      "korean": "장",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Blatt (Zählwort)",
+          "accepted": [
+            "Blatt"
+          ],
+          "recallHint": "Blatt (Zählwort für Papier, Tickets)",
+          "note": "Zählwort für Flaches wie Papier, Tickets: 표 한 장."
+        }
+      },
+      "examples": [
+        {
+          "ko": "종이 두 장 주세요.",
+          "translation": {
+            "de": "Zwei Blatt Papier, bitte."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.siksa",
+      "kind": "word",
+      "korean": "식사",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mahlzeit",
+          "accepted": [
+            "Mahlzeit"
+          ],
+          "recallHint": "Mahlzeit (Essen als Anlass)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "식사 시간이에요.",
+          "translation": {
+            "de": "Es ist Essenszeit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.anda-2",
+      "kind": "word",
+      "korean": "안다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "umarmen",
+          "accepted": [
+            "umarmen",
+            "im Arm halten"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "아기를 안아요.",
+          "translation": {
+            "de": "Ich nehme das Baby in den Arm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.itda-2",
+      "kind": "word",
+      "korean": "잊다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "vergessen",
+          "accepted": [
+            "vergessen"
+          ],
+          "recallHint": "vergessen (allgemein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "약속을 잊었어요.",
+          "translation": {
+            "de": "Ich habe die Verabredung vergessen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ban-2",
+      "kind": "word",
+      "korean": "반",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Klasse (Schulklasse)",
+          "accepted": [
+            "Klasse (Schulklasse)",
+            "Klasse",
+            "Schulklasse"
+          ],
+          "recallHint": "Klasse (Gruppe von Schülern)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리 반은 열 명이에요.",
+          "translation": {
+            "de": "In meiner Klasse sind zehn Schüler."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.telrebijeon",
+      "kind": "word",
+      "korean": "텔레비전",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Fernseher",
+          "accepted": [
+            "Fernseher",
+            "Fernsehen"
+          ],
+          "recallHint": "Fernseher (langes Lehnwort)",
+          "note": "Meist kurz 티브이 oder TV."
+        }
+      },
+      "examples": [
+        {
+          "ko": "텔레비전을 봐요.",
+          "translation": {
+            "de": "Ich sehe fern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.neutda",
+      "kind": "word",
+      "korean": "늦다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "spät sein",
+          "accepted": [
+            "spät sein",
+            "spät",
+            "sich verspäten"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘 늦었어요.",
+          "translation": {
+            "de": "Ich bin heute zu spät."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.pyeonji",
+      "kind": "word",
+      "korean": "편지",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Brief",
+          "accepted": [
+            "Brief"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구에게 편지를 써요.",
+          "translation": {
+            "de": "Ich schreibe meinem Freund einen Brief."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sentimiteo",
+      "kind": "word",
+      "korean": "센티미터",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Zentimeter",
+          "accepted": [
+            "Zentimeter"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "십 센티미터예요.",
+          "translation": {
+            "de": "Es sind zehn Zentimeter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.pal-2",
+      "kind": "word",
+      "korean": "팔",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Arm",
+          "accepted": [
+            "Arm"
+          ],
+          "recallHint": "Arm (Körperteil)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "팔이 길어요.",
+          "translation": {
+            "de": "Meine Arme sind lang."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.seolmyeong",
+      "kind": "word",
+      "korean": "설명",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Erklärung",
+          "accepted": [
+            "Erklärung"
+          ],
+          "recallHint": "Erklärung (Nomen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "설명이 쉬워요.",
+          "translation": {
+            "de": "Die Erklärung ist leicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.se-2",
+      "kind": "word",
+      "korean": "세",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Jahre alt",
+          "accepted": [
+            "Jahre alt",
+            "Lebensjahr"
+          ],
+          "recallHint": "Jahre alt (Zählwort für das Alter, sino-koreanisch)",
+          "note": "Alter mit sino-koreanischen Zahlen, eher förmlich."
+        }
+      },
+      "examples": [
+        {
+          "ko": "할머니는 칠십 세예요.",
+          "translation": {
+            "de": "Meine Großmutter ist siebzig Jahre alt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.tibeui",
+      "kind": "word",
+      "korean": "티브이",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Fernseher (TV)",
+          "accepted": [
+            "Fernseher",
+            "TV",
+            "Fernsehen"
+          ],
+          "recallHint": "TV (Kurzform aus den Buchstaben T und V)",
+          "note": "Das Wort für den Buchstaben-Ausdruck „TV“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "티브이를 꺼요.",
+          "translation": {
+            "de": "Ich schalte den Fernseher aus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bom",
+      "kind": "word",
+      "korean": "봄",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Frühling",
+          "accepted": [
+            "Frühling"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "봄에 꽃이 피어요.",
+          "translation": {
+            "de": "Im Frühling blühen Blumen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.natda",
+      "kind": "word",
+      "korean": "낮다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "niedrig sein",
+          "accepted": [
+            "niedrig sein",
+            "niedrig"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "산이 낮아요.",
+          "translation": {
+            "de": "Der Berg ist niedrig."
+          }
+        }
+      ]
+    }
+  ]
+}

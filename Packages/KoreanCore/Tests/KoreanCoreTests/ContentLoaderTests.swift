@@ -135,7 +135,7 @@ import Testing
     @Test func loadsBundledContent() throws {
         let content = try ContentLoader.load(baseURL: ContentLoader.bundledBaseURL, preferredLanguages: ["de"])
         #expect(content.locale == "de")
-        #expect(content.level(number: 1)?.items.count == 20)
+        #expect(content.level(number: 1)?.items.count == 30)
         #expect(content.item(id: "w.aniyo")?.korean == "아니요")
         #expect(content.levelNumbers == content.manifest.levels.map(\.number).sorted())
     }

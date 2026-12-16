@@ -141,11 +141,11 @@ final class FlowUITests: XCTestCase {
         waitFor(app.buttons["mc-option-correct"])
         snap(app, "lesson-quiz-after-wrong")
 
-        // One correct answer, then leave mid-quiz (T6.3): only that word is saved (40 → 39 new).
+        // One correct answer, then leave mid-quiz (T6.3): only that word is saved (62 → 61 new).
         answerAllCorrectly(app, count: 1, name: "lesson-quiz-one-right")
         tap(app.buttons["Beenden"])
         waitFor(learn)
-        waitFor(app.staticTexts["39 neue Wörter bereit"])
+        waitFor(app.staticTexts["61 neue Wörter bereit"])
         snap(app, "home-after-ended-lesson")
     }
 

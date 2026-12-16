@@ -1,0 +1,1137 @@
+{
+  "level": 12,
+  "title": {
+    "de": "Zeit, Körper & Familie"
+  },
+  "items": [
+    {
+      "id": "w.nolrada",
+      "kind": "word",
+      "korean": "놀라다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "erschrecken",
+          "accepted": [
+            "erschrecken",
+            "überrascht sein",
+            "staunen"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "정말 놀랐어요.",
+          "translation": {
+            "de": "Ich war wirklich überrascht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jinaeda",
+      "kind": "word",
+      "korean": "지내다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "(Zeit) verbringen",
+          "accepted": [
+            "verbringen",
+            "zurechtkommen"
+          ],
+          "note": "Typisch: 잘 지내요? = Wie geht es dir?"
+        }
+      },
+      "examples": [
+        {
+          "ko": "요즘 잘 지내요?",
+          "translation": {
+            "de": "Wie geht es dir zurzeit?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gyeolhon",
+      "kind": "word",
+      "korean": "결혼",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Heirat",
+          "accepted": [
+            "Heirat",
+            "Ehe"
+          ],
+          "recallHint": "Heirat, Ehe (allgemein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "결혼은 언제 해요?",
+          "translation": {
+            "de": "Wann heiratet ihr?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ye",
+      "kind": "word",
+      "korean": "예",
+      "wordClass": "expression",
+      "meanings": {
+        "de": {
+          "primary": "ja (förmlich)",
+          "accepted": [
+            "ja"
+          ],
+          "recallHint": "ja (förmlicher als die Standardantwort)",
+          "note": "Etwas förmlicher als 네."
+        }
+      },
+      "examples": [
+        {
+          "ko": "예, 맞아요.",
+          "translation": {
+            "de": "Ja, richtig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ohu",
+      "kind": "word",
+      "korean": "오후",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Nachmittag",
+          "accepted": [
+            "Nachmittag"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "오후에 만나요.",
+          "translation": {
+            "de": "Wir treffen uns am Nachmittag."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.agi",
+      "kind": "word",
+      "korean": "아기",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Baby",
+          "accepted": [
+            "Baby",
+            "Säugling"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "아기가 자요.",
+          "translation": {
+            "de": "Das Baby schläft."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ajeossi",
+      "kind": "word",
+      "korean": "아저씨",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mann mittleren Alters",
+          "accepted": [
+            "Mann mittleren Alters"
+          ],
+          "rejected": [
+            "Onkel"
+          ],
+          "recallHint": "Anrede für einen Mann mittleren Alters",
+          "note": "Anrede oder Bezeichnung für einen fremden Mann mittleren Alters; nicht „Onkel“ in der Familie."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저 아저씨는 선생님이에요.",
+          "translation": {
+            "de": "Der Mann dort ist Lehrer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yetnal",
+      "kind": "word",
+      "korean": "옛날",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "alte Zeiten",
+          "accepted": [
+            "alte Zeiten",
+            "vor langer Zeit"
+          ],
+          "recallHint": "alte Zeiten (früher, einst)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "옛날에 여기 살았어요.",
+          "translation": {
+            "de": "Vor langer Zeit habe ich hier gewohnt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dal",
+      "kind": "word",
+      "korean": "달",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mond",
+          "accepted": [
+            "Mond",
+            "Monat"
+          ],
+          "recallHint": "Mond (am Himmel; auch: Monat)",
+          "note": "Auch „Monat“: 한 달 = ein Monat."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 달이 커요.",
+          "translation": {
+            "de": "Heute ist der Mond groß."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.cham",
+      "kind": "word",
+      "korean": "참",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "wirklich (betont)",
+          "accepted": [
+            "wirklich"
+          ],
+          "recallHint": "wirklich (Betonung, vor Adjektiven)",
+          "note": "Betont ein Adjektiv: 참 좋아요 = wirklich gut."
+        }
+      },
+      "examples": [
+        {
+          "ko": "참 예뻐요.",
+          "translation": {
+            "de": "Das ist wirklich schön."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.igot",
+      "kind": "word",
+      "korean": "이곳",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "dieser Ort",
+          "accepted": [
+            "dieser Ort",
+            "hier"
+          ],
+          "recallHint": "hier (förmlich, „dieser Ort“)",
+          "note": "Etwas förmlicher als 여기."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이곳은 조용해요.",
+          "translation": {
+            "de": "Dieser Ort ist ruhig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.majimak",
+      "kind": "word",
+      "korean": "마지막",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Letztes (Schluss)",
+          "accepted": [
+            "Letztes (Schluss)",
+            "Letztes",
+            "Schluss",
+            "letzte"
+          ],
+          "recallHint": "Letztes, Schluss (das Ende einer Reihe)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이게 마지막이에요.",
+          "translation": {
+            "de": "Das ist das Letzte."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gyeongchal",
+      "kind": "word",
+      "korean": "경찰",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Polizei",
+          "accepted": [
+            "Polizei",
+            "Polizist"
+          ],
+          "recallHint": "Polizei (Behörde, auch einzelner Polizist)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "경찰이 와요.",
+          "translation": {
+            "de": "Die Polizei kommt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jeonyeok",
+      "kind": "word",
+      "korean": "저녁",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Abend",
+          "accepted": [
+            "Abend",
+            "Abendessen"
+          ],
+          "note": "Kann auch „Abendessen“ heißen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "저녁에 뭐 해요?",
+          "translation": {
+            "de": "Was machst du am Abend?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geureomyeon",
+      "kind": "word",
+      "korean": "그러면",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "dann (in dem Fall)",
+          "accepted": [
+            "dann (in dem Fall)",
+            "dann",
+            "in dem Fall"
+          ],
+          "recallHint": "dann (in dem Fall, volle Form)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "그러면 내일 만나요.",
+          "translation": {
+            "de": "Dann treffen wir uns morgen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.neolda",
+      "kind": "word",
+      "korean": "넓다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "weit sein",
+          "accepted": [
+            "weit sein",
+            "breit sein",
+            "geräumig sein",
+            "weit",
+            "breit",
+            "geräumig"
+          ],
+          "recallHint": "weit, geräumig (Raum, Fläche; nicht Entfernung)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "방이 넓어요.",
+          "translation": {
+            "de": "Das Zimmer ist geräumig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.siheom",
+      "kind": "word",
+      "korean": "시험",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Prüfung",
+          "accepted": [
+            "Prüfung",
+            "Test",
+            "Examen"
+          ],
+          "recallHint": "Prüfung (Schule, Uni)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "내일 시험이 있어요.",
+          "translation": {
+            "de": "Morgen habe ich eine Prüfung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jam",
+      "kind": "word",
+      "korean": "잠",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schlaf",
+          "accepted": [
+            "Schlaf"
+          ],
+          "recallHint": "Schlaf (alltäglich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "어제 잠을 못 잤어요.",
+          "translation": {
+            "de": "Gestern konnte ich nicht schlafen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geongang",
+      "kind": "word",
+      "korean": "건강",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gesundheit",
+          "accepted": [
+            "Gesundheit"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "건강이 좋아요.",
+          "translation": {
+            "de": "Meine Gesundheit ist gut."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geonmul",
+      "kind": "word",
+      "korean": "건물",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gebäude",
+          "accepted": [
+            "Gebäude"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "저 건물이 학교예요.",
+          "translation": {
+            "de": "Das Gebäude dort ist die Schule."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.oeguk",
+      "kind": "word",
+      "korean": "외국",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ausland",
+          "accepted": [
+            "Ausland",
+            "fremdes Land"
+          ],
+          "recallHint": "Ausland (fremdes Land)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "외국에서 왔어요.",
+          "translation": {
+            "de": "Ich komme aus dem Ausland."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.mit",
+      "kind": "word",
+      "korean": "밑",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Unterseite",
+          "accepted": [
+            "Unterseite",
+            "unten"
+          ],
+          "recallHint": "unterer Bereich, Unterseite (mit 밑에 = „unter“)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "의자 밑에 있어요.",
+          "translation": {
+            "de": "Es ist unter dem Stuhl."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eoreun",
+      "kind": "word",
+      "korean": "어른",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Erwachsener",
+          "accepted": [
+            "Erwachsener",
+            "Erwachsene"
+          ],
+          "recallHint": "Erwachsener (auch Ältere, Respektsperson)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "어른이 많아요.",
+          "translation": {
+            "de": "Es sind viele Erwachsene da."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.palda",
+      "kind": "word",
+      "korean": "팔다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "verkaufen",
+          "accepted": [
+            "verkaufen"
+          ],
+          "recallHint": "verkaufen (alltäglich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이 가방을 팔아요.",
+          "translation": {
+            "de": "Ich verkaufe diese Tasche."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeolsimhi",
+      "kind": "word",
+      "korean": "열심히",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "fleißig",
+          "accepted": [
+            "fleißig",
+            "eifrig"
+          ],
+          "recallHint": "fleißig (Adverb, mit Eifer)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "열심히 공부해요.",
+          "translation": {
+            "de": "Ich lerne fleißig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.tim",
+      "kind": "word",
+      "korean": "팀",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Team",
+          "accepted": [
+            "Team",
+            "Mannschaft"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리 팀이 좋아요.",
+          "translation": {
+            "de": "Unser Team ist gut."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bumo",
+      "kind": "word",
+      "korean": "부모",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Eltern",
+          "accepted": [
+            "Eltern"
+          ],
+          "recallHint": "Eltern (Vater und Mutter, nicht ehrerbietig)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "부모는 집에 있어요.",
+          "translation": {
+            "de": "Meine Eltern sind zu Hause."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.olragada",
+      "kind": "word",
+      "korean": "올라가다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "hinaufgehen",
+          "accepted": [
+            "hinaufgehen",
+            "hinaufsteigen",
+            "hochgehen"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "삼 층에 올라가요.",
+          "translation": {
+            "de": "Ich gehe in den dritten Stock hinauf."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geunal",
+      "kind": "word",
+      "korean": "그날",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "jener Tag",
+          "accepted": [
+            "jener Tag",
+            "der Tag damals"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "그날 비가 왔어요.",
+          "translation": {
+            "de": "An dem Tag hat es geregnet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jaju",
+      "kind": "word",
+      "korean": "자주",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "oft",
+          "accepted": [
+            "oft",
+            "häufig"
+          ],
+          "recallHint": "oft (Häufigkeit eines Tuns)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "자주 전화해요.",
+          "translation": {
+            "de": "Ich rufe oft an."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dambae",
+      "kind": "word",
+      "korean": "담배",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Zigarette",
+          "accepted": [
+            "Zigarette",
+            "Tabak"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "담배를 안 피워요.",
+          "translation": {
+            "de": "Ich rauche nicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.taeeonada",
+      "kind": "word",
+      "korean": "태어나다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "geboren werden",
+          "accepted": [
+            "geboren werden"
+          ],
+          "note": "Meist in der Vergangenheit: 태어났어요 = ich wurde geboren."
+        }
+      },
+      "examples": [
+        {
+          "ko": "서울에서 태어났어요.",
+          "translation": {
+            "de": "Ich bin in Seoul geboren."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.beolsseo",
+      "kind": "word",
+      "korean": "벌써",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "schon",
+          "accepted": [
+            "schon",
+            "bereits"
+          ],
+          "recallHint": "schon (früher als erwartet)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "벌써 열 시예요.",
+          "translation": {
+            "de": "Es ist schon zehn Uhr."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hwanja",
+      "kind": "word",
+      "korean": "환자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Patient",
+          "accepted": [
+            "Patient",
+            "Patientin",
+            "Kranker"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "환자가 많아요.",
+          "translation": {
+            "de": "Es gibt viele Patienten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gareuchida",
+      "kind": "word",
+      "korean": "가르치다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "unterrichten",
+          "accepted": [
+            "unterrichten",
+            "beibringen",
+            "lehren"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "선생님이 영어를 가르쳐요.",
+          "translation": {
+            "de": "Der Lehrer unterrichtet Englisch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.daehwa",
+      "kind": "word",
+      "korean": "대화",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gespräch",
+          "accepted": [
+            "Gespräch",
+            "Dialog",
+            "Unterhaltung"
+          ],
+          "recallHint": "Gespräch, Dialog (Wortwechsel)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "대화가 재미있어요.",
+          "translation": {
+            "de": "Das Gespräch ist interessant."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.olhae",
+      "kind": "word",
+      "korean": "올해",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "dieses Jahr",
+          "accepted": [
+            "dieses Jahr"
+          ],
+          "recallHint": "dieses Jahr (alltäglich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "올해 스무 살이에요.",
+          "translation": {
+            "de": "Dieses Jahr werde ich zwanzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geolda",
+      "kind": "word",
+      "korean": "걸다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "aufhängen",
+          "accepted": [
+            "aufhängen"
+          ],
+          "note": "Auch: 전화를 걸다 = anrufen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "옷을 걸어요.",
+          "translation": {
+            "de": "Ich hänge die Kleidung auf."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jamsi",
+      "kind": "word",
+      "korean": "잠시",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "einen Moment",
+          "accepted": [
+            "einen Moment",
+            "kurzzeitig"
+          ],
+          "recallHint": "einen Moment (förmlich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "잠시만 기다리세요.",
+          "translation": {
+            "de": "Warten Sie bitte einen Moment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sajin",
+      "kind": "word",
+      "korean": "사진",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Foto",
+          "accepted": [
+            "Foto",
+            "Fotografie"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "사진이 예뻐요.",
+          "translation": {
+            "de": "Das Foto ist schön."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jeil",
+      "kind": "word",
+      "korean": "제일",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "am besten",
+          "accepted": [
+            "am besten",
+            "am meisten",
+            "Nummer eins"
+          ],
+          "recallHint": "am besten / am meisten (Nummer eins)",
+          "note": "Vor Adjektiven und Verben: der/die/das … -ste, am meisten."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이게 제일 좋아요.",
+          "translation": {
+            "de": "Das hier ist am besten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ama",
+      "kind": "word",
+      "korean": "아마",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "vielleicht",
+          "accepted": [
+            "vielleicht",
+            "wahrscheinlich"
+          ],
+          "recallHint": "vermutlich (Vermutung, oft mit 거예요)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아마 내일 올 거예요.",
+          "translation": {
+            "de": "Er kommt wahrscheinlich morgen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yaegihada",
+      "kind": "word",
+      "korean": "얘기하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "erzählen",
+          "accepted": [
+            "erzählen",
+            "plaudern",
+            "sich unterhalten"
+          ],
+          "recallHint": "erzählen, plaudern (umgangssprachliche Kurzform)",
+          "note": "Umgangssprachliche Kurzform von 이야기하다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구와 오래 얘기했어요.",
+          "translation": {
+            "de": "Ich habe lange mit meinem Freund geredet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dari",
+      "kind": "word",
+      "korean": "다리",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bein",
+          "accepted": [
+            "Bein"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "다리가 아파요.",
+          "translation": {
+            "de": "Mein Bein tut weh."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.amu",
+      "kind": "word",
+      "korean": "아무",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "irgendein",
+          "accepted": [
+            "irgendein",
+            "irgendjemand"
+          ],
+          "recallHint": "irgendein (beliebiges; mit Verneinung: kein …)",
+          "note": "Mit Verneinung: 아무도 없어요 = niemand; 아무것도 = nichts."
+        }
+      },
+      "examples": [
+        {
+          "ko": "아무도 없어요.",
+          "translation": {
+            "de": "Niemand ist da."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hangsang",
+      "kind": "word",
+      "korean": "항상",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "immer (stets)",
+          "accepted": [
+            "immer",
+            "stets"
+          ],
+          "recallHint": "immer (stets, ständig)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "항상 집에 있어요.",
+          "translation": {
+            "de": "Ich bin immer zu Hause."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hae",
+      "kind": "word",
+      "korean": "해",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Sonne",
+          "accepted": [
+            "Sonne",
+            "Jahr"
+          ],
+          "recallHint": "Sonne (auch: Jahr)",
+          "note": "Auch „Jahr“: 올해 = dieses Jahr."
+        }
+      },
+      "examples": [
+        {
+          "ko": "해가 떠요.",
+          "translation": {
+            "de": "Die Sonne geht auf."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -244,6 +244,7 @@ public struct ReviewSession: Sendable {
                 unlockedItems: context.unlockedItems,
                 stages: context.stages,
                 locale: context.locale,
+                meaningKeys: context.meaningKeys,
                 using: &rng
             )
         case .syllableTiles:

@@ -47,7 +47,7 @@ content/
 | `kind` | `word` \| `grammar` \| `phrase` | ✓ | v1: `word` only |
 | `korean` | string | ✓ | Hangul only, NFC. Verbs/adjectives in dictionary form (가다, 크다). |
 | `acceptedKorean` | [string] | – | Other accepted spellings or contractions (아니요 → 아뇨) |
-| `wordClass` | enum | ✓ | `noun pronoun verb adjective adverb number expression` (+ `particle ending` reserved) |
+| `wordClass` | enum | ✓ | `noun pronoun verb adjective adverb number determiner expression` (+ `particle ending` reserved). `determiner` ("Begleiter") is for 관형사 such as 모든, 새, 무슨 and the counting forms 한, 두, 세. |
 | `meanings.<locale>.primary` | string | ✓ | Short main meaning, shown everywhere. Parentheses allowed for clarification: "Reis (gekocht)". |
 | `meanings.<locale>.accepted` | [string] | ✓ | All accepted answers. The primary is accepted automatically, but list it anyway for readability. |
 | `meanings.<locale>.rejected` | [string] | – | Close but wrong answers that typo tolerance must not accept |
@@ -63,7 +63,7 @@ content/
 ## 3. Validation rules (`ContentValidator`, must pass in tests)
 
 - **V1** `manifest.levels` numbers are 1…n without gaps, and every file exists.
-- **V2** Each level has 15–25 items.
+- **V2** Each level has 20–60 items (`ContentValidator.levelSizeRange`; plan v2 uses 30 → 52).
 - **V3** Item IDs are unique across all levels and match `^w\.[a-z]+(-[0-9]+)?$`.
 - **V4** `korean` and `acceptedKorean` consist only of Hangul syllables and spaces, and are NFC.
 - **V5** Every item has a meaning for every locale in `manifest.locales`.
@@ -89,27 +89,36 @@ content/
 6. **Order inside a level:** lesson order. Put things that belong together next to each other (네 / 아니요; 나 / 저; 하나 / 둘 / 셋).
 7. **No romanization** anywhere in learner-visible fields.
 
-## 5. Level plan v1 ("Everyday basics", about 20 words per level)
+## 5. Level plan v2 (owner request, findings 2 #4): about 5000 words in 100 levels
 
-| Level | Title (de) | Focus |
-|---|---|---|
-| 1 | Erste Wörter | greetings, ja/nein, ich, family basics, water/food, numbers 1–3 (native) → `level-01.json` |
-| 2 | Essen & Trinken | common foods and drinks, 먹다 / 마시다, 맛있다 |
-| 3 | Menschen & Familie | family members, 친구, 선생님, 학생, pronouns |
-| 4 | Zahlen I | native Korean numbers 4–10, 몇, a few counters as words |
-| 5 | Zuhause & Dinge | rooms, everyday objects, 있다 / 없다 |
-| 6 | Zeit & Tage | 오늘 / 내일 / 어제, days of the week, Sino-Korean numbers 1–10 |
-| 7 | Häufige Verben | 가다, 오다, 하다, 보다, 자다, 일하다, … |
-| 8 | Häufige Adjektive | 좋다, 크다, 작다, 많다, 비싸다, … |
-| 9 | Orte & Stadt | 가게, 식당, 역, 병원, 화장실, … |
-| 10 | Alltag & Gefühle | 행복하다, 피곤하다, 아프다, 바쁘다, … |
+Replaces plan v1 (10 themed levels of 20 words). The 200 curated v1 words keep their ids, text and
+order and now fill levels 1–6.
 
-Earlier levels may only rely on words from earlier or the same level in examples where possible (rule 4).
+- **Sizes:** 30 words at level 1, rising evenly to 52 at level 15, then 52 per level up to
+  level 100: 5,035 words. A level may end a few words short when plan words are dropped (§6).
+- **Which words, in which order:** the 국립국어원 「한국어 학습용 어휘 목록」 (2003, 5,965 entries,
+  grades A/B/C with a frequency rank; KOGL Type 1, source named in the app's About section).
+  After the curated words: grade A, then B, then C, each by frequency rank. One item per lexeme
+  (headword + homonym number: 사과05 "Apfel" and 사과08 "Entschuldigung" are two items; 오늘 as
+  noun and adverb is one). Auxiliary-verb rows and proper nouns are skipped. Grades end up at
+  about A: levels 1–20, B: 21–60, C: 61–100; 749 rare C words stay in reserve for later levels.
+- **Level titles:** levels are ordered by frequency, not by theme; each draft gets a short title
+  naming its main topics.
+- **ids:** taken from `scripts/content/level-plan.json`, generated once by
+  `scripts/content/plan_levels.py` (letter-by-letter romanization, `-2`, `-3` for homonyms) and
+  frozen there. v1 words keep their ids.
+- **Performance:** the validator, multiple choice and the store were checked with 5,200 words
+  (`ScaleTests`, `ScaleAppTests`).
 
 ## 6. Drafting workflow with AI
 
-1. Generate one level at a time with the prompt below.
-2. Save it into the package's `Resources/content/levels/`, add it to `manifest.json`, then run the `ContentValidator` tests (`swift test` in KoreanCore) and fix every failure.
+Content v2 is produced with the pipeline in `scripts/content/` (its README has the drafting rules
+and the file format). The steps below still apply, with these changes: drafts go to
+`scripts/content/drafts/level-NN.json`, and `build_levels.py build <version>` writes the level
+files and the manifest. Never edit the shipped level files by hand.
+
+1. Generate one level at a time (`build_levels.py slice N` gives its words).
+2. Build, then run the `ContentValidator` tests (`swift test` in KoreanCore) and fix every failure.
 3. Check by hand: are the meanings correct, natural German, and is the Korean spelling right? Ideally a native speaker looks over each level before release. Track this per level in the table below.
 4. Bump `contentVersion` in the manifest.
 
@@ -135,13 +144,10 @@ Rules:
 
 | Level | Drafted | Validator | Checked by owner | Native speaker |
 |---|---|---|---|---|
-| 1 | ✓ | ✓ | – | – |
-| 2 | ✓ | ✓ | – | – |
-| 3 | ✓ | ✓ | – | – |
-| 4 | ✓ | ✓ | – | – |
-| 5 | ✓ | ✓ | – | – |
-| 6 | ✓ | ✓ | – | – |
-| 7 | ✓ | ✓ | – | – |
-| 8 | ✓ | ✓ | – | – |
-| 9 | ✓ | ✓ | – | – |
-| 10 | ✓ | ✓ | – | – |
+| 1–6 (the 200 v1 words, regrouped) | ✓ | ✓ | – | – |
+| 7–100 (AI-drafted, AI-reviewed, 2026-11) | ✓ | ✓ | – | – |
+
+Content 1.0.0: 100 levels, 5016 words (19 plan words dropped as grammar or as alternative
+forms, which became `acceptedKorean` of their main word). Drafted by Sonnet subagents, reviewed
+level by level by Opus subagents (meanings, homonym senses, examples, hints). Not checked by a
+native speaker; the owner spot-checks (T10.5).

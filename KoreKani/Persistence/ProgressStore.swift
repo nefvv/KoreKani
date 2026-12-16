@@ -15,6 +15,13 @@ import SwiftData
 
     private static let logger = Logger(subsystem: "KoreKani", category: "ProgressStore")
 
+    /// `allStates()` until the next write: with thousands of words one saved answer would
+    /// otherwise rebuild it several times (level unlock, refresh, completion, reminders).
+    /// Writes to single rows patch it (`patchCache`); every other write drops it (`persist()`,
+    /// `insertItemRow`).
+    private var statesCache: [ItemState]?
+    private var cacheIndex: [String: Int] = [:]
+
     init(container: ModelContainer, content: Content) {
         self.container = container
         context = container.mainContext
@@ -32,11 +39,14 @@ import SwiftData
     // MARK: - Reading
 
     func allStates() -> [ItemState] {
-        let states = bestItemRows().values.map(\.state).filter { content.contains(itemID: $0.itemID) }
-        return states.sorted {
-            guard let a = content.position(ofItem: $0.itemID), let b = content.position(ofItem: $1.itemID) else { return false }
-            return a < b
+        if let statesCache { return statesCache }
+        let states = bestItemRows().values.compactMap { row -> (Content.ItemPosition, ItemState)? in
+            content.position(ofItem: row.itemID).map { ($0, row.state) }
         }
+        let sorted = states.sorted { $0.0 < $1.0 }.map(\.1)
+        statesCache = sorted
+        cacheIndex = Dictionary(uniqueKeysWithValues: sorted.enumerated().map { ($1.itemID, $0) })
+        return sorted
     }
 
     func unlockedLevels() -> [Int] {
@@ -100,15 +110,17 @@ import SwiftData
         guard let row = itemRow(result.itemID), row.state.isInReview else { return }
         let before = row.stage
         row.apply(SRSEngine.applyReview(to: row.state, incorrectAnswers: result.incorrectAnswers, at: date), at: date)
+        patchCache(row)
         insertLog(itemID: result.itemID, from: before, to: row.stage, incorrectAnswers: result.incorrectAnswers, at: date)
         runLevelUnlocker(at: date)
-        persist()
+        persist(keepingCache: true)
     }
 
     func passLesson(itemID: String, at date: Date) {
         guard let row = itemRow(itemID), row.state.isLessonReady else { return }
         row.apply(SRSEngine.passLesson(row.state, at: date), at: date)
-        persist()
+        patchCache(row)
+        persist(keepingCache: true)
     }
 
     @discardableResult
@@ -122,20 +134,35 @@ import SwiftData
     }
 
     func markKnown(itemIDs: [String], at date: Date) {
-        markKnownRows(itemIDs: itemIDs, at: date)
+        markKnownRows(itemIDs: itemIDs, rows: bestItemRows(), at: date)
         runLevelUnlocker(at: date)
-        persist()
+        persist(keepingCache: true)
     }
 
     func markLevelsKnown(through level: Int, at date: Date) {
         let skipped = content.levels.filter { $0.level <= level }
         guard !skipped.isEmpty else { return }
+        // One pass over the rows: skipping 90 levels touches thousands of words.
+        var rowsByLevel = Dictionary(grouping: levelRows(), by: \.level)
+        var itemRows = bestItemRows()
         for levelModel in skipped {
-            unlock(level: levelModel.level, at: date)
-            for row in levelRows() where row.level == levelModel.level {
+            if rowsByLevel[levelModel.level] == nil {
+                let row = LevelProgress()
+                row.level = levelModel.level
+                row.unlockedAt = date
+                context.insert(row)
+                rowsByLevel[levelModel.level] = [row]
+            }
+            for row in rowsByLevel[levelModel.level] ?? [] {
                 row.levelUpShown = true
             }
-            markKnownRows(itemIDs: levelModel.items.map(\.id), at: date)
+            for item in levelModel.items where itemRows[item.id] == nil {
+                let row = insertItemRow(itemID: item.id)
+                row.unlockedAt = date
+                row.updatedAt = date
+                itemRows[item.id] = row
+            }
+            markKnownRows(itemIDs: levelModel.items.map(\.id), rows: itemRows, at: date)
         }
         runLevelUnlocker(at: date)
         persist()
@@ -211,8 +238,11 @@ import SwiftData
     /// Writes the given states as they are, creating rows where needed. Previews and tests use
     /// it to set up a scenario; the app never does.
     func overwrite(_ states: [ItemState], at date: Date) {
+        // One fetch for all rows: previews overwrite all 5000 words.
+        var rows = bestItemRows()
         for state in states {
-            let row = itemRow(state.itemID) ?? insertItemRow(itemID: state.itemID)
+            let row = rows[state.itemID] ?? insertItemRow(itemID: state.itemID)
+            rows[state.itemID] = row
             row.apply(state, at: date)
         }
         persist()
@@ -228,11 +258,12 @@ import SwiftData
         }
     }
 
-    private func markKnownRows(itemIDs: [String], at date: Date) {
+    private func markKnownRows(itemIDs: [String], rows: [String: ItemProgress], at date: Date) {
         for itemID in itemIDs {
-            guard let row = itemRow(itemID), let known = SRSEngine.markKnown(row.state, at: date) else { continue }
+            guard let row = rows[itemID], let known = SRSEngine.markKnown(row.state, at: date) else { continue }
             let before = row.stage
             row.apply(known, at: date)
+            patchCache(row)
             insertLog(itemID: itemID, from: before, to: 9, incorrectAnswers: 0, at: date)
         }
     }
@@ -248,6 +279,7 @@ import SwiftData
     }
 
     private func insertItemRow(itemID: String) -> ItemProgress {
+        statesCache = nil
         let row = ItemProgress()
         row.itemID = itemID
         context.insert(row)
@@ -292,7 +324,18 @@ import SwiftData
         }
     }
 
-    private func persist() {
+    /// Replaces the cached state of a row that was changed in place.
+    private func patchCache(_ row: ItemProgress) {
+        guard statesCache != nil, let index = cacheIndex[row.itemID] else {
+            statesCache = nil
+            return
+        }
+        statesCache?[index] = row.state
+    }
+
+    /// Saves. Drops the states cache unless every change was patched into it.
+    private func persist(keepingCache: Bool = false) {
+        if !keepingCache { statesCache = nil }
         do {
             try context.save()
         } catch {

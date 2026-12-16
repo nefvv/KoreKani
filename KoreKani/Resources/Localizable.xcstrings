@@ -452,6 +452,16 @@
           }
         }
       }
+    },
+    "wordclass.determiner" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begleiter"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

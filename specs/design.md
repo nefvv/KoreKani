@@ -486,22 +486,24 @@ message when n is the last level). "Wieder lernen" (R7.5) works on skipped words
 
 ```
 input: content levels in order, locale, rng
-per level: sample = 5 random items of the level (all if fewer); correct = 0, wrong = 0
-  passMark = min(4, sample.count); failAt = sample.count - passMark + 1
+probe(level): sample = 5 random items of the level (all if fewer); correct = 0, wrong = 0
+  passMark = min(4, sample.count); fails when wrong > sample.count - passMark
 question: next sample item as Meaning; mode = typing ? .typingGerman : .multipleChoice
-  multiple choice: DistractorPicker over the items of levels ≤ current (all as "lesson batch")
+  multiple choice: DistractorPicker over the probed level and its neighbours (similar difficulty)
 submit:
   .choice → right iff itemID matches; .text → GermanAnswerChecker (no user synonyms)
   .wrongScript → retry, nothing counted
   right → correct += 1, streak += 1; streak == 3 → typing = true (stays on)
   wrong → wrong += 1, streak = 0
-advance:
-  correct == passMark → level passed → next level, or finished when none is left
-  wrong == failAt     → level failed → finished
-  else next question of the sample
-end(): finished; passedLevels keep what was decided
-result: passedLevels (always 1…k), startLevel = k + 1 (nil when every level passed)
+search (indices into levels; passed = highest passed, -1 at start; failed = lowest failed, nil):
+  jumping (failed == nil): next = min(last, (passed + 1) * 2 - 1)   // levels 1, 2, 4, 8, 16, …, last
+                           done when passed == last
+  narrowing:               next = (passed + failed) / 2, done when failed - passed <= 2
+end(): finished; what was decided is kept
+result: passedLevels = levels 1 … passed (jumped-over levels included), startLevel = passed + 1
 ```
+Measured with 100 levels and a learner who knows exactly levels 1…k: k = 0 → 2 questions,
+k = 20 → 30, k = 50 → 38, k = 90 → 48 (placed at 89), k = 100 → 32 (`ScaleTests`).
 Answers are never requeued (it is a test, not practice). The test knows nothing about progress.
 
 ### Practice (`SessionBuilder.practiceEntries`)

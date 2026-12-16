@@ -1,347 +1,1045 @@
 {
   "level": 9,
-  "title": { "de": "Orte & Stadt" },
+  "title": {
+    "de": "Bewegung, Zeit & Alltagsverben"
+  },
   "items": [
     {
-      "id": "w.gage",
+      "id": "w.jigeum",
       "kind": "word",
-      "korean": "가게",
+      "korean": "지금",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Laden",
-        "accepted": ["Laden", "Geschäft", "Shop"],
-        "rejected": ["faden", "baden", "show", "stop"],
-        "note": "Ein kleiner Laden oder Shop."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "jetzt",
+          "accepted": [
+            "jetzt"
+          ],
+          "recallHint": "jetzt (gerade in diesem Moment)",
+          "note": "Der jetzige Moment."
+        }
+      },
       "examples": [
-        { "ko": "가게에서 우유를 사요.",
-          "translation": { "de": "Ich kaufe im Laden Milch." },
-          "literal": { "de": "Laden-in Milch-(Objekt) kaufen-(höflich)" } }
-      ],
-      "tags": ["places", "shopping"]
+        {
+          "ko": "지금 뭐 해요?",
+          "translation": {
+            "de": "Was machst du gerade?"
+          }
+        }
+      ]
     },
     {
-      "id": "w.sikdang",
+      "id": "w.sai",
       "kind": "word",
-      "korean": "식당",
+      "korean": "사이",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Restaurant",
-        "accepted": ["Restaurant", "Gaststätte", "Lokal"],
-        "rejected": ["vokal"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Zwischenraum",
+          "accepted": [
+            "Zwischenraum",
+            "zwischen"
+          ],
+          "recallHint": "Zwischenraum / zwischen (Raum, Beziehung)",
+          "note": "Auch Abstand oder Beziehung: 친구 사이 = befreundet."
+        }
+      },
       "examples": [
-        { "ko": "식당에서 밥을 먹어요.",
-          "translation": { "de": "Ich esse im Restaurant." },
-          "literal": { "de": "Restaurant-in Reis-(Objekt) essen-(höflich)" } }
-      ],
-      "tags": ["places", "food"]
+        {
+          "ko": "책상과 의자 사이에 있어요.",
+          "translation": {
+            "de": "Es ist zwischen dem Tisch und dem Stuhl."
+          }
+        }
+      ]
     },
     {
-      "id": "w.yeok",
+      "id": "w.urinara",
       "kind": "word",
-      "korean": "역",
+      "korean": "우리나라",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Bahnhof",
-        "accepted": ["Bahnhof", "Station"],
-        "note": "Auch für U-Bahn-Stationen."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "unser Land",
+          "accepted": [
+            "unser Land",
+            "mein Land"
+          ],
+          "note": "Koreaner sagen es für ihr eigenes Land."
+        }
+      },
       "examples": [
-        { "ko": "역이 가까워요.",
-          "translation": { "de": "Der Bahnhof ist nah." },
-          "literal": { "de": "Bahnhof-(Subjekt) nah-(höflich)" } }
-      ],
-      "tags": ["places", "transport"]
+        {
+          "ko": "우리나라는 작아요.",
+          "translation": {
+            "de": "Unser Land ist klein."
+          }
+        }
+      ]
     },
     {
-      "id": "w.byeongwon",
+      "id": "w.anda",
       "kind": "word",
-      "korean": "병원",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Krankenhaus",
-        "accepted": ["Krankenhaus", "Klinik", "Arztpraxis"],
-        "note": "Auch für eine Arztpraxis."
-      } },
+      "korean": "앉다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "sitzen",
+          "accepted": [
+            "sitzen",
+            "sich setzen",
+            "Platz nehmen"
+          ],
+          "note": "Bedeutet beides: sich hinsetzen und sitzen."
+        }
+      },
       "examples": [
-        { "ko": "엄마는 병원에 있어요.",
-          "translation": { "de": "Mama ist im Krankenhaus." },
-          "literal": { "de": "Mama-(Thema) Krankenhaus-in sein-(höflich)" } }
-      ],
-      "tags": ["places"]
+        {
+          "ko": "여기 앉아요.",
+          "translation": {
+            "de": "Ich setze mich hierher."
+          }
+        }
+      ]
     },
     {
-      "id": "w.hwajangsil",
+      "id": "w.cheoeum",
       "kind": "word",
-      "korean": "화장실",
+      "korean": "처음",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Toilette",
-        "accepted": ["Toilette", "WC", "Klo", "Badezimmer"],
-        "note": "Wörtlich „Schminkraum“. Das übliche Wort für Toilette, zu Hause auch für das Badezimmer."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "erstes Mal",
+          "accepted": [
+            "erstes Mal",
+            "zum ersten Mal"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "화장실이 어디예요?",
-          "translation": { "de": "Wo ist die Toilette?" },
-          "literal": { "de": "Toilette-(Subjekt) wo-ist-(höflich)" } }
-      ],
-      "tags": ["places"]
+        {
+          "ko": "한국은 처음이에요.",
+          "translation": {
+            "de": "Ich bin zum ersten Mal in Korea."
+          }
+        }
+      ]
     },
     {
-      "id": "w.eunhaeng",
+      "id": "w.son",
       "kind": "word",
-      "korean": "은행",
+      "korean": "손",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Bank",
-        "accepted": ["Bank"],
-        "rejected": ["bahn", "band", "bang", "dank", "krank"],
-        "note": "Bank im Sinne von Geldinstitut."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Hand",
+          "accepted": [
+            "Hand"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "돈이 은행에 있어요.",
-          "translation": { "de": "Das Geld ist auf der Bank." },
-          "literal": { "de": "Geld-(Subjekt) Bank-in sein-(höflich)" } }
-      ],
-      "tags": ["places", "money"]
+        {
+          "ko": "손이 커요.",
+          "translation": {
+            "de": "Er hat große Hände."
+          }
+        }
+      ]
     },
     {
-      "id": "w.sijang",
+      "id": "w.geuttae",
       "kind": "word",
-      "korean": "시장",
+      "korean": "그때",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Markt",
-        "accepted": ["Markt"],
-        "rejected": ["mark", "marke"],
-        "note": "Auch für traditionelle Märkte mit vielen kleinen Ständen."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "damals",
+          "accepted": [
+            "damals",
+            "zu jener Zeit"
+          ],
+          "recallHint": "damals / zu jener Zeit",
+          "note": "Bezieht sich auf einen Zeitpunkt, der schon genannt wurde."
+        }
+      },
       "examples": [
-        { "ko": "시장에서 과일을 사요.",
-          "translation": { "de": "Ich kaufe auf dem Markt Obst." },
-          "literal": { "de": "Markt-auf Obst-(Objekt) kaufen-(höflich)" } }
-      ],
-      "tags": ["places", "shopping"]
+        {
+          "ko": "그때 학생이었어요.",
+          "translation": {
+            "de": "Damals war ich Student."
+          }
+        }
+      ]
     },
     {
-      "id": "w.gongwon",
+      "id": "w.chatda",
       "kind": "word",
-      "korean": "공원",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Park",
-        "accepted": ["Park"],
-        "rejected": ["mark", "pack", "bark", "part"]
-      } },
+      "korean": "찾다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "suchen",
+          "accepted": [
+            "suchen",
+            "finden"
+          ],
+          "recallHint": "suchen (Verb)",
+          "note": "Auch „abholen, herausfinden“."
+        }
+      },
       "examples": [
-        { "ko": "공원에서 친구를 만나요.",
-          "translation": { "de": "Ich treffe einen Freund im Park." },
-          "literal": { "de": "Park-in Freund-(Objekt) treffen-(höflich)" } }
-      ],
-      "tags": ["places"]
+        {
+          "ko": "열쇠를 찾아요.",
+          "translation": {
+            "de": "Ich suche den Schlüssel."
+          }
+        }
+      ]
     },
     {
-      "id": "w.kape",
+      "id": "w.nagada",
       "kind": "word",
-      "korean": "카페",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Café",
-        "accepted": ["Café"],
-        "note": "Cafés sind in Korea sehr beliebt, auch zum Lernen und Arbeiten."
-      } },
+      "korean": "나가다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "hinausgehen",
+          "accepted": [
+            "hinausgehen",
+            "rausgehen",
+            "ausgehen"
+          ],
+          "recallHint": "hinausgehen (vom Sprecher weg)",
+          "note": "Vom Sprecher weg, hinaus."
+        }
+      },
       "examples": [
-        { "ko": "카페에서 커피를 마셔요.",
-          "translation": { "de": "Ich trinke im Café Kaffee." },
-          "literal": { "de": "Café-in Kaffee-(Objekt) trinken-(höflich)" } }
-      ],
-      "tags": ["places", "food"]
+        {
+          "ko": "밖에 나가요.",
+          "translation": {
+            "de": "Ich gehe nach draußen."
+          }
+        }
+      ]
     },
     {
-      "id": "w.hoesa",
+      "id": "w.iyagi",
       "kind": "word",
-      "korean": "회사",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Firma",
-        "accepted": ["Firma", "Unternehmen", "Betrieb"],
-        "note": "Auch für den Arbeitsplatz: 회사에 가요 = „Ich gehe zur Arbeit“."
-      } },
-      "examples": [
-        { "ko": "아빠는 회사에서 일해요.",
-          "translation": { "de": "Papa arbeitet in der Firma." },
-          "literal": { "de": "Papa-(Thema) Firma-in arbeiten-(höflich)" } }
+      "korean": "이야기",
+      "acceptedKorean": [
+        "얘기"
       ],
-      "tags": ["places", "work"]
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Geschichte",
+          "accepted": [
+            "Geschichte",
+            "Erzählung",
+            "Gespräch"
+          ],
+          "recallHint": "Geschichte / Gespräch (Erzählung)",
+          "note": "Auch „Gespräch, Gerede“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "재미있는 이야기예요.",
+          "translation": {
+            "de": "Das ist eine interessante Geschichte."
+          }
+        }
+      ]
     },
     {
-      "id": "w.doseogwan",
+      "id": "w.ajik",
       "kind": "word",
-      "korean": "도서관",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Bibliothek",
-        "accepted": ["Bibliothek", "Bücherei"]
-      } },
+      "korean": "아직",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "noch",
+          "accepted": [
+            "noch",
+            "noch nicht"
+          ],
+          "recallHint": "noch (immer noch, noch nicht)",
+          "note": "Mit Verneinung: noch nicht."
+        }
+      },
       "examples": [
-        { "ko": "도서관에서 책을 읽어요.",
-          "translation": { "de": "Ich lese in der Bibliothek ein Buch." },
-          "literal": { "de": "Bibliothek-in Buch-(Objekt) lesen-(höflich)" } }
-      ],
-      "tags": ["places"]
+        {
+          "ko": "아직 안 왔어요.",
+          "translation": {
+            "de": "Er ist noch nicht gekommen."
+          }
+        }
+      ]
     },
     {
-      "id": "w.yakguk",
+      "id": "w.japda",
       "kind": "word",
-      "korean": "약국",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Apotheke",
-        "accepted": ["Apotheke"]
-      } },
+      "korean": "잡다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "fangen",
+          "accepted": [
+            "fangen",
+            "greifen",
+            "festhalten"
+          ],
+          "recallHint": "fangen, greifen",
+          "note": "Ergreifen oder fangen: 택시를 잡다 = ein Taxi anhalten."
+        }
+      },
       "examples": [
-        { "ko": "약국에 가요.",
-          "translation": { "de": "Ich gehe zur Apotheke." },
-          "literal": { "de": "Apotheke-zu gehen-(höflich)" } }
-      ],
-      "tags": ["places"]
+        {
+          "ko": "손을 잡아요.",
+          "translation": {
+            "de": "Ich halte die Hand fest."
+          }
+        }
+      ]
     },
     {
-      "id": "w.hotel",
+      "id": "w.gati",
       "kind": "word",
-      "korean": "호텔",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Hotel",
-        "accepted": ["Hotel"],
-        "rejected": ["motel", "hostel"]
-      } },
+      "korean": "같이",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "zusammen",
+          "accepted": [
+            "zusammen",
+            "gemeinsam"
+          ],
+          "recallHint": "zusammen (alltäglich)",
+          "note": "Alltagswort für „zusammen“."
+        }
+      },
       "examples": [
-        { "ko": "호텔이 커요.",
-          "translation": { "de": "Das Hotel ist groß." },
-          "literal": { "de": "Hotel-(Subjekt) groß-(höflich)" } }
-      ],
-      "tags": ["places", "travel"]
+        {
+          "ko": "같이 가요.",
+          "translation": {
+            "de": "Lass uns zusammen gehen."
+          }
+        }
+      ]
     },
     {
-      "id": "w.gonghang",
+      "id": "w.seoda",
       "kind": "word",
-      "korean": "공항",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Flughafen",
-        "accepted": ["Flughafen"]
-      } },
+      "korean": "서다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "stehen",
+          "accepted": [
+            "stehen",
+            "sich hinstellen",
+            "anhalten"
+          ],
+          "recallHint": "stehen (aufrecht)",
+          "note": "Auch „anhalten“: 버스가 서요 = Der Bus hält."
+        }
+      },
       "examples": [
-        { "ko": "공항이 멀어요.",
-          "translation": { "de": "Der Flughafen ist weit weg." },
-          "literal": { "de": "Flughafen-(Subjekt) weit-(höflich)" } }
-      ],
-      "tags": ["places", "transport"]
+        {
+          "ko": "여기에 서요.",
+          "translation": {
+            "de": "Ich stelle mich hierher."
+          }
+        }
+      ]
     },
     {
-      "id": "w.gil",
+      "id": "w.mot",
       "kind": "word",
-      "korean": "길",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Weg",
-        "accepted": ["Weg", "Straße"],
-        "rejected": ["strafe", "strauße", "stress", "Tasse"],
-        "note": "Weg oder Straße. Auch der Weg zu einem Ort: 길을 몰라요 = „Ich kenne den Weg nicht“."
-      } },
+      "korean": "못",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "nicht können",
+          "accepted": [
+            "nicht können"
+          ],
+          "recallHint": "nicht können (Vorsilbe vor dem Verb)",
+          "note": "Steht vor dem Verb und drückt Unmöglichkeit aus."
+        }
+      },
       "examples": [
-        { "ko": "이 길은 짧아요.",
-          "translation": { "de": "Dieser Weg ist kurz." },
-          "literal": { "de": "dieser Weg-(Thema) kurz-(höflich)" } }
-      ],
-      "tags": ["places", "transport"]
+        {
+          "ko": "오늘은 못 가요.",
+          "translation": {
+            "de": "Heute kann ich nicht gehen."
+          }
+        }
+      ]
     },
     {
-      "id": "w.beoseu",
+      "id": "w.yeoksa",
       "kind": "word",
-      "korean": "버스",
+      "korean": "역사",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Bus",
-        "accepted": ["Bus"]
-      } },
+      "meanings": {
+        "de": {
+          "primary": "Geschichte (Historie)",
+          "accepted": [
+            "Geschichte",
+            "Historie"
+          ],
+          "recallHint": "Geschichte (Vergangenheit, Historie)",
+          "note": "Die Geschichte eines Landes oder der Welt."
+        }
+      },
       "examples": [
-        { "ko": "버스가 와요.",
-          "translation": { "de": "Der Bus kommt." },
-          "literal": { "de": "Bus-(Subjekt) kommen-(höflich)" } }
-      ],
-      "tags": ["transport"]
+        {
+          "ko": "한국 역사를 공부해요.",
+          "translation": {
+            "de": "Ich lerne koreanische Geschichte."
+          }
+        }
+      ]
     },
     {
-      "id": "w.jihacheol",
+      "id": "w.ije",
       "kind": "word",
-      "korean": "지하철",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "U-Bahn",
-        "accepted": ["U-Bahn", "Untergrundbahn", "Metro"],
-        "note": "Wörtlich „Untergrund-Eisen“. Sehr verbreitet in Seoul."
-      } },
-      "examples": [
-        { "ko": "지하철이 빨라요.",
-          "translation": { "de": "Die U-Bahn ist schnell." },
-          "literal": { "de": "U-Bahn-(Subjekt) schnell-(höflich)" } }
+      "korean": "이제",
+      "acceptedKorean": [
+        "인제"
       ],
-      "tags": ["transport"]
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "jetzt",
+          "accepted": [
+            "jetzt",
+            "nun"
+          ],
+          "recallHint": "jetzt / nun (ab jetzt)",
+          "note": "Betont den Übergang: „von jetzt an, nun“."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이제 가요.",
+          "translation": {
+            "de": "Jetzt gehe ich."
+          }
+        }
+      ]
     },
     {
-      "id": "w.taeksi",
+      "id": "w.mulron",
       "kind": "word",
-      "korean": "택시",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Taxi",
-        "accepted": ["Taxi"]
-      } },
+      "korean": "물론",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "natürlich",
+          "accepted": [
+            "natürlich",
+            "selbstverständlich"
+          ],
+          "recallHint": "natürlich (Adverb)"
+        }
+      },
       "examples": [
-        { "ko": "택시가 비싸요.",
-          "translation": { "de": "Das Taxi ist teuer." },
-          "literal": { "de": "Taxi-(Subjekt) teuer-(höflich)" } }
-      ],
-      "tags": ["transport"]
+        {
+          "ko": "물론 좋아요.",
+          "translation": {
+            "de": "Natürlich, gern."
+          }
+        }
+      ]
     },
     {
-      "id": "w.jadongcha",
+      "id": "w.dongan",
       "kind": "word",
-      "korean": "자동차",
+      "korean": "동안",
       "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Auto",
-        "accepted": ["Auto", "Wagen", "Fahrzeug", "PKW"],
-        "rejected": ["aus", "aula", "magen", "sagen", "wegen"],
-        "note": "Im Alltag oft kurz 차 – dasselbe Wort wie für „Tee“."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "während",
+          "accepted": [
+            "während",
+            "Dauer"
+          ],
+          "recallHint": "während (Zeitdauer)",
+          "note": "Nach einem Nomen oder Verb: 한 시간 동안 = eine Stunde lang."
+        }
+      },
       "examples": [
-        { "ko": "자동차가 작아요.",
-          "translation": { "de": "Das Auto ist klein." },
-          "literal": { "de": "Auto-(Subjekt) klein-(höflich)" } }
-      ],
-      "tags": ["transport"]
+        {
+          "ko": "방학 동안 여행했어요.",
+          "translation": {
+            "de": "Ich bin in den Ferien gereist."
+          }
+        }
+      ]
     },
     {
-      "id": "w.dosi",
+      "id": "w.neotda",
       "kind": "word",
-      "korean": "도시",
-      "wordClass": "noun",
-      "meanings": { "de": {
-        "primary": "Stadt",
-        "accepted": ["Stadt"],
-        "rejected": ["staat", "statt", "start"],
-        "note": "Die Stadt als Ort, besonders die Großstadt."
-      } },
+      "korean": "넣다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "hineintun",
+          "accepted": [
+            "hineintun",
+            "hineinlegen",
+            "reintun"
+          ],
+          "recallHint": "hineintun (allgemein)",
+          "note": "Etwas in etwas hineinlegen."
+        }
+      },
       "examples": [
-        { "ko": "서울은 큰 도시예요.",
-          "translation": { "de": "Seoul ist eine große Stadt." },
-          "literal": { "de": "Seoul-(Thema) große Stadt-ist-(höflich)" } }
-      ],
-      "tags": ["places"]
+        {
+          "ko": "가방에 책을 넣어요.",
+          "translation": {
+            "de": "Ich tue das Buch in die Tasche."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jungyohada",
+      "kind": "word",
+      "korean": "중요하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "wichtig sein",
+          "accepted": [
+            "wichtig sein",
+            "wichtig"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "건강이 중요해요.",
+          "translation": {
+            "de": "Gesundheit ist wichtig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.museun",
+      "kind": "word",
+      "korean": "무슨",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "was für ein",
+          "accepted": [
+            "was für ein",
+            "was für"
+          ],
+          "recallHint": "was für ein (Art)",
+          "note": "Steht vor einem Nomen und fragt nach der Art."
+        }
+      },
+      "examples": [
+        {
+          "ko": "무슨 음식을 좋아해요?",
+          "translation": {
+            "de": "Was für Essen magst du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.him",
+      "kind": "word",
+      "korean": "힘",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Kraft",
+          "accepted": [
+            "Kraft"
+          ],
+          "recallHint": "Kraft (körperlich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "힘이 세요.",
+          "translation": {
+            "de": "Er ist stark."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.neomu",
+      "kind": "word",
+      "korean": "너무",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "zu",
+          "accepted": [
+            "zu",
+            "zu sehr",
+            "allzu"
+          ],
+          "recallHint": "zu (zu sehr, übermäßig)",
+          "note": "Alltagssprachlich auch „sehr, so“: 너무 좋아요 = so gut."
+        }
+      },
+      "examples": [
+        {
+          "ko": "너무 비싸요.",
+          "translation": {
+            "de": "Das ist zu teuer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.nara",
+      "kind": "word",
+      "korean": "나라",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Land",
+          "accepted": [
+            "Land",
+            "Staat"
+          ],
+          "recallHint": "Land (Staat)",
+          "note": "Land als Staat."
+        }
+      },
+      "examples": [
+        {
+          "ko": "어느 나라 사람이에요?",
+          "translation": {
+            "de": "Aus welchem Land kommst du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bureuda",
+      "kind": "word",
+      "korean": "부르다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "rufen",
+          "accepted": [
+            "rufen",
+            "nennen"
+          ],
+          "recallHint": "rufen (jemanden)",
+          "note": "Auch „singen“: 노래를 부르다 = ein Lied singen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구를 불러요.",
+          "translation": {
+            "de": "Ich rufe einen Freund."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jari",
+      "kind": "word",
+      "korean": "자리",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Platz",
+          "accepted": [
+            "Platz",
+            "Sitz",
+            "Sitzplatz"
+          ],
+          "recallHint": "Platz (Sitzplatz, Stelle)",
+          "note": "Ein Platz zum Sitzen oder eine Stelle."
+        }
+      },
+      "examples": [
+        {
+          "ko": "자리가 없어요.",
+          "translation": {
+            "de": "Es ist kein Platz frei."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jukda",
+      "kind": "word",
+      "korean": "죽다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "sterben",
+          "accepted": [
+            "sterben"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "개가 죽었어요.",
+          "translation": {
+            "de": "Der Hund ist gestorben."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jjok",
+      "kind": "word",
+      "korean": "쪽",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Seite (Richtung)",
+          "accepted": [
+            "Richtung",
+            "Seite"
+          ],
+          "recallHint": "Seite / Richtung",
+          "note": "Meist hinter 이, 그, 저, 어느: 이쪽 = diese Richtung, hier."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이쪽으로 오세요.",
+          "translation": {
+            "de": "Kommen Sie bitte hierher."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.naerida",
+      "kind": "word",
+      "korean": "내리다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "aussteigen",
+          "accepted": [
+            "aussteigen"
+          ],
+          "note": "Auch „fallen“ bei Regen oder Schnee: 눈이 내리다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "여기서 내려요.",
+          "translation": {
+            "de": "Ich steige hier aus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.pilyohada",
+      "kind": "word",
+      "korean": "필요하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "nötig sein",
+          "accepted": [
+            "nötig sein",
+            "notwendig sein",
+            "brauchen"
+          ],
+          "recallHint": "nötig sein / brauchen",
+          "note": "Was man braucht, ist das Subjekt: 물이 필요해요 = Ich brauche Wasser."
+        }
+      },
+      "examples": [
+        {
+          "ko": "물이 필요해요.",
+          "translation": {
+            "de": "Ich brauche Wasser."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.saenggida",
+      "kind": "word",
+      "korean": "생기다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "entstehen",
+          "accepted": [
+            "entstehen"
+          ],
+          "recallHint": "entstehen (neu dazukommen)",
+          "note": "Etwas Neues entsteht oder kommt hinzu: 문제가 생기다 = ein Problem tritt auf."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구가 생겼어요.",
+          "translation": {
+            "de": "Ich habe einen Freund gefunden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sayonghada",
+      "kind": "word",
+      "korean": "사용하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "benutzen",
+          "accepted": [
+            "benutzen",
+            "verwenden"
+          ],
+          "recallHint": "benutzen (förmlich)",
+          "note": "Etwas förmlicher als das Alltagswort."
+        }
+      },
+      "examples": [
+        {
+          "ko": "컴퓨터를 사용해요.",
+          "translation": {
+            "de": "Ich benutze den Computer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.nampyeon",
+      "kind": "word",
+      "korean": "남편",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ehemann",
+          "accepted": [
+            "Ehemann",
+            "Mann"
+          ],
+          "recallHint": "Ehemann (Mann einer Frau)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "남편은 회사원이에요.",
+          "translation": {
+            "de": "Mein Mann ist Angestellter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.deuleooda",
+      "kind": "word",
+      "korean": "들어오다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "hereinkommen",
+          "accepted": [
+            "hereinkommen",
+            "reinkommen"
+          ],
+          "note": "Zum Sprecher hin."
+        }
+      },
+      "examples": [
+        {
+          "ko": "들어오세요.",
+          "translation": {
+            "de": "Kommen Sie herein."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bak",
+      "kind": "word",
+      "korean": "밖",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "draußen",
+          "accepted": [
+            "draußen",
+            "außen",
+            "Außenseite"
+          ],
+          "recallHint": "draußen (alltäglich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "밖이 추워요.",
+          "translation": {
+            "de": "Draußen ist es kalt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.tada",
+      "kind": "word",
+      "korean": "타다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "einsteigen",
+          "accepted": [
+            "einsteigen",
+            "fahren mit"
+          ],
+          "recallHint": "einsteigen / fahren mit (Verkehrsmittel)",
+          "note": "Auch für Zug, Fahrrad, Pferd: 지하철을 타다 = U-Bahn fahren."
+        }
+      },
+      "examples": [
+        {
+          "ko": "버스를 타요.",
+          "translation": {
+            "de": "Ich fahre mit dem Bus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.daehak",
+      "kind": "word",
+      "korean": "대학",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Universität",
+          "accepted": [
+            "Universität",
+            "Uni",
+            "Hochschule"
+          ],
+          "recallHint": "Universität (kurz)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "대학에 다녀요.",
+          "translation": {
+            "de": "Ich gehe zur Universität."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gaunde",
+      "kind": "word",
+      "korean": "가운데",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Mitte",
+          "accepted": [
+            "Mitte"
+          ],
+          "recallHint": "Mitte (in der Mitte von etwas)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "방 가운데에 있어요.",
+          "translation": {
+            "de": "Es steht in der Mitte des Zimmers."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bonaeda",
+      "kind": "word",
+      "korean": "보내다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "schicken",
+          "accepted": [
+            "schicken",
+            "senden"
+          ],
+          "note": "Auch Zeit verbringen: 시간을 보내다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "편지를 보내요.",
+          "translation": {
+            "de": "Ich schicke einen Brief."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.aju",
+      "kind": "word",
+      "korean": "아주",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "sehr",
+          "accepted": [
+            "sehr",
+            "ganz"
+          ],
+          "recallHint": "sehr (alltäglich, „ganz“)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "아주 좋아요.",
+          "translation": {
+            "de": "Das ist sehr gut."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bam",
+      "kind": "word",
+      "korean": "밤",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Nacht",
+          "accepted": [
+            "Nacht"
+          ],
+          "recallHint": "Nacht (Tageszeit)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "밤에 자요.",
+          "translation": {
+            "de": "Ich schlafe nachts."
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,18 +1,410 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "0.2.0",
+  "contentVersion": "1.0.0",
   "defaultLocale": "de",
-  "locales": ["de"],
+  "locales": [
+    "de"
+  ],
   "levels": [
-    { "number": 1, "file": "levels/level-01.json" },
-    { "number": 2, "file": "levels/level-02.json" },
-    { "number": 3, "file": "levels/level-03.json" },
-    { "number": 4, "file": "levels/level-04.json" },
-    { "number": 5, "file": "levels/level-05.json" },
-    { "number": 6, "file": "levels/level-06.json" },
-    { "number": 7, "file": "levels/level-07.json" },
-    { "number": 8, "file": "levels/level-08.json" },
-    { "number": 9, "file": "levels/level-09.json" },
-    { "number": 10, "file": "levels/level-10.json" }
+    {
+      "number": 1,
+      "file": "levels/level-01.json"
+    },
+    {
+      "number": 2,
+      "file": "levels/level-02.json"
+    },
+    {
+      "number": 3,
+      "file": "levels/level-03.json"
+    },
+    {
+      "number": 4,
+      "file": "levels/level-04.json"
+    },
+    {
+      "number": 5,
+      "file": "levels/level-05.json"
+    },
+    {
+      "number": 6,
+      "file": "levels/level-06.json"
+    },
+    {
+      "number": 7,
+      "file": "levels/level-07.json"
+    },
+    {
+      "number": 8,
+      "file": "levels/level-08.json"
+    },
+    {
+      "number": 9,
+      "file": "levels/level-09.json"
+    },
+    {
+      "number": 10,
+      "file": "levels/level-10.json"
+    },
+    {
+      "number": 11,
+      "file": "levels/level-11.json"
+    },
+    {
+      "number": 12,
+      "file": "levels/level-12.json"
+    },
+    {
+      "number": 13,
+      "file": "levels/level-13.json"
+    },
+    {
+      "number": 14,
+      "file": "levels/level-14.json"
+    },
+    {
+      "number": 15,
+      "file": "levels/level-15.json"
+    },
+    {
+      "number": 16,
+      "file": "levels/level-16.json"
+    },
+    {
+      "number": 17,
+      "file": "levels/level-17.json"
+    },
+    {
+      "number": 18,
+      "file": "levels/level-18.json"
+    },
+    {
+      "number": 19,
+      "file": "levels/level-19.json"
+    },
+    {
+      "number": 20,
+      "file": "levels/level-20.json"
+    },
+    {
+      "number": 21,
+      "file": "levels/level-21.json"
+    },
+    {
+      "number": 22,
+      "file": "levels/level-22.json"
+    },
+    {
+      "number": 23,
+      "file": "levels/level-23.json"
+    },
+    {
+      "number": 24,
+      "file": "levels/level-24.json"
+    },
+    {
+      "number": 25,
+      "file": "levels/level-25.json"
+    },
+    {
+      "number": 26,
+      "file": "levels/level-26.json"
+    },
+    {
+      "number": 27,
+      "file": "levels/level-27.json"
+    },
+    {
+      "number": 28,
+      "file": "levels/level-28.json"
+    },
+    {
+      "number": 29,
+      "file": "levels/level-29.json"
+    },
+    {
+      "number": 30,
+      "file": "levels/level-30.json"
+    },
+    {
+      "number": 31,
+      "file": "levels/level-31.json"
+    },
+    {
+      "number": 32,
+      "file": "levels/level-32.json"
+    },
+    {
+      "number": 33,
+      "file": "levels/level-33.json"
+    },
+    {
+      "number": 34,
+      "file": "levels/level-34.json"
+    },
+    {
+      "number": 35,
+      "file": "levels/level-35.json"
+    },
+    {
+      "number": 36,
+      "file": "levels/level-36.json"
+    },
+    {
+      "number": 37,
+      "file": "levels/level-37.json"
+    },
+    {
+      "number": 38,
+      "file": "levels/level-38.json"
+    },
+    {
+      "number": 39,
+      "file": "levels/level-39.json"
+    },
+    {
+      "number": 40,
+      "file": "levels/level-40.json"
+    },
+    {
+      "number": 41,
+      "file": "levels/level-41.json"
+    },
+    {
+      "number": 42,
+      "file": "levels/level-42.json"
+    },
+    {
+      "number": 43,
+      "file": "levels/level-43.json"
+    },
+    {
+      "number": 44,
+      "file": "levels/level-44.json"
+    },
+    {
+      "number": 45,
+      "file": "levels/level-45.json"
+    },
+    {
+      "number": 46,
+      "file": "levels/level-46.json"
+    },
+    {
+      "number": 47,
+      "file": "levels/level-47.json"
+    },
+    {
+      "number": 48,
+      "file": "levels/level-48.json"
+    },
+    {
+      "number": 49,
+      "file": "levels/level-49.json"
+    },
+    {
+      "number": 50,
+      "file": "levels/level-50.json"
+    },
+    {
+      "number": 51,
+      "file": "levels/level-51.json"
+    },
+    {
+      "number": 52,
+      "file": "levels/level-52.json"
+    },
+    {
+      "number": 53,
+      "file": "levels/level-53.json"
+    },
+    {
+      "number": 54,
+      "file": "levels/level-54.json"
+    },
+    {
+      "number": 55,
+      "file": "levels/level-55.json"
+    },
+    {
+      "number": 56,
+      "file": "levels/level-56.json"
+    },
+    {
+      "number": 57,
+      "file": "levels/level-57.json"
+    },
+    {
+      "number": 58,
+      "file": "levels/level-58.json"
+    },
+    {
+      "number": 59,
+      "file": "levels/level-59.json"
+    },
+    {
+      "number": 60,
+      "file": "levels/level-60.json"
+    },
+    {
+      "number": 61,
+      "file": "levels/level-61.json"
+    },
+    {
+      "number": 62,
+      "file": "levels/level-62.json"
+    },
+    {
+      "number": 63,
+      "file": "levels/level-63.json"
+    },
+    {
+      "number": 64,
+      "file": "levels/level-64.json"
+    },
+    {
+      "number": 65,
+      "file": "levels/level-65.json"
+    },
+    {
+      "number": 66,
+      "file": "levels/level-66.json"
+    },
+    {
+      "number": 67,
+      "file": "levels/level-67.json"
+    },
+    {
+      "number": 68,
+      "file": "levels/level-68.json"
+    },
+    {
+      "number": 69,
+      "file": "levels/level-69.json"
+    },
+    {
+      "number": 70,
+      "file": "levels/level-70.json"
+    },
+    {
+      "number": 71,
+      "file": "levels/level-71.json"
+    },
+    {
+      "number": 72,
+      "file": "levels/level-72.json"
+    },
+    {
+      "number": 73,
+      "file": "levels/level-73.json"
+    },
+    {
+      "number": 74,
+      "file": "levels/level-74.json"
+    },
+    {
+      "number": 75,
+      "file": "levels/level-75.json"
+    },
+    {
+      "number": 76,
+      "file": "levels/level-76.json"
+    },
+    {
+      "number": 77,
+      "file": "levels/level-77.json"
+    },
+    {
+      "number": 78,
+      "file": "levels/level-78.json"
+    },
+    {
+      "number": 79,
+      "file": "levels/level-79.json"
+    },
+    {
+      "number": 80,
+      "file": "levels/level-80.json"
+    },
+    {
+      "number": 81,
+      "file": "levels/level-81.json"
+    },
+    {
+      "number": 82,
+      "file": "levels/level-82.json"
+    },
+    {
+      "number": 83,
+      "file": "levels/level-83.json"
+    },
+    {
+      "number": 84,
+      "file": "levels/level-84.json"
+    },
+    {
+      "number": 85,
+      "file": "levels/level-85.json"
+    },
+    {
+      "number": 86,
+      "file": "levels/level-86.json"
+    },
+    {
+      "number": 87,
+      "file": "levels/level-87.json"
+    },
+    {
+      "number": 88,
+      "file": "levels/level-88.json"
+    },
+    {
+      "number": 89,
+      "file": "levels/level-89.json"
+    },
+    {
+      "number": 90,
+      "file": "levels/level-90.json"
+    },
+    {
+      "number": 91,
+      "file": "levels/level-91.json"
+    },
+    {
+      "number": 92,
+      "file": "levels/level-92.json"
+    },
+    {
+      "number": 93,
+      "file": "levels/level-93.json"
+    },
+    {
+      "number": 94,
+      "file": "levels/level-94.json"
+    },
+    {
+      "number": 95,
+      "file": "levels/level-95.json"
+    },
+    {
+      "number": 96,
+      "file": "levels/level-96.json"
+    },
+    {
+      "number": 97,
+      "file": "levels/level-97.json"
+    },
+    {
+      "number": 98,
+      "file": "levels/level-98.json"
+    },
+    {
+      "number": 99,
+      "file": "levels/level-99.json"
+    },
+    {
+      "number": 100,
+      "file": "levels/level-100.json"
+    }
   ]
 }

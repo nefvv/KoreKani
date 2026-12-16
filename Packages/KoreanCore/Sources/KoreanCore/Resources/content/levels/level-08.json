@@ -1,359 +1,1033 @@
 {
   "level": 8,
-  "title": { "de": "Häufige Adjektive" },
+  "title": {
+    "de": "Ort, Zeit & Körper"
+  },
   "items": [
     {
-      "id": "w.jota",
+      "id": "w.hamkke",
       "kind": "word",
-      "korean": "좋다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "gut sein",
-        "accepted": ["gut sein", "gut"],
-        "note": "Auch als Zustimmung: 좋아요 heißt „gut“ oder „gern“."
-      } },
+      "korean": "함께",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "zusammen",
+          "accepted": [
+            "zusammen",
+            "gemeinsam"
+          ],
+          "recallHint": "zusammen (etwas förmlich, gemeinsam)",
+          "note": "Etwas förmlicher als der Alltagsausdruck für „zusammen“."
+        }
+      },
       "examples": [
-        { "ko": "이 책이 좋아요.",
-          "translation": { "de": "Dieses Buch ist gut." },
-          "literal": { "de": "dieses Buch-(Subjekt) gut-(höflich)" } }
-      ],
-      "tags": ["quality"]
+        {
+          "ko": "우리 함께 가요.",
+          "translation": {
+            "de": "Lass uns zusammen gehen."
+          }
+        }
+      ]
     },
     {
-      "id": "w.nappeuda",
+      "id": "w.sigan",
       "kind": "word",
-      "korean": "나쁘다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "schlecht sein",
-        "accepted": ["schlecht sein", "schlecht", "schlimm sein", "schlimm"],
-        "rejected": ["schlicht", "schlamm"],
-        "note": "Auch für Menschen: „böse“ oder „gemein“."
-      } },
+      "korean": "시간",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Zeit",
+          "accepted": [
+            "Zeit",
+            "Stunde",
+            "Uhrzeit"
+          ],
+          "recallHint": "Zeit (Dauer, Stunde)",
+          "note": "Auch als Zählwort für Stunden: 두 시간 = zwei Stunden."
+        }
+      },
       "examples": [
-        { "ko": "나쁜 사람이에요.",
-          "translation": { "de": "Das ist ein schlechter Mensch." },
-          "literal": { "de": "schlechter Mensch-ist-(höflich)" } }
-      ],
-      "tags": ["quality"]
+        {
+          "ko": "시간이 없어요.",
+          "translation": {
+            "de": "Ich habe keine Zeit."
+          }
+        }
+      ]
     },
     {
-      "id": "w.keuda",
+      "id": "w.neo",
       "kind": "word",
-      "korean": "크다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "groß sein",
-        "accepted": ["groß sein", "groß"],
-        "rejected": ["grob", "gruß"]
-      } },
+      "korean": "너",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "du",
+          "accepted": [
+            "du"
+          ],
+          "recallHint": "du (informell)",
+          "note": "Informell: nur unter Freunden oder gegenüber Jüngeren. Das Beispiel ist deshalb ohne 요."
+        }
+      },
       "examples": [
-        { "ko": "집이 커요.",
-          "translation": { "de": "Das Haus ist groß." },
-          "literal": { "de": "Haus-(Subjekt) groß-(höflich)" } }
-      ],
-      "tags": ["size"]
+        {
+          "ko": "너 어디 가?",
+          "translation": {
+            "de": "Wohin gehst du?"
+          }
+        }
+      ]
     },
     {
-      "id": "w.jakda",
+      "id": "w.nada",
       "kind": "word",
-      "korean": "작다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "klein sein",
-        "accepted": ["klein sein", "klein"],
-        "rejected": ["kleid", "kein"]
-      } },
+      "korean": "나다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "auftreten",
+          "accepted": [
+            "auftreten"
+          ],
+          "recallHint": "auftreten (Fieber, Geruch, Geräusch)",
+          "note": "Nach Nomen: 열이 나다 = Fieber bekommen, 냄새가 나다 = riechen."
+        }
+      },
       "examples": [
-        { "ko": "방이 작아요.",
-          "translation": { "de": "Das Zimmer ist klein." },
-          "literal": { "de": "Zimmer-(Subjekt) klein-(höflich)" } }
-      ],
-      "tags": ["size"]
+        {
+          "ko": "열이 나요.",
+          "translation": {
+            "de": "Ich habe Fieber."
+          }
+        }
+      ]
     },
     {
-      "id": "w.manta",
+      "id": "w.ireotda",
       "kind": "word",
-      "korean": "많다",
+      "korean": "이렇다",
       "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "viel sein",
-        "accepted": ["viel sein", "viel"],
-        "rejected": ["fiel", "vier", "ziel", "vieh"],
-        "recallHint": "viel sein (Adjektiv)",
-        "note": "Beschreibt eine große Menge: 사람이 많아요 = „Es sind viele Leute da“."
-      } },
+      "meanings": {
+        "de": {
+          "primary": "so sein",
+          "accepted": [
+            "so sein",
+            "so"
+          ],
+          "recallHint": "so sein (in dieser Weise, wie hier)",
+          "note": "Meist als 이런 (so ein) oder 이렇게 (so) benutzt."
+        }
+      },
       "examples": [
-        { "ko": "사람이 많아요.",
-          "translation": { "de": "Es sind viele Leute da." },
-          "literal": { "de": "Mensch-(Subjekt) viel-(höflich)" } }
-      ],
-      "tags": ["quantity"]
+        {
+          "ko": "이렇게 하세요.",
+          "translation": {
+            "de": "Machen Sie es so."
+          }
+        }
+      ]
     },
     {
-      "id": "w.jeokda",
+      "id": "w.nun",
       "kind": "word",
-      "korean": "적다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "wenig sein",
-        "accepted": ["wenig sein", "wenig", "gering sein", "gering"],
-        "rejected": ["hering", "weit sein"],
-        "recallHint": "wenig sein (Adjektiv)",
-        "note": "Das Gegenteil von 많다. Für „ein bisschen“ sagt man meist 조금."
-      } },
+      "korean": "눈",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Auge",
+          "accepted": [
+            "Auge",
+            "Augen"
+          ],
+          "recallHint": "Auge (Körperteil)"
+        }
+      },
       "examples": [
-        { "ko": "오늘은 사람이 적어요.",
-          "translation": { "de": "Heute sind wenige Leute da." },
-          "literal": { "de": "heute-(Thema) Mensch-(Subjekt) wenig-(höflich)" } }
-      ],
-      "tags": ["quantity"]
+        {
+          "ko": "눈이 아파요.",
+          "translation": {
+            "de": "Mein Auge tut weh."
+          }
+        }
+      ]
     },
     {
-      "id": "w.bissada",
+      "id": "w.mwo",
       "kind": "word",
-      "korean": "비싸다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "teuer sein",
-        "accepted": ["teuer sein", "teuer"],
-        "rejected": ["euer", "feuer", "steuer", "Tür", "sauer sein"]
-      } },
+      "korean": "뭐",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "was",
+          "accepted": [
+            "was"
+          ],
+          "recallHint": "was (umgangssprachlich)",
+          "note": "Alltagsform von 무엇."
+        }
+      },
       "examples": [
-        { "ko": "커피가 비싸요.",
-          "translation": { "de": "Der Kaffee ist teuer." },
-          "literal": { "de": "Kaffee-(Subjekt) teuer-(höflich)" } }
-      ],
-      "tags": ["price"]
+        {
+          "ko": "뭐 먹어요?",
+          "translation": {
+            "de": "Was isst du?"
+          }
+        }
+      ]
     },
     {
-      "id": "w.ssada",
+      "id": "w.daeum",
       "kind": "word",
-      "korean": "싸다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "billig sein",
-        "accepted": ["billig sein", "billig", "günstig sein", "günstig"],
-        "rejected": ["willig"],
-        "note": "Das Gegenteil von 비싸다."
-      } },
+      "korean": "다음",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "nächster",
+          "accepted": [
+            "nächster",
+            "nächste",
+            "nächstes",
+            "folgender"
+          ],
+          "recallHint": "nächster (in der Reihe)",
+          "note": "Auch „das Nächste, danach“."
+        }
+      },
       "examples": [
-        { "ko": "옷이 싸요.",
-          "translation": { "de": "Die Kleidung ist billig." },
-          "literal": { "de": "Kleidung-(Subjekt) billig-(höflich)" } }
-      ],
-      "tags": ["price"]
+        {
+          "ko": "다음 주에 봐요.",
+          "translation": {
+            "de": "Wir sehen uns nächste Woche."
+          }
+        }
+      ]
     },
     {
-      "id": "w.deopda",
+      "id": "w.jeon",
       "kind": "word",
-      "korean": "덥다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "heiß sein",
-        "accepted": ["heiß sein", "heiß"],
-        "rejected": ["weiß", "heißt"],
-        "note": "Für Wetter und Raumtemperatur: 더워요 = „Es ist heiß“ oder „Mir ist heiß“."
-      } },
+      "korean": "전",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "vor",
+          "accepted": [
+            "vor",
+            "vorher",
+            "früher"
+          ],
+          "recallHint": "vor / vorher (zeitlich)",
+          "note": "Nach einer Zeitangabe: 일 년 전 = vor einem Jahr."
+        }
+      },
       "examples": [
-        { "ko": "오늘은 더워요.",
-          "translation": { "de": "Heute ist es heiß." },
-          "literal": { "de": "heute-(Thema) heiß-(höflich)" } }
-      ],
-      "tags": ["weather"]
+        {
+          "ko": "삼 년 전에 왔어요.",
+          "translation": {
+            "de": "Ich bin vor drei Jahren gekommen."
+          }
+        }
+      ]
     },
     {
-      "id": "w.chupda",
+      "id": "w.got",
       "kind": "word",
-      "korean": "춥다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "kalt sein",
-        "accepted": ["kalt sein", "kalt", "frieren"],
-        "rejected": ["alt", "halt", "alt sein", "kult", "frieden"],
-        "note": "추워요 heißt „Es ist kalt“ oder „Mir ist kalt“."
-      } },
+      "korean": "곳",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ort",
+          "accepted": [
+            "Ort",
+            "Stelle"
+          ],
+          "recallHint": "Ort (Stelle, Gegend)"
+        }
+      },
       "examples": [
-        { "ko": "내일은 추워요.",
-          "translation": { "de": "Morgen ist es kalt." },
-          "literal": { "de": "morgen-(Thema) kalt-(höflich)" } }
-      ],
-      "tags": ["weather"]
+        {
+          "ko": "좋은 곳이에요.",
+          "translation": {
+            "de": "Das ist ein guter Ort."
+          }
+        }
+      ]
     },
     {
-      "id": "w.gilda",
+      "id": "w.yeoreo",
       "kind": "word",
-      "korean": "길다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "lang sein",
-        "accepted": ["lang sein", "lang"],
-        "rejected": ["land", "gang", "hang", "klang"],
-        "note": "Für Länge und Dauer."
-      } },
+      "korean": "여러",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "mehrere",
+          "accepted": [
+            "mehrere",
+            "verschiedene"
+          ],
+          "recallHint": "mehrere (vor einem Nomen)",
+          "note": "Steht immer vor einem Nomen."
+        }
+      },
       "examples": [
-        { "ko": "김밥이 길어요.",
-          "translation": { "de": "Die Kimbap-Rolle ist lang." },
-          "literal": { "de": "Kimbap-(Subjekt) lang-(höflich)" } }
-      ],
-      "tags": ["length"]
+        {
+          "ko": "여러 사람이 있어요.",
+          "translation": {
+            "de": "Es sind mehrere Leute da."
+          }
+        }
+      ]
     },
     {
-      "id": "w.jjalda",
+      "id": "w.an-2",
       "kind": "word",
-      "korean": "짧다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "kurz sein",
-        "accepted": ["kurz sein", "kurz"],
-        "rejected": ["kurs"]
-      } },
+      "korean": "안",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "innen",
+          "accepted": [
+            "innen",
+            "drinnen",
+            "Inneres"
+          ],
+          "recallHint": "innen / drinnen (Gegenteil von draußen)",
+          "note": "Steht nach einem Nomen: 방 안 = im Zimmer."
+        }
+      },
       "examples": [
-        { "ko": "이름이 짧아요.",
-          "translation": { "de": "Der Name ist kurz." },
-          "literal": { "de": "Name-(Subjekt) kurz-(höflich)" } }
-      ],
-      "tags": ["length"]
+        {
+          "ko": "집 안에 있어요.",
+          "translation": {
+            "de": "Ich bin im Haus."
+          }
+        }
+      ]
     },
     {
-      "id": "w.swipda",
+      "id": "w.wi",
       "kind": "word",
-      "korean": "쉽다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "einfach sein",
-        "accepted": ["einfach sein", "einfach", "leicht sein", "leicht"],
-        "rejected": ["licht", "seicht"]
-      } },
+      "korean": "위",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "oben",
+          "accepted": [
+            "oben",
+            "Oberseite",
+            "über"
+          ],
+          "recallHint": "oben / auf / über (Position)",
+          "note": "Nach einem Nomen: 책상 위 = auf dem Tisch."
+        }
+      },
       "examples": [
-        { "ko": "이 책은 쉬워요.",
-          "translation": { "de": "Dieses Buch ist einfach." },
-          "literal": { "de": "dieses Buch-(Thema) einfach-(höflich)" } }
-      ],
-      "tags": ["difficulty"]
+        {
+          "ko": "책상 위에 있어요.",
+          "translation": {
+            "de": "Es liegt auf dem Tisch."
+          }
+        }
+      ]
     },
     {
-      "id": "w.eoryeopda",
+      "id": "w.undong",
       "kind": "word",
-      "korean": "어렵다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "schwierig sein",
-        "accepted": ["schwierig sein", "schwierig", "schwer sein", "schwer"],
-        "rejected": ["schmierig", "schwert", "schön sein"],
-        "note": "Für Aufgaben und Themen, nicht für Gewicht."
-      } },
+      "korean": "운동",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Sport",
+          "accepted": [
+            "Sport",
+            "Bewegung",
+            "Training"
+          ],
+          "recallHint": "Sport (Bewegung, Nomen)"
+        }
+      },
       "examples": [
-        { "ko": "공부가 어려워요.",
-          "translation": { "de": "Das Lernen ist schwer." },
-          "literal": { "de": "Lernen-(Subjekt) schwierig-(höflich)" } }
-      ],
-      "tags": ["difficulty"]
+        {
+          "ko": "운동을 좋아해요.",
+          "translation": {
+            "de": "Ich mag Sport."
+          }
+        }
+      ]
     },
     {
-      "id": "w.ppareuda",
+      "id": "w.peosenteu",
       "kind": "word",
-      "korean": "빠르다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "schnell sein",
-        "accepted": ["schnell sein", "schnell"],
-        "rejected": ["schnee"]
-      } },
+      "korean": "퍼센트",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Prozent",
+          "accepted": [
+            "Prozent"
+          ]
+        }
+      },
       "examples": [
-        { "ko": "컴퓨터가 빨라요.",
-          "translation": { "de": "Der Computer ist schnell." },
-          "literal": { "de": "Computer-(Subjekt) schnell-(höflich)" } }
-      ],
-      "tags": ["speed"]
+        {
+          "ko": "십 퍼센트예요.",
+          "translation": {
+            "de": "Es sind zehn Prozent."
+          }
+        }
+      ]
     },
     {
-      "id": "w.neurida",
+      "id": "w.gajang",
       "kind": "word",
-      "korean": "느리다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "langsam sein",
-        "accepted": ["langsam sein", "langsam"]
-      } },
+      "korean": "가장",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "am meisten",
+          "accepted": [
+            "am meisten"
+          ],
+          "recallHint": "am meisten (Superlativ)",
+          "note": "Bildet den Superlativ: 가장 크다 = am größten sein."
+        }
+      },
       "examples": [
-        { "ko": "휴대폰이 느려요.",
-          "translation": { "de": "Das Handy ist langsam." },
-          "literal": { "de": "Handy-(Subjekt) langsam-(höflich)" } }
-      ],
-      "tags": ["speed"]
+        {
+          "ko": "이게 가장 좋아요.",
+          "translation": {
+            "de": "Das ist am besten."
+          }
+        }
+      ]
     },
     {
-      "id": "w.meolda",
+      "id": "w.deulda-2",
       "kind": "word",
-      "korean": "멀다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "weit sein",
-        "accepted": ["weit sein", "weit", "fern sein", "fern", "entfernt"],
-        "rejected": ["weil", "fein", "kern", "gern", "zeit", "welt", "breit", "wenig sein"],
-        "note": "Entfernung: 멀어요 = „Es ist weit weg“."
-      } },
+      "korean": "들다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "in der Hand halten",
+          "accepted": [
+            "in der Hand halten",
+            "in der Hand tragen"
+          ],
+          "note": "Wird für Dinge benutzt, die man trägt oder hält."
+        }
+      },
       "examples": [
-        { "ko": "집이 멀어요.",
-          "translation": { "de": "Ich wohne weit weg." },
-          "literal": { "de": "Haus-(Subjekt) weit-(höflich)" } }
-      ],
-      "tags": ["distance"]
+        {
+          "ko": "꽃을 들어요.",
+          "translation": {
+            "de": "Ich halte Blumen in der Hand."
+          }
+        }
+      ]
     },
     {
-      "id": "w.gakkapda",
+      "id": "w.sijakhada",
       "kind": "word",
-      "korean": "가깝다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "nah sein",
-        "accepted": ["nah sein", "nah", "nahe sein", "nahe"],
-        "rejected": ["name", "nase", "da sein"],
-        "note": "Das Gegenteil von 멀다."
-      } },
+      "korean": "시작하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "anfangen",
+          "accepted": [
+            "anfangen",
+            "beginnen"
+          ],
+          "recallHint": "anfangen / beginnen (selbst etwas beginnen)",
+          "note": "Man beginnt selbst etwas."
+        }
+      },
       "examples": [
-        { "ko": "학교가 가까워요.",
-          "translation": { "de": "Die Schule ist nah." },
-          "literal": { "de": "Schule-(Subjekt) nah-(höflich)" } }
-      ],
-      "tags": ["distance"]
+        {
+          "ko": "수업을 시작해요.",
+          "translation": {
+            "de": "Wir fangen den Unterricht an."
+          }
+        }
+      ]
     },
     {
-      "id": "w.yeppeuda",
+      "id": "w.baro",
       "kind": "word",
-      "korean": "예쁘다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "hübsch sein",
-        "accepted": ["hübsch sein", "hübsch", "schön sein", "schön"],
-        "rejected": ["schon", "schwer sein"],
-        "note": "Für Dinge und Menschen, besonders für Frauen und Mädchen."
-      } },
+      "korean": "바로",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "direkt",
+          "accepted": [
+            "direkt",
+            "genau"
+          ],
+          "recallHint": "direkt / genau (unmittelbar)",
+          "note": "Auch „sofort“: 바로 가요 = Ich gehe gleich los."
+        }
+      },
       "examples": [
-        { "ko": "가방이 예뻐요.",
-          "translation": { "de": "Die Tasche ist schön." },
-          "literal": { "de": "Tasche-(Subjekt) hübsch-(höflich)" } }
-      ],
-      "tags": ["appearance"]
+        {
+          "ko": "바로 여기예요.",
+          "translation": {
+            "de": "Genau hier ist es."
+          }
+        }
+      ]
     },
     {
-      "id": "w.jaemiitda",
+      "id": "w.eoneu",
       "kind": "word",
-      "korean": "재미있다",
-      "wordClass": "adjective",
-      "meanings": { "de": {
-        "primary": "interessant sein",
-        "accepted": ["interessant sein", "interessant", "lustig sein", "lustig", "spannend", "Spaß machen", "macht Spaß"],
-        "rejected": ["listig"],
-        "note": "Bedeutet „Spaß machen“, „lustig“ und „spannend“."
-      } },
+      "korean": "어느",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "welcher",
+          "accepted": [
+            "welcher",
+            "welche",
+            "welches"
+          ],
+          "recallHint": "welcher? (aus einer Auswahl)",
+          "note": "Steht immer vor einem Nomen."
+        }
+      },
       "examples": [
-        { "ko": "책이 재미있어요.",
-          "translation": { "de": "Das Buch ist spannend." },
-          "literal": { "de": "Buch-(Subjekt) spannend-(höflich)" } }
+        {
+          "ko": "어느 나라 사람이에요?",
+          "translation": {
+            "de": "Aus welchem Land kommst du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geuraeseo",
+      "kind": "word",
+      "korean": "그래서",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "deshalb",
+          "accepted": [
+            "deshalb",
+            "darum",
+            "daher"
+          ],
+          "recallHint": "deshalb (Grund, dann Folge)",
+          "note": "Verbindet zwei Sätze: Grund, dann Folge."
+        }
+      },
+      "examples": [
+        {
+          "ko": "그래서 못 갔어요.",
+          "translation": {
+            "de": "Deshalb konnte ich nicht gehen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.mueot",
+      "kind": "word",
+      "korean": "무엇",
+      "acceptedKorean": [
+        "무어"
       ],
-      "tags": ["opinion"]
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "was",
+          "accepted": [
+            "was"
+          ],
+          "recallHint": "was (etwas förmlich)",
+          "note": "Etwas förmlicher als die Kurzform."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이것은 무엇이에요?",
+          "translation": {
+            "de": "Was ist das?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.modeun",
+      "kind": "word",
+      "korean": "모든",
+      "wordClass": "determiner",
+      "meanings": {
+        "de": {
+          "primary": "alle",
+          "accepted": [
+            "alle",
+            "jeder",
+            "jede",
+            "jedes"
+          ],
+          "recallHint": "alle / jeder (vor einem Nomen)",
+          "note": "Steht vor einem Nomen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "모든 사람이 와요.",
+          "translation": {
+            "de": "Alle Leute kommen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geugeo",
+      "kind": "word",
+      "korean": "그거",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "das (da)",
+          "accepted": [
+            "das",
+            "das da"
+          ],
+          "recallHint": "das (da, umgangssprachlich)",
+          "note": "Alltagsform von 그것: bezieht sich auf etwas beim Gesprächspartner oder schon Erwähntes."
+        }
+      },
+      "examples": [
+        {
+          "ko": "그거 주세요.",
+          "translation": {
+            "de": "Geben Sie mir das da bitte."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geureonde",
+      "kind": "word",
+      "korean": "그런데",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "übrigens",
+          "accepted": [
+            "übrigens",
+            "aber"
+          ],
+          "recallHint": "übrigens / aber (Themenwechsel)",
+          "note": "Wechselt das Thema oder leitet einen Gegensatz ein."
+        }
+      },
+      "examples": [
+        {
+          "ko": "그런데 어디 가요?",
+          "translation": {
+            "de": "Übrigens, wohin gehst du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.nal",
+      "kind": "word",
+      "korean": "날",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tag",
+          "accepted": [
+            "Tag"
+          ],
+          "recallHint": "Tag (als einzelner Tag)",
+          "note": "Der Tag als Zeitabschnitt, z. B. 날마다 = jeden Tag."
+        }
+      },
+      "examples": [
+        {
+          "ko": "오늘은 좋은 날이에요.",
+          "translation": {
+            "de": "Heute ist ein guter Tag."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeogi",
+      "kind": "word",
+      "korean": "여기",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "hier",
+          "accepted": [
+            "hier"
+          ],
+          "recallHint": "hier (Ort beim Sprecher)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "여기 앉으세요.",
+          "translation": {
+            "de": "Setzen Sie sich bitte hierher."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.modu",
+      "kind": "word",
+      "korean": "모두",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "alle",
+          "accepted": [
+            "alle",
+            "alles"
+          ],
+          "recallHint": "alle / alles (allein stehend: „wir alle“)",
+          "note": "Steht allein, nicht vor einem Nomen: 우리 모두 = wir alle."
+        }
+      },
+      "examples": [
+        {
+          "ko": "모두 학생이에요.",
+          "translation": {
+            "de": "Alle sind Studenten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.maeum",
+      "kind": "word",
+      "korean": "마음",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Herz",
+          "accepted": [
+            "Herz",
+            "Gemüt",
+            "Gefühl"
+          ],
+          "recallHint": "Herz (Gefühl, Gemüt)",
+          "note": "Das Herz im Sinn von Gefühl und Stimmung, nicht das Organ."
+        }
+      },
+      "examples": [
+        {
+          "ko": "마음이 아파요.",
+          "translation": {
+            "de": "Mir ist schwer ums Herz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hu",
+      "kind": "word",
+      "korean": "후",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "nach",
+          "accepted": [
+            "nach",
+            "danach",
+            "später"
+          ],
+          "recallHint": "nach / danach (zeitlich)",
+          "note": "Nach einem Nomen oder einer Zeitangabe: 일 년 후 = in einem Jahr."
+        }
+      },
+      "examples": [
+        {
+          "ko": "식사 후에 커피를 마셔요.",
+          "translation": {
+            "de": "Nach dem Essen trinke ich Kaffee."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eodi",
+      "kind": "word",
+      "korean": "어디",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "wo",
+          "accepted": [
+            "wo",
+            "wohin"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "어디 가요?",
+          "translation": {
+            "de": "Wohin gehst du?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.mom",
+      "kind": "word",
+      "korean": "몸",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Körper",
+          "accepted": [
+            "Körper"
+          ],
+          "recallHint": "Körper (alltäglich)",
+          "note": "Auch „Gesundheit, Befinden“: 몸이 안 좋아요 = Mir geht es nicht gut."
+        }
+      },
+      "examples": [
+        {
+          "ko": "몸이 아파요.",
+          "translation": {
+            "de": "Ich fühle mich krank."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eolgul",
+      "kind": "word",
+      "korean": "얼굴",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gesicht",
+          "accepted": [
+            "Gesicht"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "얼굴이 예뻐요.",
+          "translation": {
+            "de": "Sie hat ein hübsches Gesicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.deuleogada",
+      "kind": "word",
+      "korean": "들어가다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "hineingehen",
+          "accepted": [
+            "hineingehen",
+            "reingehen"
+          ],
+          "recallHint": "hineingehen (vom Sprecher weg)",
+          "note": "Vom Sprecher weg, hinein: 들어가다; zum Sprecher hin: 들어오다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "방에 들어가요.",
+          "translation": {
+            "de": "Ich gehe ins Zimmer hinein."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.wae",
+      "kind": "word",
+      "korean": "왜",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "warum",
+          "accepted": [
+            "warum",
+            "wieso",
+            "weshalb"
+          ],
+          "recallHint": "warum (alltäglich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "왜 안 가요?",
+          "translation": {
+            "de": "Warum gehst du nicht?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dareuda",
+      "kind": "word",
+      "korean": "다르다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "verschieden sein",
+          "accepted": [
+            "verschieden sein",
+            "anders sein",
+            "verschieden",
+            "anders"
+          ],
+          "recallHint": "verschieden / anders sein (Adjektiv)",
+          "note": "Die Form ist unregelmäßig: 달라요."
+        }
+      },
+      "examples": [
+        {
+          "ko": "우리는 생각이 달라요.",
+          "translation": {
+            "de": "Wir denken unterschiedlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.naeda",
+      "kind": "word",
+      "korean": "내다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "abgeben",
+          "accepted": [
+            "abgeben",
+            "einreichen",
+            "bezahlen",
+            "zahlen"
+          ],
+          "recallHint": "abgeben, (Geld) zahlen",
+          "note": "Etwas herausgeben oder von sich geben: 숙제를 내다 = Hausaufgaben abgeben, 소리를 내다 = einen Laut von sich geben."
+        }
+      },
+      "examples": [
+        {
+          "ko": "돈을 내요.",
+          "translation": {
+            "de": "Ich bezahle das Geld."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.igeot",
+      "kind": "word",
+      "korean": "이것",
+      "wordClass": "pronoun",
+      "meanings": {
+        "de": {
+          "primary": "dies (hier)",
+          "accepted": [
+            "dies",
+            "das hier",
+            "dieses hier"
+          ],
+          "recallHint": "dies / das hier (etwas förmlich)",
+          "note": "Bezieht sich auf etwas beim Sprecher."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이것은 책이에요.",
+          "translation": {
+            "de": "Das hier ist ein Buch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ibeon",
+      "kind": "word",
+      "korean": "이번",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "diesmal",
+          "accepted": [
+            "diesmal",
+            "dieses Mal"
+          ],
+          "note": "Auch „dieser“ vor Zeitwörtern: 이번 주 = diese Woche."
+        }
+      },
+      "examples": [
+        {
+          "ko": "이번에는 괜찮아요.",
+          "translation": {
+            "de": "Diesmal ist es in Ordnung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.saenghwal",
+      "kind": "word",
+      "korean": "생활",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Alltag",
+          "accepted": [
+            "Alltag",
+            "Leben"
+          ],
+          "recallHint": "Leben / Alltag (tägliches Leben)",
+          "note": "Das Leben im Alltag, z. B. 학교 생활 = Schulleben."
+        }
+      },
+      "examples": [
+        {
+          "ko": "한국 생활이 재미있어요.",
+          "translation": {
+            "de": "Das Leben in Korea macht Spaß."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sseuda-2",
+      "kind": "word",
+      "korean": "쓰다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "benutzen",
+          "accepted": [
+            "benutzen",
+            "verwenden",
+            "gebrauchen"
+          ],
+          "recallHint": "benutzen, verwenden (alltäglich)",
+          "note": "Etwas benutzen oder einsetzen, z. B. Geld, Zeit, Medizin."
+        }
+      },
+      "examples": [
+        {
+          "ko": "컴퓨터를 써요.",
+          "translation": {
+            "de": "Ich benutze den Computer."
+          }
+        }
+      ]
     }
   ]
 }

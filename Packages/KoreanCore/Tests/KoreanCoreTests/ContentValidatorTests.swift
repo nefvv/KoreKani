@@ -11,7 +11,7 @@ import Foundation
     }
 
     private func issues(items: [ContentItem]) -> [ContentIssue] {
-        issues([TestSupport.fillerWords(15) + items])
+        issues([TestSupport.fillerWords(20) + items])
     }
 
     /// Fillers that share no id, Korean form or meaning with `fillerWords` of another range.
@@ -26,11 +26,11 @@ import Foundation
     // MARK: - Valid content
 
     @Test func validLevelsPassAtBothBounds() {
-        #expect(issues([TestSupport.fillerWords(15)]).isEmpty)
-        #expect(issues([TestSupport.fillerWords(25)]).isEmpty)
+        #expect(issues([TestSupport.fillerWords(20)]).isEmpty)
+        #expect(issues([TestSupport.fillerWords(60)]).isEmpty)
     }
 
-    @Test(arguments: [14, 26])
+    @Test(arguments: [19, 61])
     func levelSizeOutOfRangeFailsV2(count: Int) {
         let found = issues([TestSupport.fillerWords(count)])
         #expect(found.map(\.rule) == [.v2])
@@ -45,7 +45,7 @@ import Foundation
     // MARK: - V1
 
     @Test func v1GapInLevelNumbers() {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15), fillers(15, from: 100)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20), fillers(20, from: 100)])
         let manifest = ContentManifest(
             schemaVersion: 1, contentVersion: "0.0.1", defaultLocale: "de", locales: ["de"],
             levels: [LevelRef(number: 1, file: "levels/level-01.json"), LevelRef(number: 3, file: "levels/level-03.json")]
@@ -55,7 +55,7 @@ import Foundation
     }
 
     @Test func v1ListingOrderDoesNotMatter() {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15), fillers(15, from: 100)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20), fillers(20, from: 100)])
         let manifest = ContentManifest(
             schemaVersion: 1, contentVersion: "0.0.1", defaultLocale: "de", locales: ["de"],
             levels: Array(content.manifest.levels.reversed())
@@ -64,7 +64,7 @@ import Foundation
     }
 
     @Test func v1LevelNumberDiffersFromManifest() {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20)])
         let wrong = Level(level: 2, title: ["de": "x"], items: content.levels[0].items)
         let found = ContentValidator.validate(manifest: content.manifest, levels: [wrong])
         #expect(found.map(\.rule) == [.v1])
@@ -88,7 +88,7 @@ import Foundation
     }
 
     @Test func v1MissingLevelFileStillChecksTheRest() throws {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15), fillers(14, from: 100)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20), fillers(19, from: 100)])
         let base = try TestSupport.writeContentFolder(manifest: content.manifest, levels: content.levels)
         defer { try? FileManager.default.removeItem(at: base) }
         try FileManager.default.removeItem(at: base.appendingPathComponent("levels/level-01.json"))
@@ -98,7 +98,7 @@ import Foundation
     }
 
     @Test func v1UndecodableLevelFile() throws {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20)])
         let base = try TestSupport.writeContentFolder(manifest: content.manifest, levels: content.levels)
         defer { try? FileManager.default.removeItem(at: base) }
         try Data("[]".utf8).write(to: base.appendingPathComponent("levels/level-01.json"))
@@ -108,7 +108,7 @@ import Foundation
     }
 
     @Test func validFolderPasses() throws {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20)])
         let base = try TestSupport.writeContentFolder(manifest: content.manifest, levels: content.levels)
         defer { try? FileManager.default.removeItem(at: base) }
         #expect(ContentValidator.validate(baseURL: base).isEmpty)
@@ -117,8 +117,8 @@ import Foundation
     // MARK: - V3
 
     @Test func v3DuplicateIDAcrossLevels() {
-        let first = TestSupport.fillerWords(15)
-        let second = fillers(15, from: 100)
+        let first = TestSupport.fillerWords(20)
+        let second = fillers(20, from: 100)
         let clash = TestSupport.word(first[0].id, "집", "Haus")
         let found = issues([first, [clash] + second.dropFirst()])
         #expect(found.map(\.rule) == [.v3])
@@ -158,14 +158,14 @@ import Foundation
     // MARK: - V5
 
     @Test func v5MissingLocale() {
-        let content = TestSupport.content(levels: [TestSupport.fillerWords(15)])
+        let content = TestSupport.content(levels: [TestSupport.fillerWords(20)])
         let manifest = ContentManifest(
             schemaVersion: 1, contentVersion: "0.0.1", defaultLocale: "de", locales: ["de", "en"],
             levels: content.manifest.levels
         )
         let found = ContentValidator.validate(manifest: manifest, levels: content.levels)
         #expect(rules(found) == [.v5])
-        #expect(found.count == 15)
+        #expect(found.count == 20)
     }
 
     // MARK: - V6
@@ -228,8 +228,8 @@ import Foundation
 
     @Test func v7ChecksAcrossLevels() {
         let found = issues([
-            TestSupport.fillerWords(14) + [TestSupport.word("w.ja", "저", "ich")],
-            fillers(14, from: 100) + [TestSupport.word("w.jb", "나", "ich")],
+            TestSupport.fillerWords(19) + [TestSupport.word("w.ja", "저", "ich")],
+            fillers(19, from: 100) + [TestSupport.word("w.jb", "나", "ich")],
         ])
         #expect(rules(found) == [.v7])
         #expect(found.map(\.level) == [1, 2])
@@ -308,8 +308,8 @@ import Foundation
 
     @Test func issuesAreOrderedByRuleThenLevelThenPosition() {
         let found = issues([
-            TestSupport.fillerWords(14) + [TestSupport.word("w.badone", "x", "Haus")],
-            fillers(14, from: 100) + [TestSupport.word("w.badtwo", "y", "Haus")],
+            TestSupport.fillerWords(19) + [TestSupport.word("w.badone", "x", "Haus")],
+            fillers(19, from: 100) + [TestSupport.word("w.badtwo", "y", "Haus")],
             fillers(3, from: 200),
         ])
         #expect(found.map(\.rule) == [.v2, .v4, .v4, .v7, .v7])

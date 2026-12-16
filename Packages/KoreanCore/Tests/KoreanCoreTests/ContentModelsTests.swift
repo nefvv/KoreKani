@@ -19,10 +19,10 @@ import Testing
         """
     }
 
-    @Test func level1DecodesWithTwentyItems() throws {
+    @Test func level1DecodesWithThirtyItems() throws {
         let level = try bundledLevel1()
         #expect(level.level == 1)
-        #expect(level.items.count == 20)
+        #expect(level.items.count == 30)
         #expect(!level.title(for: "de").isEmpty)
     }
 

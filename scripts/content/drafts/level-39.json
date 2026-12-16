@@ -1,0 +1,1273 @@
+{
+  "level": 39,
+  "title": {
+    "de": "Alltag, Beruf & Wirtschaft"
+  },
+  "items": [
+    {
+      "id": "w.chulyeonhada",
+      "kind": "word",
+      "korean": "출연하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "auftreten",
+          "accepted": [
+            "auftreten",
+            "mitspielen",
+            "mitwirken"
+          ],
+          "note": "Für Auftritte in Film, Fernsehen, Konzert.",
+          "recallHint": "auftreten (in Film, Fernsehen, Show)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "그 배우가 영화에 출연해요.",
+          "translation": {
+            "de": "Dieser Schauspieler spielt in dem Film mit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hankkeobeone",
+      "kind": "word",
+      "korean": "한꺼번에",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "auf einmal",
+          "accepted": [
+            "auf einmal",
+            "gleichzeitig",
+            "in einem Rutsch",
+            "alles zusammen"
+          ],
+          "recallHint": "auf einmal (alles zugleich)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "한꺼번에 다 먹었어요.",
+          "translation": {
+            "de": "Ich habe alles auf einmal gegessen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gangje",
+      "kind": "word",
+      "korean": "강제",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Zwang",
+          "accepted": [
+            "Zwang",
+            "Erzwingung"
+          ],
+          "recallHint": "Zwang (etwas erzwingen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이것은 강제가 아니에요.",
+          "translation": {
+            "de": "Das ist kein Zwang."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.geonneoda",
+      "kind": "word",
+      "korean": "건너다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "überqueren",
+          "accepted": [
+            "überqueren",
+            "hinübergehen",
+            "hinüberfahren"
+          ],
+          "recallHint": "überqueren (Straße, Fluss)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "길을 건너요.",
+          "translation": {
+            "de": "Ich überquere die Straße."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.kkaeda",
+      "kind": "word",
+      "korean": "깨다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "nüchtern werden",
+          "accepted": [
+            "nüchtern werden",
+            "ausnüchtern"
+          ],
+          "recallHint": "nüchtern werden (nach Alkohol)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "술이 깼어요.",
+          "translation": {
+            "de": "Ich bin wieder nüchtern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.naksi",
+      "kind": "word",
+      "korean": "낚시",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Angeln",
+          "accepted": [
+            "Angeln",
+            "Fischen",
+            "Angelei"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "주말에 낚시를 가요.",
+          "translation": {
+            "de": "Am Wochenende gehe ich angeln."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.dagagada",
+      "kind": "word",
+      "korean": "다가가다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "sich nähern",
+          "accepted": [
+            "sich nähern",
+            "herantreten",
+            "näher herangehen"
+          ],
+          "recallHint": "sich nähern (auf jemanden zugehen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "강아지에게 다가갔어요.",
+          "translation": {
+            "de": "Ich bin zu dem Hündchen hingegangen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ttwieodeulda",
+      "kind": "word",
+      "korean": "뛰어들다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "hineinspringen",
+          "accepted": [
+            "hineinspringen",
+            "sich hineinstürzen"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "아이가 물에 뛰어들었어요.",
+          "translation": {
+            "de": "Das Kind ist ins Wasser gesprungen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.mutda-2",
+      "kind": "word",
+      "korean": "묻다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "haften bleiben",
+          "accepted": [
+            "haften bleiben",
+            "kleben bleiben",
+            "beschmutzt sein"
+          ],
+          "recallHint": "haften bleiben (Schmutz, Farbe an etwas)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "옷에 흙이 묻었어요.",
+          "translation": {
+            "de": "An meiner Kleidung klebt Erde."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sinbu",
+      "kind": "word",
+      "korean": "신부",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Braut",
+          "accepted": [
+            "Braut"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "신부가 아주 예뻐요.",
+          "translation": {
+            "de": "Die Braut ist sehr schön."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ojingeo",
+      "kind": "word",
+      "korean": "오징어",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tintenfisch",
+          "accepted": [
+            "Tintenfisch",
+            "Kalmar"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "오징어를 구워 먹어요.",
+          "translation": {
+            "de": "Ich esse gegrillten Tintenfisch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yogeum",
+      "kind": "word",
+      "korean": "요금",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Gebühr",
+          "accepted": [
+            "Gebühr",
+            "Tarif",
+            "Entgelt"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "버스 요금이 올랐어요.",
+          "translation": {
+            "de": "Der Bustarif ist gestiegen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yongdon",
+      "kind": "word",
+      "korean": "용돈",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Taschengeld",
+          "accepted": [
+            "Taschengeld"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "부모님께 용돈을 받아요.",
+          "translation": {
+            "de": "Ich bekomme Taschengeld von meinen Eltern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.eumryo",
+      "kind": "word",
+      "korean": "음료",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Getränk",
+          "accepted": [
+            "Getränk",
+            "Getränke"
+          ],
+          "recallHint": "Getränk (allgemein, z. B. Softdrink)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "차가운 음료를 마셔요.",
+          "translation": {
+            "de": "Ich trinke ein kaltes Getränk."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jeonja",
+      "kind": "word",
+      "korean": "전자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Elektronik",
+          "accepted": [
+            "Elektronik",
+            "elektronisch"
+          ],
+          "note": "Oft in Zusammensetzungen: 전자 제품 = Elektrogerät."
+        }
+      },
+      "examples": [
+        {
+          "ko": "전자 제품을 샀어요.",
+          "translation": {
+            "de": "Ich habe ein Elektrogerät gekauft."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jeonhaejida",
+      "kind": "word",
+      "korean": "전해지다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "überliefert werden",
+          "accepted": [
+            "überliefert werden",
+            "weitergegeben werden"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "이 이야기는 옛날부터 전해져요.",
+          "translation": {
+            "de": "Diese Geschichte wird seit alters überliefert."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.pyeonrihada",
+      "kind": "word",
+      "korean": "편리하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "praktisch sein",
+          "accepted": [
+            "praktisch sein",
+            "zweckmäßig sein",
+            "praktisch"
+          ],
+          "recallHint": "praktisch sein (bequem in der Nutzung)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "지하철은 정말 편리해요.",
+          "translation": {
+            "de": "Die U-Bahn ist wirklich praktisch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hyeongeum",
+      "kind": "word",
+      "korean": "현금",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Bargeld",
+          "accepted": [
+            "Bargeld",
+            "Bares"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "현금으로 낼게요.",
+          "translation": {
+            "de": "Ich zahle bar."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.hwalbalhada",
+      "kind": "word",
+      "korean": "활발하다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "lebhaft sein",
+          "accepted": [
+            "lebhaft sein",
+            "rege sein"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구가 활발해요.",
+          "translation": {
+            "de": "Mein Freund ist lebhaft."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.garida",
+      "kind": "word",
+      "korean": "가리다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "unterscheiden",
+          "accepted": [
+            "unterscheiden",
+            "auseinanderhalten",
+            "beurteilen"
+          ],
+          "recallHint": "unterscheiden (Recht von Unrecht klären)",
+          "note": "시비를 가리다 = Recht und Unrecht klären."
+        }
+      },
+      "examples": [
+        {
+          "ko": "누가 맞는지 가려요.",
+          "translation": {
+            "de": "Ich entscheide, wer recht hat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.kkeopjil",
+      "kind": "word",
+      "korean": "껍질",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schale",
+          "accepted": [
+            "Schale",
+            "Hülle"
+          ],
+          "recallHint": "Schale (von Obst, Rinde)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "귤 껍질을 벗겨요.",
+          "translation": {
+            "de": "Ich schäle die Mandarine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.myeongryeong",
+      "kind": "word",
+      "korean": "명령",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Befehl",
+          "accepted": [
+            "Befehl"
+          ],
+          "recallHint": "Befehl (Anordnung von oben)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "그건 명령이에요.",
+          "translation": {
+            "de": "Das ist ein Befehl."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.molrae",
+      "kind": "word",
+      "korean": "몰래",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "heimlich",
+          "accepted": [
+            "heimlich",
+            "unbemerkt"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "몰래 먹었어요.",
+          "translation": {
+            "de": "Ich habe es heimlich gegessen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.mujogeon",
+      "kind": "word",
+      "korean": "무조건",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "bedingungslos",
+          "accepted": [
+            "bedingungslos",
+            "ohne Wenn und Aber",
+            "auf jeden Fall"
+          ],
+          "recallHint": "auf jeden Fall (bedingungslos)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "무조건 가야 해요.",
+          "translation": {
+            "de": "Ich muss auf jeden Fall gehen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.banjang",
+      "kind": "word",
+      "korean": "반장",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Klassensprecher",
+          "accepted": [
+            "Klassensprecher",
+            "Klassensprecherin",
+            "Gruppenleiter"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "그 아이가 반장이에요.",
+          "translation": {
+            "de": "Dieses Kind ist Klassensprecher."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bugeun",
+      "kind": "word",
+      "korean": "부근",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Umgebung",
+          "accepted": [
+            "Umgebung",
+            "Umkreis"
+          ],
+          "recallHint": "Umgebung (näherer Umkreis eines Ortes)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "역 부근에 살아요.",
+          "translation": {
+            "de": "Ich wohne in der Umgebung des Bahnhofs."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.seontaek",
+      "kind": "word",
+      "korean": "선택",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Wahl",
+          "accepted": [
+            "Wahl",
+            "Auswahl"
+          ],
+          "recallHint": "Wahl (etwas auswählen)",
+          "note": "선택하다 = wählen, auswählen."
+        }
+      },
+      "examples": [
+        {
+          "ko": "좋은 선택이에요.",
+          "translation": {
+            "de": "Das ist eine gute Wahl."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeoksaga",
+      "kind": "word",
+      "korean": "역사가",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Historiker",
+          "accepted": [
+            "Historiker",
+            "Historikerin",
+            "Geschichtsforscher"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "그는 유명한 역사가예요.",
+          "translation": {
+            "de": "Er ist ein bekannter Historiker."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeonguja",
+      "kind": "word",
+      "korean": "연구자",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Forscher",
+          "accepted": [
+            "Forscher",
+            "Forscherin"
+          ],
+          "recallHint": "Forscher (wer etwas erforscht)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "그녀는 연구자예요.",
+          "translation": {
+            "de": "Sie ist Forscherin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jeongri",
+      "kind": "word",
+      "korean": "정리",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Aufräumen",
+          "accepted": [
+            "Aufräumen",
+            "Ordnen",
+            "Ordnung machen"
+          ],
+          "note": "정리하다 = aufräumen, ordnen, zusammenfassen.",
+          "recallHint": "Aufräumen (Nomen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "방 정리를 했어요.",
+          "translation": {
+            "de": "Ich habe das Zimmer aufgeräumt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jogeumatda",
+      "kind": "word",
+      "korean": "조그맣다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "winzig sein",
+          "accepted": [
+            "winzig sein",
+            "klitzeklein sein",
+            "ziemlich klein sein"
+          ],
+          "recallHint": "winzig sein (ziemlich klein)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "이 방은 조그매요.",
+          "translation": {
+            "de": "Dieses Zimmer ist winzig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.julgi",
+      "kind": "word",
+      "korean": "줄기",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Stängel",
+          "accepted": [
+            "Stängel",
+            "Stiel"
+          ],
+          "note": "Auch langer, dünner Strang, z. B. Strahl, Zug eines Gebirges.",
+          "recallHint": "Stängel (einer Pflanze)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "꽃 줄기가 길어요.",
+          "translation": {
+            "de": "Der Stängel der Blume ist lang."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.chatanaeda",
+      "kind": "word",
+      "korean": "찾아내다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "ausfindig machen",
+          "accepted": [
+            "ausfindig machen",
+            "aufspüren",
+            "herausfinden"
+          ],
+          "recallHint": "ausfindig machen (Verlorenes, Verstecktes finden)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "잃어버린 열쇠를 찾아냈어요.",
+          "translation": {
+            "de": "Ich habe den verlorenen Schlüssel gefunden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gwonhada",
+      "kind": "word",
+      "korean": "권하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "nahelegen",
+          "accepted": [
+            "nahelegen",
+            "anbieten",
+            "dringend raten",
+            "zureden"
+          ],
+          "note": "Auch Getränke oder Essen anbieten: 술을 권하다."
+        }
+      },
+      "examples": [
+        {
+          "ko": "친구가 저에게 술을 권했어요.",
+          "translation": {
+            "de": "Mein Freund hat mir Alkohol angeboten."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.kkeutnae",
+      "kind": "word",
+      "korean": "끝내",
+      "wordClass": "adverb",
+      "meanings": {
+        "de": {
+          "primary": "am Ende",
+          "accepted": [
+            "am Ende",
+            "schließlich",
+            "letztendlich"
+          ],
+          "note": "Meist mit Verneinung: 끝내 오지 않았어요 = Er ist am Ende doch nicht gekommen.",
+          "recallHint": "am Ende (meist: doch nicht)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "그는 끝내 오지 않았어요.",
+          "translation": {
+            "de": "Am Ende ist er doch nicht gekommen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.daemun",
+      "kind": "word",
+      "korean": "대문",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tor",
+          "accepted": [
+            "Tor",
+            "Haustor",
+            "Eingangstor"
+          ],
+          "note": "Das Haupttor eines Hauses oder Grundstücks.",
+          "recallHint": "Tor (Haupttor eines Hauses)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "대문을 열어 주세요.",
+          "translation": {
+            "de": "Bitte öffnen Sie das Tor."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sinae",
+      "kind": "word",
+      "korean": "시내",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Innenstadt",
+          "accepted": [
+            "Innenstadt",
+            "Stadtzentrum"
+          ],
+          "recallHint": "Innenstadt (in die Stadt fahren)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "시내에서 친구를 만나요.",
+          "translation": {
+            "de": "Ich treffe meinen Freund in der Innenstadt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sin",
+      "kind": "word",
+      "korean": "신",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Begeisterung",
+          "accepted": [
+            "Begeisterung",
+            "Schwung",
+            "Hochstimmung"
+          ],
+          "recallHint": "Begeisterung (gute Laune, in Stimmung kommen)",
+          "note": "신이 나다 = in Stimmung kommen, begeistert sein."
+        }
+      },
+      "examples": [
+        {
+          "ko": "노래를 들으면 신이 나요.",
+          "translation": {
+            "de": "Wenn ich Musik höre, komme ich in Stimmung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.silnae",
+      "kind": "word",
+      "korean": "실내",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Innenbereich",
+          "accepted": [
+            "Innenbereich",
+            "Innenraum",
+            "im Haus"
+          ],
+          "recallHint": "drinnen (in Räumen, nicht im Freien)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "실내에서는 신발을 벗어요.",
+          "translation": {
+            "de": "Drinnen zieht man die Schuhe aus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.ssotda",
+      "kind": "word",
+      "korean": "쏟다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "ausschütten",
+          "accepted": [
+            "ausschütten",
+            "verschütten",
+            "vergießen"
+          ],
+          "recallHint": "ausschütten (alles auf einmal)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "커피를 쏟았어요.",
+          "translation": {
+            "de": "Ich habe den Kaffee verschüttet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeongyeolhada",
+      "kind": "word",
+      "korean": "연결하다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "verbinden",
+          "accepted": [
+            "verbinden",
+            "anschließen"
+          ],
+          "recallHint": "verbinden (aktiv: etwas anschließen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "전선을 연결해요.",
+          "translation": {
+            "de": "Ich verbinde das Kabel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.oegyo",
+      "kind": "word",
+      "korean": "외교",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Diplomatie",
+          "accepted": [
+            "Diplomatie",
+            "Außenpolitik"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "그는 외교 일을 해요.",
+          "translation": {
+            "de": "Er arbeitet in der Diplomatie."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.jumeoni",
+      "kind": "word",
+      "korean": "주머니",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Tasche (Kleidung)",
+          "accepted": [
+            "Tasche (Kleidung)",
+            "Hosentasche",
+            "Jackentasche"
+          ],
+          "recallHint": "Tasche (in der Kleidung eingenäht)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "주머니에 돈이 있어요.",
+          "translation": {
+            "de": "In meiner Tasche ist Geld."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gyeyak",
+      "kind": "word",
+      "korean": "계약",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Vertrag",
+          "accepted": [
+            "Vertrag",
+            "Kontrakt"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "내일 계약을 해요.",
+          "translation": {
+            "de": "Morgen schließe ich den Vertrag ab."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.gwajang",
+      "kind": "word",
+      "korean": "과장",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Abteilungsleiter",
+          "accepted": [
+            "Abteilungsleiter",
+            "Abteilungsleiterin"
+          ],
+          "recallHint": "Abteilungsleiter (mittlere Ebene, Unterabteilung)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "김 과장님은 친절해요.",
+          "translation": {
+            "de": "Herr Kim, der Abteilungsleiter, ist freundlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.bukkeureopda",
+      "kind": "word",
+      "korean": "부끄럽다",
+      "wordClass": "adjective",
+      "meanings": {
+        "de": {
+          "primary": "beschämt sein",
+          "accepted": [
+            "beschämt sein",
+            "sich schämen",
+            "verlegen sein"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "저는 너무 부끄러워요.",
+          "translation": {
+            "de": "Ich schäme mich so."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.seonggong",
+      "kind": "word",
+      "korean": "성공",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Erfolg",
+          "accepted": [
+            "Erfolg"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "성공을 축하해요.",
+          "translation": {
+            "de": "Ich gratuliere zum Erfolg."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.sincheong",
+      "kind": "word",
+      "korean": "신청",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Anmeldung",
+          "accepted": [
+            "Anmeldung",
+            "Antrag",
+            "Bewerbung"
+          ],
+          "note": "신청하다 = sich anmelden, beantragen.",
+          "recallHint": "Anmeldung (Antrag stellen)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "수업 신청은 오늘까지예요.",
+          "translation": {
+            "de": "Die Anmeldung zum Kurs ist bis heute möglich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.apeum",
+      "kind": "word",
+      "korean": "아픔",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Schmerz",
+          "accepted": [
+            "Schmerz",
+            "Leid",
+            "Weh"
+          ],
+          "recallHint": "Schmerz (vor allem seelisch)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "마음의 아픔이 커요.",
+          "translation": {
+            "de": "Der seelische Schmerz ist groß."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.aladeutda",
+      "kind": "word",
+      "korean": "알아듣다",
+      "wordClass": "verb",
+      "meanings": {
+        "de": {
+          "primary": "verstehen",
+          "accepted": [
+            "verstehen",
+            "heraushören",
+            "mitbekommen"
+          ],
+          "recallHint": "verstehen (Gesprochenes, beim Zuhören)"
+        }
+      },
+      "examples": [
+        {
+          "ko": "한국어를 알아들어요.",
+          "translation": {
+            "de": "Ich verstehe Koreanisch, wenn man es spricht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.yeongi-2",
+      "kind": "word",
+      "korean": "연기",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Rauch",
+          "accepted": [
+            "Rauch",
+            "Qualm"
+          ]
+        }
+      },
+      "examples": [
+        {
+          "ko": "연기가 많이 나요.",
+          "translation": {
+            "de": "Es gibt viel Rauch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "w.idong",
+      "kind": "word",
+      "korean": "이동",
+      "wordClass": "noun",
+      "meanings": {
+        "de": {
+          "primary": "Ortswechsel",
+          "accepted": [
+            "Ortswechsel",
+            "Fortbewegung"
+          ],
+          "note": "이동하다 = sich fortbewegen, sich an einen anderen Ort begeben."
+        }
+      },
+      "examples": [
+        {
+          "ko": "버스로 이동해요.",
+          "translation": {
+            "de": "Wir fahren mit dem Bus weiter."
+          }
+        }
+      ]
+    }
+  ],
+  "dropped": []
+}

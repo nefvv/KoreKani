@@ -439,9 +439,10 @@ import Observation
         rescheduleReminders()
     }
 
+    /// Uses the snapshot `states`; every progress change refreshes it first.
     private func rescheduleReminders() {
         reminders.reschedule(
-            states: store.allStates(),
+            states: states,
             remindersEnabled: settings.remindersEnabled,
             reminderMinutes: settings.reminderMinutes,
             now: clock.now()

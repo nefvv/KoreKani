@@ -11,6 +11,7 @@ extension WordClass {
         case .adjective: LocalizedStringResource("wordclass.adjective")
         case .adverb: LocalizedStringResource("wordclass.adverb")
         case .number: LocalizedStringResource("wordclass.number")
+        case .determiner: LocalizedStringResource("wordclass.determiner")
         case .expression: LocalizedStringResource("wordclass.expression")
         case .particle: LocalizedStringResource("wordclass.particle")
         case .ending: LocalizedStringResource("wordclass.ending")

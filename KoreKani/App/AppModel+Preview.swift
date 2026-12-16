@@ -121,11 +121,11 @@ extension AppModel {
         }
     }
 
+    /// Every level unlocked with its sheet shown, in one batch (5000 words). The callers then
+    /// overwrite the stages they want.
     private static func unlockAllLevels(_ store: ProgressStore, _ content: Content, _ now: Date) {
-        for level in content.levelNumbers {
-            store.unlock(level: level, at: now)
-            store.markLevelUpShown(level: level)
-        }
+        guard let last = content.lastLevelNumber else { return }
+        store.markLevelsKnown(through: last, at: now)
     }
 }
 #endif
