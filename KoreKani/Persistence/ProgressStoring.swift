@@ -62,6 +62,11 @@ import KoreanCore
     /// Replaces the item's own note (R7.3). Ignored when the item has no row.
     func updateNote(itemID: String, _ note: String, at date: Date)
 
+    /// Ends vacation mode (R17.3): adds `interval` to every non-nil `nextReviewAt` and stamps
+    /// those rows' `updatedAt` with `date` (like every other write, for the dedupe of design §4).
+    /// One fetch, one save, no `ReviewLog`; stages and counts stay as they are.
+    func shiftReviews(by interval: TimeInterval, at date: Date)
+
     /// "Fortschritt zurücksetzen" (R8.2): deletes every row, then reconciles again, which
     /// returns to the first-launch state.
     func resetAll(at date: Date)

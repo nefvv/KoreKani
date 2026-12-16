@@ -363,6 +363,16 @@
         }
       }
     },
+    "word.speak" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aussprache anhören"
+          }
+        }
+      }
+    },
     "wordclass.adjective" : {
       "localizations" : {
         "de" : {

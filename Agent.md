@@ -14,7 +14,7 @@ add a row for every new one.
 ## Status
 
 - `main` holds everything and is pushed to GitHub (`origin`, github.com/nefvv/KoreKani).
-  Feature branches (`app-v1`, `app-v1-findings2`) are merged; new work goes on a new branch.
+  Feature branches (`app-v1`, `app-v1-findings2`, `later-audio-vacation`) are merged; new work goes on a new branch.
   Ask the owner before pushing or merging.
 - All v1 features are built: KoreanCore logic, persistence, Home, lessons, reviews, quiz
   components, Wörter tab, Settings + DEBUG menu, onboarding, reminders; plus findings 2:
@@ -22,7 +22,13 @@ add a row for every new one.
   5,016 words). Every feature was built by one agent and reviewed by another.
 - `README.md` has the project overview with progress charts (Mermaid); update its numbers when
   tests, tasks or content change.
-- Tests: 432 in KoreanCore (`swift test`), 141 app unit tests, 5 UI tests (end-to-end
+- Phase 11 (2026-12-16, merged from `later-audio-vacation`, spec R16–R17, design §12, tasks T11):
+  pronunciation with the system ko-KR voice (`Platform/Pronouncer.swift`, `SpeakButton`, environment
+  `\.pronouncer`, auto-play setting off by default) and vacation mode (`AppModel.startVacation()` /
+  `endVacation()` shifts all reviews via `shiftReviews(by:at:)`; Home card, Settings toggle).
+  Built by two Sonnet agents in parallel, reviewed by Opus. Open: owner check on a device (voice,
+  ducking, silent switch).
+- Tests: 432 in KoreanCore (`swift test`), 161 app unit tests, 5 UI tests (end-to-end
   walkthrough + placement/practice/skip, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
@@ -84,7 +90,8 @@ add a row for every new one.
 Briefs to hand out (feature, code review, content drafting, content review) and how to plan a
 parallel run: [`docs/agents/`](docs/agents/README.md). Agent types in `.claude/agents/`:
 `korekani-worker` (Sonnet: features, drafting) and `korekani-reviewer` (Opus: reviews) – use them
-as `subagent_type` so the model is set automatically. `CLAUDE.md` imports this file, so every
+as `subagent_type` so the model is set automatically. They are only offered when Claude Code was
+started inside this repo; otherwise use `general-purpose` with `model` set explicitly. `CLAUDE.md` imports this file, so every
 session in the repo reads it. Rules for every agent:
 
 - **One owner per file.** Edit only the paths your brief names (ownership table in

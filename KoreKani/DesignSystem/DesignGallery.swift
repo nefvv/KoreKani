@@ -54,6 +54,9 @@ struct DesignGallery: View {
                         WordCard(item: item, locale: "de", examplesExpanded: true)
                     }
                 }
+                section("Speak button") {
+                    SpeakButton(text: "물")
+                }
                 section("Keyboard hint") {
                     KeyboardSwitchHint()
                 }
@@ -61,6 +64,7 @@ struct DesignGallery: View {
             .padding()
         }
         .background(Color(.systemGroupedBackground))
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
     }
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {

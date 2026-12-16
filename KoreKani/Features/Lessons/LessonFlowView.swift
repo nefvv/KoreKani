@@ -97,6 +97,7 @@ private struct LessonCardPager: View {
     let flow: LessonFlowModel
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pronouncer) private var pronouncer
 
     var body: some View {
         VStack(spacing: 16) {
@@ -117,6 +118,13 @@ private struct LessonCardPager: View {
             buttons
         }
         .padding(.vertical)
+        // Auto-play (R16.3): the Korean word of each card that appears.
+        .task(id: flow.currentCard?.id) {
+            guard let item = flow.currentCard else { return }
+            PronunciationAutoPlay.speak(item, enabled: model.settings.autoPlayAudio, with: pronouncer)
+        }
+        // The last card's word must not run on into the quiz's first (maybe Recall) question.
+        .onDisappear { pronouncer.stop() }
         .simultaneousGesture(
             DragGesture(minimumDistance: 40).onEnded { value in
                 guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }

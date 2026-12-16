@@ -101,13 +101,14 @@ import Observation
     // MARK: - Home (R2)
 
     /// Items due now (R5.1).
-    var dueCount: Int { states.filter { $0.isDue(at: now) }.count }
+    var dueCount: Int { isOnVacation ? 0 : states.filter { $0.isDue(at: now) }.count }
 
     /// Items at stage 0.
     var lessonReadyCount: Int { states.filter(\.isLessonReady).count }
 
     /// R2.1, in order: reviews, lessons, waiting for the next review, all learned.
     var homeAction: HomeAction {
+        if let start = settings.vacationStart { return .vacation(since: start) }
         if dueCount > 0 { return .reviews(count: dueCount) }
         if lessonReadyCount > 0 { return .lessons(count: lessonReadyCount) }
         if let next = nextReviewDate { return .waiting(nextReview: next) }
@@ -115,7 +116,7 @@ import Observation
     }
 
     /// R2.2: lessons as a secondary button next to "Wiederholen".
-    var showsSecondaryLessons: Bool { dueCount > 0 && lessonReadyCount > 0 }
+    var showsSecondaryLessons: Bool { !isOnVacation && dueCount > 0 && lessonReadyCount > 0 }
 
     /// The highest unlocked level (design §3).
     var currentLevel: Int? { unlockedLevels.last }
@@ -126,7 +127,7 @@ import Observation
     }
 
     /// The next 24 hours by hour (R2.4).
-    var forecast: ReviewForecast { ReviewForecast.next24h(items: states, now: now) }
+    var forecast: ReviewForecast { ReviewForecast.next24h(items: isOnVacation ? [] : states, now: now) }
 
     /// The earliest scheduled review, also beyond 24 h. `nil` when nothing is scheduled.
     var nextReviewDate: Date? { ReviewForecast.nextReviewDate(items: states) }
@@ -134,8 +135,9 @@ import Observation
     /// Items per stage group (R2.5); every group is present.
     var stageGroupCounts: [StageGroup: Int] { StageGroup.counts(in: states) }
 
-    /// R2.6: more than 50 items in stages 1–4.
-    var showsOverloadHint: Bool { states.filter { (1...4).contains($0.stage) }.count > 50 }
+    /// R2.6: more than 50 items in stages 1–4. Not on vacation: the hint asks for reviews,
+    /// which are paused (R17.2).
+    var showsOverloadHint: Bool { !isOnVacation && states.filter { (1...4).contains($0.stage) }.count > 50 }
 
     // MARK: - Levels (R3)
 
@@ -153,7 +155,8 @@ import Observation
 
     /// The next lesson batch (R4.2): up to `lessonBatchSize` stage-0 items in content order.
     func lessonBatch() -> [ContentItem] {
-        SessionBuilder.lessonBatch(states: states, content: content, batchSize: settings.lessonBatchSize)
+        guard !isOnVacation else { return [] }
+        return SessionBuilder.lessonBatch(states: states, content: content, batchSize: settings.lessonBatchSize)
     }
 
     /// The quiz at the end of a lesson (R4.5).
@@ -172,7 +175,7 @@ import Observation
     func makeReviewSession() -> ReviewSession {
         refresh()
         let entries = SessionBuilder.reviewEntries(
-            states: states,
+            states: isOnVacation ? [] : states,
             content: content,
             now: now,
             koreanKeyboardAvailable: koreanKeyboardAvailable,
@@ -295,7 +298,7 @@ import Observation
 
     /// R15.1: the "Üben" card shows only when no reviews are due.
     var showsPractice: Bool {
-        dueCount == 0 && PracticeKind.allCases.contains { practiceCount($0) > 0 }
+        !isOnVacation && dueCount == 0 && PracticeKind.allCases.contains { practiceCount($0) > 0 }
     }
 
     /// Words available for a practice session of `kind` (before the cap of R15.2).
@@ -324,6 +327,7 @@ import Observation
     /// "Fortschritt zurücksetzen" (R8.2): back to the first-launch state. Settings and the
     /// `state.` flags stay, so onboarding is not shown again.
     func resetProgress() {
+        settings.vacationStart = nil
         store.resetAll(at: clock.now())
         progressChanged()
     }
@@ -380,6 +384,30 @@ import Observation
             settings.reminderMinutes = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
             rescheduleReminders()
         }
+    }
+
+    // MARK: - Vacation mode (R17, design §12)
+
+    /// On while `settings.vacationStart` is set; that is the only state, so it survives a relaunch.
+    var isOnVacation: Bool { settings.vacationStart != nil }
+
+    /// Turns vacation mode on (R17.2): nothing is due, no lessons, no reminders from now on.
+    /// Ignored while it is already on.
+    func startVacation() {
+        guard !isOnVacation else { return }
+        settings.vacationStart = clock.now()
+        progressChanged()
+    }
+
+    /// Turns vacation mode off (R17.3): every scheduled review moves forward by the vacation
+    /// length, then the reminders are recalculated. A clock that moved back (DEBUG time travel)
+    /// shifts by 0, never backwards.
+    func endVacation() {
+        guard let start = settings.vacationStart else { return }
+        let end = clock.now()
+        store.shiftReviews(by: max(0, end.timeIntervalSince(start)), at: end)
+        settings.vacationStart = nil
+        progressChanged()
     }
 
     // MARK: - About (R8.1)
@@ -443,7 +471,7 @@ import Observation
     private func rescheduleReminders() {
         reminders.reschedule(
             states: states,
-            remindersEnabled: settings.remindersEnabled,
+            remindersEnabled: settings.remindersEnabled && !isOnVacation,
             reminderMinutes: settings.reminderMinutes,
             now: clock.now()
         )

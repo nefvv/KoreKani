@@ -237,6 +237,70 @@
         }
       }
     },
+    "home.practice.harvested %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Geerntete Wörter üben (%lld Wort)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Geerntete Wörter üben (%lld Wörter)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.practice.recent %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Letzte Lektionen üben (%lld Wort)"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Letzte Lektionen üben (%lld Wörter)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.practice.subtitle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Wiederholungen fällig – übe weiter, ohne dass sich Stufen ändern."
+          }
+        }
+      }
+    },
+    "home.practice.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üben"
+          }
+        }
+      }
+    },
     "home.progress %lld %lld": {
       "localizations": {
         "de": {
@@ -309,66 +373,32 @@
         }
       }
     },
-    "home.practice.title": {
+    "home.vacation.end": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Üben"
+            "value": "Urlaubsmodus beenden"
           }
         }
       }
     },
-    "home.practice.subtitle": {
+    "home.vacation.since %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine Wiederholungen fällig – übe weiter, ohne dass sich Stufen ändern."
+            "value": "Seit %@"
           }
         }
       }
     },
-    "home.practice.recent %lld": {
+    "home.vacation.title": {
       "localizations": {
         "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Letzte Lektionen üben (%lld Wort)"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Letzte Lektionen üben (%lld Wörter)"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "home.practice.harvested %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Geerntete Wörter üben (%lld Wort)"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Geerntete Wörter üben (%lld Wörter)"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urlaubsmodus"
           }
         }
       }

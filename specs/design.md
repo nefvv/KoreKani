@@ -521,3 +521,35 @@ The app runs them through a normal `ReviewSession` and simply does not save the 
 `SessionKind` gains `.placement`, `.practiceRecent`, `.practiceHarvested`; `RootView` presents them
 in the same `fullScreenCover`. Onboarding's secondary action sets `onboardingDone` and starts
 `.placement` in the same step.
+
+## 12. Pronunciation and vacation mode (R16–R17)
+
+### Pronunciation (`Platform/Pronouncer.swift`)
+
+```swift
+@MainActor protocol Pronouncing: AnyObject {
+    var isAvailable: Bool { get }   // a ko-KR voice exists
+    func speak(_ korean: String)    // stops what is being spoken first
+    func stop()
+}
+```
+`SystemPronouncer` wraps one `AVSpeechSynthesizer` with `AVSpeechSynthesisVoice(language: "ko-KR")`,
+a slightly slower rate than the default, and an `AVAudioSession` with category `.playback`, mode
+`.spokenAudio`, option `.duckOthers`; the session is deactivated (`.notifyOthersOnDeactivation`)
+when an utterance finishes or is stopped. `.playback` plays in silent mode: speech is either tapped
+or opted into (R16.3). The pronouncer reaches views through the environment
+(`@Environment(\.pronouncer)`), not through `AppModel`: it holds no progress state. Previews and tests
+use `RecordingPronouncer` (DEBUG), which records the spoken texts and has a settable `isAvailable`.
+`SpeakButton(text:)` (DesignSystem) is the one speaker button; it renders nothing when
+`!pronouncer.isAvailable`. Auto-play reads `model.settings.autoPlayAudio` (`settings.autoPlayAudio`).
+
+### Vacation mode
+
+`AppSettings.vacationStart: Date?` (`settings.vacationStart`); on while non-nil.
+`AppModel.isOnVacation`, `startVacation()` (sets `vacationStart = now`), `endVacation()`:
+`store.shiftReviews(by: now − vacationStart, at: now)` adds the interval to every `nextReviewAt` and
+stamps `updatedAt` on the moved rows (one save, no `ReviewLog`), then clears `vacationStart`, refreshes and reschedules. While on: `dueCount == 0`,
+`homeAction == .vacation(since:)`, `forecast` empty, `showsPractice == false`, `lessonReadyCount`
+unchanged but lessons are not offered, `reschedule` is called with reminders disabled.
+`resetProgress()` sets `vacationStart = nil`. DEBUG time travel counts as vacation time. The overload
+hint is hidden; a level-up sheet during vacation (skipping, placement) only closes, it starts no lessons.

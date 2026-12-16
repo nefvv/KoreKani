@@ -91,14 +91,21 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 
 ---
 
+## Phase 11 – Pronunciation and vacation mode (Later L2, L6)
+
+- [ ] **T11.1 Pronunciation**: `Pronouncer`, `SpeakButton`, buttons on `WordCard` and in the feedback, auto-play setting. *Refs: R16, D§12.* **Done when:** tests show auto-play speaks the item's Korean word only with the setting on, no button without a Korean voice; previews exist; the owner has heard it on a device.
+- [ ] **T11.2 Vacation mode**: settings toggle, Home card, `shiftReviews`. *Refs: R17, D§12.* **Done when:** tests show nothing due, no lessons and no reminders while on, every review moved by the vacation length after ending, and a reset clearing the mode.
+
+---
+
 ## Later (not v1, keep the architecture open for these)
 
 - **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
-- **L2 Audio**: `AVSpeechSynthesizer` (ko-KR) on lesson cards and after answers, or pre-generated files.
+- **L2 Audio**: system voice built in Phase 11; pre-generated recordings later.
 - **L3 Grammar items** (`kind: grammar`): particles and endings as their own items, unlocked per level, with cloze-style multiple choice in example sentences.
 - **L4 Phrases** (`kind: phrase`, `requires` component items at stage ≥ 5).
 - **L5 More languages**: English UI and content (`meanings.en`, String Catalog translation).
-- **L6** iPad layout, Home Screen widget with the due count, vacation mode.
+- **L6** iPad layout, Home Screen widget with the due count (vacation mode built in Phase 11).
 
 ---
 
@@ -140,3 +147,7 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-11-19 | T10.2 | New word class `determiner` ("Begleiter") | 관형사 like 모든, 새 and counting forms 한, 두 fit no existing class |
 | 2026-11-24 | T10.5 | One example per word; drafts by Sonnet, review by Opus per 10 levels; variant forms (재밌다, 이뤄지다, 머물다, 글쎄요, 애, 갖다, 땜, 인제, 무어) are `acceptedKorean` of their main word, not own items | Owner choice (one example); variants would only duplicate a word |
 | 2026-11-24 | T10.5 | Korean dish names keep their German loanword spelling as meaning (Bibimbap, Tteokbokki) | They are the German words; other romanization stays out of learner-visible fields |
+| 2026-12-16 | T11.1 | Pronunciation uses the system ko-KR voice (no recordings), passed via the environment, auto-play off by default, audio category `.playback` + duck others | No assets or licences needed; auto-play off avoids surprise sound in public; a tapped button should work in silent mode |
+| 2026-12-16 | T11.2 | Vacation mode shifts all review times by the vacation length when it ends (no frozen clock); lessons are paused too | Simplest model that avoids a pile of reviews after a break; matches what learners know from WaniKani |
+| 2026-12-16 | T11.2 | A word relearned ("Wieder lernen") during vacation is moved by the whole vacation length when it ends | Rare; tracking per-item vacation time would need a new field, `updatedAt` is also stamped by note edits |
+| 2026-12-16 | T11.1 | Placement test also shows the speaker button and auto-plays after answers | Same `FeedbackView` everywhere; it is only after the answer, so it gives nothing away |

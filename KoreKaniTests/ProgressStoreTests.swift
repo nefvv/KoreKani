@@ -309,4 +309,36 @@ struct ProgressStoreTests {
         #expect(store.pendingLevelUp() == 2)
         #expect(!store.unlockNextLevel(at: date))
     }
+
+    // MARK: - Vacation (R17.3)
+
+    @Test func shiftReviewsMovesOnlyScheduledReviewsWithoutLogs() throws {
+        let content = Fixture.content(itemsPerLevel: [3])
+        let store = try Fixture.store(content)
+        store.reconcile(at: date)
+        let due = date.addingTimeInterval(3600)
+        let end = date.addingTimeInterval(5 * 86_400)
+        let ids = (0..<3).map { Fixture.itemID(level: 1, index: $0) }
+        store.overwrite([
+            ItemState(itemID: ids[0], stage: 3, nextReviewAt: due),
+            ItemState(itemID: ids[1], stage: 9, burnedAt: date),
+        ], at: date)
+        let before = store.allStates()
+        #expect(before.first { $0.itemID == ids[0] }?.nextReviewAt == due)
+
+        store.shiftReviews(by: 5 * 86_400, at: end)
+
+        let after = store.allStates()
+        #expect(after.first { $0.itemID == ids[0] }?.nextReviewAt == due.addingTimeInterval(5 * 86_400))
+        #expect(after.first { $0.itemID == ids[0] }?.stage == 3)
+        #expect(after.first { $0.itemID == ids[1] } == before.first { $0.itemID == ids[1] })
+        #expect(after.first { $0.itemID == ids[2] }?.nextReviewAt == nil)
+        #expect(try rows(ReviewLog.self, in: store).isEmpty)
+        let row = try #require(try rows(ItemProgress.self, in: store).first { $0.itemID == ids[0] })
+        #expect(row.nextReviewAt == due.addingTimeInterval(5 * 86_400))
+        // Like every other write, a moved row is stamped (dedupe of design §4); unmoved rows not.
+        #expect(row.updatedAt == end)
+        let harvested = try #require(try rows(ItemProgress.self, in: store).first { $0.itemID == ids[1] })
+        #expect(harvested.updatedAt == date)
+    }
 }

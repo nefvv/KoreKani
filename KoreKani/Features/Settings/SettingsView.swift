@@ -13,6 +13,7 @@ struct SettingsView: View {
         Form {
             learningSection(settings: model.settings)
             remindersSection(model: model)
+            vacationSection(model: model)
             resetSection
             knownSection
             aboutSection
@@ -65,6 +66,9 @@ struct SettingsView: View {
             Toggle(isOn: $settings.allowCorrection) {
                 Text("settings.allowCorrection", tableName: "Settings")
             }
+            Toggle(isOn: $settings.autoPlayAudio) {
+                Text("settings.autoPlayAudio", tableName: "Settings")
+            }
         } header: {
             Text("settings.section.learning", tableName: "Settings")
         }
@@ -105,6 +109,22 @@ struct SettingsView: View {
             }
         } header: {
             Text("settings.section.reminders", tableName: "Settings")
+        }
+    }
+
+    /// R17.1. The switch reads and writes through `AppModel`, which moves the reviews on the way out.
+    private func vacationSection(model: AppModel) -> some View {
+        Section {
+            Toggle(isOn: Binding(
+                get: { model.isOnVacation },
+                set: { isOn in
+                    if isOn { model.startVacation() } else { model.endVacation() }
+                }
+            )) {
+                Text("settings.vacation", tableName: "Settings")
+            }
+        } footer: {
+            Text("settings.vacation.footer", tableName: "Settings")
         }
     }
 
@@ -155,6 +175,10 @@ struct SettingsView: View {
 #if DEBUG
 #Preview {
     NavigationStack { SettingsView() }.environment(AppModel.firstLaunch)
+}
+
+#Preview("Vacation") {
+    NavigationStack { SettingsView() }.environment(AppModel.onVacation)
 }
 
 /// R9.4: reminders on, notifications denied in iOS Settings.

@@ -21,12 +21,32 @@
         }
       }
     },
+    "settings.about.wordSource": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wortauswahl nach: 국립국어원 (National Institute of Korean Language), „한국어 학습용 어휘 목록“ (2003), Lizenz KOGL Typ 1. Bedeutungen und Beispiele: eigene Inhalte."
+          }
+        }
+      }
+    },
     "settings.allowCorrection": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Antwort korrigieren erlauben"
+          }
+        }
+      }
+    },
+    "settings.autoPlayAudio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussprache automatisch abspielen"
           }
         }
       }
@@ -217,6 +237,168 @@
         }
       }
     },
+    "settings.known": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorwissen"
+          }
+        }
+      }
+    },
+    "settings.known.explanation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersprungene Wörter gelten als geerntet und kommen nicht mehr in Wiederholungen. Überspringe nur, was du wirklich kennst. Mit „Wieder lernen“ in einem Wort holst du es zurück."
+          }
+        }
+      }
+    },
+    "settings.known.footer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für alle, die schon Koreanisch können: Level oder Wörter überspringen, die du sicher kennst."
+          }
+        }
+      }
+    },
+    "settings.known.harvested %lld %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld geerntet"
+          }
+        }
+      }
+    },
+    "settings.known.level %lld %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "settings.known.levelTitle %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        }
+      }
+    },
+    "settings.known.levels": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.locked": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Level ist noch gesperrt. Überspringst du es, werden auch alle Level davor übersprungen."
+          }
+        }
+      }
+    },
+    "settings.known.placement": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstufungstest starten"
+          }
+        }
+      }
+    },
+    "settings.known.placement.footer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Test findet heraus, bei welchem Level du startest. Erst am Ende entscheidest du, ob das Ergebnis übernommen wird."
+          }
+        }
+      }
+    },
+    "settings.known.skip %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level 1–%lld überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.skip.confirm": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.skip.first": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level 1 überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.skip.message %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Wort wird als bekannt markiert und nicht mehr abgefragt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Wörter werden als bekannt markiert und nicht mehr abgefragt."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settings.known.word": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenne ich"
+          }
+        }
+      }
+    },
     "settings.koreanInput": {
       "localizations": {
         "de": {
@@ -377,174 +559,22 @@
         }
       }
     },
-    "settings.known": {
+    "settings.vacation": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vorwissen"
+            "value": "Urlaubsmodus"
           }
         }
       }
     },
-    "settings.known.footer": {
+    "settings.vacation.footer": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für alle, die schon Koreanisch können: Level oder Wörter überspringen, die du sicher kennst."
-          }
-        }
-      }
-    },
-    "settings.known.explanation": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Übersprungene Wörter gelten als geerntet und kommen nicht mehr in Wiederholungen. Überspringe nur, was du wirklich kennst. Mit „Wieder lernen“ in einem Wort holst du es zurück."
-          }
-        }
-      }
-    },
-    "settings.known.placement": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einstufungstest starten"
-          }
-        }
-      }
-    },
-    "settings.known.placement.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Test findet heraus, bei welchem Level du startest. Erst am Ende entscheidest du, ob das Ergebnis übernommen wird."
-          }
-        }
-      }
-    },
-    "settings.known.levels": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level überspringen"
-          }
-        }
-      }
-    },
-    "settings.known.level %lld %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %1$lld · %2$@"
-          }
-        }
-      }
-    },
-    "settings.known.harvested %lld %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld von %2$lld geerntet"
-          }
-        }
-      }
-    },
-    "settings.known.levelTitle %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld"
-          }
-        }
-      }
-    },
-    "settings.known.locked": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Level ist noch gesperrt. Überspringst du es, werden auch alle Level davor übersprungen."
-          }
-        }
-      }
-    },
-    "settings.known.skip.first": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 1 überspringen"
-          }
-        }
-      }
-    },
-    "settings.known.skip %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 1–%lld überspringen"
-          }
-        }
-      }
-    },
-    "settings.known.skip.message %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wort wird als bekannt markiert und nicht mehr abgefragt."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wörter werden als bekannt markiert und nicht mehr abgefragt."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "settings.known.skip.confirm": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Überspringen"
-          }
-        }
-      }
-    },
-    "settings.known.word": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kenne ich"
-          }
-        }
-      }
-    },
-    "settings.about.wordSource": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wortauswahl nach: 국립국어원 (National Institute of Korean Language), „한국어 학습용 어휘 목록“ (2003), Lizenz KOGL Typ 1. Bedeutungen und Beispiele: eigene Inhalte."
+            "value": "Pausiert Wiederholungen, Lektionen und Erinnerungen. Beim Beenden werden alle Wiederholungen um die Urlaubszeit verschoben."
           }
         }
       }
