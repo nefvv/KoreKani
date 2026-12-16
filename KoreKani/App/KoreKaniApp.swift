@@ -9,7 +9,11 @@ enum AppLaunch {
     /// screen exists.
     @MainActor static func start() -> AppLaunch {
         do {
+            #if DEBUG
+            let model = try TestProfileLaunch.selected.map { try TestProfileLaunch.makeModel($0) } ?? AppModel.live()
+            #else
             let model = try AppModel.live()
+            #endif
             model.start()
             return .ready(model)
         } catch {
@@ -26,7 +30,15 @@ struct KoreKaniApp: App {
         WindowGroup {
             switch launch {
             case .ready(let model):
+                #if DEBUG
+                RootView()
+                    .environment(model)
+                    .id(ObjectIdentifier(model))
+                    .environment(\.restartApp) { launch = AppLaunch.start() }
+                    .safeAreaInset(edge: .top, spacing: 0) { TestProfileBanner() }
+                #else
                 RootView().environment(model)
+                #endif
             case .failed(let detail):
                 LaunchFailureView(detail: detail)
             }

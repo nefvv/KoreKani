@@ -35,6 +35,21 @@ struct DebugMenuView: View {
     var body: some View {
         Form {
             Section {
+                NavigationLink {
+                    TestProfilesView()
+                } label: {
+                    LabeledContent {
+                        if let profile = TestProfileLaunch.selected {
+                            Text(profile.title)
+                        } else {
+                            Text("testprofiles.activeNone", tableName: "TestProfiles")
+                        }
+                    } label: {
+                        Text("testprofiles.title", tableName: "TestProfiles")
+                    }
+                }
+            }
+            Section {
                 LabeledContent {
                     Text("settings.debug.offsetHours \(SettingsDebugTimeStep.hours(of: model.clockOffset))", tableName: "Settings")
                 } label: {
