@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-12-16 (Phase 11 on branch `later-audio-vacation`).
+(how app code is organised). State as of 2026-12-16.
 
 ## What this is
 
@@ -14,7 +14,7 @@ add a row for every new one.
 ## Status
 
 - `main` holds everything and is pushed to GitHub (`origin`, github.com/nefvv/KoreKani).
-  Feature branches (`app-v1`, `app-v1-findings2`) are merged; new work goes on a new branch.
+  Feature branches (`app-v1`, `app-v1-findings2`, `later-audio-vacation`) are merged; new work goes on a new branch.
   Ask the owner before pushing or merging.
 - All v1 features are built: KoreanCore logic, persistence, Home, lessons, reviews, quiz
   components, Wörter tab, Settings + DEBUG menu, onboarding, reminders; plus findings 2:
@@ -22,7 +22,7 @@ add a row for every new one.
   5,016 words). Every feature was built by one agent and reviewed by another.
 - `README.md` has the project overview with progress charts (Mermaid); update its numbers when
   tests, tasks or content change.
-- Phase 11 (2026-12-16, branch `later-audio-vacation`, spec R16–R17, design §12, tasks T11):
+- Phase 11 (2026-12-16, merged from `later-audio-vacation`, spec R16–R17, design §12, tasks T11):
   pronunciation with the system ko-KR voice (`Platform/Pronouncer.swift`, `SpeakButton`, environment
   `\.pronouncer`, auto-play setting off by default) and vacation mode (`AppModel.startVacation()` /
   `endVacation()` shifts all reviews via `shiftReviews(by:at:)`; Home card, Settings toggle).
