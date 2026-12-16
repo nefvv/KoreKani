@@ -2,8 +2,141 @@
 
 A Korean vocabulary app for iPhone, made for German speakers who can already read Hangul. Words are grouped into levels, the learner decides when to start new ones, and reviews come back on a spaced-repetition schedule.
 
+> **Status (December 2026):** feature-complete for v1 and running on a real iPhone.
+> **5,016 words in 100 levels**, all automated checks green. Open: checks that need a person
+> or a device (keyboard switching, notifications, accessibility, a native check of the words)
+> and the release preparation.
+
 ## Where to start
 
 Working on the code (human or agent)? Start with [`Agent.md`](Agent.md): current state, tools, rules and backlog.
 
 The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/README.md): it gives the reading order for the other documents and the working rules for implementing the app.
+
+---
+
+## Project overview
+
+### At a glance
+
+| | |
+|---|---|
+| Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
+| Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
+| Logic tests (KoreanCore, `swift test`) | **432** ✅ |
+| App unit tests | **141** ✅ |
+| UI tests (Simulator, end-to-end) | **5** ✅ |
+| Builds | Debug ✅ · Release ✅ |
+| Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
+
+### What the app can do
+
+| Area | Status |
+|---|---|
+| Levels, lessons, lesson quiz | ✅ built |
+| Reviews with spaced repetition (9 stages, Keimling → Geerntet) | ✅ built |
+| Answer modes: multiple choice → syllable tiles → typing (German and Korean) | ✅ built |
+| Home: next step, level progress, 24-hour forecast, stage groups | ✅ built |
+| Word browser with search, own synonyms and notes | ✅ built |
+| Settings, daily reminders, onboarding | ✅ built |
+| Skipping known words and levels ("Vorwissen") | ✅ built |
+| Placement test (jumps ahead, ~50 questions to reach level 90) | ✅ built |
+| Practice mode for recent lessons and harvested words | ✅ built |
+| Checks that need a person or a real device | 🟡 open (see below) |
+| iCloud sync, audio, grammar items, widgets | ⏳ later (after v1) |
+
+### Task progress by phase
+
+Ticked tasks in [`specs/tasks.md`](specs/tasks.md). Most open UI tasks are built and tested; what
+is missing is their "Done when" check on a device or by a person.
+
+| Phase | Done | Progress |
+|---|---:|---|
+| 0 · Project setup | 4 / 5 | `████████░░` |
+| 1 · Content model | 4 / 4 | `██████████` |
+| 2 · SRS & unlocking | 4 / 4 | `██████████` |
+| 3 · Answer checking | 4 / 4 | `██████████` |
+| 4 · Quiz generation | 5 / 5 | `██████████` |
+| 5 · Persistence & app core | 3 / 4 | `████████░░` |
+| 6 · UI | 2 / 11 | `██░░░░░░░░` built, device checks open |
+| 7 · Quality & release prep | 1 / 4 | `███░░░░░░░` |
+| 8 · Content v1 | 0 / 1 | `░░░░░░░░░░` replaced by phase 10 |
+| 9 · Skip, placement, practice | 3 / 4 | `████████░░` |
+| 10 · Content v2 (5,000 words) | 4 / 5 | `████████░░` |
+| **Total** | **34 / 51** | `███████░░░` |
+
+```mermaid
+pie showData
+    title Tasks in specs/tasks.md
+    "Done" : 34
+    "Built, waiting for a device or human check" : 12
+    "Open" : 5
+```
+
+---
+
+## Vocabulary
+
+### Words per level
+
+Level 1 starts small with 30 words; the levels grow until level 15 and then stay at about 52
+words each. A level unlocks when 90 % of its words are "known" (stage Pflanze or higher).
+
+```mermaid
+xychart-beta
+    title "Words per level"
+    x-axis "Level" 1 --> 100
+    y-axis "Words" 0 --> 60
+    bar [30,32,33,35,36,38,37,41,42,44,46,47,49,49,52,51,52,52,52,52,52,50,51,51,52,52,52,52,52,52,52,52,50,52,52,51,52,52,52,52,52,52,52,52,52,52,52,52,52,51,52,52,52,51,50,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,51,52,52,52,52,52,52,51,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,51,52]
+```
+
+### From everyday to advanced
+
+Words come in order of usefulness: the 200 hand-written basics first, then the official learner
+vocabulary list of the National Institute of Korean Language (국립국어원, 2003) by grade and
+frequency.
+
+| Levels | Grade | Character |
+|---|---|---|
+| 1–6 | basics | greetings, food, family, numbers, time, everyday verbs |
+| 1–21 | **A** – beginner | the most frequent everyday words |
+| 21–60 | **B** – intermediate | work, travel, feelings, society |
+| 61–100 | **C** – advanced | abstract, formal and specialised words |
+
+```mermaid
+pie showData
+    title Words by difficulty grade
+    "A – beginner" : 899
+    "B – intermediate" : 2039
+    "C – advanced" : 2078
+```
+
+### Word classes
+
+```mermaid
+pie showData
+    title Words by word class
+    "Nouns" : 2986
+    "Verbs" : 1184
+    "Adverbs" : 347
+    "Adjectives" : 321
+    "Other (determiners, numbers, pronouns, expressions)" : 178
+```
+
+### How the words were made
+
+1. **Selection and order:** 국립국어원 「한국어 학습용 어휘 목록」 (2003), licence KOGL Type 1 (the source is named in the app under Einstellungen → Über).
+2. **Drafting:** German meanings, accepted answers, notes and one example sentence per word, written level by level by AI agents.
+3. **Review:** every level checked by a second, stronger AI model (meanings, homonyms, example grammar); about 1,600 corrections.
+4. **Validation:** an automatic validator (unique ids, Hangul only, no answer shared by two words without a distinguishing hint, …) must pass for every build.
+
+Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content/README.md`](scripts/content/README.md).
+
+---
+
+## What's next
+
+- [ ] Device checks: keyboard switching, notifications, relaunch persistence, accessibility pass
+- [ ] Owner spot-check of the new vocabulary (levels 7–100)
+- [ ] Release preparation: archive build, performance measurement, CI
+- [ ] Later: iCloud sync, audio, grammar items, widgets

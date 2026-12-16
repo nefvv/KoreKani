@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-11-19.
+(how app code is organised). State as of 2026-12-16.
 
 ## What this is
 
@@ -13,11 +13,15 @@ add a row for every new one.
 
 ## Status
 
-- Branch `app-v1`, local only (not pushed; `main` still holds only the spec). Ask the owner
-  before pushing or merging.
-- All v1 features are built: KoreanCore logic + 10 content levels (200 words), persistence,
-  Home, lessons, reviews, quiz components, Wörter tab, Settings + DEBUG menu, onboarding,
-  reminders. Every feature was built by one agent and reviewed by another.
+- `main` holds everything and is pushed to GitHub (`origin`, github.com/nefvv/KoreKani).
+  Feature branches (`app-v1`, `app-v1-findings2`) are merged; new work goes on a new branch.
+  Ask the owner before pushing or merging.
+- All v1 features are built: KoreanCore logic, persistence, Home, lessons, reviews, quiz
+  components, Wörter tab, Settings + DEBUG menu, onboarding, reminders; plus findings 2:
+  skipping known words ("Vorwissen"), placement test, practice mode, content v2 (100 levels,
+  5,016 words). Every feature was built by one agent and reviewed by another.
+- `README.md` has the project overview with progress charts (Mermaid); update its numbers when
+  tests, tasks or content change.
 - Tests: 432 in KoreanCore (`swift test`), 141 app unit tests, 5 UI tests (end-to-end
   walkthrough + placement/practice/skip, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
@@ -25,7 +29,7 @@ add a row for every new one.
 - Open tasks in `specs/tasks.md` are mostly the "Done when" checks that need a human or a real
   device: keyboard switching (T6.4/T6.10), notifications (T6.11), relaunch persistence
   (T6.6/T6.8/T6.9), accessibility pass (T7.1), archive (T7.3), performance (T7.4), CI (T0.4),
-  owner check of content levels 2–10 (T8.1, with open wording questions in `specs/content.md`).
+  owner spot-check of the vocabulary (T10.5; T8.1 is replaced by it).
 
 ## Machine and tools
 
