@@ -15,8 +15,16 @@ You work on exactly one feature and change nothing outside these paths:
 | Quiz | `KoreKani/Features/Quiz/**` (`QuestionView`, `FeedbackView`, answer areas, `Quiz.xcstrings`) | `KoreKaniTests/Quiz/**` |
 | Browse | `KoreKani/Features/Browse/**` (`WordListView`, `WordDetailView`, `Browse.xcstrings`) | `KoreKaniTests/Browse/**` |
 | Settings | `KoreKani/Features/Settings/**` (`SettingsView`, `DebugMenuView`, `Settings.xcstrings`) | `KoreKaniTests/Settings/**` |
-| Placement | `KoreKani/Features/Placement/**` (`PlacementFlowView`, `Placement.xcstrings`) | `KoreKaniTests/Placement/**` |
 | Onboarding | `KoreKani/Features/Onboarding/**` (`OnboardingView`, `Onboarding.xcstrings`) | `KoreKaniTests/Onboarding/**` |
+| Placement | `KoreKani/Features/Placement/**` (`PlacementFlowView`, `PlacementFlowModel`, `Placement.xcstrings`) | `KoreKaniTests/Placement/**` |
+| KoreanCore component | `Packages/KoreanCore/Sources/KoreanCore/<Area>/<File>.swift` named in the brief | `Packages/KoreanCore/Tests/KoreanCoreTests/<File>Tests.swift` |
+| Content level(s) | `scripts/content/drafts/level-NN.json` of the assigned levels only | – (`lint_draft.py`) |
+
+Practice mode lives in Reviews (`ReviewFlowView(practice:)`), "Vorwissen" in Settings
+(`KnownWordsView`), the "Üben" card in Home (`HomePracticeCard`). Coordinator-only (shared): `App/`,
+`Persistence/`, `Platform/`, `DesignSystem/`, `Resources/`, `KoreKaniTests/*.swift` at the top
+level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content drafts),
+`level-plan.json`, shipped content files, `specs/`.
 
 - Keep the **name and initializer of every stub** as it is: other features and `RootView` call them
   (`HomeView()`, `LevelUpSheet(kind:onStartLessons:)`, `LessonFlowView()`, `ReviewFlowView()`,
@@ -153,7 +161,8 @@ Question previews: `Question.previewMeaning`, `.previewRecall` (`Features/Quiz/Q
   `AppModel.preview(content:clock:defaults:keyboard:reminders:seed:setup:)` with a `FixedClock` and
   `Fixture.defaults()` (never the shared preview defaults). Test logic you put in feature view models
   (`@Observable @MainActor` classes), e.g. the summary grouping, search filtering, onboarding defaults.
-- `scripts/check-strings.py` must pass before you finish.
+- `scripts/check-strings.py` must pass before you finish; `scripts/check.sh full` runs it together with
+  all logic and app tests (and takes the build lock, so it is safe next to other agents).
 - UI tests (`KoreKaniUITests/`, run with `scripts/build.sh uitest`; export screenshots with `scripts/screenshots.sh`) launch with `-uitest-reset`
   (`App/UITestLaunch.swift`, DEBUG only): in-memory progress store, settings in a separate
   `UserDefaults` suite wiped on launch (onboarding not done, clock offset 0). Under it, multiple-choice

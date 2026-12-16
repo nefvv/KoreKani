@@ -35,10 +35,14 @@ add a row for every new one.
 
 - MacBook with 8 GB RAM, Xcode 27.2, iOS 27.2 SDK, simulator "iPhone 17". Never run two
   xcodebuilds at once; `scripts/build.sh` serialises them with a lock.
+- **`scripts/check.sh quick|full|ui`** — the one command to see whether everything is green:
+  strings, content lint, KoreanCore tests (quick, no simulator, ~1 min) + app unit tests (full,
+  default) + UI tests (ui, coordinator only). Shares the build lock, so parallel agents queue.
 - `scripts/build.sh build|release|test|uitest` — quiet build/test in the simulator.
 - `scripts/screenshots.sh <xcresult> <dir>` — export UI-test screenshots (+ 900 px copies).
   Agents can and should look at them (Read tool on the PNGs) to check UI changes themselves.
-- `cd Packages/KoreanCore && swift test` — logic tests, no simulator needed.
+- `cd Packages/KoreanCore && swift test` — logic tests, no simulator needed (with other agents
+  around, prefer `scripts/check.sh quick`: it takes the build lock).
 - `python3 scripts/check-strings.py` — every UI string key exists in its catalog and vice versa.
 - Simulator by hand: `xcrun simctl install booted <app>`, `xcrun simctl launch booted
   de.steven.KoreKani`, `xcrun simctl io booted screenshot x.png`.
@@ -74,6 +78,33 @@ add a row for every new one.
   change or reuse an item `id` (progress is keyed by it).
 - Owner preferences: show diffs before changing Claude Code configuration; subagents get an
   explicit cheaper model (Sonnet to build, Opus to review), never inherit the main model.
+
+## Working with several agents
+
+Briefs to hand out (feature, code review, content drafting, content review) and how to plan a
+parallel run: [`docs/agents/`](docs/agents/README.md). Agent types in `.claude/agents/`:
+`korekani-worker` (Sonnet: features, drafting) and `korekani-reviewer` (Opus: reviews) – use them
+as `subagent_type` so the model is set automatically. `CLAUDE.md` imports this file, so every
+session in the repo reads it. Rules for every agent:
+
+- **One owner per file.** Edit only the paths your brief names (ownership table in
+  `docs/APP_CONVENTIONS.md`). Shared files – `App/`, `Persistence/`, `DesignSystem/`,
+  `Platform/`, `Resources/Localizable.xcstrings`, `project.pbxproj`, `specs/`, `Agent.md`,
+  `README.md`, `scripts/content/level-plan.json` – are changed by the coordinator; ask in your report.
+- **Own scratch folder:** `/private/tmp/korekani-<task>/`. Never a shared one (`/private/tmp/kk`
+  was overwritten by four agents at once), never scratch files in the repo.
+- **One build at a time:** compile and test only through `scripts/check.sh` / `scripts/build.sh`
+  (they queue on a lock). Only the coordinator runs UI tests or drives the simulator; an
+  overloaded 8 GB Mac made every UI test time out after hours.
+- **Survive interruptions:** usage limits and network errors stop agents mid-task. Write each
+  file as soon as it is done, keep edits idempotent (a script that sets values, not one that
+  appends), and re-read your files when resumed.
+- **No git for subagents.** The coordinator commits once everything is integrated and checked.
+- **Report** what changed, what you checked (commands + results), what is uncertain, and what you
+  need outside your paths – short, no pasted files.
+- **Coordinator:** pass a model explicitly (Sonnet builds/drafts, Opus reviews), at most ~20
+  agents at once (Claude Code limit), integrate cross-cutting fixes yourself, run
+  `scripts/check.sh ui`, update `README.md` numbers and this file, then commit.
 
 ## Owner feedback and backlog
 
