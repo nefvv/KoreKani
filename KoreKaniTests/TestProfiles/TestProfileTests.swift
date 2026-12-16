@@ -160,6 +160,20 @@ struct TestProfileTests {
         #expect(TestProfileLaunch.profile(arguments: ["app", "-profile"], stored: nil, uiTestActive: false) == nil)
     }
 
+    /// The launch reconciliation must not grow with the unlocked levels: when it re-read every item
+    /// row per level, `start()` took 6.9 s at level 100 (0.5 s after the fix). Bound with headroom
+    /// for a busy machine.
+    @Test func launchAtLevel100StaysFast() throws {
+        let model = try TestProfileLaunch.makeModel(
+            .finished, clock: FixedClock(AppModel.previewDate), defaults: Fixture.defaults(),
+            keyboard: FixedKeyboardDetector(isKoreanKeyboardActive: true), randomSource: SeededGenerator(seed: 1)
+        )
+        let started = Date()
+        model.start()
+        #expect(Date().timeIntervalSince(started) < 2.5)
+        #expect(model.currentLevel == 100)
+    }
+
     /// One line per profile for the report: level, due, lessons, stage groups, seconds to seed and
     /// for `start()` (the launch reconciliation every real launch runs too).
     @Test func summary() throws {

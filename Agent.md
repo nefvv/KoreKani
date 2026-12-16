@@ -28,8 +28,14 @@ add a row for every new one.
   `endVacation()` shifts all reviews via `shiftReviews(by:at:)`; Home card, Settings toggle).
   Built by two Sonnet agents in parallel, reviewed by Opus. Open: owner check on a device (voice,
   ducking, silent switch).
-- Tests: 432 in KoreanCore (`swift test`), 161 app unit tests, 5 UI tests (end-to-end
-  walkthrough + placement/practice/skip, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
+- Test profiles (2026-12-16, DEBUG, `Features/TestProfiles/`, `docs/TEST_PROFILES.md`): ten seeded
+  learners (new, firstWeek, levelUp, waiting, steady, overloaded, comeback, level50, skipped,
+  finished) on an in-memory store; Debug menu → Testprofile, `-profile <id>`, `scripts/profile.sh`.
+  They found the slow launch at high levels (`reconcile` re-read all rows per level: 6.9 s → 0.5 s
+  at level 100). Open owner observations: no overload hint for a big overdue pile, forecast text
+  under a pile, Wörter list always starts at level 1.
+- Tests: 432 in KoreanCore (`swift test`), 176 app unit tests, 15 UI tests (end-to-end
+  walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
 - Open tasks in `specs/tasks.md` are mostly the "Done when" checks that need a human or a real
@@ -45,6 +51,7 @@ add a row for every new one.
   strings, content lint, KoreanCore tests (quick, no simulator, ~1 min) + app unit tests (full,
   default) + UI tests (ui, coordinator only). Shares the build lock, so parallel agents queue.
 - `scripts/build.sh build|release|test|uitest` — quiet build/test in the simulator.
+- `scripts/profile.sh list|<id>` — launch the app in the simulator with a DEBUG test profile.
 - `scripts/screenshots.sh <xcresult> <dir>` — export UI-test screenshots (+ 900 px copies).
   Agents can and should look at them (Read tool on the PNGs) to check UI changes themselves.
 - `cd Packages/KoreanCore && swift test` — logic tests, no simulator needed (with other agents

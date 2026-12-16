@@ -75,8 +75,11 @@ import SwiftData
         if levelRows().isEmpty {
             unlock(level: 1, at: date)
         }
+        // One read of the item IDs for all levels: reading them per level made the launch take
+        // 1.8 s at level 50 and 6.9 s at level 100 (found with the `level50`/`finished` test profiles).
+        var existing = Set(fetch(ItemProgress.self).map(\.itemID))
         for level in unlockedLevels() {
-            createMissingItemRows(level: level, at: date)
+            createMissingItemRows(level: level, existing: &existing, at: date)
         }
         runLevelUnlocker(at: date)
         persist()
@@ -279,12 +282,18 @@ import SwiftData
     }
 
     private func createMissingItemRows(level: Int, at date: Date) {
+        var existing = Set(fetch(ItemProgress.self).map(\.itemID))
+        createMissingItemRows(level: level, existing: &existing, at: date)
+    }
+
+    /// Creates a stage-0 row for each item of `level` whose ID is not in `existing`, and adds it.
+    private func createMissingItemRows(level: Int, existing: inout Set<String>, at date: Date) {
         guard let levelModel = content.level(number: level) else { return }
-        let existing = Set(fetch(ItemProgress.self).map(\.itemID))
         for item in levelModel.items where !existing.contains(item.id) {
             let row = insertItemRow(itemID: item.id)
             row.unlockedAt = date
             row.updatedAt = date
+            existing.insert(item.id)
         }
     }
 
