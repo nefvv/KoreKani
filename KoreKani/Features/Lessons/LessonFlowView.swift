@@ -43,7 +43,8 @@ struct LessonFlowView: View {
                     submit: { flow.submit($0) },
                     onContinue: { flow.advance() },
                     onCorrect: {},
-                    stageChange: flow.stageChange
+                    stageChange: flow.stageChange,
+                    speedNoticeShowsStage: false
                 )
                 .allowsHitTesting(flow.phase == .quiz)
             }

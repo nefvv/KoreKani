@@ -81,6 +81,36 @@
         }
       }
     },
+    "common.off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "common.on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An"
+          }
+        }
+      }
+    },
+    "common.speedmode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnellmodus"
+          }
+        }
+      }
+    },
     "facet.meaning.label" : {
       "localizations" : {
         "de" : {
@@ -393,6 +423,16 @@
         }
       }
     },
+    "wordclass.determiner" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begleiter"
+          }
+        }
+      }
+    },
     "wordclass.ending" : {
       "localizations" : {
         "de" : {
@@ -459,16 +499,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verb"
-          }
-        }
-      }
-    },
-    "wordclass.determiner" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Begleiter"
           }
         }
       }

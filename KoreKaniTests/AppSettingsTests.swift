@@ -17,6 +17,19 @@ struct AppSettingsTests {
         #expect(!settings.keyboardHintShown)
     }
 
+    @Test func autoPlayDefaultsOnAndSpeedModeOffAndPersist() {
+        let defaults = Fixture.defaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.autoPlayAudio)
+        #expect(!settings.speedMode)
+        settings.autoPlayAudio = false
+        settings.speedMode = true
+        let reloaded = AppSettings(defaults: defaults)
+        #expect(!reloaded.autoPlayAudio)
+        #expect(reloaded.speedMode)
+        #expect(defaults.bool(forKey: "settings.speedMode"))
+    }
+
     @Test func valuesPersistAcrossInstances() {
         let defaults = Fixture.defaults()
         let settings = AppSettings(defaults: defaults)

@@ -19,6 +19,26 @@ protocol Pronouncing: AnyObject, Sendable {
 /// on and a voice available, and always the Korean word, never the meaning.
 @MainActor
 enum PronunciationAutoPlay {
+    /// When a question speaks: as its prompt appears, or as its feedback appears.
+    enum Moment: Sendable { case prompt, feedback }
+
+    /// A Meaning question shows the Korean word as its prompt, so it is spoken then; a Recall
+    /// question's Korean word is the answer, so it is spoken only in the feedback (R16.3).
+    static func speaks(facet: Facet, at moment: Moment) -> Bool {
+        switch (facet, moment) {
+        case (.meaning, .prompt), (.recall, .feedback): true
+        case (.meaning, .feedback), (.recall, .prompt): false
+        }
+    }
+
+    /// Auto-play for a question at `moment`.
+    /// - Returns: whether something was spoken.
+    @discardableResult
+    static func speak(_ item: ContentItem, facet: Facet, at moment: Moment, enabled: Bool, with pronouncer: any Pronouncing) -> Bool {
+        guard speaks(facet: facet, at: moment) else { return false }
+        return speak(item, enabled: enabled, with: pronouncer)
+    }
+
     /// - Returns: whether something was spoken.
     @discardableResult
     static func speak(_ item: ContentItem, enabled: Bool, with pronouncer: any Pronouncing) -> Bool {

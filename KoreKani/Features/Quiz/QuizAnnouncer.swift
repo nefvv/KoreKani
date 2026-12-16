@@ -7,11 +7,21 @@ import KoreanCore
 @MainActor
 enum QuizAnnouncer {
     /// "Bedeutung? 물" / "Auf Koreanisch? Wasser".
-    static func question(_ question: Question) {
-        var text = AttributedString(localized: question.facet.label)
+    /// `prefix`: the speed-mode notice, spoken together with the next question so the two
+    /// announcements do not cut each other off.
+    static func question(_ question: Question, prefix: AttributedString? = nil) {
+        var text = prefix.map { $0 + AttributedString(". ") } ?? AttributedString()
+        text += AttributedString(localized: question.facet.label)
         text += AttributedString(" ")
         text += question.facet == .meaning ? .korean(question.prompt) : AttributedString(question.prompt)
         post(text)
+    }
+
+    /// "Richtig. Aufgestiegen auf Keimling II." / "Richtig."
+    static func speedNoticeText(_ notice: QuizSpeedNotice) -> AttributedString {
+        var text = AttributedString(localized: "quiz.speed.correct", table: "Quiz")
+        if case .moved(let change) = notice { text += AttributedString(". ") + stageChangeText(change) }
+        return text
     }
 
     static func retry(_ retry: QuizRetry, facet: Facet) {

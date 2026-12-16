@@ -26,6 +26,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let remindersEnabled = "settings.remindersEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
         static let autoPlayAudio = "settings.autoPlayAudio"
+        static let speedMode = "settings.speedMode"
         static let vacationStart = "settings.vacationStart"
         static let onboardingDone = "state.onboardingDone"
         static let keyboardHintShown = "state.keyboardHintShown"
@@ -93,14 +94,25 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
     }
 
-    /// "Aussprache automatisch abspielen" (R16.3). Default off.
+    /// "Aussprache automatisch abspielen" (R16.3). Default on (findings 3).
     var autoPlayAudio: Bool {
         get {
             access(keyPath: \.autoPlayAudio)
-            return defaults.bool(forKey: Key.autoPlayAudio)
+            return defaults.object(forKey: Key.autoPlayAudio) as? Bool ?? true
         }
         set {
             withMutation(keyPath: \.autoPlayAudio) { defaults.set(newValue, forKey: Key.autoPlayAudio) }
+        }
+    }
+
+    /// "Schnellmodus" (R18): a correct answer goes to the next question at once. Default off.
+    var speedMode: Bool {
+        get {
+            access(keyPath: \.speedMode)
+            return defaults.bool(forKey: Key.speedMode)
+        }
+        set {
+            withMutation(keyPath: \.speedMode) { defaults.set(newValue, forKey: Key.speedMode) }
         }
     }
 

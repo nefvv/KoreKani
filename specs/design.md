@@ -541,7 +541,9 @@ or opted into (R16.3). The pronouncer reaches views through the environment
 (`@Environment(\.pronouncer)`), not through `AppModel`: it holds no progress state. Previews and tests
 use `RecordingPronouncer` (DEBUG), which records the spoken texts and has a settable `isAvailable`.
 `SpeakButton(text:)` (DesignSystem) is the one speaker button; it renders nothing when
-`!pronouncer.isAvailable`. Auto-play reads `model.settings.autoPlayAudio` (`settings.autoPlayAudio`).
+`!pronouncer.isAvailable`. Auto-play reads `model.settings.autoPlayAudio` (`settings.autoPlayAudio`, default on since findings 3):
+lesson card on appear; `QuestionView` speaks the prompt of a Meaning question when it appears;
+`FeedbackView` speaks only after a Recall question (the Korean was not shown before).
 
 ### Vacation mode
 
@@ -553,3 +555,13 @@ stamps `updatedAt` on the moved rows (one save, no `ReviewLog`), then clears `va
 unchanged but lessons are not offered, `reschedule` is called with reminders disabled.
 `resetProgress()` sets `vacationStart = nil`. DEBUG time travel counts as vacation time. The overload
 hint is hidden; a level-up sheet during vacation (skipping, placement) only closes, it starts no lessons.
+
+## 13. Speed mode (R18)
+
+`AppSettings.speedMode` (`settings.speedMode`, default off). The lightning toggle lives in
+`SessionContainer`'s top bar (all quiz flows use it) and in Settings. `QuestionView` decides: on a
+correct, typo-free outcome with speed mode on it calls `onContinue` at once instead of after the
+delay, and shows `QuizSpeedToast` (stage before/after from the outcome's `ItemResult`, if the item
+was completed). The toast is an overlay owned by `QuestionView` – it stays mounted for the whole quiz,
+so the toast survives the question change; it hides itself after ~1.5 s (`Task.sleep`, no clock
+read), fades instead of sliding with Reduce Motion, and does not take focus or hit tests.

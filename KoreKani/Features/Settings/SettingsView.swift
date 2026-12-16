@@ -12,6 +12,7 @@ struct SettingsView: View {
         @Bindable var model = model
         Form {
             learningSection(settings: model.settings)
+            playbackSections(settings: model.settings)
             remindersSection(model: model)
             vacationSection(model: model)
             resetSection
@@ -66,11 +67,29 @@ struct SettingsView: View {
             Toggle(isOn: $settings.allowCorrection) {
                 Text("settings.allowCorrection", tableName: "Settings")
             }
-            Toggle(isOn: $settings.autoPlayAudio) {
-                Text("settings.autoPlayAudio", tableName: "Settings")
-            }
         } header: {
             Text("settings.section.learning", tableName: "Settings")
+        }
+    }
+
+    /// Own sections so each toggle has its own footer.
+    private func playbackSections(settings: AppSettings) -> some View {
+        @Bindable var settings = settings
+        return Group {
+            Section {
+                Toggle(isOn: $settings.autoPlayAudio) {
+                    Text("settings.autoPlayAudio", tableName: "Settings")
+                }
+            } footer: {
+                Text("settings.autoPlayAudio.footer", tableName: "Settings")
+            }
+            Section {
+                Toggle(isOn: $settings.speedMode) {
+                    Text("settings.speedMode", tableName: "Settings")
+                }
+            } footer: {
+                Text("settings.speedMode.footer", tableName: "Settings")
+            }
         }
     }
 

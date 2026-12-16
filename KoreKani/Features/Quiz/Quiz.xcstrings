@@ -131,6 +131,16 @@
         }
       }
     },
+    "quiz.speed.correct": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtig"
+          }
+        }
+      }
+    },
     "quiz.stagechange.down %@": {
       "localizations": {
         "de": {

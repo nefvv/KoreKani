@@ -96,6 +96,12 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [ ] **T11.1 Pronunciation**: `Pronouncer`, `SpeakButton`, buttons on `WordCard` and in the feedback, auto-play setting. *Refs: R16, D§12.* **Done when:** tests show auto-play speaks the item's Korean word only with the setting on, no button without a Korean voice; previews exist; the owner has heard it on a device.
 - [ ] **T11.2 Vacation mode**: settings toggle, Home card, `shiftReviews`. *Refs: R17, D§12.* **Done when:** tests show nothing due, no lessons and no reminders while on, every review moved by the vacation length after ending, and a reset clearing the mode.
 
+## Phase 12 – Owner requests (findings 3)
+
+- [ ] **T12.1 Practice crash** after the first lessons (findings 3 #2). **Done when:** the owner's path (fresh install → first lessons → "Letzte Lektionen üben") is a UI test and passes; root cause noted in the Decisions log.
+- [ ] **T12.2 Speak shown words** (findings 3 #1). *Refs: R16.3, D§12.* **Done when:** tests show the Meaning prompt and the Recall feedback are spoken with the setting on (default), nothing before a Recall answer, nothing with the setting off.
+- [ ] **T12.3 Speed mode** (findings 3 #3). *Refs: R18, D§13.* **Done when:** tests show a correct answer continues at once with the right notice (up / down / plain), wrong and typo answers unchanged; previews of the notice; the owner has tried it.
+
 ---
 
 ## Later (not v1, keep the architecture open for these)
@@ -151,3 +157,5 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-16 | T11.2 | Vacation mode shifts all review times by the vacation length when it ends (no frozen clock); lessons are paused too | Simplest model that avoids a pile of reviews after a break; matches what learners know from WaniKani |
 | 2026-12-16 | T11.2 | A word relearned ("Wieder lernen") during vacation is moved by the whole vacation length when it ends | Rare; tracking per-item vacation time would need a new field, `updatedAt` is also stamped by note edits |
 | 2026-12-16 | T11.1 | Placement test also shows the speaker button and auto-plays after answers | Same `FeedbackView` everywhere; it is only after the answer, so it gives nothing away |
+| 2026-12-16 | T12.2 | Auto-play default switched to on; Meaning prompts are spoken when shown, Recall answers only in the feedback | Owner wants shown words spoken (findings 3 #1); speaking a Recall answer early would give it away |
+| 2026-12-16 | T12.3 | Speed mode toggle in the session top bar and in Settings; applies to every quiz incl. placement; typos still show feedback | Owner asked for a lightning icon in the flow; one rule everywhere; a typo answer should show the right spelling |

@@ -14,10 +14,10 @@ struct SettingsVacationTests {
         #expect(!model.isOnVacation)
     }
 
-    @Test func autoPlayDefaultsToOffAndIsStored() {
+    @Test func autoPlayDefaultsToOnAndIsStored() {
         let model = AppModel.preview(defaults: Fixture.defaults())
-        #expect(!model.settings.autoPlayAudio)
-        model.settings.autoPlayAudio = true
         #expect(model.settings.autoPlayAudio)
+        model.settings.autoPlayAudio = false
+        #expect(!model.settings.autoPlayAudio)
     }
 }

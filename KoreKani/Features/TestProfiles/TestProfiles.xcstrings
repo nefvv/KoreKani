@@ -1,266 +1,292 @@
 {
-  "sourceLanguage": "de",
-  "strings": {
-    "testprofiles.activeNone": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Echte Daten"
+  "sourceLanguage" : "de",
+  "strings" : {
+    "testprofiles.activeNone" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echte Daten"
           }
         }
       }
     },
-    "testprofiles.banner %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testprofil: %@"
+    "testprofiles.banner %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testprofil: %@"
           }
         }
       }
     },
-    "testprofiles.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein Testprofil läuft nur im Speicher und wird bei jedem Laden neu erzeugt. Deine echten Daten und Erinnerungen bleiben unverändert."
+    "testprofiles.footer" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Testprofil läuft nur im Speicher und wird bei jedem Laden neu erzeugt. Deine echten Daten und Erinnerungen bleiben unverändert."
           }
         }
       }
     },
-    "testprofiles.profile.comeback.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bis Level 18 gelernt, dann 4 Monate nichts: Hunderte Wiederholungen fällig."
+    "testprofiles.profile.comeback.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis Level 18 gelernt, dann 4 Monate nichts: Hunderte Wiederholungen fällig."
           }
         }
       }
     },
-    "testprofiles.profile.comeback.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "4 Monate Pause"
+    "testprofiles.profile.comeback.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Monate Pause"
           }
         }
       }
     },
-    "testprofiles.profile.finished.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle Level freigeschaltet: Level 100 fast fertig, der Abschluss-Hinweis wartet auf Home."
+    "testprofiles.profile.finished.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Level freigeschaltet: Level 100 fast fertig, der Abschluss-Hinweis wartet auf Home."
           }
         }
       }
     },
-    "testprofiles.profile.finished.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle 100 Level"
+    "testprofiles.profile.finished.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle 100 Level"
           }
         }
       }
     },
-    "testprofiles.profile.firstWeek.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seit 5 Tagen dabei, etwa 60 % von Level 1 gelernt, die ersten Wiederholungen sind fällig."
+    "testprofiles.profile.firstWeek.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seit 5 Tagen dabei, etwa 60 % von Level 1 gelernt, die ersten Wiederholungen sind fällig."
           }
         }
       }
     },
-    "testprofiles.profile.firstWeek.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erste Woche"
+    "testprofiles.profile.firstWeek.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erste Woche"
           }
         }
       }
     },
-    "testprofiles.profile.level50.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 50 nach über einem Jahr: Über 500 Wörter geerntet, Wiederholungen aus allen Stufen."
+    "testprofiles.profile.level50.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 50 nach über einem Jahr: Über 500 Wörter geerntet, Wiederholungen aus allen Stufen."
           }
         }
       }
     },
-    "testprofiles.profile.level50.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 50"
+    "testprofiles.profile.level50.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 50"
           }
         }
       }
     },
-    "testprofiles.profile.levelUp.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 3 fast geschafft: Zwei richtige Antworten bei den fälligen Wörtern öffnen Level 4."
+    "testprofiles.profile.levelUp.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 3 fast geschafft: Zwei richtige Antworten bei den fälligen Wörtern öffnen Level 4."
           }
         }
       }
     },
-    "testprofiles.profile.levelUp.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kurz vor dem Level-up"
+    "testprofiles.profile.levelUp.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurz vor dem Level-up"
           }
         }
       }
     },
-    "testprofiles.profile.new.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frisch installiert: Onboarding, Level 1, noch keine Wörter gelernt."
+    "testprofiles.profile.new.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frisch installiert: Onboarding, Level 1, noch keine Wörter gelernt."
           }
         }
       }
     },
-    "testprofiles.profile.new.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neu installiert"
+    "testprofiles.profile.new.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu installiert"
           }
         }
       }
     },
-    "testprofiles.profile.overloaded.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zwei Level in drei Tagen gelernt: Viele frühe Stufen, der Hinweis zu vielen neuen Wörtern erscheint."
+    "testprofiles.profile.overloaded.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Level in drei Tagen gelernt: Viele frühe Stufen, der Hinweis zu vielen neuen Wörtern erscheint."
           }
         }
       }
     },
-    "testprofiles.profile.overloaded.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zu viele Lektionen"
+    "testprofiles.profile.overloaded.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu viele Lektionen"
           }
         }
       }
     },
-    "testprofiles.profile.skipped.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 1–15 übersprungen, danach Level 16–17 gelernt; drei Wörter wurden neu gelernt."
+    "testprofiles.profile.skipped.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 1–15 übersprungen, danach Level 16–17 gelernt; drei Wörter wurden neu gelernt."
           }
         }
       }
     },
-    "testprofiles.profile.skipped.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit Vorwissen gestartet"
+    "testprofiles.profile.skipped.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Vorwissen gestartet"
           }
         }
       }
     },
-    "testprofiles.profile.steady.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 12 nach etwa drei Monaten, ein normaler Tag mit einigen Dutzend Wiederholungen und neuen Lektionen."
+    "testprofiles.profile.steady.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 12 nach etwa drei Monaten, ein normaler Tag mit einigen Dutzend Wiederholungen und neuen Lektionen."
           }
         }
       }
     },
-    "testprofiles.profile.steady.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Regelmäßig dabei"
+    "testprofiles.profile.steady.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regelmäßig dabei"
           }
         }
       }
     },
-    "testprofiles.profile.waiting.summary": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bis Level 4 gelernt und alles wiederholt: Nichts fällig, Home zeigt nur die nächste Wiederholung."
+    "testprofiles.profile.waiting.summary" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis Level 4 gelernt und alles wiederholt: Nichts fällig, Home zeigt nur die nächste Wiederholung."
           }
         }
       }
     },
-    "testprofiles.profile.waiting.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles erledigt"
+    "testprofiles.profile.waiting.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles erledigt"
           }
         }
       }
     },
-    "testprofiles.reload": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil neu laden"
+    "testprofiles.reload" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profil neu laden"
           }
         }
       }
     },
-    "testprofiles.reset": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zurück zu meinen echten Daten"
+    "testprofiles.reset" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zu meinen echten Daten"
           }
         }
       }
     },
-    "testprofiles.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testprofile"
+    "testprofiles.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testprofile"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

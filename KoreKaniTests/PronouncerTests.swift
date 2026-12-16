@@ -47,8 +47,32 @@ struct PronouncerTests {
         #expect(!(onMain is RecordingPronouncer))
     }
 
-    @Test func autoPlaySettingDefaultsOff() {
+    @Test func autoPlaySettingDefaultsOn() {
         let model = AppModel.preview(content: Fixture.content(itemsPerLevel: [1]), clock: FixedClock(Fixture.date), defaults: Fixture.defaults())
-        #expect(!model.settings.autoPlayAudio)
+        #expect(model.settings.autoPlayAudio)
+        #expect(!model.settings.speedMode)
+    }
+
+    @Test func meaningPromptIsSpokenOnAppearButNotItsFeedback() {
+        let pronouncer = RecordingPronouncer()
+        #expect(PronunciationAutoPlay.speak(item, facet: .meaning, at: .prompt, enabled: true, with: pronouncer))
+        #expect(!PronunciationAutoPlay.speak(item, facet: .meaning, at: .feedback, enabled: true, with: pronouncer))
+        #expect(pronouncer.spoken == [item.korean])
+    }
+
+    @Test func recallIsSpokenOnlyInTheFeedback() {
+        let pronouncer = RecordingPronouncer()
+        #expect(!PronunciationAutoPlay.speak(item, facet: .recall, at: .prompt, enabled: true, with: pronouncer))
+        #expect(pronouncer.spoken.isEmpty)
+        #expect(PronunciationAutoPlay.speak(item, facet: .recall, at: .feedback, enabled: true, with: pronouncer))
+        #expect(pronouncer.spoken == [item.korean])
+    }
+
+    @Test func questionAutoPlayIsSilentWithSettingOffOrNoVoice() {
+        let off = RecordingPronouncer()
+        #expect(!PronunciationAutoPlay.speak(item, facet: .meaning, at: .prompt, enabled: false, with: off))
+        let noVoice = RecordingPronouncer(isAvailable: false)
+        #expect(!PronunciationAutoPlay.speak(item, facet: .recall, at: .feedback, enabled: true, with: noVoice))
+        #expect(off.spoken.isEmpty && noVoice.spoken.isEmpty)
     }
 }

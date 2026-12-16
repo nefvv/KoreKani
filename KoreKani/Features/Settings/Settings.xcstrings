@@ -51,6 +51,16 @@
         }
       }
     },
+    "settings.autoPlayAudio.footer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spricht koreanische Wörter, sobald sie angezeigt werden. Aus: nur über das Lautsprecher-Symbol."
+          }
+        }
+      }
+    },
     "settings.batchSize": {
       "localizations": {
         "de": {
@@ -555,6 +565,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erinnerungen"
+          }
+        }
+      }
+    },
+    "settings.speedMode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schnellmodus"
+          }
+        }
+      }
+    },
+    "settings.speedMode.footer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtige Antworten gehen sofort zur nächsten Frage."
           }
         }
       }

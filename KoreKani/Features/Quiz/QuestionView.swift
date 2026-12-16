@@ -41,6 +41,14 @@ import KoreanCore
 /// ("↑ Keimling II") below "Richtig!", and auto-continue waits 1.2 s instead of 0.6 s.
 /// The flow clears it when the question changes (`advance()`).
 ///
+/// **Speed mode (R18):** with `model.settings.speedMode` on, a plainly correct answer (not a typo,
+/// not "Als richtig werten") calls `onContinue` at once and shows `QuizSpeedToast` over the next
+/// question for ~1.5 s (the overlay lives here, so it survives the question change).
+/// `speedNoticeShowsStage` is false for the lesson quiz, whose notice is always plain.
+///
+/// **Auto-play (R16.3):** a Meaning question speaks its Korean prompt when it appears (also a
+/// requeued one); Recall feedback speaks in `FeedbackView`.
+///
 /// **Identity:** flows keep one `QuestionView` in the tree for the whole quiz and must not
 /// apply `.id(question.id)`: the `AnswerTextField` stays first responder from one typing
 /// question to the next (design §8). This view keys its own input by `question.id`, so a new id
@@ -59,8 +67,11 @@ struct QuestionView: View {
     let onContinue: () -> Void
     let onCorrect: () -> Void
     let stageChange: StageChange?
+    let speedNoticeShowsStage: Bool
 
     @Environment(AppModel.self) private var model
+    @Environment(\.pronouncer) private var pronouncer
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Read through `input`, never directly: it may still belong to the previous question.
     @State private var stored: QuizInput
@@ -68,6 +79,16 @@ struct QuestionView: View {
     @State private var retryCount = 0
     /// The question the one-time keyboard hint is shown for (R10.2).
     @State private var hintQuestionID: Int?
+    /// The speed-mode notice on screen; `id` restarts its hide timer when a new one replaces it.
+    @State private var toast: Toast?
+    @State private var toastCount = 0
+    /// Spoken together with the next question's announcement.
+    @State private var pendingNoticeText: AttributedString?
+
+    private struct Toast: Equatable {
+        let id: Int
+        let notice: QuizSpeedNotice
+    }
 
     private static let feedbackAnchor = "feedbackAnchor"
 
@@ -78,7 +99,8 @@ struct QuestionView: View {
         submit: @escaping (Answer) -> AnswerOutcome?,
         onContinue: @escaping () -> Void,
         onCorrect: @escaping () -> Void,
-        stageChange: StageChange? = nil
+        stageChange: StageChange? = nil,
+        speedNoticeShowsStage: Bool = true
     ) {
         self.question = question
         self.outcome = outcome
@@ -87,6 +109,7 @@ struct QuestionView: View {
         self.onContinue = onContinue
         self.onCorrect = onCorrect
         self.stageChange = stageChange
+        self.speedNoticeShowsStage = speedNoticeShowsStage
         _stored = State(initialValue: QuizInput(question: question))
     }
 
@@ -114,7 +137,15 @@ struct QuestionView: View {
                 .padding()
             }
             .scrollBounceBehavior(.basedOnSize)
-            .onChange(of: outcome) { _, new in
+            .onChange(of: outcome) { old, new in
+                if let notice = QuizSpeedMode.notice(
+                    enabled: model.settings.speedMode, previous: old, outcome: new,
+                    stageChange: stageChange, showsStage: speedNoticeShowsStage
+                ) {
+                    showToast(notice)
+                    continueOnce()
+                    return
+                }
                 guard let new else { return }
                 // With the keyboard up the feedback can sit below the fold; "Weiter" must be visible.
                 proxy.scrollTo(Self.feedbackAnchor, anchor: .bottom)
@@ -129,6 +160,20 @@ struct QuestionView: View {
             }
         }
         .sensoryFeedback(.warning, trigger: retryCount)
+        .overlay(alignment: .top) {
+            if let toast {
+                QuizSpeedToast(notice: toast.notice)
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
+                    .allowsHitTesting(false)
+            }
+        }
+        .task(id: toast?.id) {
+            guard toast != nil else { return }
+            try? await Task.sleep(for: QuizSpeedMode.noticeDuration)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.25)) { toast = nil }
+            pendingNoticeText = nil
+        }
         .task(id: AutoContinue(questionID: question.id, autoContinues: outcome == .correct)) {
             guard outcome == .correct else { return }
             try? await Task.sleep(for: StageChange.autoContinueDelay(for: stageChange))
@@ -138,7 +183,12 @@ struct QuestionView: View {
         .onAppear(perform: readKeyboardHint)
         .onChange(of: question.id) {
             readKeyboardHint()
-            QuizAnnouncer.question(question)
+            QuizAnnouncer.question(question, prefix: pendingNoticeText)
+            pendingNoticeText = nil
+        }
+        // Auto-play (R16.3): the Korean prompt of a Meaning question, once per question id.
+        .onChange(of: question.id, initial: true) {
+            PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .prompt, enabled: model.settings.autoPlayAudio, with: pronouncer)
         }
     }
 
@@ -262,6 +312,12 @@ struct QuestionView: View {
             retryCount += 1
             QuizAnnouncer.retry(retry, facet: question.facet)
         }
+    }
+
+    private func showToast(_ notice: QuizSpeedNotice) {
+        toastCount += 1
+        withAnimation(.easeOut(duration: 0.2)) { toast = Toast(id: toastCount, notice: notice) }
+        pendingNoticeText = QuizAnnouncer.speedNoticeText(notice)
     }
 
     private func continueOnce() {

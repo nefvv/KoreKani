@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The focus-mode frame of lessons and reviews (design §8): its own `NavigationStack`, an "X"
 /// (end) at the top left and a thin progress bar at the top. Used inside the full-screen
-/// cover, so there is no tab bar.
+/// cover, so there is no tab bar. A lightning button at the top right turns speed mode on and
+/// off (R18.1); it reads `AppModel.settings.speedMode`, so the model must be in the environment.
 struct SessionContainer<Content: View>: View {
     /// 0…1.
     let progress: Double
@@ -10,6 +11,7 @@ struct SessionContainer<Content: View>: View {
     let onEnd: () -> Void
     private let content: Content
     @Environment(\.pronouncer) private var pronouncer
+    @Environment(AppModel.self) private var model
 
     init(progress: Double, onEnd: @escaping () -> Void, @ViewBuilder content: () -> Content) {
         self.progress = progress
@@ -36,9 +38,50 @@ struct SessionContainer<Content: View>: View {
                             }
                         }
                     }
+                    ToolbarItem(placement: .primaryAction) {
+                        SpeedModeButton(isOn: Bindable(model.settings).speedMode)
+                    }
                 }
         }
         // Closing a lesson or review stops speech (R16.4).
         .onDisappear { pronouncer.stop() }
     }
 }
+
+/// The lightning toggle of the session top bar: `bolt` off, `bolt.fill` on; VoiceOver "Schnellmodus", "An"/"Aus".
+struct SpeedModeButton: View {
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Button {
+            isOn.toggle()
+        } label: {
+            Label {
+                Text("common.speedmode")
+            } icon: {
+                Image(systemName: isOn ? "bolt.fill" : "bolt")
+            }
+        }
+        .tint(isOn ? .yellow : nil)
+        .accessibilityValue(isOn ? Text("common.on") : Text("common.off"))
+        .sensoryFeedback(.selection, trigger: isOn)
+    }
+}
+
+#if DEBUG
+#Preview("Session top bar, speed mode off") {
+    SessionContainer(progress: 0.4, onEnd: {}) {
+        Color.clear
+    }
+    .environment(AppModel.firstLaunch)
+}
+
+#Preview("Session top bar, speed mode on") {
+    let model = AppModel.firstLaunch
+    model.settings.speedMode = true
+    return SessionContainer(progress: 0.4, onEnd: {}) {
+        Color.clear
+    }
+    .environment(model)
+}
+#endif

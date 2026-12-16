@@ -34,7 +34,13 @@ add a row for every new one.
   They found the slow launch at high levels (`reconcile` re-read all rows per level: 6.9 s → 0.5 s
   at level 100). Open owner observations: no overload hint for a big overdue pile, forecast text
   under a pile, Wörter list always starts at level 1.
-- Tests: 432 in KoreanCore (`swift test`), 176 app unit tests, 15 UI tests (end-to-end
+- Phase 12 (findings 3, spec R16.3 changed, R18, design §13, tasks T12): auto-play now on by
+  default and speaks Meaning prompts when shown, Recall answers only in the feedback; speed mode
+  (`settings.speedMode`, ⚡ in `SessionContainer`, `QuizSpeedMode` decision, `QuizSpeedToast`).
+  Built by Sonnet; the Opus review was skipped (session interrupted) – worth one before release.
+  Practice crash (#2) not reproduced in the Simulator (`PracticeAfterFirstLessonsTests` cover the
+  owner's path); needs the owner's Xcode error line or backtrace.
+- Tests: 432 in KoreanCore (`swift test`), 188 app unit tests, 18 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

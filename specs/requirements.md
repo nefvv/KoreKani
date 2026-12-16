@@ -176,7 +176,7 @@ Terms:
 
 - **R16.1** WHERE the device has a Korean voice, a speaker button ("Aussprache anhören") SHALL appear next to the Korean word on lesson cards and in the word detail, and next to each shown example sentence. Tapping it SHALL speak that text with the system's Korean (ko-KR) voice. Without a Korean voice no speaker button is shown.
 - **R16.2** After an answer in a review, the lesson quiz or practice, the feedback SHALL show the same speaker button for the item's Korean word.
-- **R16.3** A setting "Aussprache automatisch abspielen" (default off) SHALL speak the Korean word when a lesson card appears and when the feedback for an answer appears.
+- **R16.3** A setting "Aussprache automatisch abspielen" (default **on**, findings 3 #1) SHALL speak the Korean word as soon as it is shown: when a lesson card appears, when a question shows the Korean word as its prompt (Meaning questions), and when the feedback of a question that asked for the Korean word (Recall) appears. It SHALL NOT speak a Recall answer before it was answered. Its footer: "Spricht koreanische Wörter, sobald sie angezeigt werden. Aus: nur über das Lautsprecher-Symbol."
 - **R16.4** Speaking new text SHALL stop the text being spoken; closing a lesson or review SHALL stop speech. Other audio (music, podcasts) SHALL be lowered while speaking, not stopped.
 
 ## R17 Vacation mode (Later L6)
@@ -185,3 +185,13 @@ Terms:
 - **R17.2** WHILE vacation mode is on, no item SHALL be due, no reviews or lessons SHALL be startable, and no reminders SHALL be scheduled. The Home screen SHALL show, instead of the primary card, forecast and practice card, a card "Urlaubsmodus" with "Seit {Datum}" and a button "Urlaubsmodus beenden". The Wörter tab and Settings work as usual.
 - **R17.3** WHEN vacation mode is turned off, THE app SHALL move every scheduled review (items with a next review time) forward by the time vacation mode was on, then reschedule the reminders. Stages and statistics do not change.
 - **R17.4** A progress reset (R8.2) SHALL turn vacation mode off without moving anything.
+
+## R18 Speed mode (owner request, findings 3 #3)
+
+- **R18.1** Every quiz session (lesson quiz, review, practice, placement) SHALL show a lightning button (SF Symbol `bolt` / `bolt.fill` when on, VoiceOver "Schnellmodus", value an/aus) in its top bar that turns speed mode on and off. The choice is kept (`settings.speedMode`, default off) and also offered in Settings as "Schnellmodus" with the footer "Richtige Antworten gehen sofort zur nächsten Frage."
+- **R18.2** WHILE speed mode is on, a correct answer SHALL go to the next question at once, without the feedback screen. A small floating notice SHALL appear over the next question for about 1.5 s without blocking it:
+  - "Richtig" with ↑ and the new stage in green when the word moved up,
+  - "Richtig" with ↓ and the new stage in orange when it moved down because of an earlier mistake in this session,
+  - "Richtig" alone when the stage does not change (another facet still open, lesson quiz, practice, placement).
+  Icon and text, never color alone; VoiceOver announces the notice.
+- **R18.3** Wrong answers, answers accepted with a typo, retries (wrong script, other word) and "Als richtig werten" SHALL behave as without speed mode.

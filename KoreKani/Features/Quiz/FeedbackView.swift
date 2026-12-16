@@ -49,9 +49,10 @@ struct FeedbackView: View {
             }
         }
         .onAppear {
-            // Auto-play (R16.3): once when a judged feedback appears; retries show nothing.
+            // Auto-play (R16.3): once when a judged feedback appears, and only after a Recall
+            // question (a Meaning question already spoke its prompt); retries show nothing.
             guard Self.isJudged(outcome) else { return }
-            PronunciationAutoPlay.speak(question.item, enabled: model.settings.autoPlayAudio, with: pronouncer)
+            PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .feedback, enabled: model.settings.autoPlayAudio, with: pronouncer)
         }
     }
 
