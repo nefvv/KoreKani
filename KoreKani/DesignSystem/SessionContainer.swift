@@ -9,6 +9,7 @@ struct SessionContainer<Content: View>: View {
     /// The "X": the flow decides whether to confirm, save or just close.
     let onEnd: () -> Void
     private let content: Content
+    @Environment(\.pronouncer) private var pronouncer
 
     init(progress: Double, onEnd: @escaping () -> Void, @ViewBuilder content: () -> Content) {
         self.progress = progress
@@ -37,5 +38,7 @@ struct SessionContainer<Content: View>: View {
                     }
                 }
         }
+        // Closing a lesson or review stops speech (R16.4).
+        .onDisappear { pronouncer.stop() }
     }
 }

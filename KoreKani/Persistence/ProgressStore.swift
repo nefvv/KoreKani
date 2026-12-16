@@ -210,6 +210,16 @@ import SwiftData
         persist()
     }
 
+    func shiftReviews(by interval: TimeInterval, at date: Date) {
+        for row in fetch(ItemProgress.self) {
+            guard let next = row.nextReviewAt else { continue }
+            row.nextReviewAt = next.addingTimeInterval(interval)
+            row.updatedAt = date
+        }
+        // `persist()` drops the states cache, so the next `allStates()` reads the shifted dates.
+        persist()
+    }
+
     func resetAll(at date: Date) {
         for row in fetch(ItemProgress.self) { context.delete(row) }
         for row in fetch(LevelProgress.self) { context.delete(row) }

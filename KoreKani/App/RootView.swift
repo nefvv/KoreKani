@@ -82,7 +82,7 @@ struct RootView: View {
             }
         }
         .sheet(item: $sheet, onDismiss: sheetDismissed) { kind in
-            LevelUpSheet(kind: kind) { startLessonsAfterSheet = model.lessonReadyCount > 0 }
+            LevelUpSheet(kind: kind) { startLessonsAfterSheet = model.lessonReadyCount > 0 && !model.isOnVacation }
         }
         .onChange(of: tab, initial: true) { presentPendingSheet() }
         .onChange(of: model.pendingLevelUp) { presentPendingSheet() }

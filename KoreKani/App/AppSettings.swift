@@ -25,6 +25,8 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let allowCorrection = "settings.allowCorrection"
         static let remindersEnabled = "settings.remindersEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
+        static let autoPlayAudio = "settings.autoPlayAudio"
+        static let vacationStart = "settings.vacationStart"
         static let onboardingDone = "state.onboardingDone"
         static let keyboardHintShown = "state.keyboardHintShown"
         static let debugClockOffset = "debug.clockOffset"
@@ -88,6 +90,32 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.reminderMinutes) { defaults.set(newValue, forKey: Key.reminderMinutes) }
+        }
+    }
+
+    /// "Aussprache automatisch abspielen" (R16.3). Default off.
+    var autoPlayAudio: Bool {
+        get {
+            access(keyPath: \.autoPlayAudio)
+            return defaults.bool(forKey: Key.autoPlayAudio)
+        }
+        set {
+            withMutation(keyPath: \.autoPlayAudio) { defaults.set(newValue, forKey: Key.autoPlayAudio) }
+        }
+    }
+
+    /// When vacation mode was turned on (R17, design §12); nil while it is off. Only `AppModel`
+    /// writes it (`startVacation()`, `endVacation()`, `resetProgress()`).
+    var vacationStart: Date? {
+        get {
+            access(keyPath: \.vacationStart)
+            return defaults.object(forKey: Key.vacationStart) as? Date
+        }
+        set {
+            withMutation(keyPath: \.vacationStart) {
+                if let newValue { defaults.set(newValue, forKey: Key.vacationStart) }
+                else { defaults.removeObject(forKey: Key.vacationStart) }
+            }
         }
     }
 

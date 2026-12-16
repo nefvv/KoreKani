@@ -39,20 +39,25 @@ struct WordCard: View {
         let others = item.otherMeanings(for: locale)
         VStack(spacing: 16) {
             VStack(spacing: 8) {
-                KoreanText(item.korean, size: .hero)
-                Text(meaning.primary)
-                    .font(.title2.weight(.semibold))
-                    .multilineTextAlignment(.center)
-                if !others.isEmpty {
-                    Text("word.also \(others.joined(separator: ", "))")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                HStack(spacing: 8) {
+                    KoreanText(item.korean, size: .hero)
+                    SpeakButton(text: item.korean)
                 }
-                WordClassChip(wordClass: item.wordClass)
+                VStack(spacing: 8) {
+                    Text(meaning.primary)
+                        .font(.title2.weight(.semibold))
+                        .multilineTextAlignment(.center)
+                    if !others.isEmpty {
+                        Text("word.also \(others.joined(separator: ", "))")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    WordClassChip(wordClass: item.wordClass)
+                }
+                .accessibilityElement(children: .combine)
             }
             .frame(maxWidth: .infinity)
-            .accessibilityElement(children: .combine)
 
             if let note = meaning.note, !note.isEmpty {
                 Card {
@@ -83,6 +88,14 @@ struct WordCard: View {
     }
 
     private func exampleView(_ example: Example) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            exampleText(example)
+            Spacer(minLength: 0)
+            SpeakButton(text: example.ko)
+        }
+    }
+
+    private func exampleText(_ example: Example) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             KoreanText(example.ko, size: .body)
                 .multilineTextAlignment(.leading)
@@ -104,5 +117,6 @@ struct WordCard: View {
         WordCard(item: content!.allItems[0], locale: "de", examplesExpanded: true).padding()
     }
     .background(Color(.systemGroupedBackground))
+    .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 #endif

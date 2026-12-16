@@ -25,18 +25,53 @@ struct FeedbackView: View {
     var stageChange: StageChange?
 
     @Environment(AppModel.self) private var model
+    @Environment(\.pronouncer) private var pronouncer
     @ScaledMetric(relativeTo: .title) private var answerSize = 34
 
     var body: some View {
+        // A VStack, not a Group: a Group would hand `onAppear` to the switched branch, which
+        // appears anew when "Als richtig werten" turns `.wrong` into `.correct`. This way
+        // auto-play runs once per answer: `QuestionView` inserts this view for each judged
+        // outcome and removes it on `advance()`.
+        VStack(spacing: 0) {
+            switch outcome {
+            case .correct:
+                VStack(spacing: 8) {
+                    correct
+                    speakRow(showsWord: true)
+                }
+            case .correctWithTypo(let matched):
+                typo(matched: matched)
+            case .wrong(let diff):
+                wrong(diff: diff)
+            case .wrongScript, .otherItem:
+                EmptyView()
+            }
+        }
+        .onAppear {
+            // Auto-play (R16.3): once when a judged feedback appears; retries show nothing.
+            guard Self.isJudged(outcome) else { return }
+            PronunciationAutoPlay.speak(question.item, enabled: model.settings.autoPlayAudio, with: pronouncer)
+        }
+    }
+
+    private static func isJudged(_ outcome: AnswerOutcome) -> Bool {
         switch outcome {
-        case .correct:
-            correct
-        case .correctWithTypo(let matched):
-            typo(matched: matched)
-        case .wrong(let diff):
-            wrong(diff: diff)
-        case .wrongScript, .otherItem:
-            EmptyView()
+        case .correct, .correctWithTypo, .wrong: true
+        case .wrongScript, .otherItem: false
+        }
+    }
+
+    /// The speaker button for the item's Korean word (R16.2), outside the banner (which is a
+    /// button or one combined VoiceOver element). `showsWord`: where the banner does not already
+    /// show the Korean word. Nothing without a Korean voice, so the feedback looks as before.
+    @ViewBuilder private func speakRow(showsWord: Bool) -> some View {
+        if pronouncer.isAvailable {
+            HStack(spacing: 8) {
+                if showsWord { KoreanText(question.item.korean, size: .body, weight: .semibold) }
+                SpeakButton(text: question.item.korean)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -68,6 +103,7 @@ struct FeedbackView: View {
                     Text("quiz.feedback.typo \(matched)", tableName: "Quiz")
                 }
             }
+            speakRow(showsWord: true)
             Button(action: onContinue) { Text("common.next") }.primaryButtonStyle()
         }
     }
@@ -119,6 +155,7 @@ struct FeedbackView: View {
                     }
                 }
             }
+            speakRow(showsWord: false)
             VStack(spacing: 8) {
                 Button(action: onContinue) { Text("common.next") }.primaryButtonStyle()
                 if QuizInput.offersCorrection(question: question, outcome: outcome, canCorrect: canCorrect) {
@@ -207,45 +244,54 @@ struct FeedbackView: View {
 #Preview("Correct") {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, up to Keimling II") {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, down after a mistake") {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 6, to: 5))
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, unchanged at Keimling I") {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 1))
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Typo") {
     FeedbackView(question: Question.previewMeaning, outcome: .correctWithTypo(matched: "Wasser"), canCorrect: false, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, multiple choice") {
     FeedbackView(question: Question.previewMeaning, outcome: .wrong(diff: nil), canCorrect: false, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, typed German, can correct") {
     FeedbackView(question: Question.previewTypingGerman, outcome: .wrong(diff: nil), canCorrect: true, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, typed Korean, syllable diff, can correct") {
     FeedbackView(question: Question.previewTypingKorean, outcome: .wrong(diff: [0]), canCorrect: true, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, recall tiles, syllable diff") {
     FeedbackView(question: Question.previewRecall, outcome: .wrong(diff: [0]), canCorrect: false, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 #endif

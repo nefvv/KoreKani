@@ -10,4 +10,6 @@ enum HomeAction: Equatable, Sendable {
     case waiting(nextReview: Date)
     /// No lessons and no review scheduled any more: "Alles gelernt".
     case allLearned
+    /// Vacation mode is on (R17.2): "Urlaubsmodus" with the start date and a button to end it.
+    case vacation(since: Date)
 }

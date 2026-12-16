@@ -102,6 +102,16 @@ extension AppModel {
         }
     }
 
+    /// Vacation mode on since two days, with reviews that would be due: the Home vacation card.
+    static var onVacation: AppModel {
+        let model = preview { store, content, now in
+            store.overwrite(started(Array(levelItems(content).prefix(8)), stage: 2, nextReview: now.addingTimeInterval(-3600), now: now), at: now)
+        }
+        model.settings.vacationStart = previewDate.addingTimeInterval(-2 * 86_400)
+        model.refresh()
+        return model
+    }
+
     // MARK: - Helpers
 
     private static func previewDefaults() -> UserDefaults {

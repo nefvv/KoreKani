@@ -3,7 +3,8 @@
 A Korean vocabulary app for iPhone, made for German speakers who can already read Hangul. Words are grouped into levels, the learner decides when to start new ones, and reviews come back on a spaced-repetition schedule.
 
 > **Status (December 2026):** feature-complete for v1 and running on a real iPhone.
-> **5,016 words in 100 levels**, all automated checks green. Open: checks that need a person
+> **5,016 words in 100 levels**, all automated checks green. New since v1: pronunciation
+> (system Korean voice) and a vacation mode. Open: checks that need a person
 > or a device (keyboard switching, notifications, accessibility, a native check of the words)
 > and the release preparation.
 
@@ -24,7 +25,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **141** ✅ |
+| App unit tests | **161** ✅ |
 | UI tests (Simulator, end-to-end) | **5** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
@@ -42,8 +43,10 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Skipping known words and levels ("Vorwissen") | ✅ built |
 | Placement test (jumps ahead, ~50 questions to reach level 90) | ✅ built |
 | Practice mode for recent lessons and harvested words | ✅ built |
+| Pronunciation: speaker button on cards, examples and feedback; optional auto-play | ✅ built, device check open |
+| Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
 | Checks that need a person or a real device | 🟡 open (see below) |
-| iCloud sync, audio, grammar items, widgets | ⏳ later (after v1) |
+| iCloud sync, recorded audio, grammar items, widgets | ⏳ later |
 
 ### Task progress by phase
 
@@ -63,13 +66,14 @@ is missing is their "Done when" check on a device or by a person.
 | 8 · Content v1 | 0 / 1 | `░░░░░░░░░░` replaced by phase 10 |
 | 9 · Skip, placement, practice | 3 / 4 | `████████░░` |
 | 10 · Content v2 (5,000 words) | 4 / 5 | `████████░░` |
-| **Total** | **34 / 51** | `███████░░░` |
+| 11 · Pronunciation, vacation mode | 0 / 2 | `░░░░░░░░░░` built, owner check open |
+| **Total** | **34 / 53** | `███████░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
     "Done" : 34
-    "Built, waiting for a device or human check" : 12
+    "Built, waiting for a device or human check" : 14
     "Open" : 5
 ```
 
@@ -138,5 +142,6 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
 
 - [ ] Device checks: keyboard switching, notifications, relaunch persistence, accessibility pass
 - [ ] Owner spot-check of the new vocabulary (levels 7–100)
+- [ ] Owner check of pronunciation and vacation mode on a device
 - [ ] Release preparation: archive build, performance measurement, CI
-- [ ] Later: iCloud sync, audio, grammar items, widgets
+- [ ] Later: iCloud sync, recorded audio, grammar items, widgets

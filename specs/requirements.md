@@ -171,3 +171,17 @@ Terms:
   - "Geerntete Wörter üben" – words at stage 9 (including skipped ones).
 - **R15.2** A practice session SHALL ask up to 20 randomly chosen words of that set with the facets and answer modes of a review at the word's stage (design §5; harvested words use the stage 8 plan). It works like a review session (requeue after wrong answers, retries, "Als richtig werten").
 - **R15.3** Practice SHALL NOT change stages, schedules, statistics or the level unlock, and SHALL NOT show stage changes after answers. Its summary SHALL show the ✓/✗ counts and say that stages stay unchanged ("Beim Üben bleiben die Stufen unverändert."), without the up/down lists.
+
+## R16 Pronunciation (Later L2)
+
+- **R16.1** WHERE the device has a Korean voice, a speaker button ("Aussprache anhören") SHALL appear next to the Korean word on lesson cards and in the word detail, and next to each shown example sentence. Tapping it SHALL speak that text with the system's Korean (ko-KR) voice. Without a Korean voice no speaker button is shown.
+- **R16.2** After an answer in a review, the lesson quiz or practice, the feedback SHALL show the same speaker button for the item's Korean word.
+- **R16.3** A setting "Aussprache automatisch abspielen" (default off) SHALL speak the Korean word when a lesson card appears and when the feedback for an answer appears.
+- **R16.4** Speaking new text SHALL stop the text being spoken; closing a lesson or review SHALL stop speech. Other audio (music, podcasts) SHALL be lowered while speaking, not stopped.
+
+## R17 Vacation mode (Later L6)
+
+- **R17.1** Settings SHALL have a toggle "Urlaubsmodus" with the footer "Pausiert Wiederholungen, Lektionen und Erinnerungen. Beim Beenden werden alle Wiederholungen um die Urlaubszeit verschoben."
+- **R17.2** WHILE vacation mode is on, no item SHALL be due, no reviews or lessons SHALL be startable, and no reminders SHALL be scheduled. The Home screen SHALL show, instead of the primary card, forecast and practice card, a card "Urlaubsmodus" with "Seit {Datum}" and a button "Urlaubsmodus beenden". The Wörter tab and Settings work as usual.
+- **R17.3** WHEN vacation mode is turned off, THE app SHALL move every scheduled review (items with a next review time) forward by the time vacation mode was on, then reschedule the reminders. Stages and statistics do not change.
+- **R17.4** A progress reset (R8.2) SHALL turn vacation mode off without moving anything.

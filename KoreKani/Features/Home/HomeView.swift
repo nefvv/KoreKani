@@ -34,7 +34,9 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
                 }
-                forecastCard
+                if !model.isOnVacation {
+                    forecastCard
+                }
                 stageCard
             }
             .padding()
@@ -107,6 +109,8 @@ struct HomeView: View {
             Card {
                 Text("home.allLearned", tableName: "Home").font(.title3.weight(.semibold))
             }
+        case .vacation(let since):
+            HomeVacationCard(since: since)
         }
     }
 
@@ -174,6 +178,14 @@ struct HomeView: View {
 
 #Preview("Everything learned, dark") {
     NavigationStack { HomeView() }.environment(AppModel.everythingLearned).preferredColorScheme(.dark)
+}
+
+#Preview("Vacation") {
+    NavigationStack { HomeView() }.environment(AppModel.onVacation)
+}
+
+#Preview("Vacation, dark") {
+    NavigationStack { HomeView() }.environment(AppModel.onVacation).preferredColorScheme(.dark)
 }
 
 #Preview("Overload hint") {
