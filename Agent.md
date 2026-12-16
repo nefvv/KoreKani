@@ -37,10 +37,11 @@ add a row for every new one.
 - Phase 12 (findings 3, spec R16.3 changed, R18, design §13, tasks T12): auto-play now on by
   default and speaks Meaning prompts when shown, Recall answers only in the feedback; speed mode
   (`settings.speedMode`, ⚡ in `SessionContainer`, `QuizSpeedMode` decision, `QuizSpeedToast`).
-  Built by Sonnet; the Opus review was skipped (session interrupted) – worth one before release.
+  Built by Sonnet, reviewed by Opus (3 fixes: no feedback flash in speed mode, first lesson-quiz prompt
+  no longer cut off, launch-argument override of auto-play).
   Practice crash (#2) not reproduced in the Simulator (`PracticeAfterFirstLessonsTests` cover the
   owner's path); needs the owner's Xcode error line or backtrace.
-- Tests: 432 in KoreanCore (`swift test`), 188 app unit tests, 18 UI tests (end-to-end
+- Tests: 432 in KoreanCore (`swift test`), 190 app unit tests, 18 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

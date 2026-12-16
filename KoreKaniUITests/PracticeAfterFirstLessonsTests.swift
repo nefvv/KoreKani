@@ -38,7 +38,8 @@ final class PracticeAfterFirstLessonsTests: XCTestCase {
 
     @MainActor private func run(autoPlay: Bool) {
         let app = XCUIApplication()
-        app.launchArguments = ["-uitest-reset"] + (autoPlay ? ["-settings.autoPlayAudio", "YES"] : [])
+        // Auto-play is on by default (R16.3); the argument domain reaches the UI-test defaults suite.
+        app.launchArguments = ["-uitest-reset", "-settings.autoPlayAudio", autoPlay ? "YES" : "NO"]
         app.launch()
 
         tap(app.buttons["Weiter"])

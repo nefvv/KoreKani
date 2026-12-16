@@ -29,7 +29,7 @@ import KoreanCore
 ///   this view calls `submit` no more for that question id.
 /// - `onContinue`: the flow calls `session.advance()`. Called at most once per question id:
 ///   on "Weiter", on a tap on the correct banner, or **by itself** 0.6 s (1.2 s with a stage change) after `.correct`
-///   (R5.5) – the flows run no timer. `.correctWithTypo` waits for "Weiter" so the corrected
+///   (R5.5), or at once in speed mode (below) – the flows run no timer. `.correctWithTypo` waits for "Weiter" so the corrected
 ///   spelling can be read (R6.2). After "Als richtig werten" the outcome turns `.correct` and
 ///   the same auto-continue applies.
 /// - `onCorrect`: "Als richtig werten"; the flow calls `session.correctLast()` and saves its
@@ -41,9 +41,10 @@ import KoreanCore
 /// ("↑ Keimling II") below "Richtig!", and auto-continue waits 1.2 s instead of 0.6 s.
 /// The flow clears it when the question changes (`advance()`).
 ///
-/// **Speed mode (R18):** with `model.settings.speedMode` on, a plainly correct answer (not a typo,
-/// not "Als richtig werten") calls `onContinue` at once and shows `QuizSpeedToast` over the next
-/// question for ~1.5 s (the overlay lives here, so it survives the question change).
+/// **Speed mode (R18):** with `model.settings.speedMode` on when the answer is submitted, a plainly
+/// correct answer (not a typo, not "Als richtig werten") shows no feedback: `onContinue` is called
+/// as soon as the outcome arrives, and `QuizSpeedToast` shows over the next question for ~1.5 s
+/// (the overlay lives here, so it survives the question change).
 /// `speedNoticeShowsStage` is false for the lesson quiz, whose notice is always plain.
 ///
 /// **Auto-play (R16.3):** a Meaning question speaks its Korean prompt when it appears (also a
@@ -82,6 +83,8 @@ struct QuestionView: View {
     /// The speed-mode notice on screen; `id` restarts its hide timer when a new one replaces it.
     @State private var toast: Toast?
     @State private var toastCount = 0
+    /// The question whose plainly correct answer goes on at once (R18.2), set in `send`.
+    @State private var speedQuestionID: Int?
     /// Spoken together with the next question's announcement.
     @State private var pendingNoticeText: AttributedString?
 
@@ -117,6 +120,11 @@ struct QuestionView: View {
 
     private var isAnswered: Bool { outcome != nil || input.isJudged }
 
+    /// Speed mode takes this answer straight to the next question: its feedback is never inserted
+    /// (not even for one update, where its auto-play would speak a Recall answer over the next
+    /// question). Also true while the lesson flow closes on such an answer.
+    private var continuesAtOnce: Bool { speedQuestionID == question.id && outcome == .correct }
+
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
@@ -129,7 +137,7 @@ struct QuestionView: View {
                     if hintQuestionID == question.id {
                         keyboardHint
                     }
-                    if let outcome {
+                    if let outcome, !continuesAtOnce {
                         FeedbackView(question: question, outcome: outcome, canCorrect: canCorrect, onContinue: continueOnce, onCorrect: onCorrect, stageChange: stageChange)
                             .id(Self.feedbackAnchor)
                     }
@@ -137,16 +145,14 @@ struct QuestionView: View {
                 .padding()
             }
             .scrollBounceBehavior(.basedOnSize)
-            .onChange(of: outcome) { old, new in
-                if let notice = QuizSpeedMode.notice(
-                    enabled: model.settings.speedMode, previous: old, outcome: new,
-                    stageChange: stageChange, showsStage: speedNoticeShowsStage
-                ) {
-                    showToast(notice)
+            .onChange(of: outcome) { _, new in
+                guard let new else { return }
+                if continuesAtOnce {
+                    // `stageChange` is the flow's value for this answer by now (set in `submit`).
+                    showToast(QuizSpeedNotice(stageChange: stageChange, showsStage: speedNoticeShowsStage))
                     continueOnce()
                     return
                 }
-                guard let new else { return }
                 // With the keyboard up the feedback can sit below the fold; "Weiter" must be visible.
                 proxy.scrollTo(Self.feedbackAnchor, anchor: .bottom)
                 QuizAnnouncer.feedback(new, question: question, locale: model.content.locale, stageChange: stageChange)
@@ -307,6 +313,9 @@ struct QuestionView: View {
 
     private func send(_ answer: Answer) {
         guard !isAnswered, let result = submit(answer) else { return }
+        if QuizSpeedMode.continuesAtOnce(enabled: model.settings.speedMode, answered: result) {
+            speedQuestionID = question.id
+        }
         update { $0.record(result) }
         if result.isRetry, let retry = input.retry {
             retryCount += 1

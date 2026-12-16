@@ -17,21 +17,17 @@ enum QuizSpeedNotice: Equatable, Sendable {
     }
 }
 
-/// The speed-mode decision (R18, design §13) as a pure function, so it is unit-testable.
+/// The speed-mode decision (R18, design §13) as pure functions, so it is unit-testable.
 enum QuizSpeedMode {
-    /// The notice to show when a question continues at once, nil when it does not (the normal
-    /// feedback appears). It continues only when speed mode is on and the answer was judged
-    /// plainly correct right now: not wrong, not a typo, and not "Als richtig werten", which
-    /// turns an earlier `.wrong` into `.correct` (`previous` is then not nil).
-    static func notice(
-        enabled: Bool,
-        previous: AnswerOutcome?,
-        outcome: AnswerOutcome?,
-        stageChange: StageChange?,
-        showsStage: Bool
-    ) -> QuizSpeedNotice? {
-        guard enabled, previous == nil, outcome == .correct else { return nil }
-        return QuizSpeedNotice(stageChange: stageChange, showsStage: showsStage)
+    /// Whether the question goes on at once instead of showing its feedback. Decided by
+    /// `QuestionView` when `submit` returns, before the flow's outcome reaches the view, so the
+    /// feedback is never inserted for it (its auto-play would speak a Recall answer over the next
+    /// question). Only a plainly correct answer with speed mode on: a typo, a wrong answer and a
+    /// retry never do, and "Als richtig werten" turns an earlier `.wrong` into `.correct` without a
+    /// new `submit`, so it keeps the normal feedback. Toggling ⚡ while a feedback is up changes
+    /// nothing for that question.
+    static func continuesAtOnce(enabled: Bool, answered: AnswerOutcome) -> Bool {
+        enabled && answered == .correct
     }
 
     /// How long the notice stays (R18.2).

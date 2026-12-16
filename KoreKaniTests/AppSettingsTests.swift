@@ -30,6 +30,15 @@ struct AppSettingsTests {
         #expect(defaults.bool(forKey: "settings.speedMode"))
     }
 
+    /// Launch arguments (`-settings.autoPlayAudio NO`) arrive as strings, not as Bool.
+    @Test func autoPlayReadsStringValuesFromLaunchArguments() {
+        let defaults = Fixture.defaults()
+        defaults.set("NO", forKey: "settings.autoPlayAudio")
+        #expect(!AppSettings(defaults: defaults).autoPlayAudio)
+        defaults.set("YES", forKey: "settings.autoPlayAudio")
+        #expect(AppSettings(defaults: defaults).autoPlayAudio)
+    }
+
     @Test func valuesPersistAcrossInstances() {
         let defaults = Fixture.defaults()
         let settings = AppSettings(defaults: defaults)

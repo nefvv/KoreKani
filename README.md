@@ -25,7 +25,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **188** ✅ |
+| App unit tests | **190** ✅ |
 | UI tests (Simulator, end-to-end) | **18** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |

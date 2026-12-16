@@ -559,8 +559,9 @@ hint is hidden; a level-up sheet during vacation (skipping, placement) only clos
 ## 13. Speed mode (R18)
 
 `AppSettings.speedMode` (`settings.speedMode`, default off). The lightning toggle lives in
-`SessionContainer`'s top bar (all quiz flows use it) and in Settings. `QuestionView` decides: on a
-correct, typo-free outcome with speed mode on it calls `onContinue` at once instead of after the
+`SessionContainer`'s top bar (all quiz flows use it) and in Settings. `QuestionView` decides when `submit`
+returns (`QuizSpeedMode.continuesAtOnce`), so no `FeedbackView` is inserted: on a correct, typo-free
+outcome with speed mode on it calls `onContinue` at once instead of after the
 delay, and shows `QuizSpeedToast` (stage before/after from the outcome's `ItemResult`, if the item
 was completed). The toast is an overlay owned by `QuestionView` – it stays mounted for the whole quiz,
 so the toast survives the question change; it hides itself after ~1.5 s (`Task.sleep`, no clock

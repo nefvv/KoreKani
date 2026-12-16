@@ -124,8 +124,10 @@ private struct LessonCardPager: View {
             guard let item = flow.currentCard else { return }
             PronunciationAutoPlay.speak(item, enabled: model.settings.autoPlayAudio, with: pronouncer)
         }
-        // The last card's word must not run on into the quiz's first (maybe Recall) question.
-        .onDisappear { pronouncer.stop() }
+        // Leaving with the "X" stops the card's word at once. Starting the quiz stops it in the
+        // button instead: this callback can come after the quiz's first question has appeared
+        // (after the removal transition) and would cut off its spoken prompt (R16.3).
+        .onDisappear { if flow.phase != .quiz { pronouncer.stop() } }
         .simultaneousGesture(
             DragGesture(minimumDistance: 40).onEnded { value in
                 guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }
@@ -142,6 +144,9 @@ private struct LessonCardPager: View {
     private var buttons: some View {
         VStack(spacing: 8) {
             Button {
+                // The last card's word must not run on into the quiz; a Meaning prompt that the
+                // quiz speaks comes after this stop.
+                if flow.isLastCard { pronouncer.stop() }
                 animate { flow.nextCard() }
             } label: {
                 if flow.isLastCard {

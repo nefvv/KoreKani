@@ -32,7 +32,7 @@ struct FeedbackView: View {
         // A VStack, not a Group: a Group would hand `onAppear` to the switched branch, which
         // appears anew when "Als richtig werten" turns `.wrong` into `.correct`. This way
         // auto-play runs once per answer: `QuestionView` inserts this view for each judged
-        // outcome and removes it on `advance()`.
+        // outcome (except an answer that speed mode takes straight on) and removes it on `advance()`.
         VStack(spacing: 0) {
             switch outcome {
             case .correct:

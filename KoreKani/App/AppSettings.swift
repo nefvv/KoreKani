@@ -94,11 +94,12 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
     }
 
-    /// "Aussprache automatisch abspielen" (R16.3). Default on (findings 3).
+    /// "Aussprache automatisch abspielen" (R16.3). Default on (findings 3). Read with `bool(forKey:)`
+    /// once set, so a launch argument (`-settings.autoPlayAudio NO`, a string) counts too.
     var autoPlayAudio: Bool {
         get {
             access(keyPath: \.autoPlayAudio)
-            return defaults.object(forKey: Key.autoPlayAudio) as? Bool ?? true
+            return defaults.object(forKey: Key.autoPlayAudio) == nil ? true : defaults.bool(forKey: Key.autoPlayAudio)
         }
         set {
             withMutation(keyPath: \.autoPlayAudio) { defaults.set(newValue, forKey: Key.autoPlayAudio) }
