@@ -132,7 +132,10 @@ session in the repo reads it. Rules for every agent:
 The owner writes findings to `../KoreKani-human/KoreKani-human-findings*.md` (outside the repo). Done so far:
 stage change shown on correct answers (↑/↓ + stage, 1.2 s auto-continue), Home stage groups
 expand to Keimling I–IV / Pflanze I–II. Simulator log noise ("cannot add handler…",
-"System gesture gate timed out") is not from the app.
+"System gesture gate timed out", and with speech: "Error fetching voices … Using fallback voices",
+`EnhanceDialogueProcessor`, `LoudnessManager`, "AudioQueue underflow", `AddInstanceForFactory`,
+`IOSurfaceClientSetSurfaceNotify`, `PointerUI`) is not from the app. The AVAudioSession
+"UI unresponsiveness … main thread" warning was ours; activation now runs on a serial queue.
 
 Findings 2 (built 2026-11-19 on branch `app-v1-findings2`, spec R13–R15, design §11, tasks T9):
 1. "Vorwissen" in Settings (own section before About): skip levels 1–n or single words ("Kenne ich").

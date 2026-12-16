@@ -55,7 +55,10 @@ enum PronunciationAutoPlay {
 final class SystemPronouncer: NSObject, Pronouncing {
     static let shared = SystemPronouncer()
 
-    private static let logger = Logger(subsystem: "KoreKani", category: "Pronouncer")
+    nonisolated private static let logger = Logger(subsystem: "KoreKani", category: "Pronouncer")
+    /// Activating and deactivating the audio session can block for a while; the system warns
+    /// against doing it on the main thread. One serial queue keeps activate/deactivate in order.
+    nonisolated private static let sessionQueue = DispatchQueue(label: "KoreKani.Pronouncer.session", qos: .userInitiated)
 
     private let synthesizer = AVSpeechSynthesizer()
     /// The ko-KR voice once found. Looked up again while there is none: a voice can be
@@ -105,15 +108,19 @@ final class SystemPronouncer: NSObject, Pronouncing {
         deactivateSession()
     }
 
+    /// Off the main thread (see `sessionQueue`). The utterance starts right away; if the session is
+    /// not active yet, speech still plays through the synthesizer and ducking follows a moment later.
     private func activateSession() {
-        let session = AVAudioSession.sharedInstance()
-        do {
-            try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-            try session.setActive(true)
-            sessionIsActive = true
-        } catch {
-            // Speech still plays through the synthesizer's own session; only ducking is lost.
-            Self.logger.error("Audio session activation failed: \(String(describing: error), privacy: .public)")
+        sessionIsActive = true
+        Self.sessionQueue.async {
+            let session = AVAudioSession.sharedInstance()
+            do {
+                try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+                try session.setActive(true)
+            } catch {
+                // Speech still plays through the synthesizer's own session; only ducking is lost.
+                Self.logger.error("Audio session activation failed: \(String(describing: error), privacy: .public)")
+            }
         }
     }
 
@@ -122,10 +129,12 @@ final class SystemPronouncer: NSObject, Pronouncing {
     private func deactivateSession() {
         guard sessionIsActive else { return }
         sessionIsActive = false
-        do {
-            try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-        } catch {
-            Self.logger.debug("Audio session deactivation: \(String(describing: error), privacy: .public)")
+        Self.sessionQueue.async {
+            do {
+                try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            } catch {
+                Self.logger.debug("Audio session deactivation: \(String(describing: error), privacy: .public)")
+            }
         }
     }
 }
