@@ -27,6 +27,7 @@ struct KoreanText: View {
     private let text: String
     private let size: Size
     private let weight: Font.Weight
+    @Environment(\.koreanFont) private var koreanFont
 
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize = 64
     @ScaledMetric(relativeTo: .title) private var titleSize = 40
@@ -55,7 +56,7 @@ struct KoreanText: View {
 
     var body: some View {
         Text(AttributedString.korean(text))
-            .font(.system(size: points, weight: weight))
+            .hangulFont(koreanFont.font(size: points, weight: weight))
             .lineLimit(isDisplay ? (text.contains(" ") ? 2 : 1) : nil)
             .minimumScaleFactor(isDisplay ? 0.5 : 1)
             .multilineTextAlignment(isDisplay ? .center : .leading)

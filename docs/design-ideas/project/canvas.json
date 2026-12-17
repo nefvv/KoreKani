@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-17T14:10:00Z"},
+  "title": "KoreKani design ideas",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1330, "h": 924, "title": "1 · Garten"},
+    "Hanji.dc.html": {"x": 0, "y": 1044, "w": 1330, "h": 924, "title": "2 · Hanji (Papier & Tusche)"},
+    "Neon.dc.html": {"x": 0, "y": 2088, "w": 1330, "h": 924, "title": "3 · Seoul bei Nacht"},
+    "Pop.dc.html": {"x": 0, "y": 3132, "w": 1330, "h": 924, "title": "4 · Pop"},
+    "Taegeuk.dc.html": {"x": 0, "y": 4176, "w": 1330, "h": 924, "title": "5 · Taegeuk (klar & kontrastreich)"}
+  },
+  "order": ["Main.dc.html", "Hanji.dc.html", "Neon.dc.html", "Pop.dc.html", "Taegeuk.dc.html"],
+  "notes": {
+    "title": {"x": 0, "y": -300, "text": "KoreKani · 5 design ideas", "kind": "title1", "maxW": 1330},
+    "n1": {"x": 1410, "y": 0, "w": 360, "fill": "green", "text": "1 · Garten\n\nThe stage names (Keimling → Pflanze → Baum → Blüte → Geerntet) become the look: cream, forest green, sun yellow, rounded type.\n\nFeel: friendly, calm, motivating."},
+    "n2": {"x": 1410, "y": 1044, "w": 360, "fill": "orange", "text": "2 · Hanji\n\nKorean paper and ink: warm paper, black ink, a red seal stamp for a right answer, serif type for Hangul and headings.\n\nFeel: calm, cultural, focused."},
+    "n3": {"x": 1410, "y": 2088, "w": 360, "fill": "purple", "text": "3 · Seoul bei Nacht\n\nDark: night blue, neon pink and cyan, Hangul that glows like shop signs.\n\nFeel: energetic, good for evening reviews."},
+    "n4": {"x": 1410, "y": 3132, "w": 360, "fill": "pink", "text": "4 · Pop\n\nBright colour blocks, thick outlines, chunky buttons with a hard shadow.\n\nFeel: playful, game-like."},
+    "n5": {"x": 1410, "y": 4176, "w": 360, "fill": "blue", "text": "5 · Taegeuk\n\nWhite, black and the red and blue of the Korean flag; huge numbers and Hangul, hairlines instead of cards.\n\nFeel: clear, bold, no clutter."}
+  },
+  "designSystems": []
+}

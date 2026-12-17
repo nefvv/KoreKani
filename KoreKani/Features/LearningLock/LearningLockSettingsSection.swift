@@ -4,6 +4,7 @@ import SwiftUI
 /// password all go through `LockPasswordSheet`, so none of them changes without the password.
 struct LearningLockSettingsSection: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @Environment(\.openURL) private var openURL
     @State private var sheet: LockSheetKind?
     /// Set when the lock was just switched on; the guide opens once the password sheet is gone.
@@ -21,7 +22,7 @@ struct LearningLockSettingsSection: View {
             .accessibilityIdentifier("lock-toggle")
             .sheet(item: $sheet, onDismiss: openGuideIfPending) { kind in
                 LockPasswordSheet(kind: kind, startTime: model.lockStartTime)
-                    .environment(model)
+                    .appEnvironment(model)
             }
             .onChange(of: model.settings.lockEnabled) { wasOn, isOn in
                 if !wasOn, isOn { guidePending = true }
@@ -34,7 +35,7 @@ struct LearningLockSettingsSection: View {
                         Text("learninglock.settings.start", tableName: "LearningLock")
                     }
                 }
-                .foregroundStyle(.primary)
+                .foregroundStyle(theme.text)
                 Button { sheet = .changePassword } label: {
                     Text("learninglock.settings.password", tableName: "LearningLock")
                 }
@@ -60,6 +61,7 @@ struct LearningLockSettingsSection: View {
                             }
                         }
                 }
+                .appEnvironment(model)
             }
             Button {
                 if let url = SystemSettings.shortcutsAppURL { openURL(url) }
@@ -74,7 +76,7 @@ struct LearningLockSettingsSection: View {
             Text("learninglock.settings.header", tableName: "LearningLock")
         } footer: {
             Text("learninglock.settings.footer", tableName: "LearningLock")
-        }
+        }.themedRows()
     }
 }
 
@@ -89,6 +91,7 @@ extension LearningLockSettingsSection {
 
 /// The setup guide of R21.5: a numbered list and the button that opens Kurzbefehle.
 struct LearningLockGuideView: View {
+    @Environment(\.theme) private var theme
     @Environment(\.openURL) private var openURL
 
     private static let steps: [LocalizedStringResource] = [
@@ -106,20 +109,20 @@ struct LearningLockGuideView: View {
         Form {
             Section {
                 Text("learninglock.guide.intro", tableName: "LearningLock")
-            }
+            }.themedRows()
             Section {
                 ForEach(Array(Self.steps.enumerated()), id: \.offset) { index, step in
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
                         Text(verbatim: "\(index + 1).")
                             .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryText)
                         Text(step)
                     }
                     .accessibilityElement(children: .combine)
                 }
             } footer: {
                 Text("learninglock.guide.missing", tableName: "LearningLock")
-            }
+            }.themedRows()
             Section {
                 Button {
                     if let url = SystemSettings.shortcutsAppURL { openURL(url) }
@@ -130,8 +133,9 @@ struct LearningLockGuideView: View {
                         Image(systemName: "arrow.up.forward.app")
                     }
                 }
-            }
+            }.themedRows()
         }
+        .themedList()
         .navigationTitle(Text("learninglock.guide.title", tableName: "LearningLock"))
         .navigationBarTitleDisplayMode(.inline)
     }

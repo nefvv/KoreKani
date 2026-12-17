@@ -11,6 +11,7 @@ extension View {
 private struct RetryShake: ViewModifier {
     let trigger: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.theme) private var theme
 
     private struct Frame {
         var offset: CGFloat = 0
@@ -19,10 +20,11 @@ private struct RetryShake: ViewModifier {
 
     func body(content: Content) -> some View {
         let reduceMotion = reduceMotion
+        let flash = theme.warning
         return content.keyframeAnimator(initialValue: Frame(), trigger: trigger) { view, frame in
             view
                 .offset(x: reduceMotion ? 0 : frame.offset)
-                .background(Color.orange.opacity(frame.highlight), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(flash.opacity(frame.highlight), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         } keyframes: { _ in
             KeyframeTrack(\.offset) {
                 LinearKeyframe(0, duration: 0.01)

@@ -5,7 +5,8 @@ A Korean vocabulary app for iPhone, made for German speakers who can already rea
 > **Status (December 2026):** feature-complete for v1 and running on a real iPhone.
 > **5,016 words in 100 levels**, all automated checks green. New since v1: pronunciation
 > (system Korean voice, spoken automatically), vacation mode, speed mode (⚡) and DEBUG test
-> profiles for trying the app as different learners. Open: checks that need a person
+> profiles for trying the app as different learners, five designs (Garten by default) and a
+> choice of Korean font. Open: checks that need a person
 > or a device (keyboard switching, notifications, accessibility, a native check of the words)
 > and the release preparation.
 
@@ -29,8 +30,8 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | App version | **0.2.0** (build 1) |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **244** ✅ |
-| UI tests (Simulator, end-to-end) | **21** ✅ |
+| App unit tests | **256** ✅ |
+| UI tests (Simulator, end-to-end) | **27** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -51,6 +52,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
 | Speed mode (⚡): correct answers continue at once with a floating stage notice | ✅ built, owner check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
+| Five designs (Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk) and five Korean fonts, chosen in Settings → Design & Schrift | ✅ built, owner check open |
 | Checks that need a person or a real device | 🟡 open (see below) |
 | Lern-Sperre light: a Kurzbefehle automation sends chosen apps to KoreKani until the day's goal is met; emergency password | ✅ built, device check open |
 | Lern-Sperre with the Screen Time API: real lock screen for all other apps (needs a paid developer account) | ⏳ planned (spec R20) |
@@ -79,13 +81,14 @@ is missing is their "Done when" check on a device or by a person.
 | 13 · Test-profile observations, voices | 3 / 4 | `███████░░░` male voice planned |
 | 14 · Lern-Sperre, Screen Time API | 0 / 4 | `░░░░░░░░░░` planned, needs a paid account |
 | 15 · Lern-Sperre light (Kurzbefehle) | 0 / 3 | `░░░░░░░░░░` built, device check open |
-| **Total** | **38 / 67** | `███████░░░` |
+| 16 · Designs and Korean font | 2 / 3 | `███████░░░` owner check on a device open |
+| **Total** | **40 / 70** | `██████░░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
-    "Done" : 38
-    "Built, waiting for a device or human check" : 19
+    "Done" : 40
+    "Built, waiting for a device or human check" : 20
     "Open" : 10
 ```
 
@@ -158,6 +161,7 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
       lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
 - [ ] Confirm on a device that the practice crash (findings 3 #2) is gone: the cause was a missing environment in presented screens
 - [ ] Set up the Lern-Sperre light on a device (guide in Einstellungen → Lern-Sperre) and use it for a week
+- [ ] Look at all five designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
 - [ ] Male and female Korean voice, alternating at random, with a preference in Settings (spec R19, task T13.4)
 - [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
 - [ ] Release preparation: archive build, performance measurement, CI

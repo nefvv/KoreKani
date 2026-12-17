@@ -100,9 +100,16 @@ Typed answers use `AnswerTextField` (`Platform/`), never `TextField`: it sets al
 by facet, keeps focus, submits on return, and reports `keyboardFits` for `KeyboardSwitchHint`.
 
 ## Design system (`DesignSystem/`, see `DesignGallery` previews)
-- `Stage` / `StageGroup`: `.displayName`, `.symbolName`, `.color`. `StageChip(stage:)` icon + name;
-  `StageGroupLabel(group:)` for the Home row. Never show a stage by color alone.
-- `Facet`: `.label`, `.color`, `.symbolName`; `FacetBadge(facet:)`.
+- **Designs (R22, design §16):** read colours from `@Environment(\.theme)` (`AppTheme`: `background`,
+  `surface`, `text`, `secondaryText`, `accent`/`onAccent` for fills, `tint` for tappable text,
+  `success`/`error`/`warning`, `stageColor(_:)`, `facetColor(_:)`); never a fixed colour like `.indigo`
+  outside previews. Screen roots get `.themedScreen()`; presented sheets/covers get
+  `.appEnvironment(model)` (model + theme + Korean font + tint), never a bare `.environment(model)`.
+  Korean text gets its font from `@Environment(\.koreanFont)` through `KoreanText`.
+- `Stage` / `StageGroup`: `.displayName`, `.symbolName`; colour via `theme.stageColor(group)`.
+  `StageChip(stage:)` icon + name; `StageGroupLabel(group:)` for the Home row. Never show a stage by
+  color alone.
+- `Facet`: `.label`, `.symbolName`; colour via `theme.facetColor(facet)`; `FacetBadge(facet:)`.
 - `KoreanText(_:size:)` (`.hero` 64 pt semibold, `.title`, `.headline`, `.body`); `AttributedString.korean(_:)`
   when you need a `Text` inside other text. Every Korean string must be tagged `ko`.
 - `WordClass.displayName`, `WordClassChip`. `Card { }` for grouped content; for lists and forms use `Form`/`List`.

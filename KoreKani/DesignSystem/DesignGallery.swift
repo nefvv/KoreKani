@@ -5,6 +5,8 @@ import KoreanCore
 /// Every design-system component on one screen (T6.1). DEBUG only, used by the previews below,
 /// so the section titles are not localized.
 struct DesignGallery: View {
+    var theme: AppTheme = .garten
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -39,7 +41,6 @@ struct DesignGallery: View {
                         Button {} label: { Text("common.done") }
                         Button {} label: { Text("common.end") }
                     }
-                    .buttonStyle(.bordered)
                 }
                 section("Card") {
                     Card {
@@ -63,7 +64,11 @@ struct DesignGallery: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .themedScreen()
+        .environment(\.theme, theme)
+        .tint(theme.tint)
+        .fontDesign(theme.latinDesign)
+        .preferredColorScheme(theme.forcesDark ? .dark : nil)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
     }
 
@@ -75,15 +80,23 @@ struct DesignGallery: View {
     }
 }
 
-#Preview("Light") {
-    DesignGallery().preferredColorScheme(.light)
+#Preview("Garten light") {
+    DesignGallery(theme: .garten).preferredColorScheme(.light)
 }
 
-#Preview("Dark") {
-    DesignGallery().preferredColorScheme(.dark)
+#Preview("Garten dark") {
+    DesignGallery(theme: .garten).preferredColorScheme(.dark)
+}
+
+#Preview("Seoul bei Nacht") {
+    DesignGallery(theme: .nacht)
+}
+
+#Preview("Pop") {
+    DesignGallery(theme: .pop)
 }
 
 #Preview("Dynamic Type accessibility 3") {
-    DesignGallery().dynamicTypeSize(.accessibility3)
+    DesignGallery(theme: .hanji).dynamicTypeSize(.accessibility3)
 }
 #endif

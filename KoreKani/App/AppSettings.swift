@@ -27,6 +27,8 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let reminderMinutes = "settings.reminderMinutes"
         static let autoPlayAudio = "settings.autoPlayAudio"
         static let speedMode = "settings.speedMode"
+        static let theme = "settings.theme"
+        static let koreanFont = "settings.koreanFont"
         static let vacationStart = "settings.vacationStart"
         static let lockEnabled = "settings.lockEnabled"
         static let lockStartMinutes = "settings.lockStartMinutes"
@@ -119,6 +121,28 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.speedMode) { defaults.set(newValue, forKey: Key.speedMode) }
+        }
+    }
+
+    /// The design (R22.1). Default Garten; an unknown stored value counts as the default.
+    var theme: ThemeID {
+        get {
+            access(keyPath: \.theme)
+            return defaults.string(forKey: Key.theme).flatMap(ThemeID.init(rawValue:)) ?? .garten
+        }
+        set {
+            withMutation(keyPath: \.theme) { defaults.set(newValue.rawValue, forKey: Key.theme) }
+        }
+    }
+
+    /// The Korean font (R22.4). Default Standard; an unknown stored value counts as the default.
+    var koreanFont: KoreanFont {
+        get {
+            access(keyPath: \.koreanFont)
+            return defaults.string(forKey: Key.koreanFont).flatMap(KoreanFont.init(rawValue:)) ?? .standard
+        }
+        set {
+            withMutation(keyPath: \.koreanFont) { defaults.set(newValue.rawValue, forKey: Key.koreanFont) }
         }
     }
 

@@ -73,6 +73,7 @@ struct QuestionView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.pronouncer) private var pronouncer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.theme) private var theme
 
     /// Read through `input`, never directly: it may still belong to the previous question.
     @State private var stored: QuizInput
@@ -218,7 +219,8 @@ struct QuestionView: View {
         .padding(.vertical, 20)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
-        .background(question.facet.color.opacity(0.08), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(theme.facetColor(question.facet).opacity(0.12), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(theme.facetColor(question.facet).opacity(0.35), lineWidth: 1))
     }
 
     @ViewBuilder private var prompt: some View {
@@ -227,6 +229,7 @@ struct QuestionView: View {
         } else {
             Text(question.prompt)
                 .font(.largeTitle.weight(.semibold))
+                .foregroundStyle(theme.text)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.5)
         }
@@ -277,7 +280,7 @@ struct QuestionView: View {
                 Text("quiz.retry.otheritem \(hint)", tableName: "Quiz")
             }
         } icon: {
-            Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(.orange)
+            Image(systemName: "arrow.uturn.backward.circle.fill").foregroundStyle(theme.warning)
         }
         .font(.callout.weight(.semibold))
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -289,12 +292,13 @@ struct QuestionView: View {
         Label {
             Text("quiz.keyboardhint", tableName: "Quiz")
         } icon: {
-            Image(systemName: "keyboard").foregroundStyle(.secondary)
+            Image(systemName: "keyboard").foregroundStyle(theme.secondaryText)
         }
         .font(.footnote)
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(theme.border, lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 

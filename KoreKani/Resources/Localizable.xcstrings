@@ -71,6 +71,56 @@
         }
       }
     },
+    "common.koreanfont.blackhansans" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kräftig"
+          }
+        }
+      }
+    },
+    "common.koreanfont.dohyeon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schild"
+          }
+        }
+      }
+    },
+    "common.koreanfont.jua" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rund"
+          }
+        }
+      }
+    },
+    "common.koreanfont.myeongjo" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Myeongjo"
+          }
+        }
+      }
+    },
+    "common.koreanfont.standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
     "common.next" : {
       "localizations" : {
         "de" : {
@@ -107,6 +157,56 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schnellmodus"
+          }
+        }
+      }
+    },
+    "common.theme.garten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garten"
+          }
+        }
+      }
+    },
+    "common.theme.hanji" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanji"
+          }
+        }
+      }
+    },
+    "common.theme.nacht" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seoul bei Nacht"
+          }
+        }
+      }
+    },
+    "common.theme.pop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pop"
+          }
+        }
+      }
+    },
+    "common.theme.taegeuk" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taegeuk"
           }
         }
       }

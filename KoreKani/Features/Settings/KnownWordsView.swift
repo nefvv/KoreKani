@@ -6,13 +6,14 @@ import KoreanCore
 struct KnownWordsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.startSession) private var startSession
+    @Environment(\.theme) private var theme
 
     var body: some View {
         List {
             Section {
                 Text("settings.known.explanation", tableName: "Settings")
-                    .foregroundStyle(.secondary)
-            }
+                    .foregroundStyle(theme.secondaryText)
+            }.themedRows()
             Section {
                 Button { startSession(.placement) } label: {
                     Label {
@@ -23,7 +24,7 @@ struct KnownWordsView: View {
                 }
             } footer: {
                 Text("settings.known.placement.footer", tableName: "Settings")
-            }
+            }.themedRows()
             Section {
                 ForEach(model.content.levels, id: \.level) { level in
                     NavigationLink {
@@ -34,8 +35,9 @@ struct KnownWordsView: View {
                 }
             } header: {
                 Text("settings.known.levels", tableName: "Settings")
-            }
+            }.themedRows()
         }
+        .themedList()
         .navigationTitle(Text("settings.known", tableName: "Settings"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -46,7 +48,7 @@ struct KnownWordsView: View {
             Text("settings.known.level \(level.level) \(level.title(for: model.content.locale))", tableName: "Settings")
             Text("settings.known.harvested \(harvested) \(level.items.count)", tableName: "Settings")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryText)
         }
         .accessibilityElement(children: .combine)
     }
@@ -57,6 +59,7 @@ struct KnownLevelView: View {
     let level: Int
 
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @State private var confirmingSkip = false
 
     var body: some View {
@@ -76,13 +79,14 @@ struct KnownLevelView: View {
                 if !isUnlocked {
                     Text("settings.known.locked", tableName: "Settings")
                 }
-            }
+            }.themedRows()
             Section {
                 ForEach(levelModel?.items ?? []) { item in
                     wordRow(item, isUnlocked: isUnlocked)
                 }
-            }
+            }.themedRows()
         }
+        .themedList()
         .navigationTitle(Text("settings.known.levelTitle \(level)", tableName: "Settings"))
         .navigationBarTitleDisplayMode(.inline)
         .alert(skipTitle, isPresented: $confirmingSkip) {
@@ -110,7 +114,7 @@ struct KnownLevelView: View {
                 KoreanText(item.korean, size: .headline)
                 Text(item.meaning(for: model.content.locale).primary)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
             }
             Spacer(minLength: 8)
             if let state, state.isHarvested {

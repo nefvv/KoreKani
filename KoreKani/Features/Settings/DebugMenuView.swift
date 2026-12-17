@@ -30,6 +30,7 @@ enum SettingsDebugTimeStep: CaseIterable, Sendable {
 /// The developer menu (T5.4, R12), pushed from the "Debug" section of `SettingsView`; DEBUG only.
 struct DebugMenuView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @State private var pending: [String] = []
 
     var body: some View {
@@ -48,7 +49,7 @@ struct DebugMenuView: View {
                         Text("testprofiles.title", tableName: "TestProfiles")
                     }
                 }
-            }
+            }.themedRows()
             Section {
                 LabeledContent {
                     Text("settings.debug.offsetHours \(SettingsDebugTimeStep.hours(of: model.clockOffset))", tableName: "Settings")
@@ -66,7 +67,7 @@ struct DebugMenuView: View {
                 action { model.resetClock() } label: { Text("settings.debug.resetClock", tableName: "Settings") }
             } header: {
                 Text("settings.debug.timeTravel", tableName: "Settings")
-            }
+            }.themedRows()
             Section {
                 action { model.makeAllDue() } label: { Text("settings.debug.allDue", tableName: "Settings") }
                 action { model.unlockNextLevel() } label: { Text("settings.debug.unlockNext", tableName: "Settings") }
@@ -78,17 +79,18 @@ struct DebugMenuView: View {
                 }
             } header: {
                 Text("settings.debug.progress", tableName: "Settings")
-            }
+            }.themedRows()
             Section {
                 if pending.isEmpty {
-                    Text("settings.debug.noPending", tableName: "Settings").foregroundStyle(.secondary)
+                    Text("settings.debug.noPending", tableName: "Settings").foregroundStyle(theme.secondaryText)
                 } else {
                     ForEach(pending, id: \.self) { Text(verbatim: $0).font(.footnote.monospaced()) }
                 }
             } header: {
                 Text("settings.debug.pending", tableName: "Settings")
-            }
+            }.themedRows()
         }
+        .themedList()
         .navigationTitle(Text("settings.debug", tableName: "Settings"))
         .task { await reload() }
     }

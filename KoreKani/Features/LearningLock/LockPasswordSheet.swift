@@ -83,6 +83,7 @@ struct LockPasswordSheet: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
     @State private var form: LockPasswordForm
     @State private var error: LockFormError?
     @FocusState private var focusedField: String?
@@ -104,7 +105,7 @@ struct LockPasswordSheet: View {
                     fields
                 } footer: {
                     message
-                }
+                }.themedRows()
                 if let error {
                     Section {
                         Label {
@@ -112,11 +113,12 @@ struct LockPasswordSheet: View {
                         } icon: {
                             Image(systemName: "exclamationmark.triangle.fill")
                         }
-                        .foregroundStyle(.red)
+                        .foregroundStyle(theme.error)
                         .accessibilityIdentifier("lock-error")
-                    }
+                    }.themedRows()
                 }
             }
+            .themedList()
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

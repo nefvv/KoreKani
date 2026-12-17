@@ -22,8 +22,6 @@ extension Stage {
     }
 
     var symbolName: String { group.symbolName }
-    var color: Color { group.color }
-
     /// The style for a stored stage number (clamped to 0…9).
     init(stageNumber: Int) {
         self.init(clamping: stageNumber)
@@ -52,18 +50,6 @@ extension StageGroup {
         case .tree: "tree"
         case .blossom: "camera.macro"
         case .harvested: "basket"
-        }
-    }
-
-    /// Group color: gray, mint, green, teal, pink, brown.
-    var color: Color {
-        switch self {
-        case .new: .gray
-        case .seedling: .mint
-        case .plant: .green
-        case .tree: .teal
-        case .blossom: .pink
-        case .harvested: .brown
         }
     }
 }

@@ -74,7 +74,8 @@ struct RootView: View {
         // dismiss animation can be dropped, and the shown flag is already set by then.
         // Presented content gets the model explicitly: SwiftUI can build a presentation's hosting
         // controller before the inherited environment arrives, and `@Environment(AppModel.self)`
-        // then traps ("No Observable object of type AppModel found", findings 3 #2).
+        // then traps ("No Observable object of type AppModel found", findings 3 #2). `appEnvironment`
+        // does that and also passes the theme and the Korean font.
         .fullScreenCover(item: $session, onDismiss: presentPendingSheet) { kind in
             Group {
                 switch kind {
@@ -85,11 +86,11 @@ struct RootView: View {
                 case .practiceHarvested: ReviewFlowView(practice: .harvested)
                 }
             }
-            .environment(model)
+            .appEnvironment(model)
         }
         .sheet(item: $sheet, onDismiss: sheetDismissed) { kind in
             LevelUpSheet(kind: kind) { startLessonsAfterSheet = model.lessonReadyCount > 0 && !model.isOnVacation }
-                .environment(model)
+                .appEnvironment(model)
         }
         .onChange(of: tab, initial: true) { presentPendingSheet() }
         .onChange(of: model.pendingLevelUp) { presentPendingSheet() }

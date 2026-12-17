@@ -5,26 +5,28 @@ import KoreanCore
 /// the word moved. Icon and text, never color alone. `QuestionView` owns, shows and hides it.
 struct QuizSpeedToast: View {
     let notice: QuizSpeedNotice
+    @Environment(\.theme) private var theme
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(theme.success)
             Text("quiz.speed.correct", tableName: "Quiz")
             if case .moved(let change) = notice {
-                let color: Color = change.direction == .up ? .green : .orange
+                let color: Color = change.direction == .up ? theme.success : theme.warning
                 HStack(spacing: 4) {
                     Image(systemName: change.direction == .up ? "arrow.up" : "arrow.down")
+                        .foregroundStyle(color)
                     Text(change.stage.displayName)
                 }
-                .foregroundStyle(color)
             }
         }
         .font(.callout.weight(.semibold))
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(.regularMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(.separator))
-        .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+        .foregroundStyle(theme.text)
+        .background(theme.surface, in: Capsule())
+        .overlay(Capsule().strokeBorder(theme.border))
+        .shadow(color: theme.text.opacity(0.12), radius: 6, y: 2)
         .padding(.top, 8)
         .accessibilityElement(children: .combine)
         // Announced through `QuizAnnouncer`; hidden here so it is not read twice.

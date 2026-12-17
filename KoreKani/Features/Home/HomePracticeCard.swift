@@ -6,6 +6,7 @@ import KoreanCore
 struct HomePracticeCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.startSession) private var startSession
+    @Environment(\.theme) private var theme
 
     var body: some View {
         let recent = model.practiceCount(.recentLessons)
@@ -15,12 +16,12 @@ struct HomePracticeCard: View {
                 Label {
                     Text("home.practice.title", tableName: "Home").font(.headline)
                 } icon: {
-                    Image(systemName: "dumbbell").foregroundStyle(.tint)
+                    Image(systemName: "dumbbell").foregroundStyle(theme.tint)
                 }
                 .accessibilityAddTraits(.isHeader)
                 Text("home.practice.subtitle", tableName: "Home")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
                 if recent > 0 {
                     Button { startSession(.practiceRecent) } label: {
                         Text("home.practice.recent \(recent)", tableName: "Home")
@@ -41,7 +42,14 @@ struct HomePracticeCard: View {
 #if DEBUG
 #Preview("Üben") {
     ScrollView { HomePracticeCard().padding() }
-        .background(Color(.systemGroupedBackground))
-        .environment(AppModel.everythingLearned)
+        .themedScreen()
+        .appEnvironment(AppModel.everythingLearned)
+}
+
+#Preview("Üben, Pop, dark") {
+    ScrollView { HomePracticeCard().environment(\.theme, .pop).padding() }
+        .themedScreen()
+        .appEnvironment(AppModel.everythingLearned)
+        .preferredColorScheme(.dark)
 }
 #endif

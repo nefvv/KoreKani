@@ -5,6 +5,7 @@ import SwiftUI
 /// something to say (`LearningLockHomeCard.isVisible`).
 struct LearningLockHomeCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @State private var showsEmergency = false
 
     /// Hidden when the lock is off, on vacation, or when there is nothing to learn.
@@ -19,14 +20,14 @@ struct LearningLockHomeCard: View {
                 Label {
                     goalText(gate).font(.headline)
                 } icon: {
-                    Image(systemName: gate.goalMet ? "lock.open.fill" : "lock.fill").foregroundStyle(.tint)
+                    Image(systemName: gate.goalMet ? "lock.open.fill" : "lock.fill").foregroundStyle(theme.tint)
                 }
                 .accessibilityAddTraits(.isHeader)
                 if gate.phase == .open {
                     if gate.emergencyRunning, let until = model.settings.lockEmergencyUntil {
                         Text("learninglock.home.emergency.until \(until.formatted(date: .omitted, time: .shortened))", tableName: "LearningLock")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryText)
                     } else {
                         Button { showsEmergency = true } label: {
                             Text("learninglock.home.emergency", tableName: "LearningLock")
@@ -40,7 +41,7 @@ struct LearningLockHomeCard: View {
         }
         .sheet(isPresented: $showsEmergency) {
             LockPasswordSheet(kind: .emergency, startTime: model.lockStartTime)
-                .environment(model)
+                .appEnvironment(model)
         }
     }
 

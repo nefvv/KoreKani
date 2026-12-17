@@ -40,12 +40,12 @@ struct KoreKaniApp: App {
             case .ready(let model):
                 #if DEBUG
                 RootView()
-                    .environment(model)
+                    .appEnvironment(model)
                     .id(ObjectIdentifier(model))
                     .environment(\.restartApp) { launch = AppLaunch.start() }
                     .safeAreaInset(edge: .top, spacing: 0) { TestProfileBanner() }
                 #else
-                RootView().environment(model)
+                RootView().appEnvironment(model)
                 #endif
             case .failed(let detail):
                 LaunchFailureView(detail: detail)

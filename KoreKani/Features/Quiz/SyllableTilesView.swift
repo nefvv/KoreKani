@@ -18,6 +18,7 @@ struct SyllableTilesView: View {
     @ScaledMetric(relativeTo: .title2) private var tileWidth = 64
     /// Counts taps only: a reset for the next question must not trigger the selection haptic.
     @State private var taps = 0
+    @Environment(\.theme) private var theme
 
     private var columns: [GridItem] { [GridItem(.adaptive(minimum: tileWidth), spacing: 10)] }
 
@@ -42,7 +43,8 @@ struct SyllableTilesView: View {
         }
         .frame(maxWidth: .infinity, minHeight: tileWidth, alignment: .leading)
         .padding(10)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(theme.border.opacity(0.3), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(theme.border, style: StrokeStyle(lineWidth: 1.5, dash: [6, 4])))
         .retryShake(trigger: shake)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text("quiz.tiles.answer", tableName: "Quiz"))
@@ -68,8 +70,27 @@ struct SyllableTilesView: View {
             KoreanText(String(tile.syllable), size: .headline)
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
-        .secondaryButtonStyle()
+        .buttonStyle(TileButtonStyle())
         .disabled(isAnswered)
         .accessibilityHint(hint)
+    }
+}
+
+/// A rounded surface tile with a soft bottom edge.
+private struct TileButtonStyle: ButtonStyle {
+    @Environment(\.theme) private var theme
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        configuration.label
+            .foregroundStyle(theme.text)
+            .background(shape.fill(theme.surface))
+            .overlay(shape.strokeBorder(theme.border, lineWidth: 1))
+            .background(shape.fill(theme.border).offset(y: 3))
+            .padding(.bottom, 3)
+            .offset(y: configuration.isPressed ? 2 : 0)
+            .opacity(isEnabled ? 1 : 0.7)
+            .contentShape(shape)
     }
 }

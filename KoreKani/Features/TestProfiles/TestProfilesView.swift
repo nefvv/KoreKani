@@ -19,7 +19,7 @@ struct TestProfilesView: View {
                 }
             } footer: {
                 Text("testprofiles.footer", tableName: "TestProfiles")
-            }
+            }.themedRows()
             Section {
                 if let active {
                     Button {
@@ -35,7 +35,7 @@ struct TestProfilesView: View {
                         Text("testprofiles.reset", tableName: "TestProfiles")
                     }
                 }
-            }
+            }.themedRows()
         }
         .navigationTitle(Text("testprofiles.title", tableName: "TestProfiles"))
     }

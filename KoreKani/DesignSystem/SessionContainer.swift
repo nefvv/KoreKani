@@ -12,6 +12,7 @@ struct SessionContainer<Content: View>: View {
     private let content: Content
     @Environment(\.pronouncer) private var pronouncer
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
 
     init(progress: Double, onEnd: @escaping () -> Void, @ViewBuilder content: () -> Content) {
         self.progress = progress
@@ -22,8 +23,9 @@ struct SessionContainer<Content: View>: View {
     var body: some View {
         NavigationStack {
             content
+                .themedScreen()
                 .safeAreaInset(edge: .top, spacing: 0) {
-                    ProgressView(value: min(max(progress, 0), 1))
+                    ThemeProgressBar(fraction: progress, height: 8)
                         .padding(.horizontal)
                         .accessibilityHidden(true)
                 }
@@ -51,6 +53,7 @@ struct SessionContainer<Content: View>: View {
 /// The lightning toggle of the session top bar: `bolt` off, `bolt.fill` on; VoiceOver "Schnellmodus", "An"/"Aus".
 struct SpeedModeButton: View {
     @Binding var isOn: Bool
+    @Environment(\.theme) private var theme
 
     var body: some View {
         Button {
@@ -62,7 +65,7 @@ struct SpeedModeButton: View {
                 Image(systemName: isOn ? "bolt.fill" : "bolt")
             }
         }
-        .tint(isOn ? .yellow : nil)
+        .tint(isOn ? theme.warning : nil)
         .accessibilityValue(isOn ? Text("common.on") : Text("common.off"))
         .sensoryFeedback(.selection, trigger: isOn)
     }
@@ -73,7 +76,7 @@ struct SpeedModeButton: View {
     SessionContainer(progress: 0.4, onEnd: {}) {
         Color.clear
     }
-    .environment(AppModel.firstLaunch)
+    .appEnvironment(AppModel.firstLaunch)
 }
 
 #Preview("Session top bar, speed mode on") {
@@ -82,6 +85,6 @@ struct SpeedModeButton: View {
     return SessionContainer(progress: 0.4, onEnd: {}) {
         Color.clear
     }
-    .environment(model)
+    .appEnvironment(model)
 }
 #endif

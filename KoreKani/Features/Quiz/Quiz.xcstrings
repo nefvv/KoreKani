@@ -21,6 +21,16 @@
         }
       }
     },
+    "quiz.feedback.correctPlain": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richtig"
+          }
+        }
+      }
+    },
     "quiz.feedback.diff": {
       "localizations": {
         "de": {
@@ -41,12 +51,32 @@
         }
       }
     },
+    "quiz.feedback.glow": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정답!"
+          }
+        }
+      }
+    },
     "quiz.feedback.markCorrect": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Als richtig werten"
+          }
+        }
+      }
+    },
+    "quiz.feedback.seal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정답"
           }
         }
       }

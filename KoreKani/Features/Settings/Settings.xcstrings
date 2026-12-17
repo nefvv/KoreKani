@@ -1,397 +1,487 @@
 {
-  "sourceLanguage": "de",
-  "strings": {
-    "settings.about.appVersion": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App-Version"
+  "sourceLanguage" : "de",
+  "strings" : {
+    "settings.about.appVersion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Version"
           }
         }
       }
     },
-    "settings.about.contentVersion": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inhaltsversion"
+    "settings.about.contentVersion" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhaltsversion"
           }
         }
       }
     },
-    "settings.about.wordSource": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wortauswahl nach: 국립국어원 (National Institute of Korean Language), „한국어 학습용 어휘 목록“ (2003), Lizenz KOGL Typ 1. Bedeutungen und Beispiele: eigene Inhalte."
+    "settings.about.fontLicenses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schriftlizenzen"
           }
         }
       }
     },
-    "settings.allowCorrection": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antwort korrigieren erlauben"
+    "settings.about.wordSource" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wortauswahl nach: 국립국어원 (National Institute of Korean Language), „한국어 학습용 어휘 목록“ (2003), Lizenz KOGL Typ 1. Bedeutungen und Beispiele: eigene Inhalte."
           }
         }
       }
     },
-    "settings.autoPlayAudio": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aussprache automatisch abspielen"
+    "settings.allowCorrection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort korrigieren erlauben"
           }
         }
       }
     },
-    "settings.autoPlayAudio.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spricht koreanische Wörter, sobald sie angezeigt werden. Aus: nur über das Lautsprecher-Symbol."
+    "settings.appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design & Schrift"
           }
         }
       }
     },
-    "settings.batchSize": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wörter pro Lektion"
+    "settings.appearance.font.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schrift gilt für jedes koreanische Wort in der App. Das Antwortfeld behält die Systemschrift."
           }
         }
       }
     },
-    "settings.debug": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Debug"
+    "settings.appearance.section.design" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design"
           }
         }
       }
     },
-    "settings.debug.allDue": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle fälligen jetzt"
+    "settings.appearance.section.font" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreanische Schrift"
           }
         }
       }
     },
-    "settings.debug.appTime": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App-Zeit"
+    "settings.appearance.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design & Schrift"
           }
         }
       }
     },
-    "settings.debug.noPending": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine geplanten Erinnerungen"
+    "settings.autoPlayAudio" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aussprache automatisch abspielen"
           }
         }
       }
     },
-    "settings.debug.offset": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeitversatz"
+    "settings.autoPlayAudio.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spricht koreanische Wörter, sobald sie angezeigt werden. Aus: nur über das Lautsprecher-Symbol."
           }
         }
       }
     },
-    "settings.debug.offsetHours %lld": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld h"
+    "settings.batchSize" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wörter pro Lektion"
           }
         }
       }
     },
-    "settings.debug.pending": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geplante Erinnerungen"
+    "settings.debug" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug"
           }
         }
       }
     },
-    "settings.debug.plus1d": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+1 Tag"
+    "settings.debug.allDue" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle fälligen jetzt"
           }
         }
       }
     },
-    "settings.debug.plus1h": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+1 Stunde"
+    "settings.debug.appTime" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Zeit"
           }
         }
       }
     },
-    "settings.debug.plus7d": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+7 Tage"
+    "settings.debug.noPending" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine geplanten Erinnerungen"
           }
         }
       }
     },
-    "settings.debug.plus8h": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "+8 Stunden"
+    "settings.debug.offset" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitversatz"
           }
         }
       }
     },
-    "settings.debug.progress": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortschritt"
+    "settings.debug.offsetHours %lld" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld h"
           }
         }
       }
     },
-    "settings.debug.reset": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortschritt zurücksetzen ohne Bestätigung"
+    "settings.debug.pending" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geplante Erinnerungen"
           }
         }
       }
     },
-    "settings.debug.resetClock": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Echtzeit wiederherstellen"
+    "settings.debug.plus1d" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 Tag"
           }
         }
       }
     },
-    "settings.debug.timeTravel": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zeitreise"
+    "settings.debug.plus1h" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+1 Stunde"
           }
         }
       }
     },
-    "settings.debug.unlockNext": {
-      "extractionState": "stale",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nächstes Level freischalten"
+    "settings.debug.plus7d" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+7 Tage"
           }
         }
       }
     },
-    "settings.known": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vorwissen"
+    "settings.debug.plus8h" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+8 Stunden"
           }
         }
       }
     },
-    "settings.known.explanation": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Übersprungene Wörter gelten als geerntet und kommen nicht mehr in Wiederholungen. Überspringe nur, was du wirklich kennst. Mit „Wieder lernen“ in einem Wort holst du es zurück."
+    "settings.debug.progress" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt"
           }
         }
       }
     },
-    "settings.known.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für alle, die schon Koreanisch können: Level oder Wörter überspringen, die du sicher kennst."
+    "settings.debug.reset" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt zurücksetzen ohne Bestätigung"
           }
         }
       }
     },
-    "settings.known.harvested %lld %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld von %2$lld geerntet"
+    "settings.debug.resetClock" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Echtzeit wiederherstellen"
           }
         }
       }
     },
-    "settings.known.level %lld %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %1$lld · %2$@"
+    "settings.debug.timeTravel" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitreise"
           }
         }
       }
     },
-    "settings.known.levelTitle %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld"
+    "settings.debug.unlockNext" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächstes Level freischalten"
           }
         }
       }
     },
-    "settings.known.levels": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level überspringen"
+    "settings.fontlicenses.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Schriften für koreanischen Text stehen unter der SIL Open Font License."
           }
         }
       }
     },
-    "settings.known.locked": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Level ist noch gesperrt. Überspringst du es, werden auch alle Level davor übersprungen."
+    "settings.fontlicenses.missing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Lizenztext wurde nicht gefunden."
           }
         }
       }
     },
-    "settings.known.placement": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einstufungstest starten"
+    "settings.fontlicenses.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schriftlizenzen"
           }
         }
       }
     },
-    "settings.known.placement.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Test findet heraus, bei welchem Level du startest. Erst am Ende entscheidest du, ob das Ergebnis übernommen wird."
+    "settings.known" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorwissen"
           }
         }
       }
     },
-    "settings.known.skip %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 1–%lld überspringen"
+    "settings.known.explanation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersprungene Wörter gelten als geerntet und kommen nicht mehr in Wiederholungen. Überspringe nur, was du wirklich kennst. Mit „Wieder lernen“ in einem Wort holst du es zurück."
           }
         }
       }
     },
-    "settings.known.skip.confirm": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Überspringen"
+    "settings.known.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für alle, die schon Koreanisch können: Level oder Wörter überspringen, die du sicher kennst."
           }
         }
       }
     },
-    "settings.known.skip.first": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level 1 überspringen"
+    "settings.known.harvested %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld geerntet"
           }
         }
       }
     },
-    "settings.known.skip.message %lld": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wort wird als bekannt markiert und nicht mehr abgefragt."
+    "settings.known.level %lld %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %1$lld · %2$@"
+          }
+        }
+      }
+    },
+    "settings.known.levelTitle %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
+          }
+        }
+      }
+    },
+    "settings.known.levels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Level ist noch gesperrt. Überspringst du es, werden auch alle Level davor übersprungen."
+          }
+        }
+      }
+    },
+    "settings.known.placement" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstufungstest starten"
+          }
+        }
+      }
+    },
+    "settings.known.placement.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Test findet heraus, bei welchem Level du startest. Erst am Ende entscheidest du, ob das Ergebnis übernommen wird."
+          }
+        }
+      }
+    },
+    "settings.known.skip %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 1–%lld überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.skip.confirm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.skip.first" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 1 überspringen"
+          }
+        }
+      }
+    },
+    "settings.known.skip.message %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wort wird als bekannt markiert und nicht mehr abgefragt."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Wörter werden als bekannt markiert und nicht mehr abgefragt."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wörter werden als bekannt markiert und nicht mehr abgefragt."
                 }
               }
             }
@@ -399,216 +489,226 @@
         }
       }
     },
-    "settings.known.word": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kenne ich"
+    "settings.known.word" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kenne ich"
           }
         }
       }
     },
-    "settings.koreanInput": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Koreanische Eingabe"
+    "settings.koreanInput" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koreanische Eingabe"
           }
         }
       }
     },
-    "settings.koreanInput.auto": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatisch"
+    "settings.koreanInput.auto" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
           }
         }
       }
     },
-    "settings.koreanInput.tiles": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Immer Silbenbausteine"
+    "settings.koreanInput.tiles" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer Silbenbausteine"
           }
         }
       }
     },
-    "settings.reminders": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tägliche Erinnerung"
+    "settings.reminders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Erinnerung"
           }
         }
       }
     },
-    "settings.reminders.hint": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mitteilungen sind für KoreKani ausgeschaltet. Erlaube sie in den iOS-Einstellungen, damit Erinnerungen ankommen."
+    "settings.reminders.hint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen sind für KoreKani ausgeschaltet. Erlaube sie in den iOS-Einstellungen, damit Erinnerungen ankommen."
           }
         }
       }
     },
-    "settings.reminders.openSettings": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS-Einstellungen öffnen"
+    "settings.reminders.openSettings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS-Einstellungen öffnen"
           }
         }
       }
     },
-    "settings.reminders.time": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uhrzeit"
+    "settings.reminders.time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhrzeit"
           }
         }
       }
     },
-    "settings.reset": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortschritt zurücksetzen"
+    "settings.reset" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt zurücksetzen"
           }
         }
       }
     },
-    "settings.reset.first.message": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Fortschritt, deine eigenen Synonyme und Notizen werden gelöscht."
+    "settings.reset.first.message" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Fortschritt, deine eigenen Synonyme und Notizen werden gelöscht."
           }
         }
       }
     },
-    "settings.reset.first.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fortschritt zurücksetzen?"
+    "settings.reset.first.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt zurücksetzen?"
           }
         }
       }
     },
-    "settings.reset.second.confirm": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Endgültig zurücksetzen"
+    "settings.reset.second.confirm" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endgültig zurücksetzen"
           }
         }
       }
     },
-    "settings.reset.second.message": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Das kann nicht rückgängig gemacht werden."
+    "settings.reset.second.message" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das kann nicht rückgängig gemacht werden."
           }
         }
       }
     },
-    "settings.reset.second.title": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wirklich zurücksetzen?"
+    "settings.reset.second.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wirklich zurücksetzen?"
           }
         }
       }
     },
-    "settings.section.about": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Über"
+    "settings.section.about" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über"
           }
         }
       }
     },
-    "settings.section.learning": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lernen"
+    "settings.section.appearance" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
           }
         }
       }
     },
-    "settings.section.reminders": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erinnerungen"
+    "settings.section.learning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lernen"
           }
         }
       }
     },
-    "settings.speedMode": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schnellmodus"
+    "settings.section.reminders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen"
           }
         }
       }
     },
-    "settings.speedMode.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Richtige Antworten gehen sofort zur nächsten Frage."
+    "settings.speedMode" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnellmodus"
           }
         }
       }
     },
-    "settings.vacation": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Urlaubsmodus"
+    "settings.speedMode.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtige Antworten gehen sofort zur nächsten Frage."
           }
         }
       }
     },
-    "settings.vacation.footer": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pausiert Wiederholungen, Lektionen und Erinnerungen. Beim Beenden werden alle Wiederholungen um die Urlaubszeit verschoben."
+    "settings.vacation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urlaubsmodus"
+          }
+        }
+      }
+    },
+    "settings.vacation.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert Wiederholungen, Lektionen und Erinnerungen. Beim Beenden werden alle Wiederholungen um die Urlaubszeit verschoben."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

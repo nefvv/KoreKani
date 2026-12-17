@@ -11,6 +11,7 @@ struct ReviewSummaryView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.theme) private var theme
 
     var body: some View {
         let summary = ReviewSummary(results: results)
@@ -19,23 +20,26 @@ struct ReviewSummaryView: View {
                 Label {
                     Text("reviews.summary.correct \(summary.correct)", tableName: "Reviews")
                 } icon: {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(theme.success)
                 }
                 Label {
                     Text("reviews.summary.wrong \(summary.wrong)", tableName: "Reviews")
                 } icon: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(.red)
+                    Image(systemName: "xmark.circle.fill").foregroundStyle(theme.error)
                 }
             }
+            .listRowBackground(theme.surface)
             if isPractice {
                 Section {
                     Text("reviews.practice.unchanged", tableName: "Reviews")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(theme.secondaryText)
                 }
+                .listRowBackground(theme.surface)
             } else {
                 stageSections(summary)
             }
         }
+        .themedList()
         .safeAreaInset(edge: .bottom) {
             Button(action: onDone) {
                 Text("common.done").frame(maxWidth: .infinity)
@@ -76,6 +80,7 @@ struct ReviewSummaryView: View {
         } header: {
             title
         }
+        .listRowBackground(theme.surface)
     }
 }
 

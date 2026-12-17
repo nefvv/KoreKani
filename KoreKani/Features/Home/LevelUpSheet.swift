@@ -1,4 +1,5 @@
 import SwiftUI
+import KoreanCore
 
 /// The sheet `RootView` presents on Home, once per level (design §3 "Sheets", T6.6).
 ///
@@ -8,6 +9,7 @@ struct LevelUpSheet: View {
     let kind: LevelUpKind
     let onStartLessons: () -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
 
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
 
@@ -24,25 +26,26 @@ struct LevelUpSheet: View {
             button.padding()
         }
         .background { HomeConfetti() }
+        .themedScreen()
     }
 
     private var message: some View {
         VStack(spacing: 16) {
             Image(systemName: "party.popper.fill")
                 .font(.system(size: iconSize))
-                .foregroundStyle(.tint)
+                .foregroundStyle(theme.tint)
                 .accessibilityHidden(true)
             switch kind {
             case .levelUp(let level, let newWordCount):
                 Text("home.levelup.title \(level)", tableName: "Home")
                     .font(.largeTitle.bold()).multilineTextAlignment(.center)
                 Text("home.levelup.words \(newWordCount)", tableName: "Home")
-                    .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    .font(.title3).foregroundStyle(theme.secondaryText).multilineTextAlignment(.center)
             case .allUnlocked(let level):
                 Text("home.allunlocked.title", tableName: "Home")
                     .font(.largeTitle.bold()).multilineTextAlignment(.center)
                 Text("home.allunlocked.body \(level)", tableName: "Home")
-                    .font(.title3).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    .font(.title3).foregroundStyle(theme.secondaryText).multilineTextAlignment(.center)
             }
         }
     }
@@ -69,7 +72,12 @@ private struct HomeConfetti: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var fallen = false
 
-    private static let colors: [Color] = [.pink, .mint, .orange, .teal, .yellow, .purple]
+    @Environment(\.theme) private var theme
+
+    private var colors: [Color] {
+        [theme.accent, theme.highlight, theme.success, theme.warning,
+         theme.facetColor(.meaning), theme.stageColor(.blossom)]
+    }
 
     var body: some View {
         if !reduceMotion {
@@ -77,7 +85,7 @@ private struct HomeConfetti: View {
                 ForEach(0..<24, id: \.self) { index in
                     let column = Double((index * 7) % 24) / 24
                     RoundedRectangle(cornerRadius: 2)
-                        .fill(Self.colors[index % Self.colors.count])
+                        .fill(colors[index % colors.count])
                         .frame(width: 6, height: 10)
                         .rotationEffect(.degrees(fallen ? Double(index * 47 % 360) : 0))
                         .position(x: proxy.size.width * (0.04 + 0.92 * column),
@@ -96,6 +104,10 @@ private struct HomeConfetti: View {
 #if DEBUG
 #Preview("Level up") {
     LevelUpSheet(kind: .levelUp(level: 3, newWordCount: 20)) {}
+}
+
+#Preview("Level up, Pop") {
+    LevelUpSheet(kind: .levelUp(level: 3, newWordCount: 20)) {}.environment(\.theme, .pop)
 }
 
 #Preview("Level up, largest text") {

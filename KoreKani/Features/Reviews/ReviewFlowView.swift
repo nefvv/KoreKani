@@ -24,6 +24,7 @@ struct ReviewFlowView: View {
                 Color.clear
             }
         }
+        .themedScreen()
         .onAppear { if flow == nil { flow = makeFlow() } }
     }
 

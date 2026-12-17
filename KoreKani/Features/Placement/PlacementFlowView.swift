@@ -8,6 +8,7 @@ struct PlacementFlowView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var flow: PlacementFlowModel?
+    @Environment(\.theme) private var theme
 
     var body: some View {
         SessionContainer(progress: flow?.progress ?? 0, onEnd: { flow?.end() }) {
@@ -32,7 +33,7 @@ struct PlacementFlowView: View {
                     if let level = flow.currentLevel {
                         Text("placement.level \(level)", tableName: "Placement")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryText)
                             .padding(.top, 8)
                     }
                     QuestionView(
@@ -53,13 +54,14 @@ struct PlacementFlowView: View {
 
 private struct PlacementIntroView: View {
     let onStart: () -> Void
+    @Environment(\.theme) private var theme
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Image(systemName: "checklist")
                     .font(.system(size: 56))
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(theme.tint)
                     .frame(maxWidth: .infinity)
                     .accessibilityHidden(true)
                 Text("placement.intro.title", tableName: "Placement")
@@ -67,9 +69,9 @@ private struct PlacementIntroView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("placement.intro.how", tableName: "Placement")
                 Text("placement.intro.modes", tableName: "Placement")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
                 Text("placement.intro.stop", tableName: "Placement")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
             }
             .padding()
         }
@@ -85,19 +87,20 @@ private struct PlacementIntroView: View {
 
 private struct PlacementResultView: View {
     let flow: PlacementFlowModel
+    @Environment(\.theme) private var theme
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 Image(systemName: flow.lastPassedLevel == nil ? "flag.fill" : "star.circle.fill")
                     .font(.system(size: 56))
-                    .foregroundStyle(.tint)
+                    .foregroundStyle(theme.tint)
                     .accessibilityHidden(true)
                 Text("placement.result.title", tableName: "Placement")
                     .font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
                 headline.font(.title2.weight(.semibold))
-                detail.foregroundStyle(.secondary)
+                detail.foregroundStyle(theme.secondaryText)
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)

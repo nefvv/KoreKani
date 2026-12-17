@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Taegeuk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Noto+Sans+KR:wght@900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0047A0}a:hover{color:#002F6C}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 1330px; height: 924px; box-sizing: border-box; padding: 40px; display: flex; gap: 40px; background: #F2F2F2; font-family: Inter, system-ui, sans-serif; color: #111111">
+
+<!-- Home -->
+<section aria-label="Start" style="width: 390px; height: 844px; flex: none; border-radius: 52px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 8px #111111, 0 24px 48px rgba(17, 17, 17, 0.25); display: flex; flex-direction: column">
+<div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.6px; color: #5E5E5E">LEVEL 12 — ESSEN &amp; TRINKEN</span>
+<h1 style="margin: 0; font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -1px">Start</h1>
+</div>
+
+<div style="display: flex; align-items: flex-end; gap: 14px; height: 120px">
+<span style="font-size: 120px; line-height: 120px; font-weight: 800; letter-spacing: -6px; color: #CD2E3A; font-variant-numeric: tabular-nums">33</span>
+<div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 14px">
+<span style="font-size: 20px; line-height: 26px; font-weight: 800">Wörter fällig</span>
+<span style="font-size: 14px; line-height: 20px; color: #5E5E5E">In den nächsten 24 Stunden kommen 12 dazu</span>
+</div>
+</div>
+
+<button style="height: 56px; border: 0; border-radius: 14px; background: #111111; color: #FFFFFF; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 800"><span>Wiederholen</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+
+<button style="display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border: 0; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5; background: transparent; color: #0047A0; font-size: 17px; line-height: 24px; font-weight: 600; text-align: left"><span>Neue Wörter lernen · 5</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="height: 4px; background: #E5E5E5"><div style="width: 61%; height: 100%; background: #CD2E3A"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; color: #5E5E5E"><span>28 von 46 Wörtern gefestigt</span><span style="font-weight: 600; color: #111111">61 %</span></div>
+</div>
+
+<div style="border-top: 1px solid #E5E5E5">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="6">
+<div style="height: 40px; box-sizing: border-box; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center; gap: 12px">
+<span style="width: 10px; height: 10px; flex: none; background: {{s.color}}"></span>
+<span style="flex: 1; font-size: 15px; font-weight: 400">{{s.name}}</span>
+<span style="font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right">{{s.count}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<nav aria-label="Tabs" style="margin: auto 24px 22px; height: 64px; box-sizing: border-box; border-radius: 32px; background: #FFFFFF; border: 1px solid #E5E5E5; display: flex; align-items: center; justify-content: space-around">
+<a href="#" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px; font-size: 12px; font-weight: 800; color: #111111; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Start</span><span style="position: absolute; top: 2px; right: 8px; width: 6px; height: 6px; border-radius: 3px; background: #CD2E3A"></span></a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #5E5E5E; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"></path><path d="M4 17a3 3 0 0 1 3-3h11"></path></svg><span>Wörter</span></a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #5E5E5E; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><span>Einstellungen</span></a>
+</nav>
+</section>
+
+<!-- Question: Recall with syllable tiles -->
+<section aria-label="Abfrage" style="width: 390px; height: 844px; flex: none; border-radius: 52px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 8px #111111, 0 24px 48px rgba(17, 17, 17, 0.25); display: flex; flex-direction: column; padding: 24px 24px 34px; box-sizing: border-box; gap: 30px">
+<div style="display: flex; align-items: center; gap: 14px">
+<button aria-label="Beenden" style="width: 44px; height: 44px; flex: none; border-radius: 22px; border: 1px solid #E5E5E5; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="flex: 1; height: 4px; background: #E5E5E5"><div style="width: 36%; height: 100%; background: #CD2E3A"></div></div>
+<span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: #5E5E5E">12 / 33</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 800; letter-spacing: 2px; color: #CD2E3A">AUF KOREANISCH?</span>
+<span style="font-size: 56px; line-height: 64px; font-weight: 800; letter-spacing: -1.5px">Wasser</span>
+<span style="font-size: 14px; line-height: 20px; color: #5E5E5E">Nomen</span>
+</div>
+
+<div style="height: 76px; box-sizing: border-box; border-bottom: 2px solid #111111; display: flex; align-items: center; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 44px">물</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+<button style="width: 64px; height: 64px; box-sizing: border-box; border: 1.5px solid {{t.edge}}; border-radius: 0; background: {{t.bg}}; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 26px; color: {{t.fg}}">{{t.k}}</button>
+</sc-for>
+</div>
+
+<button style="margin-top: auto; height: 56px; border: 0; border-radius: 14px; background: #111111; color: #FFFFFF; font-size: 17px; font-weight: 800">Prüfen</button>
+</section>
+
+<!-- Feedback: Meaning, correct -->
+<section aria-label="Richtig" style="width: 390px; height: 844px; flex: none; border-radius: 52px; overflow: hidden; background: #FFFFFF; box-shadow: 0 0 0 8px #111111, 0 24px 48px rgba(17, 17, 17, 0.25); display: flex; flex-direction: column; padding: 24px 24px 34px; box-sizing: border-box; gap: 28px">
+<div style="display: flex; align-items: center; gap: 14px">
+<button aria-label="Beenden" style="width: 44px; height: 44px; flex: none; border-radius: 22px; border: 1px solid #E5E5E5; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="flex: 1; height: 4px; background: #E5E5E5"><div style="width: 39%; height: 100%; background: #CD2E3A"></div></div>
+<span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: #5E5E5E">13 / 33</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 800; letter-spacing: 2px; color: #5E5E5E">BEDEUTUNG?</span>
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 96px; line-height: 104px; letter-spacing: -2px">학교</span>
+<button aria-label="Aussprechen" style="width: 52px; height: 52px; border: 1.5px solid #111111; border-radius: 26px; background: #FFFFFF; color: #111111; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 0 1 0 6"></path><path d="M19 6a8 8 0 0 1 0 12"></path></svg></button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5; color: #0047A0; font-size: 24px; line-height: 30px; font-weight: 800">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<span>Richtig — Schule</span>
+</div>
+
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 800; letter-spacing: 1px; color: #0047A0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>Keimling III</span>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 26px; line-height: 36px">학교에 가요.</span>
+<span style="font-size: 15px; line-height: 22px; color: #5E5E5E">Ich gehe zur Schule.</span>
+</div>
+
+<button style="margin-top: auto; height: 56px; border: 0; border-radius: 14px; background: #111111; color: #FFFFFF; font-size: 17px; font-weight: 800">Weiter</button>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":924}}'>
+class Component extends DCLogic {
+renderVals() {
+const plain = { bg: '#FFFFFF', fg: '#111111', edge: '#111111' };
+const used = { bg: '#F2F2F2', fg: '#5E5E5E', edge: '#C8C8C8' };
+return {
+stages: [
+{ name: 'Neu', count: 31, color: '#BDBDBD' },
+{ name: 'Keimling', count: 120, color: '#0047A0' },
+{ name: 'Pflanze', count: 85, color: '#CD2E3A' },
+{ name: 'Baum', count: 181, color: '#111111' },
+{ name: 'Blüte', count: 40, color: '#7FA3D6' },
+{ name: 'Geerntet', count: 12, color: '#E8A1A7' }
+],
+tiles: [
+Object.assign({ k: '불' }, plain),
+Object.assign({ k: '물' }, used),
+Object.assign({ k: '술' }, plain),
+Object.assign({ k: '문' }, plain),
+Object.assign({ k: '말' }, plain),
+Object.assign({ k: '수' }, plain)
+]
+};
+}
+}
+</script>
+</body>
+</html>

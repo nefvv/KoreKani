@@ -5,6 +5,7 @@ import KoreanCore
 struct WordDetailView: View {
     let itemID: String
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @Environment(\.scenePhase) private var scenePhase
     @State private var newSynonym = ""
     @State private var note = ""
@@ -28,16 +29,17 @@ struct WordDetailView: View {
                 WordCard(item: item, locale: model.content.locale)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
-            }
+            }.themedRows()
             progressSection(state)
             if state.stage == 9 {
                 Section {
                     Button { confirmsRelearn = true } label: { Text("browse.relearn", tableName: "Browse") }
-                }
+                }.themedRows()
             }
             synonymsSection(state)
             noteSection(state)
         }
+        .themedList()
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             guard !noteLoaded else { return }
@@ -72,7 +74,7 @@ struct WordDetailView: View {
                     VStack(alignment: .trailing) {
                         Text(next.formatted(date: .abbreviated, time: .shortened))
                         if next <= model.now {
-                            Text("browse.due", tableName: "Browse").font(.footnote).foregroundStyle(.secondary)
+                            Text("browse.due", tableName: "Browse").font(.footnote).foregroundStyle(theme.secondaryText)
                         }
                     }
                 } else {
@@ -85,7 +87,7 @@ struct WordDetailView: View {
             LabeledContent {
                 Text(state.incorrectResults, format: .number)
             } label: { Label { Text("browse.wrong", tableName: "Browse") } icon: { Image(systemName: "xmark.circle") } }
-        }
+        }.themedRows()
     }
 
     private func synonymsSection(_ state: ItemState) -> some View {
@@ -117,7 +119,7 @@ struct WordDetailView: View {
             Text("browse.synonyms", tableName: "Browse")
         } footer: {
             Text("browse.synonyms.footer", tableName: "Browse")
-        }
+        }.themedRows()
     }
 
     private func noteSection(_ state: ItemState) -> some View {
@@ -130,7 +132,7 @@ struct WordDetailView: View {
                 }
         } header: {
             Text("browse.note", tableName: "Browse")
-        }
+        }.themedRows()
     }
 
     private func add(to state: ItemState) {

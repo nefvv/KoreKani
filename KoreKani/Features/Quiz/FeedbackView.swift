@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import KoreanCore
 
 /// The feedback after an answer, shared by lessons and reviews (T6.4).
@@ -26,7 +27,12 @@ struct FeedbackView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.pronouncer) private var pronouncer
+    @Environment(\.theme) private var theme
+    @Environment(\.koreanFont) private var koreanFont
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .title) private var answerSize = 34
+    @ScaledMetric(relativeTo: .title) private var sealSize = 64
+    @ScaledMetric(relativeTo: .title) private var sealGlyphSize = 24
 
     var body: some View {
         // A VStack, not a Group: a Group would hand `onAppear` to the switched branch, which
@@ -83,25 +89,21 @@ struct FeedbackView: View {
     /// A tap anywhere continues at once; otherwise `QuestionView` continues by itself.
     private var correct: some View {
         Button(action: onContinue) {
-            if let stageChange {
-                stageBanner(stageChange) { Text("quiz.feedback.correct", tableName: "Quiz") }
-            } else {
-                banner(symbol: "checkmark.circle.fill", color: .green) {
-                    Text("quiz.feedback.correct", tableName: "Quiz")
-                }
+            correctBanner(change: stageChange) {
+                Text(theme.id == .taegeuk ? "quiz.feedback.correctPlain" : "quiz.feedback.correct", tableName: "Quiz")
             }
         }
         .buttonStyle(.plain)
         .accessibilityHint(Text("quiz.feedback.tapHint", tableName: "Quiz"))
     }
 
+    /// A typo is still right, but the learner should read the corrected spelling: warning tint.
     private func typo(matched: String) -> some View {
         VStack(spacing: 12) {
-            if let stageChange {
-                stageBanner(stageChange) { Text("quiz.feedback.typo \(matched)", tableName: "Quiz") }
-            } else {
-                banner(symbol: "checkmark.circle.fill", color: .green) {
+            banner(symbol: "checkmark.circle.fill", color: theme.warning) {
+                VStack(alignment: .leading, spacing: 8) {
                     Text("quiz.feedback.typo \(matched)", tableName: "Quiz")
+                    if let stageChange { stageRow(stageChange) }
                 }
             }
             speakRow(showsWord: true)
@@ -109,25 +111,104 @@ struct FeedbackView: View {
         }
     }
 
-    /// Correct answer that completed its item: a first line "Richtig" (or the typo note) and a
-    /// second line with the move. Up: green arrow.up in the stage's color; down or same: a gentle
-    /// secondary style, no red (P5). Icon + name + arrow, never color alone.
-    private func stageBanner<Head: View>(_ change: StageChange, @ViewBuilder head: () -> Head) -> some View {
-        let stage = change.stage
-        return banner(symbol: "checkmark.circle.fill", color: .green) {
-            VStack(alignment: .leading, spacing: 8) {
-                head()
-                HStack(spacing: 8) {
-                    Image(systemName: Self.arrowSymbol(change.direction))
-                        .foregroundStyle(change.direction == .up ? Color.green : Color.secondary)
-                    Image(systemName: stage.symbolName).foregroundStyle(stage.color)
-                    Text(stage.displayName)
-                }
-                .font(.title3.weight(.semibold))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(QuizAnnouncer.stageChangeText(change)))
-            }
+    // MARK: Right-answer signature per design (R22.2)
+
+    /// Garten: accent panel with the stage chip. Hanji: red seal stamp. Seoul bei Nacht: glowing
+    /// "정답!". Pop: colour block with ink outline and hard shadow. Taegeuk: thin line with a check.
+    @ViewBuilder private func correctBanner<Head: View>(change: StageChange?, @ViewBuilder head: () -> Head) -> some View {
+        let body = VStack(alignment: .leading, spacing: 8) {
+            head().font(.title3.weight(.bold))
+            if let change { stageRow(change) }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        switch theme.id {
+        case .garten:
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "checkmark.circle.fill").font(.title2).accessibilityHidden(true)
+                body
+            }
+            .foregroundStyle(theme.onAccent)
+            .padding(16)
+            .background(theme.accent, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .accessibilityElement(children: .combine)
+        case .hanji:
+            Card {
+                HStack(spacing: 16) {
+                    seal
+                    body.foregroundStyle(theme.text)
+                }
+            }
+            .accessibilityElement(children: .combine)
+        case .nacht:
+            Card {
+                HStack(spacing: 16) {
+                    glowWord
+                    body.foregroundStyle(theme.text)
+                }
+            }
+            .accessibilityElement(children: .combine)
+        case .pop:
+            let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "checkmark.circle.fill").font(.title2).accessibilityHidden(true)
+                body
+            }
+            .foregroundStyle(theme.onHighlight)
+            .padding(16)
+            .background(theme.success, in: shape)
+            .overlay(shape.strokeBorder(theme.border, lineWidth: 3))
+            .background(shape.fill(theme.border).offset(x: 4, y: 4))
+            .padding(.trailing, 4).padding(.bottom, 4)
+            .accessibilityElement(children: .combine)
+        case .taegeuk:
+            VStack(alignment: .leading, spacing: 10) {
+                Rectangle().fill(theme.success).frame(height: 2).accessibilityHidden(true)
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "checkmark").font(.title3.weight(.bold)).foregroundStyle(theme.success)
+                        .accessibilityHidden(true)
+                    body.foregroundStyle(theme.text)
+                }
+            }
+            .padding(.vertical, 8)
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    /// Hanji: a vermilion seal stamp, tilted about -6 degrees (a static tilt, so Reduce Motion needs
+    /// nothing more). "정답" is Korean for "right answer" and a fixed word; VoiceOver says "Richtig".
+    private var seal: some View {
+        Text(AttributedString.korean(String(localized: "quiz.feedback.seal", table: "Quiz")))
+            .hangulFont(koreanFont.font(size: sealGlyphSize, weight: .bold))
+            .foregroundStyle(theme.background)
+            .frame(width: sealSize, height: sealSize)
+            .background(theme.error, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+            .rotationEffect(.degrees(-6))
+            // "Richtig!" next to the seal already says it; hidden so VoiceOver does not repeat it.
+            .accessibilityHidden(true)
+    }
+
+    /// Seoul bei Nacht: "정답!" with a glow in the accent colour.
+    private var glowWord: some View {
+        Text(AttributedString.korean(String(localized: "quiz.feedback.glow", table: "Quiz")))
+            .hangulFont(koreanFont.font(size: sealGlyphSize, weight: .bold))
+            .foregroundStyle(theme.highlight)
+            .shadow(color: theme.accent, radius: 4)
+            .shadow(color: theme.accent.opacity(0.8), radius: 12)
+            .accessibilityHidden(true)
+    }
+
+    /// The move of a completed item: arrow + stage chip. Up: success arrow; down or same: a gentle
+    /// secondary style, no red (P5). Icon + name + arrow, never color alone.
+    private func stageRow(_ change: StageChange) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: Self.arrowSymbol(change.direction))
+                .foregroundStyle(change.direction == .up ? theme.success : theme.secondaryText)
+            StageChip(stage: change.stage)
+        }
+        .padding(.leading, 4)
+        .background(theme.surface, in: Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(QuizAnnouncer.stageChangeText(change)))
     }
 
     static func arrowSymbol(_ direction: StageChange.Direction) -> String {
@@ -142,12 +223,12 @@ struct FeedbackView: View {
 
     private func wrong(diff: [Int]?) -> some View {
         VStack(spacing: 12) {
-            banner(symbol: "xmark.circle.fill", color: .red) {
+            banner(symbol: "xmark.circle.fill", color: theme.error) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("quiz.feedback.wrong", tableName: "Quiz")
                     Text("quiz.feedback.answer", tableName: "Quiz")
                         .font(.subheadline.weight(.regular))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(theme.text)
                     correctAnswer(diff: diff)
                     if question.facet == .recall {
                         Text(primaryMeaning).font(.body.weight(.regular))
@@ -174,7 +255,7 @@ struct FeedbackView: View {
         if question.facet == .recall {
             let korean = question.item.korean
             Text(markedKorean(diff: diff))
-                .font(.system(size: answerSize, weight: .semibold))
+                .hangulFont(koreanFont.font(size: answerSize, weight: .semibold))
                 .lineLimit(korean.contains(" ") ? 2 : 1)
                 .minimumScaleFactor(0.5)
                 .accessibilityLabel(answerLabel(diff: diff))
@@ -212,7 +293,7 @@ struct FeedbackView: View {
         for mark in KoreanAnswerChecker.markDifferences(in: korean, diff: diff) {
             var piece = AttributedString(String(mark.character))
             if mark.differs {
-                piece.foregroundColor = .red
+                piece.foregroundColor = theme.error
                 piece.underlineStyle = .single
             }
             result += piece
@@ -232,11 +313,12 @@ struct FeedbackView: View {
                 .accessibilityHidden(true)
             content()
                 .font(.headline)
-                .foregroundStyle(.primary)
+                .foregroundStyle(theme.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
         .background(color.opacity(0.15), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(color.opacity(0.6), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 }
@@ -263,6 +345,34 @@ struct FeedbackView: View {
 #Preview("Correct, unchanged at Keimling I") {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 1))
         .padding().environment(AppModel.firstLaunch)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
+}
+
+#Preview("Correct, Hanji") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+        .padding().environment(AppModel.firstLaunch)
+        .environment(\.theme, .hanji)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
+}
+
+#Preview("Correct, Seoul bei Nacht") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+        .padding().background(AppTheme.nacht.background).environment(AppModel.firstLaunch)
+        .environment(\.theme, .nacht)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
+}
+
+#Preview("Correct, Pop") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
+        .padding().environment(AppModel.firstLaunch)
+        .environment(\.theme, .pop)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
+}
+
+#Preview("Correct, Taegeuk") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
+        .padding().environment(AppModel.firstLaunch)
+        .environment(\.theme, .taegeuk)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 

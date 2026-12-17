@@ -25,6 +25,7 @@ struct WordCard: View {
     let item: ContentItem
     /// `model.content.locale`.
     let locale: String
+    @Environment(\.theme) private var theme
     @State private var showsExamples: Bool
 
     /// - Parameter examplesExpanded: the examples start collapsed (R4.3) unless this is true.
@@ -50,7 +51,7 @@ struct WordCard: View {
                     if !others.isEmpty {
                         Text("word.also \(others.joined(separator: ", "))")
                             .font(.body)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryText)
                             .multilineTextAlignment(.center)
                     }
                     WordClassChip(wordClass: item.wordClass)
@@ -64,7 +65,7 @@ struct WordCard: View {
                     Label {
                         Text(note)
                     } icon: {
-                        Image(systemName: "lightbulb").foregroundStyle(.yellow)
+                        Image(systemName: "lightbulb").foregroundStyle(theme.warning)
                     }
                 }
             }
@@ -100,10 +101,10 @@ struct WordCard: View {
             KoreanText(example.ko, size: .body)
                 .multilineTextAlignment(.leading)
             if let translation = example.translation[locale] {
-                Text(translation).foregroundStyle(.secondary)
+                Text(translation).foregroundStyle(theme.secondaryText)
             }
             if let literal = example.literal?[locale] {
-                Text("word.literal \(literal)").font(.footnote).foregroundStyle(.tertiary)
+                Text("word.literal \(literal)").font(.footnote).foregroundStyle(theme.secondaryText)
             }
         }
         .accessibilityElement(children: .combine)
@@ -116,7 +117,7 @@ struct WordCard: View {
     return ScrollView {
         WordCard(item: content!.allItems[0], locale: "de", examplesExpanded: true).padding()
     }
-    .background(Color(.systemGroupedBackground))
+    .themedScreen()
     .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 #endif

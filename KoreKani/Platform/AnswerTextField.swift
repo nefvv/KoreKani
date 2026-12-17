@@ -25,6 +25,10 @@ struct AnswerTextField: UIViewRepresentable {
     var isFocused = true
     let onSubmit: () -> Void
 
+    /// Colours and border follow the theme; the field keeps the system font (R22.4).
+    @Environment(\.theme) private var theme
+    @Environment(\.colorScheme) private var colorScheme
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
@@ -61,6 +65,15 @@ struct AnswerTextField: UIViewRepresentable {
             field.facet = facet
             if field.isFirstResponder { field.reloadInputViews() }
         }
+        // Only when the design or the appearance changed, not on every keystroke.
+        let themeKey = "\(theme.id.rawValue)-\(colorScheme == .dark)"
+        if context.coordinator.appliedThemeKey != themeKey {
+            context.coordinator.appliedThemeKey = themeKey
+            field.applyTheme(
+                fill: UIColor(theme.surface), border: UIColor(theme.border), text: UIColor(theme.text),
+                tint: UIColor(theme.tint), borderWidth: max(1, theme.cardStyle.borderWidth)
+            )
+        }
         field.wantsFocus = isFocused
         if isFocused, !field.isFirstResponder, field.window != nil {
             field.becomeFirstResponder()
@@ -72,6 +85,8 @@ struct AnswerTextField: UIViewRepresentable {
 
     @MainActor final class Coordinator: NSObject, UITextFieldDelegate {
         var parent: AnswerTextField
+        /// Design and appearance the field's colours were last set for.
+        var appliedThemeKey: String?
 
         init(_ parent: AnswerTextField) {
             self.parent = parent
@@ -109,17 +124,27 @@ final class AnswerUITextField: UITextField {
     /// Whether the field should take focus as soon as it is in a window.
     var wantsFocus = true
     private var observing = false
+    private var borderColor = UIColor.separator
+
+    func applyTheme(fill: UIColor, border: UIColor, text: UIColor, tint: UIColor, borderWidth: CGFloat) {
+        backgroundColor = fill
+        textColor = text
+        self.tintColor = tint
+        borderColor = border
+        layer.borderWidth = borderWidth
+        layer.borderColor = border.resolvedColor(with: traitCollection).cgColor
+    }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        // Semantic fill and outline: visible on both the light and the dark background.
+        // Replaced by the theme's colours in `applyTheme`; these keep it visible before that.
         backgroundColor = .secondarySystemFill
         layer.cornerRadius = 16
         layer.cornerCurve = .continuous
         layer.borderWidth = 1
         layer.borderColor = UIColor.separator.cgColor
         registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitPreferredContentSizeCategory.self]) { (field: AnswerUITextField, _) in
-            field.layer.borderColor = UIColor.separator.resolvedColor(with: field.traitCollection).cgColor
+            field.layer.borderColor = field.borderColor.resolvedColor(with: field.traitCollection).cgColor
             field.invalidateIntrinsicContentSize()
         }
     }

@@ -109,6 +109,12 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T13.3 Wörter list opens at the current level** (R7.8). **Done when:** `level50` opens at level 50, search still works, the position is kept when switching tabs.
 - [ ] **T13.4 Male and female voice** (R19, planned). Voices: `AVSpeechSynthesisVoice.speechVoices()` filtered to ko-KR, `.gender`; prefer enhanced/premium quality; the random choice per word comes from an injected generator (no `random()` in the pronouncer). Needs a device check: which Korean voices iOS offers and whether a male one exists. **Done when:** not started.
 
+## Phase 16 – Designs and Korean font (R22)
+
+- [x] **T16.1 Theme core**: `ThemeID`, `AppTheme` with the five palettes (light/dark), `KoreanFont`, bundled fonts + licences, `FontRegistry`, environment + `.appEnvironment(model)`, settings keys, themed `DesignSystem/` components. *Refs: R22.2–R22.6, D§16.* **Done when:** unit tests check the defaults (Garten, Standard), fallback of unknown stored values, every bundled font registers, and every theme's text tokens pass R22.3 contrast in light and dark.
+- [x] **T16.2 Screens**: Home, sessions (lessons, reviews, practice, placement, feedback), Wörter, Settings, onboarding, Lern-Sperre and sheets use the theme; right-answer banner per design. *Refs: R22.1, R22.2.* **Done when:** no hard-coded colour is left in feature views (grep), previews show two designs, UI-test screenshots exist for all five designs.
+- [ ] **T16.3 Settings**: "Darstellung" with design cards and Korean-font list. *Refs: R22.1, R22.4.* **Done when:** a UI test switches design and font and the change shows at once; the owner has looked at all five on a device. *(Built: `AppearanceUITests`; the owner check is open.)*
+
 ## Phase 15 – Lern-Sperre light via Kurzbefehle (R21, before Phase 14)
 
 - [ ] **T15.1 Logic**: `LockGate`, day counts, emergency hour, password store. *Refs: R21.2–R21.4, D§15.* **Done when:** unit tests cover the day boundary at the start time, each goal path (20 reviews / queue cleared / lessons / nothing to learn), skips and practice not counting, vacation, emergency expiry and weekly count, wrong password.
@@ -191,3 +197,11 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-17 | T15.1 | Without a stored password the Lern-Sperre turns off with any input; the Keychain item is updated in place, never deleted before the new one is written | A backup restored onto a new iPhone brings the settings back but not the device-only Keychain item; nobody could turn the lock off otherwise |
 | 2026-12-17 | T12.1 | Root cause of the practice crash: "No Observable object of type AppModel found" while SwiftUI built a `fullScreenCover`'s hosting controller (seen in an Xcode log on "My Mac"). Every presented sheet/cover now gets `.environment(model)` explicitly | The inherited environment can arrive after the first read; passing it is harmless where not needed |
 | 2026-12-17 | – | App version 0.2.0 (build 1), raised from 0.1.0 | First install on the learner's phone; makes it possible to tell later which build she has |
+| 2026-12-17 | T16.1 | Default design Garten; all five mockup designs selectable; a separate "Koreanische Schrift" setting, default the iPhone's own Korean font | Owner choice: Garten as the look, but its rounded Korean mockup font (Jua) is not clear enough as a default |
+| 2026-12-17 | T16.1 | Serif Korean font is Nanum Myeongjo, not Gowun Batang (mockup) | Gowun Batang adds 16.6 MB for two weights, Nanum Myeongjo 6.1 MB; all bundled fonts together ~10 MB |
+| 2026-12-17 | T16.1 | The font setting changes Korean text only; Latin text follows the design (system rounded/serif/default) | The complaint was about the Korean font; system Latin fonts need no bundling |
+| 2026-12-17 | T16.1 | Seoul bei Nacht is always dark | It is the night design; a light variant would be another design |
+| 2026-12-17 | T16.1 | Separate `tint` token for tappable text; `accent` only for fills | Pop's coral fails 4.5:1 as text (back buttons, Form buttons); review finding |
+| 2026-12-17 | T16.1 | Window `overrideUserInterfaceStyle`/`tintColor` instead of `.preferredColorScheme` | Leaving Seoul bei Nacht could keep the window dark; SwiftUI `.tint` does not reach alerts |
+| 2026-12-17 | T16.2 | Hanji and Taegeuk use ink as accent (Home due card black/ink) | With jade and blue they looked like Garten and stock iOS in the screenshots |
+| 2026-12-17 | T16.3 | "Design & Schrift" is a ScrollView with themed cards, not a Form; Korean text sets `.fontDesign(nil)` (`hangulFont`) | A Form jumped to the top on every font change; a design's `.fontDesign` (even `.default`) made SwiftUI draw every bundled font as the system font (`KoreanFontRenderingTests` guards it) |

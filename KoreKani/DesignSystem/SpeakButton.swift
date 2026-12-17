@@ -5,6 +5,7 @@ import SwiftUI
 struct SpeakButton: View {
     let text: String
     @Environment(\.pronouncer) private var pronouncer
+    @Environment(\.theme) private var theme
 
     var body: some View {
         if pronouncer.isAvailable {
@@ -22,6 +23,7 @@ struct SpeakButton: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
+            .foregroundStyle(theme.tint)
         }
     }
 }

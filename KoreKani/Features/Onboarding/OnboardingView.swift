@@ -36,7 +36,7 @@ struct OnboardingView: View {
                 .padding(.horizontal)
                 .padding(.bottom)
         }
-        .background(Color(.systemGroupedBackground))
+        .themedScreen()
     }
 
     @ViewBuilder private var primaryButton: some View {
@@ -67,19 +67,21 @@ struct OnboardingView: View {
 }
 
 private struct OnboardingWelcomePage: View {
+    @Environment(\.theme) private var theme
+
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
                 Image(systemName: "character.book.closed.fill")
                     .font(.system(size: 80))
-                    .foregroundStyle(StageGroup.tree.color)
+                    .foregroundStyle(theme.stageColor(.tree))
                     .accessibilityHidden(true)
                 Text("onboarding.welcome.title", tableName: "Onboarding")
                     .font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
                 Text("onboarding.welcome.subtitle", tableName: "Onboarding")
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
             }
             .multilineTextAlignment(.center)
             .padding()
@@ -88,6 +90,7 @@ private struct OnboardingWelcomePage: View {
 }
 
 private struct OnboardingHowPage: View {
+    @Environment(\.theme) private var theme
     /// Grows with Dynamic Type so the `.title` symbols never spill into the text.
     @ScaledMetric(relativeTo: .title) private var symbolWidth = 44.0
 
@@ -97,15 +100,15 @@ private struct OnboardingHowPage: View {
                 Text("onboarding.how.title", tableName: "Onboarding")
                     .font(.largeTitle.bold())
                     .accessibilityAddTraits(.isHeader)
-                step("books.vertical.fill", StageGroup.seedling.color) {
+                step("books.vertical.fill", theme.stageColor(.seedling)) {
                     Text("onboarding.how.levels", tableName: "Onboarding")
                 }
-                Image(systemName: "arrow.down").foregroundStyle(.secondary).accessibilityHidden(true)
-                step("leaf.fill", StageGroup.plant.color) {
+                Image(systemName: "arrow.down").foregroundStyle(theme.secondaryText).accessibilityHidden(true)
+                step("leaf.fill", theme.stageColor(.plant)) {
                     Text("onboarding.how.lessons", tableName: "Onboarding")
                 }
-                Image(systemName: "arrow.down").foregroundStyle(.secondary).accessibilityHidden(true)
-                step("tree.fill", StageGroup.tree.color) {
+                Image(systemName: "arrow.down").foregroundStyle(theme.secondaryText).accessibilityHidden(true)
+                step("tree.fill", theme.stageColor(.tree)) {
                     Text("onboarding.how.reviews", tableName: "Onboarding")
                 }
             }
@@ -127,6 +130,7 @@ private struct OnboardingHowPage: View {
 }
 
 private struct OnboardingSetupPage: View {
+    @Environment(\.theme) private var theme
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -151,7 +155,7 @@ private struct OnboardingSetupPage: View {
                     }
                     Text("onboarding.setup.remindersHint", tableName: "Onboarding")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(theme.secondaryText)
                 }
             }
             .padding()

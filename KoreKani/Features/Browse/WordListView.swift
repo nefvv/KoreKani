@@ -4,6 +4,7 @@ import KoreanCore
 /// The Wörter tab (T6.7, R7.1, R7.2). Shown inside `RootView`'s `NavigationStack`.
 struct WordListView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @State private var query: String
 
     /// `query` pre-fills the search (previews); the tab uses `WordListView()`.
@@ -27,7 +28,7 @@ struct WordListView: View {
                         } header: {
                             Text("browse.level.header \(level.level) \(level.title)", tableName: "Browse")
                                 .id(level.level)
-                        }
+                        }.themedRows()
                     } else {
                         Section {
                             Label {
@@ -35,12 +36,14 @@ struct WordListView: View {
                             } icon: {
                                 Image(systemName: "lock.fill")
                             }
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(theme.secondaryText)
                         }
                         .id(level.level)
+                        .themedRows()
                     }
                 }
             }
+            .themedList()
             .onAppear { openAtCurrentLevel(proxy) }
             .overlay {
                 if sections.isEmpty { ContentUnavailableView.search(text: query) }
@@ -74,6 +77,7 @@ private struct BrowseRow: View {
     let item: ContentItem
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.theme) private var theme
 
     var body: some View {
         let layout = dynamicTypeSize.isAccessibilitySize
@@ -84,7 +88,7 @@ private struct BrowseRow: View {
                 KoreanText(item.korean, size: .body)
                 Text(item.meaning(for: model.content.locale).primary)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
             }
             if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
             if let state = model.state(for: item.id) {

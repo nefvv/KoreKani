@@ -22,13 +22,15 @@ extension WordClass {
 /// The word class as a neutral capsule chip.
 struct WordClassChip: View {
     let wordClass: WordClass
+    @Environment(\.theme) private var theme
 
     var body: some View {
         Text(wordClass.displayName)
             .font(.caption.weight(.medium))
-            .foregroundStyle(.secondary)
+            .foregroundStyle(theme.secondaryText)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .background(.quaternary, in: Capsule())
+            .background(theme.background, in: Capsule())
+            .overlay(Capsule().strokeBorder(theme.border, lineWidth: 1))
     }
 }

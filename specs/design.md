@@ -323,8 +323,8 @@ Keys prefixed `settings.` can later move to `NSUbiquitousKeyValueStore`. Keys pr
 
 **Prompts**
 
-- Meaning: shows `korean` large; label "Bedeutung?"; facet color **indigo**.
-- Recall: shows `recallHint ?? primary` large; label "Auf Koreanisch?"; facet color **orange**.
+- Meaning: shows `korean` large; label "Bedeutung?"; facet colour from the design (§16; was indigo).
+- Recall: shows `recallHint ?? primary` large; label "Auf Koreanisch?"; facet colour from the design (§16; was orange).
 
 ### Multiple choice (`DistractorPicker`)
 
@@ -408,7 +408,7 @@ Matching, in order:
 
 ## 8. Screens & UI
 
-General look: modern iOS. Standard `TabView`, `NavigationStack`, toolbars and system materials (Liquid Glass comes automatically with iOS 26 components). Rounded cards, generous whitespace, one prominent button per screen (`.borderedProminent`, full width, at the bottom in the thumb zone). Korean text uses the system font; size for the main word is `.system(size: 64, weight: .semibold)` scaled with Dynamic Type via `@ScaledMetric`.
+General look: modern iOS. Standard `TabView`, `NavigationStack`, toolbars and system materials (Liquid Glass comes automatically with iOS 26 components). Rounded cards, generous whitespace, one prominent button per screen (`primaryButtonStyle()`, full width, at the bottom in the thumb zone). Colours, card and button looks come from the chosen design (§16, R22). Korean text uses the chosen Korean font (default: the system font); size for the main word is 64 pt semibold scaled with Dynamic Type via `@ScaledMetric`.
 
 `KoreanText(_:)` view: renders an `AttributedString` with `languageIdentifier = "ko"` so VoiceOver reads it in Korean (R11.5).
 
@@ -617,3 +617,42 @@ apps stay usable, and that the shield button cannot open the app (notification w
   for tests); never plain text, never in `UserDefaults`.
 - **Home** card and **Settings** section per R21.1/R21.4; the Kurzbefehle app opens via
   `shortcuts://` with `openURL`. A progress reset turns the Lern-Sperre off and deletes the password.
+
+## 16. Designs and Korean font (R22)
+
+- **`DesignSystem/Theme/`** (new): `ThemeID` (`garten`, `hanji`, `nacht`, `pop`, `taegeuk`;
+  String raw values, `CaseIterable`), `AppTheme` (one value per ID: colour tokens, `CardStyle`,
+  corner radius, `ButtonLook`, `Font.Design` for Latin text, `forcesDark`), and `KoreanFont`
+  (`standard`, `myeongjo`, `jua`, `doHyeon`, `blackHanSans`; PostScript name, display name, and
+  `font(size:weight:)`: Standard is `.system(size:weight:)`, the others `.custom(name, fixedSize:)`
+  because the size is already scaled by `@ScaledMetric`; a font that is not registered falls back
+  to Standard).
+- **Colour tokens** (each a light/dark pair built with a `UIColor` dynamic provider): `background`,
+  `surface`, `border`, `track` (progress tracks), `text`, `secondaryText`, `accent`/`onAccent` (fills),
+  `tint` (tappable text and system controls, ≥ 4.5:1 on background and surface), `highlight`/`onHighlight`,
+  `success`, `error`, `warning`, six stage-group colours and the two facet colours (never equal to `error`).
+  Hanji and Taegeuk fill with ink (`accent`), so their Home differs from Garten's green. Light values come
+  from the mockups (`docs/design-ideas/project/*.dc.html`); dark values are chosen to pass R22.3.
+  Seoul bei Nacht uses its dark values in both and sets `forcesDark`.
+- **Environment:** `@Entry var theme: AppTheme = .garten` and `@Entry var koreanFont: KoreanFont =
+  .standard`. One modifier `.appEnvironment(model)` passes the model, theme, Korean font, `.tint`,
+  `.fontDesign`; on appear and on every design change `WindowTheme.apply` sets each window's
+  `overrideUserInterfaceStyle` (`.dark` for `forcesDark`, else `.unspecified`) and `tintColor` (so
+  alerts take the tint and leaving Seoul bei Nacht restores the system appearance). The app root and every
+  presented sheet/cover use it instead of a bare `.environment(model)` (keeps the crash fix of
+  T12.1).
+- **Settings keys:** `settings.theme` (default `garten`), `settings.koreanFont` (default
+  `standard`); unknown stored values fall back to the defaults.
+- **Fonts:** `KoreKani/Resources/Fonts/` holds the `.ttf` files and one `OFL-<Family>.txt` each;
+  `FontRegistry` registers them lazily on first use of a non-Standard font with
+  `CTFontManagerRegisterFontsForURL(…, .process, …)` (no `UIAppFonts` entry needed) and caches which
+  names are available. Settings → Über → "Schriftlizenzen" shows each family's licence text.
+- **Components carry the look:** `Card`, `primaryButtonStyle`/`secondaryButtonStyle`, `StageChip`,
+  `FacetBadge`, `WordCard`, `KoreanText`, `SessionContainer`, `SpeakButton` read the theme; stage and
+  facet colours come from the theme (`theme.stageColor(_:)`, `theme.facetColor(_:)`). Screens use
+  `.themedScreen()` (background + text colour), lists and forms `.themedList()` (background, hidden
+  scroll background, no text colour so Form buttons keep the tint) with `.themedRows()` on each
+  Section (row background = surface), and the components; no hard-coded colours remain in feature views.
+- **Settings UI:** a "Darstellung" section links to `AppearanceView`: five design cards (mini preview:
+  background, a card, the accent button, "학교" in the current Korean font) and the Korean-font list
+  with a sample ("학교 · 물 · 한국어") per font. Selection is shown with a checkmark, not colour alone.

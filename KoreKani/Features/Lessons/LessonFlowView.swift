@@ -99,12 +99,13 @@ private struct LessonCardPager: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.pronouncer) private var pronouncer
+    @Environment(\.theme) private var theme
 
     var body: some View {
         VStack(spacing: 16) {
             Text("lessons.progress \(flow.cardIndex + 1) \(flow.items.count)", tableName: "Lessons")
                 .font(.subheadline.monospacedDigit())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryText)
                 .accessibilityLabel(Text("lessons.progress.accessibility \(flow.cardIndex + 1) \(flow.items.count)", tableName: "Lessons"))
             if let item = flow.currentCard {
                 ScrollView {

@@ -44,7 +44,7 @@ add a row for every new one.
   Keyboard lag measured in the Simulator (UI test, autoplay on/off, ±0.1 s): no difference from speech;
   first keyboard per launch ~0.4 s slower = Simulator. Script kept out of the repo (8 min).
   Practice crash (#2): cause found in an Xcode log ("No Observable object of type AppModel found" while a
-  `fullScreenCover` was built); presented content now gets `.environment(model)` explicitly (RootView,
+  `fullScreenCover` was built); presented content now gets the model explicitly – since Phase 16 via `.appEnvironment(model)` (RootView,
   Lern-Sperre sheets). Keep doing that for every new sheet/cover. Owner to confirm on a device.
 - Phase 15 (2026-12-17, spec R21, design §15): Lern-Sperre light – Shortcuts action "Lern-Sperre aktiv?"
   (`Features/LearningLock/`, `LockGate`, `LearningLockActiveIntent` via `AppDependencyManager`), Settings
@@ -53,7 +53,13 @@ add a row for every new one.
   build from before this change cannot open a migrated store any more (launch failure screen, no data
   loss). Known bypasses (accepted, it is a self-commitment): vacation mode, the DEBUG menu in Debug
   builds (install a Release build on the learner's phone), "Kenne ich" on due words.
-- Tests: 432 in KoreanCore (`swift test`), 244 app unit tests, 21 UI tests (end-to-end
+- Phase 16 (2026-12-17, spec R22, design §16): five designs (Garten default, Hanji, Seoul bei Nacht, Pop,
+  Taegeuk; mockups in `docs/design-ideas/`) and a separate Korean-font setting (Standard default,
+  Myeongjo, Jua, Do Hyeon, Black Han Sans; bundled OFL fonts in `Resources/Fonts/`, ~10 MB).
+  `DesignSystem/Theme/` (`AppTheme`, `ThemeID`, `KoreanFont`, `.appEnvironment(model)`, `.themedScreen()`);
+  Settings → Darstellung → "Design & Schrift" (`AppearanceView`). No fixed colours in feature views:
+  read the theme. `ThemeContrastTests` guard R22.3 contrast in light and dark for every design.
+- Tests: 432 in KoreanCore (`swift test`), 256 app unit tests, 27 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
@@ -103,6 +109,8 @@ add a row for every new one.
 - Randomness only through injected generators (tests use `SeededGenerator`).
 - No German text in Swift: keys in the feature's `.xcstrings` (see the conventions doc for the
   `Toggle`/`Picker`/`.navigationTitle` table trap). Run `check-strings.py`.
+- Korean text in a chosen font goes through `KoreanText` or `.hangulFont(...)`: a design's `.fontDesign`
+  (even `.default`) otherwise makes SwiftUI draw bundled fonts as the system font.
 - `QuestionView` is mounted once per quiz; never put `.id(question.id)` on it (keeps the keyboard
   up). Its contract is in its doc comment.
 - Content: never edit the shipped level files; edit `scripts/content/drafts/` and run

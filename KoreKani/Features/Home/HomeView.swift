@@ -8,6 +8,7 @@ import KoreanCore
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.startSession) private var startSession
+    @Environment(\.theme) private var theme
 
     var body: some View {
         ScrollView {
@@ -21,10 +22,7 @@ struct HomeView: View {
                     HomePracticeCard()
                 }
                 if model.showsSecondaryLessons {
-                    Button { startSession(.lessons) } label: {
-                        Text("home.lessons.title", tableName: "Home")
-                    }
-                    .secondaryButtonStyle()
+                    lessonsRow
                 }
                 if let hint = model.homeHint {
                     Label {
@@ -36,7 +34,7 @@ struct HomeView: View {
                         Image(systemName: "lightbulb")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
                 }
@@ -47,7 +45,7 @@ struct HomeView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .themedScreen()
         .navigationTitle("tab.home")
     }
 
@@ -62,15 +60,15 @@ struct HomeView: View {
                         Label {
                             Text("home.level \(level)", tableName: "Home").font(.headline)
                         } icon: {
-                            Image(systemName: "star.circle.fill").foregroundStyle(.tint)
+                            Image(systemName: "star.circle.fill").foregroundStyle(theme.tint)
                         }
                         Spacer()
                         Text(model.content.level(number: level)?.title(for: model.content.locale) ?? "")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(theme.secondaryText)
                     }
-                    ProgressView(value: summary.progressFraction)
+                    ThemeProgressBar(fraction: summary.progressFraction)
                     Text("home.progress \(summary.knownCount) \(summary.threshold)", tableName: "Home")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(theme.secondaryText)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -82,32 +80,34 @@ struct HomeView: View {
     @ViewBuilder private var primaryCard: some View {
         switch model.homeAction {
         case .reviews(let count):
-            Card {
-                VStack(spacing: 12) {
-                    Text("home.reviews.count \(count)", tableName: "Home").font(.title3.weight(.semibold))
+            HomeDueCard {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("home.reviews.count \(count)", tableName: "Home")
+                        .font(.largeTitle.weight(.bold))
+                        .foregroundStyle(theme.onAccent)
                     Button { startSession(.reviews) } label: {
                         Text("home.reviews.title", tableName: "Home")
                     }
-                    .primaryButtonStyle()
+                    .buttonStyle(HomeOnAccentButtonStyle())
                 }
-                .frame(maxWidth: .infinity)
             }
         case .lessons(let count):
-            Card {
-                VStack(spacing: 12) {
-                    Text("home.lessons.count \(count)", tableName: "Home").font(.title3.weight(.semibold))
+            HomeDueCard {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("home.lessons.count \(count)", tableName: "Home")
+                        .font(.largeTitle.weight(.bold))
+                        .foregroundStyle(theme.onAccent)
                     Button { startSession(.lessons) } label: {
                         Text("home.lessons.title", tableName: "Home")
                     }
-                    .primaryButtonStyle()
+                    .buttonStyle(HomeOnAccentButtonStyle())
                 }
-                .frame(maxWidth: .infinity)
             }
         case .waiting(let next):
             Card {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("home.done.title", tableName: "Home").font(.title3.weight(.semibold))
-                    nextReviewText(next).foregroundStyle(.secondary)
+                    nextReviewText(next).foregroundStyle(theme.secondaryText)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -118,6 +118,31 @@ struct HomeView: View {
         case .vacation(let since):
             HomeVacationCard(since: since)
         }
+    }
+
+    /// "Neue Wörter lernen" next to reviews: a row with a round icon (Home mockup).
+    private var lessonsRow: some View {
+        Button { startSession(.lessons) } label: {
+            Card {
+                HStack(spacing: 14) {
+                    Image(systemName: "leaf.fill")
+                        .font(.title3)
+                        .foregroundStyle(theme.onHighlight)
+                        .frame(width: 44, height: 44)
+                        .background(theme.highlight, in: Circle())
+                        .accessibilityHidden(true)
+                    Text("home.lessons.title", tableName: "Home")
+                        .font(.headline)
+                        .foregroundStyle(theme.text)
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(theme.secondaryText)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     /// "Nächste Wiederholung um 14:00", with "morgen" or the date when it is not today.
@@ -153,9 +178,9 @@ struct HomeView: View {
                     HomeForecastChart(forecast: forecast)
                 case .dueNowOnly(let count):
                     // Already due reviews are in the primary card; say "no further" so this doesn't contradict it.
-                    Text("home.forecast.duenow \(count)", tableName: "Home").foregroundStyle(.secondary)
+                    Text("home.forecast.duenow \(count)", tableName: "Home").foregroundStyle(theme.secondaryText)
                 case .empty:
-                    Text("home.forecast.empty", tableName: "Home").foregroundStyle(.secondary)
+                    Text("home.forecast.empty", tableName: "Home").foregroundStyle(theme.secondaryText)
                 }
             }
         }
@@ -166,48 +191,120 @@ struct HomeView: View {
     }
 }
 
+
+/// The accent-filled "due" card (Home mockup): the design's card shape, border and shadow with
+/// the accent as fill. Text inside uses `onAccent`.
+private struct HomeDueCard<Content: View>: View {
+    @ViewBuilder let content: Content
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        let style = theme.cardStyle
+        let shape = RoundedRectangle(cornerRadius: style.cornerRadius, style: .continuous)
+        content
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                ZStack {
+                    switch style.shadow {
+                    case .none: EmptyView()
+                    case .glow: shape.fill(theme.accent).blur(radius: 14).opacity(0.35)
+                    case .hardOffset(let offset): shape.fill(theme.border).offset(x: offset, y: offset)
+                    }
+                    shape.fill(theme.accent)
+                }
+            }
+            .overlay {
+                if style.borderWidth > 0 { shape.strokeBorder(theme.border, lineWidth: style.borderWidth) }
+            }
+    }
+}
+
+/// Button on the accent card: `onAccent` fill, accent label (the reverse of the primary button).
+private struct HomeOnAccentButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HomeOnAccentButtonBody(configuration: configuration)
+    }
+}
+
+private struct HomeOnAccentButtonBody: View {
+    let configuration: ButtonStyleConfiguration
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(theme.accent)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .background {
+                if case .capsule = theme.buttonLook.shape {
+                    Capsule().fill(theme.onAccent)
+                } else if case .rounded(let radius) = theme.buttonLook.shape {
+                    RoundedRectangle(cornerRadius: radius, style: .continuous).fill(theme.onAccent)
+                }
+            }
+            .opacity(configuration.isPressed ? 0.85 : 1)
+            .contentShape(Rectangle())
+    }
+}
+
 #if DEBUG
 #Preview("First launch") {
-    NavigationStack { HomeView() }.environment(AppModel.firstLaunch)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.firstLaunch)
 }
 
 #Preview("Reviews and lessons") {
-    NavigationStack { HomeView() }.environment(AppModel.reviewsAndLessons)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.reviewsAndLessons)
 }
 
 #Preview("Only lessons, dark") {
-    NavigationStack { HomeView() }.environment(AppModel.onlyLessons).preferredColorScheme(.dark)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.onlyLessons).preferredColorScheme(.dark)
+}
+
+#Preview("Reviews and lessons, Pop") {
+    NavigationStack { HomeView().environment(\.theme, .pop) }.appEnvironment(AppModel.reviewsAndLessons)
+}
+
+#Preview("Reviews and lessons, Seoul bei Nacht") {
+    NavigationStack { HomeView().environment(\.theme, .nacht) }.appEnvironment(AppModel.reviewsAndLessons)
+}
+
+#Preview("Reviews and lessons, dark") {
+    NavigationStack { HomeView() }.appEnvironment(AppModel.reviewsAndLessons).preferredColorScheme(.dark)
 }
 
 #Preview("Nothing due") {
-    NavigationStack { HomeView() }.environment(AppModel.nothingDue)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.nothingDue)
 }
 
 #Preview("Everything learned, dark") {
-    NavigationStack { HomeView() }.environment(AppModel.everythingLearned).preferredColorScheme(.dark)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.everythingLearned).preferredColorScheme(.dark)
 }
 
 #Preview("Vacation") {
-    NavigationStack { HomeView() }.environment(AppModel.onVacation)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.onVacation)
 }
 
 #Preview("Vacation, dark") {
-    NavigationStack { HomeView() }.environment(AppModel.onVacation).preferredColorScheme(.dark)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.onVacation).preferredColorScheme(.dark)
 }
 
 #Preview("Lern-Sperre") {
-    NavigationStack { HomeView() }.environment(AppModel.lockOn)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.lockOn)
 }
 
 #Preview("Lern-Sperre, goal met, dark") {
-    NavigationStack { HomeView() }.environment(AppModel.lockGoalMet).preferredColorScheme(.dark)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.lockGoalMet).preferredColorScheme(.dark)
 }
 
 #Preview("Overload hint") {
-    NavigationStack { HomeView() }.environment(AppModel.overload)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.overload)
 }
 
 #Preview("Big pile hint") {
-    NavigationStack { HomeView() }.environment(AppModel.backlog)
+    NavigationStack { HomeView() }.appEnvironment(AppModel.backlog)
 }
 #endif

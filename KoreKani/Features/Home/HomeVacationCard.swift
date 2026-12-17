@@ -5,6 +5,7 @@ import SwiftUI
 struct HomeVacationCard: View {
     @Environment(AppModel.self) private var model
     let since: Date
+    @Environment(\.theme) private var theme
 
     var body: some View {
         Card {
@@ -12,12 +13,12 @@ struct HomeVacationCard: View {
                 Label {
                     Text("home.vacation.title", tableName: "Home").font(.title3.weight(.semibold))
                 } icon: {
-                    Image(systemName: "beach.umbrella").foregroundStyle(.tint)
+                    Image(systemName: "beach.umbrella").foregroundStyle(theme.tint)
                 }
                 .accessibilityAddTraits(.isHeader)
                 Text("home.vacation.since \(since.formatted(date: .abbreviated, time: .shortened))", tableName: "Home")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryText)
                 Button { model.endVacation() } label: {
                     Text("home.vacation.end", tableName: "Home")
                 }
@@ -30,14 +31,14 @@ struct HomeVacationCard: View {
 #if DEBUG
 #Preview("Vacation card") {
     ScrollView { HomeVacationCard(since: AppModel.previewDate).padding() }
-        .background(Color(.systemGroupedBackground))
-        .environment(AppModel.onVacation)
+        .themedScreen()
+        .appEnvironment(AppModel.onVacation)
 }
 
 #Preview("Vacation card, dark, large text") {
     ScrollView { HomeVacationCard(since: AppModel.previewDate).padding() }
-        .background(Color(.systemGroupedBackground))
-        .environment(AppModel.onVacation)
+        .themedScreen()
+        .appEnvironment(AppModel.onVacation)
         .preferredColorScheme(.dark)
         .dynamicTypeSize(.accessibility3)
 }

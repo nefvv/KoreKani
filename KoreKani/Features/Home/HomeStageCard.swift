@@ -10,6 +10,7 @@ struct HomeStageCard: View {
     /// Items per stage number 0…9 (`HomeSummary.stageCounts`).
     let stageCounts: [Int: Int]
     @State private var expanded: Set<StageGroup>
+    @Environment(\.theme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .body) private var chevronWidth = 16
 
@@ -38,7 +39,7 @@ struct HomeStageCard: View {
     static func isExpandable(_ group: StageGroup) -> Bool { group.stages.count > 1 }
 
     private func count(_ value: Int?) -> some View {
-        Text(verbatim: String(value ?? 0)).monospacedDigit().foregroundStyle(.secondary)
+        Text(verbatim: String(value ?? 0)).monospacedDigit().foregroundStyle(theme.text)
     }
 
     /// `chevron`: nil = no chevron but the same trailing space, so the counts line up.
@@ -47,9 +48,13 @@ struct HomeStageCard: View {
             StageGroupLabel(group: group)
             Spacer()
             count(groupCounts[group])
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 2)
+                .background(theme.stageColor(group).opacity(0.18), in: Capsule())
             Image(systemName: chevron ?? "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(theme.secondaryText)
                 .frame(width: chevronWidth)
                 .opacity(chevron == nil ? 0 : 1)
                 .accessibilityHidden(true)
@@ -85,7 +90,7 @@ struct HomeStageCard: View {
             Label {
                 Text(stage.displayName)
             } icon: {
-                Image(systemName: stage.symbolName).foregroundStyle(stage.color)
+                Image(systemName: stage.symbolName).foregroundStyle(theme.stageColor(stage.group))
             }
             .font(.subheadline)
             Spacer()
@@ -100,16 +105,21 @@ struct HomeStageCard: View {
 
 #if DEBUG
 #Preview("Stage groups, collapsed") {
-    HomeStageCard(groupCounts: previewGroups, stageCounts: previewStages).padding()
+    HomeStageCard(groupCounts: previewGroups, stageCounts: previewStages).padding().themedScreen()
 }
 
 #Preview("Stage groups, expanded") {
-    HomeStageCard(groupCounts: previewGroups, stageCounts: previewStages, initiallyExpanded: [.seedling, .plant]).padding()
+    HomeStageCard(groupCounts: previewGroups, stageCounts: previewStages, initiallyExpanded: [.seedling, .plant]).padding().themedScreen()
+}
+
+#Preview("Stage groups, expanded, Pop") {
+    HomeStageCard(groupCounts: previewGroups, stageCounts: previewStages, initiallyExpanded: [.seedling])
+        .padding().themedScreen().environment(\.theme, .pop)
 }
 
 #Preview("Stage groups, expanded, dark, large text") {
     HomeStageCard(groupCounts: previewGroups, stageCounts: previewStages, initiallyExpanded: [.seedling, .plant])
-        .padding().preferredColorScheme(.dark).dynamicTypeSize(.accessibility2)
+        .padding().themedScreen().preferredColorScheme(.dark).dynamicTypeSize(.accessibility2)
 }
 
 private let previewStages: [Int: Int] = [0: 12, 1: 4, 2: 3, 3: 2, 4: 1, 5: 5, 6: 2, 7: 3, 8: 1, 9: 6]
