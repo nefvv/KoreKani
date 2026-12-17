@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-12-16.
+(how app code is organised). State as of 2026-12-17. App version 0.2.0 (build 1).
 
 ## What this is
 

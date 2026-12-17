@@ -26,6 +26,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | | |
 |---|---|
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
+| App version | **0.2.0** (build 1) |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
 | App unit tests | **244** ✅ |
