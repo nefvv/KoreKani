@@ -32,8 +32,9 @@ add a row for every new one.
   learners (new, firstWeek, levelUp, waiting, steady, overloaded, comeback, level50, skipped,
   finished) on an in-memory store; Debug menu → Testprofile, `-profile <id>`, `scripts/profile.sh`.
   They found the slow launch at high levels (`reconcile` re-read all rows per level: 6.9 s → 0.5 s
-  at level 100). Open owner observations: no overload hint for a big overdue pile, forecast text
-  under a pile, Wörter list always starts at level 1.
+  at level 100). Their three observations are
+  fixed (Phase 13: big-pile hint R2.7, forecast text R2.8, Wörter list opens at the current level
+  R7.8). Male/female voice (R19, T13.4) is planned, not built.
 - Phase 12 (findings 3, spec R16.3 changed, R18, design §13, tasks T12): auto-play now on by
   default and speaks Meaning prompts when shown, Recall answers only in the feedback; speed mode
   (`settings.speedMode`, ⚡ in `SessionContainer`, `QuizSpeedMode` decision, `QuizSpeedToast`).
@@ -44,7 +45,7 @@ add a row for every new one.
   first keyboard per launch ~0.4 s slower = Simulator. Script kept out of the repo (8 min).
   Practice crash (#2) not reproduced in the Simulator (`PracticeAfterFirstLessonsTests` cover the
   owner's path); needs the owner's Xcode error line or backtrace.
-- Tests: 432 in KoreanCore (`swift test`), 190 app unit tests, 20 UI tests (end-to-end
+- Tests: 432 in KoreanCore (`swift test`), 196 app unit tests, 20 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

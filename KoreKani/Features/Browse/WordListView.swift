@@ -16,34 +16,55 @@ struct WordListView: View {
         let sections = WordListFilter.sections(
             model.wordBrowserLevels, query: query, locale: model.content.locale, synonyms: { synonyms[$0] ?? [] }
         )
-        List {
-            ForEach(sections) { level in
-                if level.isUnlocked {
-                    Section {
-                        ForEach(level.items) { item in
-                            NavigationLink(value: item.id) { BrowseRow(item: item) }
+        ScrollViewReader { proxy in
+            List {
+                ForEach(sections) { level in
+                    if level.isUnlocked {
+                        Section {
+                            ForEach(level.items) { item in
+                                NavigationLink(value: item.id) { BrowseRow(item: item) }
+                            }
+                        } header: {
+                            Text("browse.level.header \(level.level) \(level.title)", tableName: "Browse")
+                                .id(level.level)
                         }
-                    } header: {
-                        Text("browse.level.header \(level.level) \(level.title)", tableName: "Browse")
-                    }
-                } else {
-                    Section {
-                        Label {
-                            Text("browse.locked \(level.level) \(level.itemCount)", tableName: "Browse")
-                        } icon: {
-                            Image(systemName: "lock.fill")
+                    } else {
+                        Section {
+                            Label {
+                                Text("browse.locked \(level.level) \(level.itemCount)", tableName: "Browse")
+                            } icon: {
+                                Image(systemName: "lock.fill")
+                            }
+                            .foregroundStyle(.secondary)
                         }
-                        .foregroundStyle(.secondary)
+                        .id(level.level)
                     }
                 }
             }
+            .onAppear { openAtCurrentLevel(proxy) }
+            .overlay {
+                if sections.isEmpty { ContentUnavailableView.search(text: query) }
+            }
+            .navigationTitle("tab.words")
+            .navigationDestination(for: String.self) { WordDetailView(itemID: $0) }
+            .searchable(text: $query, prompt: Text("browse.search.prompt", tableName: "Browse"))
         }
-        .overlay {
-            if sections.isEmpty { ContentUnavailableView.search(text: query) }
+    }
+
+    /// Where the level header lands: a little below the top edge, so the transparent navigation
+    /// bar of iOS 26 does not cover it (`.top` puts it under the bar).
+    private static let landingAnchor = UnitPoint(x: 0.5, y: 0.14)
+
+    /// R7.8: the first appearance after launch jumps to the highest unlocked level; later ones
+    /// keep the position. A pre-filled search (previews) has no level sections to jump to.
+    private func openAtCurrentLevel(_ proxy: ScrollViewProxy) {
+        guard !model.didOpenWordList else { return }
+        model.didOpenWordList = true
+        guard query.isEmpty, let level = model.currentLevel, level > 1 else { return }
+        Task { @MainActor in
+            await Task.yield()
+            proxy.scrollTo(level, anchor: Self.landingAnchor)
         }
-        .navigationTitle("tab.words")
-        .navigationDestination(for: String.self) { WordDetailView(itemID: $0) }
-        .searchable(text: $query, prompt: Text("browse.search.prompt", tableName: "Browse"))
     }
 }
 

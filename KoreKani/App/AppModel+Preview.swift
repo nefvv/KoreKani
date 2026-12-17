@@ -102,6 +102,18 @@ extension AppModel {
         }
     }
 
+    /// Every level unlocked, all items overdue: the big pile hint (R2.7) and the due-now-only
+    /// forecast text (R2.8).
+    static var backlog: AppModel {
+        preview { store, content, now in
+            unlockAllLevels(store, content, now)
+            let states = content.allItems.map {
+                started([$0], stage: 2, nextReview: now.addingTimeInterval(-3600), now: now)[0]
+            }
+            store.overwrite(states, at: now)
+        }
+    }
+
     /// Vacation mode on since two days, with reviews that would be due: the Home vacation card.
     static var onVacation: AppModel {
         let model = preview { store, content, now in

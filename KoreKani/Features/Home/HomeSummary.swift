@@ -53,3 +53,31 @@ enum HomeNextReviewDay: Equatable {
         }
     }
 }
+
+/// The single hint under the Home cards (R2.6, R2.7); only one is ever shown.
+enum HomeHint: Equatable {
+    /// R2.7: this many reviews are due (100 or more).
+    case backlog(Int)
+    /// R2.6: many items in the early stages.
+    case overload
+}
+
+/// What the forecast card shows (R2.4, R2.8).
+enum HomeForecastNote: Equatable {
+    /// Reviews come due in the next 24 hours: the chart.
+    case chart
+    /// Reviews are due now, but none follow in the next 24 hours.
+    case dueNowOnly(Int)
+    /// Nothing is due and nothing is scheduled in the next 24 hours.
+    case empty
+
+    init(dueNow: Int, scheduledIn24h: Int) {
+        if scheduledIn24h > 0 {
+            self = .chart
+        } else if dueNow > 0 {
+            self = .dueNowOnly(dueNow)
+        } else {
+            self = .empty
+        }
+    }
+}

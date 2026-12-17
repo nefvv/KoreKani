@@ -102,6 +102,13 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [ ] **T12.2 Speak shown words** (findings 3 #1). *Refs: R16.3, D§12.* **Done when:** tests show the Meaning prompt and the Recall feedback are spoken with the setting on (default), nothing before a Recall answer, nothing with the setting off.
 - [ ] **T12.3 Speed mode** (findings 3 #3). *Refs: R18, D§13.* **Done when:** tests show a correct answer continues at once with the right notice (up / down / plain), wrong and typo answers unchanged; previews of the notice; the owner has tried it.
 
+## Phase 13 – Test-profile observations and voices
+
+- [x] **T13.1 Big review pile hint** (R2.7) – `AppModel` derives it from `dueCount`; Home shows it instead of the R2.6 hint. **Done when:** tests show the hint from 100 due on and not below, never together with R2.6, not during vacation; `comeback` profile screenshot checked.
+- [x] **T13.2 Forecast text under a pile** (R2.8). **Done when:** tests/previews cover due-now-only, nothing at all, and upcoming reviews; `comeback` screenshot checked.
+- [x] **T13.3 Wörter list opens at the current level** (R7.8). **Done when:** `level50` opens at level 50, search still works, the position is kept when switching tabs.
+- [ ] **T13.4 Male and female voice** (R19, planned). Voices: `AVSpeechSynthesisVoice.speechVoices()` filtered to ko-KR, `.gender`; prefer enhanced/premium quality; the random choice per word comes from an injected generator (no `random()` in the pronouncer). Needs a device check: which Korean voices iOS offers and whether a male one exists. **Done when:** not started.
+
 ---
 
 ## Later (not v1, keep the architecture open for these)
@@ -161,3 +168,5 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-16 | T12.3 | Speed mode toggle in the session top bar and in Settings; applies to every quiz incl. placement; typos still show feedback | Owner asked for a lightning icon in the flow; one rule everywhere; a typo answer should show the right spelling |
 | 2026-12-16 | T12.3 | In speed mode a correctly answered Recall word is not spoken (no feedback is shown); the ⚡ choice applies from the next answer on | Follows R16.3 + R18.2; owner may want the word spoken anyway – ask after the device check |
 | 2026-12-16 | T12.2 | No change for the reported keyboard lag: measured in the Simulator, auto-play makes no difference (0.77–0.98 s vs 0.77–0.93 s to keyboard); the first keyboard per launch is ~0.4 s slower, a Simulator effect | Owner report from Simulator testing; re-check on a device |
+| 2026-12-17 | T13.1 | Big-pile hint from 100 due reviews; it replaces the R2.6 hint | One gentle hint at a time; 100 is about three sessions of 30 |
+| 2026-12-17 | T13.3 | The jump to the current level is done once per launch (flag in `AppModel`) and places the level header in view, not at the very top | `.top` hid the header under the iOS 26 navigation bar |

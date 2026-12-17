@@ -139,7 +139,24 @@ import Observation
     /// which are paused (R17.2).
     var showsOverloadHint: Bool { !isOnVacation && states.filter { (1...4).contains($0.stage) }.count > 50 }
 
+    /// R2.7: from this many due reviews on, the big-pile hint replaces the R2.6 hint.
+    static let backlogThreshold = 100
+
+    /// R2.7: 100 or more reviews are due. `dueCount` is 0 on vacation, so the hint hides then too.
+    var showsBacklogHint: Bool { dueCount >= Self.backlogThreshold }
+
+    /// The one gentle hint Home shows (R2.6, R2.7): the pile hint wins, never both.
+    var homeHint: HomeHint? {
+        if showsBacklogHint { return .backlog(dueCount) }
+        if showsOverloadHint { return .overload }
+        return nil
+    }
+
     // MARK: - Levels (R3)
+
+    /// R7.8: the Wörter list scrolls to the current level only the first time it shows after launch.
+    /// Lives here, not in view state, so switching tabs never repeats it.
+    @ObservationIgnored var didOpenWordList = false
 
     func markLevelUpShown(level: Int) {
         store.markLevelUpShown(level: level)

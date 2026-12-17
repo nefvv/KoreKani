@@ -33,6 +33,8 @@ Terms:
 - **R2.4** THE Home screen SHALL show a review forecast for the next 24 hours, grouped by hour.
 - **R2.5** THE Home screen SHALL show the number of items per stage group (design §3) with the group's icon and name.
 - **R2.6** WHEN more than 50 items are in stages 1–4, THE Home screen SHALL show a gentle hint ("Du hast gerade viele neue Wörter – Wiederholen festigt sie."). Lessons SHALL NOT be blocked.
+- **R2.7** WHEN 100 or more reviews are due, THE Home screen SHALL show, instead of the R2.6 hint, a gentle hint "Du hast {n} offene Wiederholungen. Arbeite sie in Etappen ab, bevor du neue Wörter lernst." Lessons SHALL NOT be blocked. Only one hint is shown at a time.
+- **R2.8** WHEN reviews are due now AND none come due in the next 24 hours, THE forecast SHALL say "Jetzt fällig: {n} – in den nächsten 24 Stunden kommen keine weiteren dazu." instead of "Keine weiteren Wiederholungen in den nächsten 24 Stunden" (which stays for nothing due at all).
 
 ## R3 Levels & unlocking
 
@@ -92,6 +94,7 @@ Terms:
 
 - **R7.1** A tab "Wörter" SHALL list all unlocked levels with their items. Each item shows its Korean word, primary meaning and stage-group color plus icon. Locked levels SHALL appear as a single greyed row ("Level 4 · 20 Wörter · gesperrt").
 - **R7.2** The list SHALL be searchable by Korean word or German meaning (normalized as in design §7.1).
+- **R7.8** THE Wörter list SHALL open at the learner's current level (the highest unlocked level) the first time it is shown after launch; afterwards it keeps the learner's scroll position. Search results are unaffected.
 - **R7.3** The item detail SHALL show all lesson-card content plus: stage name, next review date and time, number of correct and wrong review results, the user's own synonyms (add/remove), and the user's own note (editable).
 - **R7.4** User synonyms SHALL be used for Meaning answer checking (R6.1).
 - **R7.5** WHEN an item is at stage 9 ("Geerntet"), THE item detail SHALL offer "Wieder lernen". After one confirmation the item returns to stage 1 with its next review in 4 hours, as after a lesson (design §3). Its statistics, synonyms and note are kept.
@@ -195,3 +198,8 @@ Terms:
   - "Richtig" alone when the stage does not change (another facet still open, lesson quiz, practice, placement).
   Icon and text, never color alone; VoiceOver announces the notice.
 - **R18.3** Wrong answers, answers accepted with a typo, retries (wrong script, other word) and "Als richtig werten" SHALL behave as without speed mode.
+
+## R19 Male and female voice (owner request, planned – not built yet)
+
+- **R19.1** WHERE the device has more than one Korean voice, pronunciation (R16) SHALL use a female or a male voice. Setting "Stimme" in Settings: "Abwechselnd" (default: each spoken word randomly uses the female or the male voice), "Weiblich", "Männlich".
+- **R19.2** WHERE no male Korean voice is installed, the setting SHALL say how to add one (iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch) and the app SHALL use the female voice.

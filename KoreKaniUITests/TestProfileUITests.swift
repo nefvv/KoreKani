@@ -35,10 +35,28 @@ final class TestProfileUITests: XCTestCase {
         waitFor(app.tabBars.buttons["Start"], timeout: 30)
         dismissSheetIfShown(app, id: id)
         snap(app, "profile-\(id)-1-home")
+        if id == "comeback" {
+            // R2.7 / R2.8: the pile hint replaces the R2.6 hint; the forecast names the due count.
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Du hast ' AND label CONTAINS 'offene Wiederholungen'")).firstMatch.exists)
+            XCTAssertFalse(app.staticTexts["Du hast gerade viele neue Wörter – Wiederholen festigt sie."].exists)
+        }
         app.swipeUp()
         snap(app, "profile-\(id)-2-home-scrolled")
         app.tabBars.buttons["Wörter"].tap()
+        if id == "level50" {
+            // R7.8: the list opens at the current level, not at level 1.
+            let header = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Level 50 '")).firstMatch
+            XCTAssertTrue(header.waitForExistence(timeout: 5), "Wörter list did not open at level 50")
+            XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Level 1 '")).firstMatch.exists)
+        }
         snap(app, "profile-\(id)-3-words")
+        if id == "level50" {
+            // The position is kept when switching tabs.
+            app.tabBars.buttons["Start"].tap()
+            app.tabBars.buttons["Wörter"].tap()
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Level 50 '")).firstMatch.waitForExistence(timeout: 5))
+            snap(app, "profile-level50-3b-words-again")
+        }
         app.tabBars.buttons["Start"].tap()
         scrollToTop(app)
         let review = app.buttons["Wiederholen"]

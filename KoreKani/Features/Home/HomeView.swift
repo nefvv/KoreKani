@@ -23,9 +23,12 @@ struct HomeView: View {
                     }
                     .secondaryButtonStyle()
                 }
-                if model.showsOverloadHint {
+                if let hint = model.homeHint {
                     Label {
-                        Text("home.overload", tableName: "Home")
+                        switch hint {
+                        case .backlog(let count): Text("home.backlog \(count)", tableName: "Home")
+                        case .overload: Text("home.overload", tableName: "Home")
+                        }
                     } icon: {
                         Image(systemName: "lightbulb")
                     }
@@ -133,22 +136,23 @@ struct HomeView: View {
     private var forecastCard: some View {
         let forecast = model.forecast
         let summary = HomeSummary(progress: nil, forecast: forecast)
+        let note = HomeForecastNote(dueNow: forecast.dueNow, scheduledIn24h: summary.scheduledIn24h)
         return Card {
             VStack(alignment: .leading, spacing: 12) {
-                if summary.scheduledIn24h > 0 {
-                    Text("home.forecast.title", tableName: "Home").font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityValue(Text("home.forecast.total \(summary.forecastTotal)", tableName: "Home"))
+                Text("home.forecast.title", tableName: "Home").font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityValue(
+                        note == .chart
+                            ? Text("home.forecast.total \(summary.forecastTotal)", tableName: "Home") : Text(verbatim: "")
+                    )
+                switch note {
+                case .chart:
                     HomeForecastChart(forecast: forecast)
-                } else {
-                    Text("home.forecast.title", tableName: "Home").font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                    // Reviews already due are in the primary card; say "no further" so this doesn't contradict it.
-                    if forecast.dueNow > 0 {
-                        Text("home.forecast.nomore", tableName: "Home").foregroundStyle(.secondary)
-                    } else {
-                        Text("home.forecast.empty", tableName: "Home").foregroundStyle(.secondary)
-                    }
+                case .dueNowOnly(let count):
+                    // Already due reviews are in the primary card; say "no further" so this doesn't contradict it.
+                    Text("home.forecast.duenow \(count)", tableName: "Home").foregroundStyle(.secondary)
+                case .empty:
+                    Text("home.forecast.empty", tableName: "Home").foregroundStyle(.secondary)
                 }
             }
         }
@@ -190,5 +194,9 @@ struct HomeView: View {
 
 #Preview("Overload hint") {
     NavigationStack { HomeView() }.environment(AppModel.overload)
+}
+
+#Preview("Big pile hint") {
+    NavigationStack { HomeView() }.environment(AppModel.backlog)
 }
 #endif

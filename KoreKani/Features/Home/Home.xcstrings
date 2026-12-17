@@ -31,6 +31,28 @@
         }
       }
     },
+    "home.backlog %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Du hast %lld offene Wiederholung. Arbeite sie in Etappen ab, bevor du neue Wörter lernst."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Du hast %lld offene Wiederholungen. Arbeite sie in Etappen ab, bevor du neue Wörter lernst."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "home.done.next %@": {
       "localizations": {
         "de": {
@@ -81,6 +103,28 @@
         }
       }
     },
+    "home.forecast.duenow %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Jetzt fällig: %lld – in den nächsten 24 Stunden kommen keine weiteren dazu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Jetzt fällig: %lld – in den nächsten 24 Stunden kommen keine weiteren dazu."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "home.forecast.empty": {
       "localizations": {
         "de": {
@@ -97,16 +141,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stunde"
-          }
-        }
-      }
-    },
-    "home.forecast.nomore": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine weiteren Wiederholungen in den nächsten 24 Stunden"
           }
         }
       }

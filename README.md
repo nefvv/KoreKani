@@ -28,7 +28,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **190** ✅ |
+| App unit tests | **196** ✅ |
 | UI tests (Simulator, end-to-end) | **20** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
@@ -40,7 +40,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Levels, lessons, lesson quiz | ✅ built |
 | Reviews with spaced repetition (9 stages, Keimling → Geerntet) | ✅ built |
 | Answer modes: multiple choice → syllable tiles → typing (German and Korean) | ✅ built |
-| Home: next step, level progress, 24-hour forecast, stage groups | ✅ built |
+| Home: next step, level progress, 24-hour forecast, stage groups, hints for many new words or a big review pile | ✅ built |
 | Word browser with search, own synonyms and notes | ✅ built |
 | Settings, daily reminders, onboarding | ✅ built |
 | Skipping known words and levels ("Vorwissen") | ✅ built |
@@ -73,14 +73,15 @@ is missing is their "Done when" check on a device or by a person.
 | 10 · Content v2 (5,000 words) | 4 / 5 | `████████░░` |
 | 11 · Pronunciation, vacation mode | 0 / 2 | `░░░░░░░░░░` built, owner check open |
 | 12 · Findings 3 (practice crash, speak shown words, speed mode) | 0 / 3 | `░░░░░░░░░░` built; crash not reproduced |
-| **Total** | **34 / 56** | `███████░░░` |
+| 13 · Test-profile observations, voices | 3 / 4 | `███████░░░` male voice planned |
+| **Total** | **37 / 60** | `███████░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
-    "Done" : 34
+    "Done" : 37
     "Built, waiting for a device or human check" : 16
-    "Open" : 6
+    "Open" : 7
 ```
 
 ---
@@ -150,8 +151,7 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
 - [ ] Owner spot-check of the new vocabulary (levels 7–100)
 - [ ] Owner check on a device: pronunciation, vacation mode, speed mode, the bigger answer field; keyboard
       lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
-- [ ] Open observations from the test profiles: no overload hint for a big overdue pile, forecast text
-      under a pile, Wörter list always starts at level 1
 - [ ] Practice crash (findings 3 #2): needs the Xcode error line / backtrace; not reproducible in the Simulator
+- [ ] Male and female Korean voice, alternating at random, with a preference in Settings (spec R19, task T13.4)
 - [ ] Release preparation: archive build, performance measurement, CI
 - [ ] Later: iCloud sync, recorded audio, grammar items, widgets
