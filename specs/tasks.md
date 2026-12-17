@@ -109,6 +109,13 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T13.3 Wörter list opens at the current level** (R7.8). **Done when:** `level50` opens at level 50, search still works, the position is kept when switching tabs.
 - [ ] **T13.4 Male and female voice** (R19, planned). Voices: `AVSpeechSynthesisVoice.speechVoices()` filtered to ko-KR, `.gender`; prefer enhanced/premium quality; the random choice per word comes from an injected generator (no `random()` in the pronouncer). Needs a device check: which Korean voices iOS offers and whether a male one exists. **Done when:** not started.
 
+## Phase 14 – Lern-Sperre (R20, planned)
+
+- [ ] **T14.0 Prerequisites and spike**: paid Apple Developer Program; Family Controls capability on the App ID; a throwaway build on the learner's iPhone proves `.all(except:)` with picked apps, KoreKani usable while locked, the daily re-lock by the monitor extension, and the shield button notification. **Done when:** all four work on the device (notes in the Decisions log).
+- [ ] **T14.1 Lock logic**: `DailyGoal`, `LockState`, password hash in the Keychain, emergency hour, no lock on vacation or with nothing to learn. *Refs: R20.3, R20.4, D§14.* **Done when:** unit tests cover goal met by 20 reviews / all due / one lesson, no-lock days, emergency expiry, weekly count.
+- [ ] **T14.2 Extensions + App Group**: monitor, shield configuration, shield action targets in the project. *Refs: R20.2, D§14.* **Done when:** a Debug build on the device locks at the set time and unlocks after the goal.
+- [ ] **T14.3 UI**: Settings section (permission, app picker, time, password, honesty notes), Home "Notfall-Entsperren", lock-screen texts. *Refs: R20.1, R20.4, R20.5.* **Done when:** previews and unit tests exist; the learner has used it for a week.
+
 ---
 
 ## Later (not v1, keep the architecture open for these)
@@ -170,3 +177,4 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-16 | T12.2 | No change for the reported keyboard lag: measured in the Simulator, auto-play makes no difference (0.77–0.98 s vs 0.77–0.93 s to keyboard); the first keyboard per launch is ~0.4 s slower, a Simulator effect | Owner report from Simulator testing; re-check on a device |
 | 2026-12-17 | T13.1 | Big-pile hint from 100 due reviews; it replaces the R2.6 hint | One gentle hint at a time; 100 is about three sessions of 30 |
 | 2026-12-17 | T13.3 | The jump to the current level is done once per launch (flag in `AppModel`) and places the level header in view, not at the very top | `.top` hid the header under the iOS 26 navigation bar |
+| 2026-12-17 | R20 | Lern-Sperre specified as planned: Screen Time API (FamilyControls individual), goal = 20 reviews / all due / one lesson, emergency password unlocks for 1 hour | Feasible only with a paid developer account; a self-commitment iOS always lets the user end; a small daily goal keeps it from feeling like a punishment |

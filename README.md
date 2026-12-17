@@ -51,6 +51,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Speed mode (⚡): correct answers continue at once with a floating stage notice | ✅ built, owner check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
 | Checks that need a person or a real device | 🟡 open (see below) |
+| Lern-Sperre: other apps locked until the day's reviews are done (needs a paid developer account) | ⏳ planned (spec R20) |
 | iCloud sync, recorded audio, grammar items, widgets | ⏳ later |
 
 ### Task progress by phase
@@ -153,5 +154,6 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
       lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
 - [ ] Practice crash (findings 3 #2): needs the Xcode error line / backtrace; not reproducible in the Simulator
 - [ ] Male and female Korean voice, alternating at random, with a preference in Settings (spec R19, task T13.4)
+- [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
 - [ ] Release preparation: archive build, performance measurement, CI
 - [ ] Later: iCloud sync, recorded audio, grammar items, widgets

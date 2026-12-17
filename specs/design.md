@@ -566,3 +566,31 @@ delay, and shows `QuizSpeedToast` (stage before/after from the outcome's `ItemRe
 was completed). The toast is an overlay owned by `QuestionView` – it stays mounted for the whole quiz,
 so the toast survives the question change; it hides itself after ~1.5 s (`Task.sleep`, no clock
 read), fades instead of sliding with Reduce Motion, and does not take focus or hit tests.
+
+## 14. Lern-Sperre (R20, planned)
+
+**Frameworks:** FamilyControls (`AuthorizationCenter.requestAuthorization(for: .individual)`,
+`FamilyActivityPicker` → `FamilyActivitySelection` with opaque `ApplicationToken`s), ManagedSettings
+(`ManagedSettingsStore().shield.applicationCategories = .all(except: allowedTokens)`, max 50
+exceptions; one store only – a second store with overlapping settings conflicts), DeviceActivity
+(daily schedule from the lock time).
+
+**Targets:** the app plus three extensions – `DeviceActivityMonitor` (re-applies the shield in
+`intervalDidStart`, and after an emergency hour in `intervalDidEnd` if the goal is still open),
+`ShieldConfiguration` (lock-screen text and button, R20.2), `ShieldAction` (button → local
+notification that opens KoreKani). An App Group shares the selection and a small `LockState`
+(`dayStart`, `goalMetAt`, `emergencyUntil`, weekly emergency count). New targets mean editing the
+hand-written `project.pbxproj`.
+
+**Goal check:** a pure `DailyGoal` (KoreanCore-style, testable) from the review log / lesson passes
+since `dayStart`, evaluated after each saved result (`AppModel.save`, `passLesson`); when met, the app
+clears the store. Time only from the injected clock in app code; the extensions get their times from
+DeviceActivity callbacks. Password: salted hash in the Keychain, never stored in plain text.
+
+**Emergency unlock:** clear the store, start a one-off 1-hour DeviceActivity interval; its end
+re-applies the shield unless the goal was met meanwhile.
+
+**Known limits to test first (T14.0):** whether `.all(except:)` really exempts the chosen apps
+(forum reports of exempted apps showing a generic "Restricted" shield), whether KoreKani must be in the
+exceptions or is exempt as the shielding app (tokens are opaque, the app cannot check), which system
+apps stay usable, and that the shield button cannot open the app (notification workaround).

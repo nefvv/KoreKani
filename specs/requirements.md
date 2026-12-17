@@ -203,3 +203,15 @@ Terms:
 
 - **R19.1** WHERE the device has more than one Korean voice, pronunciation (R16) SHALL use a female or a male voice. Setting "Stimme" in Settings: "Abwechselnd" (default: each spoken word randomly uses the female or the male voice), "Weiblich", "Männlich".
 - **R19.2** WHERE no male Korean voice is installed, the setting SHALL say how to add one (iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch) and the app SHALL use the female voice.
+
+## R20 Lern-Sperre: other apps locked until the day's Korean is done (owner request, planned)
+
+Needs a paid Apple Developer Program membership (the Screen Time API is not available to free
+Personal Teams) and a real iPhone. It is a self-commitment, not a parental control: iOS always
+lets the learner end it in Einstellungen → Bildschirmzeit.
+
+- **R20.1** Settings SHALL offer "Lern-Sperre" (default off). Turning it on SHALL ask for Screen Time permission (for this person, not a child), let the learner pick the apps that always work (system app picker, up to 50), set the daily lock time (default 06:00) and an emergency password (it may be set by someone else, e.g. a partner). KoreKani itself always works; phone and emergency calls are never blocked by iOS.
+- **R20.2** Every day from the lock time, all other apps SHALL be locked until the day's goal is met. The lock screen SHALL say "Erst Koreanisch: Mach deine Wiederholungen in KoreKani." and its button SHALL send a notification that opens KoreKani (iOS does not let the lock screen open an app directly).
+- **R20.3** The day's goal is met when, since the lock time, the learner has answered 20 reviews (or all that were due, if fewer) or, when no reviews were due, passed one lesson batch. WHEN neither reviews nor lessons are available, or vacation mode (R17) is on, there SHALL be no lock that day. Meeting the goal SHALL unlock at once.
+- **R20.4** "Notfall-Entsperren" on the KoreKani Home screen (while locked) SHALL unlock everything for 1 hour after the emergency password is entered; then the lock returns until the goal is met. Settings SHALL show the number of emergency unlocks this week. Turning the Lern-Sperre off or changing its apps, time or password SHALL also require the password.
+- **R20.5** Settings SHALL say plainly that the lock can be ended in iOS Einstellungen → Bildschirmzeit, and that iOS may keep some system apps (Telefon, Nachrichten) usable.
