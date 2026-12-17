@@ -14,6 +14,8 @@ import Observation
     let settings: AppSettings
     @ObservationIgnored let reminders: any ReminderScheduling
     @ObservationIgnored let keyboard: any KeyboardDetecting
+    /// The emergency password of the Lern-Sperre (R21, design §15).
+    @ObservationIgnored let lockPasswords: any LockPasswordStore
     @ObservationIgnored private let store: any ProgressStoring
     /// The injected clock plus the DEBUG time-travel offset (always 0 in release builds).
     @ObservationIgnored private let clock: OffsetClock
@@ -34,6 +36,8 @@ import Observation
     /// Notification permission as last read (R9.4). Refreshed on every scene activation and
     /// after `setRemindersEnabled(_:)`.
     private(set) var reminderAuthorization = ReminderAuthorizationStatus.notDetermined
+    /// The Lern-Sperre as last evaluated (R21); `refresh()` keeps it current, also for the Shortcuts action.
+    private(set) var lockGate = LockGate.off
 
     init(
         content: Content,
@@ -43,7 +47,8 @@ import Observation
         reminders: any ReminderScheduling,
         keyboard: any KeyboardDetecting,
         randomSource: any RandomNumberGenerator,
-        calendar: Calendar = .current
+        calendar: Calendar = .current,
+        lockPasswords: any LockPasswordStore = InMemoryLockPasswordStore()
     ) {
         self.content = content
         self.store = store
@@ -52,6 +57,7 @@ import Observation
         self.keyboard = keyboard
         self.randomSource = randomSource
         self.calendar = calendar
+        self.lockPasswords = lockPasswords
         #if DEBUG
         clock = OffsetClock(base: baseClock, offset: settings.debugClockOffset)
         #else
@@ -67,9 +73,11 @@ import Observation
         #if DEBUG
         let inMemory = UITestLaunch.isActive
         let defaults = inMemory ? UITestLaunch.freshDefaults() : .standard
+        let lockPasswordStore: any LockPasswordStore = inMemory ? InMemoryLockPasswordStore() : KeychainLockPasswordStore()
         #else
         let inMemory = false
         let defaults = UserDefaults.standard
+        let lockPasswordStore: any LockPasswordStore = KeychainLockPasswordStore()
         #endif
         let store = ProgressStore(container: try ProgressStore.makeContainer(inMemory: inMemory), content: content)
         return AppModel(
@@ -79,7 +87,9 @@ import Observation
             settings: AppSettings(defaults: defaults),
             reminders: NotificationScheduler(),
             keyboard: KeyboardDetector(),
-            randomSource: SystemRandomNumberGenerator()
+            randomSource: SystemRandomNumberGenerator(),
+            // UI tests must not touch the Keychain.
+            lockPasswords: lockPasswordStore
         )
     }
 
@@ -96,6 +106,29 @@ import Observation
         unlockedLevels = store.unlockedLevels()
         pendingLevelUp = store.pendingLevelUp()
         pendingCompletion = store.pendingCompletion()
+        lockGate = evaluateLock()
+    }
+
+    /// R21.2, R21.3: the day's counts are two count queries, and only while the lock is on and
+    /// the goal is not met yet. A met goal is remembered for its day (sticky goal, design §15).
+    private func evaluateLock() -> LockGate {
+        let gate = LockGate.evaluate(
+            enabled: settings.lockEnabled,
+            startMinutes: settings.lockStartMinutes,
+            emergencyUntil: settings.lockEmergencyUntil,
+            goalMetDayStart: settings.lockGoalMetDayStart,
+            now: now,
+            calendar: calendar,
+            isOnVacation: isOnVacation,
+            dueCount: dueCount,
+            lessonReadyCount: lessonReadyCount,
+            lessonBatchSize: settings.lessonBatchSize,
+            counts: { store.learningDayCounts(since: $0) }
+        )
+        if gate.goalMet, !(settings.lockGoalMetDayStart.map { LockGate.isSameDayStart($0, gate.dayStart) } ?? false) {
+            settings.lockGoalMetDayStart = gate.dayStart
+        }
+        return gate
     }
 
     // MARK: - Home (R2)
@@ -345,6 +378,11 @@ import Observation
     /// `state.` flags stay, so onboarding is not shown again.
     func resetProgress() {
         settings.vacationStart = nil
+        // R21 design §15: a reset turns the Lern-Sperre off and forgets its password.
+        settings.lockEnabled = false
+        settings.lockEmergencyUntil = nil
+        settings.lockGoalMetDayStart = nil
+        lockPasswords.deletePassword()
         store.resetAll(at: clock.now())
         progressChanged()
     }

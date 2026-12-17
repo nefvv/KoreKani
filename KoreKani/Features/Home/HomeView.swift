@@ -13,6 +13,9 @@ struct HomeView: View {
         ScrollView {
             VStack(spacing: 16) {
                 levelCard
+                if LearningLockHomeCard.isVisible(model.lockGate) {
+                    LearningLockHomeCard()
+                }
                 primaryCard
                 if model.showsPractice {
                     HomePracticeCard()
@@ -190,6 +193,14 @@ struct HomeView: View {
 
 #Preview("Vacation, dark") {
     NavigationStack { HomeView() }.environment(AppModel.onVacation).preferredColorScheme(.dark)
+}
+
+#Preview("Lern-Sperre") {
+    NavigationStack { HomeView() }.environment(AppModel.lockOn)
+}
+
+#Preview("Lern-Sperre, goal met, dark") {
+    NavigationStack { HomeView() }.environment(AppModel.lockGoalMet).preferredColorScheme(.dark)
 }
 
 #Preview("Overload hint") {

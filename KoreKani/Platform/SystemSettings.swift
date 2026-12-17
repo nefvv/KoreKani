@@ -12,4 +12,7 @@ enum SystemSettings {
         // The constant is a valid URL string by contract.
         URL(string: UIApplication.openSettingsURLString)!
     }
+
+    /// The Kurzbefehle app (R21.1: the guide's button). `nil` only if the string were not a URL.
+    static let shortcutsAppURL = URL(string: "shortcuts://")
 }

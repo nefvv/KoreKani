@@ -22,6 +22,8 @@ extension AppModel {
         keyboard: any KeyboardDetecting = FixedKeyboardDetector(isKoreanKeyboardActive: true),
         reminders: any ReminderScheduling = InMemoryReminderScheduler(),
         seed: UInt64 = 1,
+        calendar: Calendar = .current,
+        lockPasswords: any LockPasswordStore = InMemoryLockPasswordStore(),
         setup: (ProgressStore, Content, Date) -> Void = { _, _, _ in }
     ) -> AppModel {
         do {
@@ -36,7 +38,9 @@ extension AppModel {
                 settings: AppSettings(defaults: defaults ?? previewDefaults()),
                 reminders: reminders,
                 keyboard: keyboard,
-                randomSource: SeededGenerator(seed: seed)
+                randomSource: SeededGenerator(seed: seed),
+                calendar: calendar,
+                lockPasswords: lockPasswords
             )
             model.start()
             return model

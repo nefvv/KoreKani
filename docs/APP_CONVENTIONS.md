@@ -17,6 +17,7 @@ You work on exactly one feature and change nothing outside these paths:
 | Settings | `KoreKani/Features/Settings/**` (`SettingsView`, `DebugMenuView`, `Settings.xcstrings`) | `KoreKaniTests/Settings/**` |
 | Onboarding | `KoreKani/Features/Onboarding/**` (`OnboardingView`, `Onboarding.xcstrings`) | `KoreKaniTests/Onboarding/**` |
 | Placement | `KoreKani/Features/Placement/**` (`PlacementFlowView`, `PlacementFlowModel`, `Placement.xcstrings`) | `KoreKaniTests/Placement/**` |
+| Lern-Sperre | `KoreKani/Features/LearningLock/**` (`LockGate`, `LearningLockActiveIntent`, `LockPasswordSheet`, `LearningLockSettingsSection`, `LearningLockHomeCard`, `LearningLock.xcstrings`) | `KoreKaniTests/LearningLock/**` |
 | KoreanCore component | `Packages/KoreanCore/Sources/KoreanCore/<Area>/<File>.swift` named in the brief | `Packages/KoreanCore/Tests/KoreanCoreTests/<File>Tests.swift` |
 | Content level(s) | `scripts/content/drafts/level-NN.json` of the assigned levels only | – (`lint_draft.py`) |
 

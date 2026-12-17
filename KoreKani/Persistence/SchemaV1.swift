@@ -56,12 +56,10 @@ enum SchemaV1: VersionedSchema {
     }
 }
 
-typealias ItemProgress = SchemaV1.ItemProgress
-typealias LevelProgress = SchemaV1.LevelProgress
-typealias ReviewLog = SchemaV1.ReviewLog
-
-/// Migrations between schema versions. Only V1 exists so far.
+/// Migrations between schema versions: V1 → V2 adds `ReviewLog.isReview` (lightweight).
 enum KoreKaniMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self] }
+    static var stages: [MigrationStage] {
+        [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)]
+    }
 }

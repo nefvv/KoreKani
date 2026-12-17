@@ -29,10 +29,15 @@ import SwiftData
     }
 
     /// The container for the app (`inMemory: false`) or for tests and previews. Always built
-    /// from the versioned schema and the migration plan. CloudKit stays off until sync (L1).
-    static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema(versionedSchema: SchemaV1.self)
-        let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
+    /// from the latest versioned schema and the migration plan. CloudKit stays off until sync (L1).
+    /// `url` is only for the migration tests (a store file of their own); the app uses the default location.
+    static func makeContainer(inMemory: Bool = false, url: URL? = nil) throws -> ModelContainer {
+        let schema = Schema(versionedSchema: SchemaV2.self)
+        let configuration = if let url {
+            ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
+        } else {
+            ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
+        }
         return try ModelContainer(for: schema, migrationPlan: KoreKaniMigrationPlan.self, configurations: [configuration])
     }
 
@@ -114,7 +119,7 @@ import SwiftData
         let before = row.stage
         row.apply(SRSEngine.applyReview(to: row.state, incorrectAnswers: result.incorrectAnswers, at: date), at: date)
         patchCache(row)
-        insertLog(itemID: result.itemID, from: before, to: row.stage, incorrectAnswers: result.incorrectAnswers, at: date)
+        insertLog(itemID: result.itemID, from: before, to: row.stage, incorrectAnswers: result.incorrectAnswers, isReview: true, at: date)
         runLevelUnlocker(at: date)
         persist(keepingCache: true)
     }
@@ -223,6 +228,16 @@ import SwiftData
         persist()
     }
 
+    func learningDayCounts(since dayStart: Date) -> LearningDayCounts {
+        let reviews = FetchDescriptor<ReviewLog>(
+            predicate: #Predicate { $0.isReview == true && $0.reviewedAt >= dayStart }
+        )
+        let lessons = FetchDescriptor<ItemProgress>(
+            predicate: #Predicate { $0.startedAt != nil && $0.startedAt! >= dayStart }
+        )
+        return LearningDayCounts(reviews: count(reviews), lessons: count(lessons))
+    }
+
     func resetAll(at date: Date) {
         for row in fetch(ItemProgress.self) { context.delete(row) }
         for row in fetch(LevelProgress.self) { context.delete(row) }
@@ -305,8 +320,9 @@ import SwiftData
         return row
     }
 
-    private func insertLog(itemID: String, from: Int, to: Int, incorrectAnswers: Int, at date: Date) {
+    private func insertLog(itemID: String, from: Int, to: Int, incorrectAnswers: Int, isReview: Bool = false, at date: Date) {
         let log = ReviewLog()
+        log.isReview = isReview ? true : nil
         log.itemID = itemID
         log.reviewedAt = date
         log.fromStage = from
@@ -340,6 +356,15 @@ import SwiftData
         } catch {
             Self.logger.error("Fetch failed: \(String(describing: error), privacy: .public)")
             return []
+        }
+    }
+
+    private func count<T: PersistentModel>(_ descriptor: FetchDescriptor<T>) -> Int {
+        do {
+            return try context.fetchCount(descriptor)
+        } catch {
+            Self.logger.error("Count failed: \(String(describing: error), privacy: .public)")
+            return 0
         }
     }
 

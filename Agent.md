@@ -43,9 +43,17 @@ add a row for every new one.
   Answer field enlarged (`.title2`, ≥ 64 pt scaled with Dynamic Type, `TypingFieldUITests` screenshots).
   Keyboard lag measured in the Simulator (UI test, autoplay on/off, ±0.1 s): no difference from speech;
   first keyboard per launch ~0.4 s slower = Simulator. Script kept out of the repo (8 min).
-  Practice crash (#2) not reproduced in the Simulator (`PracticeAfterFirstLessonsTests` cover the
-  owner's path); needs the owner's Xcode error line or backtrace.
-- Tests: 432 in KoreanCore (`swift test`), 196 app unit tests, 20 UI tests (end-to-end
+  Practice crash (#2): cause found in an Xcode log ("No Observable object of type AppModel found" while a
+  `fullScreenCover` was built); presented content now gets `.environment(model)` explicitly (RootView,
+  Lern-Sperre sheets). Keep doing that for every new sheet/cover. Owner to confirm on a device.
+- Phase 15 (2026-12-17, spec R21, design §15): Lern-Sperre light – Shortcuts action "Lern-Sperre aktiv?"
+  (`Features/LearningLock/`, `LockGate`, `LearningLockActiveIntent` via `AppDependencyManager`), Settings
+  section + guide (opens after setup), Home card with emergency hour, password hash in the Keychain.
+  **`SchemaV2`** adds `ReviewLog.isReview` (lightweight V1→V2 migration, tested on a real V1 file): a
+  build from before this change cannot open a migrated store any more (launch failure screen, no data
+  loss). Known bypasses (accepted, it is a self-commitment): vacation mode, the DEBUG menu in Debug
+  builds (install a Release build on the learner's phone), "Kenne ich" on due words.
+- Tests: 432 in KoreanCore (`swift test`), 244 app unit tests, 21 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

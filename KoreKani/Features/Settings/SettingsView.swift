@@ -15,6 +15,7 @@ struct SettingsView: View {
             playbackSections(settings: model.settings)
             remindersSection(model: model)
             vacationSection(model: model)
+            LearningLockSettingsSection()
             resetSection
             knownSection
             aboutSection
@@ -198,6 +199,10 @@ struct SettingsView: View {
 
 #Preview("Vacation") {
     NavigationStack { SettingsView() }.environment(AppModel.onVacation)
+}
+
+#Preview("Lern-Sperre on") {
+    NavigationStack { SettingsView() }.environment(AppModel.lockOn)
 }
 
 /// R9.4: reminders on, notifications denied in iOS Settings.

@@ -67,6 +67,11 @@ import KoreanCore
     /// One fetch, one save, no `ReviewLog`; stages and counts stay as they are.
     func shiftReviews(by interval: TimeInterval, at date: Date)
 
+    /// What the learner did since `dayStart` (R21.3, design §15), one count query each: reviews
+    /// answered (`ReviewLog.isReview`; skips, placement and relearns never count) and lessons
+    /// passed (`ItemProgress.startedAt`; a skipped word has none). Practice saves nothing.
+    func learningDayCounts(since dayStart: Date) -> LearningDayCounts
+
     /// "Fortschritt zurücksetzen" (R8.2): deletes every row, then reconciles again, which
     /// returns to the first-launch state.
     func resetAll(at date: Date)
@@ -80,4 +85,10 @@ import KoreanCore
     @discardableResult
     func unlockNextLevel(at date: Date) -> Bool
     #endif
+}
+
+/// The day's progress for the Lern-Sperre (`ProgressStoring.learningDayCounts(since:)`).
+struct LearningDayCounts: Equatable, Sendable {
+    var reviews = 0
+    var lessons = 0
 }

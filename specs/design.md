@@ -594,3 +594,26 @@ re-applies the shield unless the goal was met meanwhile.
 (forum reports of exempted apps showing a generic "Restricted" shield), whether KoreKani must be in the
 exceptions or is exempt as the shielding app (tokens are opaque, the app cannot check), which system
 apps stay usable, and that the shield button cannot open the app (notification workaround).
+
+## 15. Lern-Sperre light (R21)
+
+- **`LockGate`** (pure, unit-tested; reusable by Phase 14): input = settings (enabled, start minutes,
+  emergencyUntil), `now`, vacation flag, `dueCount`, `lessonReadyCount`, lesson batch size, and the
+  day's counts (reviews completed and lessons passed since `dayStart`). Output: `dayStart`,
+  `goalMet`, `remaining` (reviews or lessons), `isActive` (R21.2). Day start uses the calendar and the
+  injected `now`, never the system clock.
+- **Sticky goal:** when the gate first sees the goal met, the app stores that day start
+  (`state.lockGoalMetDayStart`); while it equals the current `dayStart`, the goal stays met.
+- **Counts:** one fetch each over `ReviewLog` (real reviews only – the store must tell skip/placement
+  logs apart; add a marker if needed) and lesson passes (`startedAt` ≥ `dayStart`) since `dayStart`;
+  practice saves nothing, so it never counts.
+- **App Intent** `LearningLockActiveIntent` (`AppIntent`, `openAppWhenRun = false`, returns
+  `ReturnsValue<Bool>`), title "Lern-Sperre aktiv?", in the app target (runs in the app process; iOS
+  launches the app in the background if needed). It reaches the live `AppModel` through
+  `AppDependencyManager` (registered at launch) and evaluates `LockGate`. No paid capability needed.
+- **Settings** (`AppSettings`): `settings.lockEnabled`, `settings.lockStartMinutes` (360),
+  `state.lockEmergencyUntil`, `state.lockEmergencyLog` (dates, for the weekly count). Password:
+  salted SHA-256 (CryptoKit) in the Keychain via a small `LockPasswordStore` protocol (in-memory fake
+  for tests); never plain text, never in `UserDefaults`.
+- **Home** card and **Settings** section per R21.1/R21.4; the Kurzbefehle app opens via
+  `shortcuts://` with `openURL`. A progress reset turns the Lern-Sperre off and deletes the password.

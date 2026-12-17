@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 /// What the launch produced: a started model, or the reason it could not start.
@@ -15,6 +16,7 @@ enum AppLaunch {
             let model = try AppModel.live()
             #endif
             model.start()
+            LearningLockModelProvider.shared.model = model
             return .ready(model)
         } catch {
             return .failed(String(describing: error))
@@ -25,6 +27,12 @@ enum AppLaunch {
 @main
 struct KoreKaniApp: App {
     @State private var launch = AppLaunch.start()
+
+    init() {
+        // The Shortcuts action "Lern-Sperre aktiv?" finds the live model through this (design §15).
+        let provider = LearningLockModelProvider.shared
+        AppDependencyManager.shared.add(dependency: provider)
+    }
 
     var body: some Scene {
         WindowGroup {

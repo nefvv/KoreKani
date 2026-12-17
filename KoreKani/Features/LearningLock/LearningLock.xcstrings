@@ -1,0 +1,498 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "learninglock.error.failed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Passwort konnte nicht gespeichert werden."
+          }
+        }
+      }
+    },
+    "learninglock.error.mismatch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die beiden Passwörter sind nicht gleich."
+          }
+        }
+      }
+    },
+    "learninglock.error.tooShort": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Passwort braucht mindestens 4 Zeichen."
+          }
+        }
+      }
+    },
+    "learninglock.error.wrong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsches Passwort."
+          }
+        }
+      }
+    },
+    "learninglock.field.current": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktuelles Passwort"
+          }
+        }
+      }
+    },
+    "learninglock.field.new": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Passwort"
+          }
+        }
+      }
+    },
+    "learninglock.field.password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort"
+          }
+        }
+      }
+    },
+    "learninglock.field.repeat": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort wiederholen"
+          }
+        }
+      }
+    },
+    "learninglock.guide.intro": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das richtest du einmal in der Kurzbefehle-App ein. Danach öffnen die gewählten Apps KoreKani, bis dein Tagesziel erreicht ist."
+          }
+        }
+      }
+    },
+    "learninglock.guide.missing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Findest du „Lern-Sperre aktiv?“ nicht? Schließe KoreKani einmal ganz (in der App-Übersicht nach oben wischen) und öffne es wieder. Starte danach auch Kurzbefehle neu."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step1": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Kurzbefehle und tippe auf „Automation“."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step2": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Neue Automation“ und wähle „App“."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step3": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Apps, die gesperrt werden sollen, zum Beispiel Instagram und TikTok, und lass „Wird geöffnet“ ausgewählt."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step4": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle „Sofort ausführen“ und tippe auf „Weiter“."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step5": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge die Aktion „Lern-Sperre aktiv?“ von KoreKani hinzu."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step6": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge darunter die Aktion „Wenn“ hinzu: Ergebnis ist wahr."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step7": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge innerhalb von „Wenn“ die Aktion „App öffnen“ hinzu und wähle KoreKani."
+          }
+        }
+      }
+    },
+    "learninglock.guide.step8": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Fertig“. Wenn du die Automation ausschaltest, ist die Sperre aus."
+          }
+        }
+      }
+    },
+    "learninglock.guide.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lern-Sperre einrichten"
+          }
+        }
+      }
+    },
+    "learninglock.home.emergency": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notfall-Entsperren"
+          }
+        }
+      }
+    },
+    "learninglock.home.emergency.until %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notfall-Entsperrung läuft bis %@."
+          }
+        }
+      }
+    },
+    "learninglock.home.lessons": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lern-Sperre aktiv – eine Lektion bis zum Tagesziel"
+          }
+        }
+      }
+    },
+    "learninglock.home.met": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagesziel erreicht – deine Apps sind frei."
+          }
+        }
+      }
+    },
+    "learninglock.home.reviews %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lern-Sperre aktiv – noch %lld Wiederholung bis zum Tagesziel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lern-Sperre aktiv – noch %lld Wiederholungen bis zum Tagesziel"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "learninglock.intent.description": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwortet mit „Ja“, solange dein Tagesziel in KoreKani offen ist und keine Notfall-Entsperrung läuft."
+          }
+        }
+      }
+    },
+    "learninglock.intent.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lern-Sperre aktiv?"
+          }
+        }
+      }
+    },
+    "learninglock.settings.emergencyCount": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notfall-Entsperrungen diese Woche"
+          }
+        }
+      }
+    },
+    "learninglock.settings.footer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sperre wirkt nur über deine Kurzbefehle-Automation. Wenn du sie ausschaltest, ist die Sperre aus."
+          }
+        }
+      }
+    },
+    "learninglock.settings.guide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung in Kurzbefehle"
+          }
+        }
+      }
+    },
+    "learninglock.settings.header": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lern-Sperre"
+          }
+        }
+      }
+    },
+    "learninglock.settings.open": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehle öffnen"
+          }
+        }
+      }
+    },
+    "learninglock.settings.password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notfall-Passwort ändern"
+          }
+        }
+      }
+    },
+    "learninglock.settings.start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginn des Tages"
+          }
+        }
+      }
+    },
+    "learninglock.settings.toggle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lern-Sperre"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.change.message": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib das aktuelle und das neue Passwort ein."
+          }
+        }
+      }
+    },
+    "learninglock.sheet.change.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort ändern"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.disable.action": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausschalten"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.disable.message": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib das Notfall-Passwort ein."
+          }
+        }
+      }
+    },
+    "learninglock.sheet.disable.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lern-Sperre ausschalten"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.emergency.action": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperren"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.emergency.message": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dem richtigen Passwort ist die Sperre eine Stunde lang aus."
+          }
+        }
+      }
+    },
+    "learninglock.sheet.emergency.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notfall-Entsperren"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.save": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.setup.action": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einschalten"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.setup.message": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dem Passwort schaltest du die Lern-Sperre aus oder entsperrst sie im Notfall. Du kannst es auch von jemand anderem festlegen lassen."
+          }
+        }
+      }
+    },
+    "learninglock.sheet.setup.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notfall-Passwort festlegen"
+          }
+        }
+      }
+    },
+    "learninglock.sheet.start.message": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ab dieser Uhrzeit gilt das Tagesziel. Zum Ändern brauchst du das Notfall-Passwort."
+          }
+        }
+      }
+    },
+    "learninglock.sheet.start.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginn des Tages"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

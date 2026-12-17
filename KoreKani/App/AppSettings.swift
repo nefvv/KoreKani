@@ -28,6 +28,11 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let autoPlayAudio = "settings.autoPlayAudio"
         static let speedMode = "settings.speedMode"
         static let vacationStart = "settings.vacationStart"
+        static let lockEnabled = "settings.lockEnabled"
+        static let lockStartMinutes = "settings.lockStartMinutes"
+        static let lockEmergencyUntil = "state.lockEmergencyUntil"
+        static let lockEmergencyLog = "state.lockEmergencyLog"
+        static let lockGoalMetDayStart = "state.lockGoalMetDayStart"
         static let onboardingDone = "state.onboardingDone"
         static let keyboardHintShown = "state.keyboardHintShown"
         static let debugClockOffset = "debug.clockOffset"
@@ -128,6 +133,70 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
             withMutation(keyPath: \.vacationStart) {
                 if let newValue { defaults.set(newValue, forKey: Key.vacationStart) }
                 else { defaults.removeObject(forKey: Key.vacationStart) }
+            }
+        }
+    }
+
+    /// "Lern-Sperre" (R21.1, design §15). Default off. Only `AppModel` writes it (it also keeps the
+    /// password in step).
+    var lockEnabled: Bool {
+        get {
+            access(keyPath: \.lockEnabled)
+            return defaults.bool(forKey: Key.lockEnabled)
+        }
+        set {
+            withMutation(keyPath: \.lockEnabled) { defaults.set(newValue, forKey: Key.lockEnabled) }
+        }
+    }
+
+    /// When the Lern-Sperre day starts, in minutes after midnight. Default 360 (06:00).
+    var lockStartMinutes: Int {
+        get {
+            access(keyPath: \.lockStartMinutes)
+            return defaults.object(forKey: Key.lockStartMinutes) as? Int ?? 360
+        }
+        set {
+            withMutation(keyPath: \.lockStartMinutes) { defaults.set(newValue, forKey: Key.lockStartMinutes) }
+        }
+    }
+
+    /// The running emergency unlock ends at this time (R21.4); nil when there is none.
+    var lockEmergencyUntil: Date? {
+        get {
+            access(keyPath: \.lockEmergencyUntil)
+            return defaults.object(forKey: Key.lockEmergencyUntil) as? Date
+        }
+        set {
+            withMutation(keyPath: \.lockEmergencyUntil) {
+                if let newValue { defaults.set(newValue, forKey: Key.lockEmergencyUntil) }
+                else { defaults.removeObject(forKey: Key.lockEmergencyUntil) }
+            }
+        }
+    }
+
+    /// When emergency unlocks were used, for the weekly count (R21.1).
+    var lockEmergencyLog: [Date] {
+        get {
+            access(keyPath: \.lockEmergencyLog)
+            return defaults.array(forKey: Key.lockEmergencyLog) as? [Date] ?? []
+        }
+        set {
+            withMutation(keyPath: \.lockEmergencyLog) { defaults.set(newValue, forKey: Key.lockEmergencyLog) }
+        }
+    }
+
+    /// The day start (`LockGate.dayStart`) of the day whose goal was met (R21.3 sticky goal,
+    /// design §15): while it is the current day start, the goal stays met. Written by `AppModel`
+    /// only; nil after a progress reset.
+    var lockGoalMetDayStart: Date? {
+        get {
+            access(keyPath: \.lockGoalMetDayStart)
+            return defaults.object(forKey: Key.lockGoalMetDayStart) as? Date
+        }
+        set {
+            withMutation(keyPath: \.lockGoalMetDayStart) {
+                if let newValue { defaults.set(newValue, forKey: Key.lockGoalMetDayStart) }
+                else { defaults.removeObject(forKey: Key.lockGoalMetDayStart) }
             }
         }
     }

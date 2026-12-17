@@ -98,7 +98,7 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 
 ## Phase 12 – Owner requests (findings 3)
 
-- [ ] **T12.1 Practice crash** after the first lessons (findings 3 #2). **Done when:** the owner's path (fresh install → first lessons → "Letzte Lektionen üben") is a UI test and passes; root cause noted in the Decisions log.
+- [x] **T12.1 Practice crash** after the first lessons (findings 3 #2). **Done when:** the owner's path (fresh install → first lessons → "Letzte Lektionen üben") is a UI test and passes; root cause noted in the Decisions log.
 - [ ] **T12.2 Speak shown words** (findings 3 #1). *Refs: R16.3, D§12.* **Done when:** tests show the Meaning prompt and the Recall feedback are spoken with the setting on (default), nothing before a Recall answer, nothing with the setting off.
 - [ ] **T12.3 Speed mode** (findings 3 #3). *Refs: R18, D§13.* **Done when:** tests show a correct answer continues at once with the right notice (up / down / plain), wrong and typo answers unchanged; previews of the notice; the owner has tried it.
 
@@ -108,6 +108,12 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T13.2 Forecast text under a pile** (R2.8). **Done when:** tests/previews cover due-now-only, nothing at all, and upcoming reviews; `comeback` screenshot checked.
 - [x] **T13.3 Wörter list opens at the current level** (R7.8). **Done when:** `level50` opens at level 50, search still works, the position is kept when switching tabs.
 - [ ] **T13.4 Male and female voice** (R19, planned). Voices: `AVSpeechSynthesisVoice.speechVoices()` filtered to ko-KR, `.gender`; prefer enhanced/premium quality; the random choice per word comes from an injected generator (no `random()` in the pronouncer). Needs a device check: which Korean voices iOS offers and whether a male one exists. **Done when:** not started.
+
+## Phase 15 – Lern-Sperre light via Kurzbefehle (R21, before Phase 14)
+
+- [ ] **T15.1 Logic**: `LockGate`, day counts, emergency hour, password store. *Refs: R21.2–R21.4, D§15.* **Done when:** unit tests cover the day boundary at the start time, each goal path (20 reviews / queue cleared / lessons / nothing to learn), skips and practice not counting, vacation, emergency expiry and weekly count, wrong password.
+- [ ] **T15.2 Shortcuts action** "Lern-Sperre aktiv?". *Refs: R21.2, D§15.* **Done when:** a test calls the intent's perform path against a model and gets the gate's answer; the action appears in the Kurzbefehle app (owner check on a device).
+- [ ] **T15.3 UI**: Settings section with guide and password flows, Home card with "Notfall-Entsperren". *Refs: R21.1, R21.4, R21.5.* **Done when:** previews and unit tests exist; the learner has used the automation for a week.
 
 ## Phase 14 – Lern-Sperre (R20, planned)
 
@@ -178,3 +184,9 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-17 | T13.1 | Big-pile hint from 100 due reviews; it replaces the R2.6 hint | One gentle hint at a time; 100 is about three sessions of 30 |
 | 2026-12-17 | T13.3 | The jump to the current level is done once per launch (flag in `AppModel`) and places the level header in view, not at the very top | `.top` hid the header under the iOS 26 navigation bar |
 | 2026-12-17 | R20 | Lern-Sperre specified as planned: Screen Time API (FamilyControls individual), goal = 20 reviews / all due / one lesson, emergency password unlocks for 1 hour | Feasible only with a paid developer account; a self-commitment iOS always lets the user end; a small daily goal keeps it from feeling like a punishment |
+| 2026-12-17 | R21 | Free Lern-Sperre light first: a Shortcuts action plus a personal automation that redirects chosen apps to KoreKani; same goal and emergency rules as R20 | Testable with free signing; answers whether a lock helps before paying for the Screen Time API |
+| 2026-12-17 | T15.1 | `ReviewLog.isReview` (optional, set only by real review saves) in a new `SchemaV2` with a lightweight V1→V2 migration | Skip and review logs were identical; an optional field with no default keeps CloudKit compatibility; logs from before the update never count |
+| 2026-12-17 | T15.1 | A met goal stays met until the next start time | Otherwise reviews falling due in the evening would bring the lock back after the learner did her part |
+| 2026-12-17 | T15.2 | The Shortcuts action answers false when no model is available yet (fail open) | A broken lock must never trap the learner outside her apps |
+| 2026-12-17 | T15.1 | Without a stored password the Lern-Sperre turns off with any input; the Keychain item is updated in place, never deleted before the new one is written | A backup restored onto a new iPhone brings the settings back but not the device-only Keychain item; nobody could turn the lock off otherwise |
+| 2026-12-17 | T12.1 | Root cause of the practice crash: "No Observable object of type AppModel found" while SwiftUI built a `fullScreenCover`'s hosting controller (seen in an Xcode log on "My Mac"). Every presented sheet/cover now gets `.environment(model)` explicitly | The inherited environment can arrive after the first read; passing it is harmless where not needed |

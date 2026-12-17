@@ -28,8 +28,8 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **196** ✅ |
-| UI tests (Simulator, end-to-end) | **20** ✅ |
+| App unit tests | **244** ✅ |
+| UI tests (Simulator, end-to-end) | **21** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -51,7 +51,8 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Speed mode (⚡): correct answers continue at once with a floating stage notice | ✅ built, owner check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
 | Checks that need a person or a real device | 🟡 open (see below) |
-| Lern-Sperre: other apps locked until the day's reviews are done (needs a paid developer account) | ⏳ planned (spec R20) |
+| Lern-Sperre light: a Kurzbefehle automation sends chosen apps to KoreKani until the day's goal is met; emergency password | ✅ built, device check open |
+| Lern-Sperre with the Screen Time API: real lock screen for all other apps (needs a paid developer account) | ⏳ planned (spec R20) |
 | iCloud sync, recorded audio, grammar items, widgets | ⏳ later |
 
 ### Task progress by phase
@@ -73,16 +74,18 @@ is missing is their "Done when" check on a device or by a person.
 | 9 · Skip, placement, practice | 3 / 4 | `████████░░` |
 | 10 · Content v2 (5,000 words) | 4 / 5 | `████████░░` |
 | 11 · Pronunciation, vacation mode | 0 / 2 | `░░░░░░░░░░` built, owner check open |
-| 12 · Findings 3 (practice crash, speak shown words, speed mode) | 0 / 3 | `░░░░░░░░░░` built; crash not reproduced |
+| 12 · Findings 3 (practice crash, speak shown words, speed mode) | 1 / 3 | `███░░░░░░░` crash fixed, device checks open |
 | 13 · Test-profile observations, voices | 3 / 4 | `███████░░░` male voice planned |
-| **Total** | **37 / 60** | `███████░░░` |
+| 14 · Lern-Sperre, Screen Time API | 0 / 4 | `░░░░░░░░░░` planned, needs a paid account |
+| 15 · Lern-Sperre light (Kurzbefehle) | 0 / 3 | `░░░░░░░░░░` built, device check open |
+| **Total** | **38 / 67** | `███████░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
-    "Done" : 37
-    "Built, waiting for a device or human check" : 16
-    "Open" : 7
+    "Done" : 38
+    "Built, waiting for a device or human check" : 19
+    "Open" : 10
 ```
 
 ---
@@ -152,7 +155,8 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
 - [ ] Owner spot-check of the new vocabulary (levels 7–100)
 - [ ] Owner check on a device: pronunciation, vacation mode, speed mode, the bigger answer field; keyboard
       lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
-- [ ] Practice crash (findings 3 #2): needs the Xcode error line / backtrace; not reproducible in the Simulator
+- [ ] Confirm on a device that the practice crash (findings 3 #2) is gone: the cause was a missing environment in presented screens
+- [ ] Set up the Lern-Sperre light on a device (guide in Einstellungen → Lern-Sperre) and use it for a week
 - [ ] Male and female Korean voice, alternating at random, with a preference in Settings (spec R19, task T13.4)
 - [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
 - [ ] Release preparation: archive build, performance measurement, CI

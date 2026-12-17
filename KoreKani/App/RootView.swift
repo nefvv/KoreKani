@@ -72,17 +72,24 @@ struct RootView: View {
         }
         // The sheet waits for the cover's dismissal to finish (`onDismiss`): presenting during the
         // dismiss animation can be dropped, and the shown flag is already set by then.
+        // Presented content gets the model explicitly: SwiftUI can build a presentation's hosting
+        // controller before the inherited environment arrives, and `@Environment(AppModel.self)`
+        // then traps ("No Observable object of type AppModel found", findings 3 #2).
         .fullScreenCover(item: $session, onDismiss: presentPendingSheet) { kind in
-            switch kind {
-            case .lessons: LessonFlowView()
-            case .reviews: ReviewFlowView()
-            case .placement: PlacementFlowView()
-            case .practiceRecent: ReviewFlowView(practice: .recentLessons)
-            case .practiceHarvested: ReviewFlowView(practice: .harvested)
+            Group {
+                switch kind {
+                case .lessons: LessonFlowView()
+                case .reviews: ReviewFlowView()
+                case .placement: PlacementFlowView()
+                case .practiceRecent: ReviewFlowView(practice: .recentLessons)
+                case .practiceHarvested: ReviewFlowView(practice: .harvested)
+                }
             }
+            .environment(model)
         }
         .sheet(item: $sheet, onDismiss: sheetDismissed) { kind in
             LevelUpSheet(kind: kind) { startLessonsAfterSheet = model.lessonReadyCount > 0 && !model.isOnVacation }
+                .environment(model)
         }
         .onChange(of: tab, initial: true) { presentPendingSheet() }
         .onChange(of: model.pendingLevelUp) { presentPendingSheet() }
