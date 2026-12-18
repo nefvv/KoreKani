@@ -164,5 +164,5 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
 - [ ] Look at all five designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
 - [ ] Male and female Korean voice, alternating at random, with a preference in Settings (spec R19, task T13.4)
 - [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
-- [ ] Release preparation: archive build, performance measurement, CI
+- [ ] Release preparation: archive build, performance measurement (CI is set up: logic tests on every push; the app job runs by hand under Actions → CI → Run workflow)
 - [ ] Later: iCloud sync, recorded audio, grammar items, widgets

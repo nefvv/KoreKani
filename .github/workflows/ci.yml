@@ -1,0 +1,52 @@
+# CI (task T0.4). The logic tests run on every push to main and on pull requests (Linux minutes
+# are cheap). The app build + unit tests on macOS only run when started by hand ("Run workflow"
+# with "app" ticked): the repository is private, where macOS minutes count ten times.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Also build the iPhone app and run its unit tests on macOS (uses paid macOS minutes)"
+        type: boolean
+        default: false
+
+jobs:
+  core:
+    name: KoreanCore tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.4
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: Packages/KoreanCore
+        run: swift test
+
+  app:
+    name: App build and unit tests (macOS)
+    if: github.event_name == 'workflow_dispatch' && inputs.app
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          ios = [d for runtime, ds in devices.items() if "iOS" in runtime for d in ds if d["name"].startswith("iPhone")]
+          print(ios[-1]["udid"] if ios else "")')
+          test -n "$id" || { echo "no iPhone simulator available"; exit 1; }
+          echo "udid=$id" >> "$GITHUB_OUTPUT"
+      - name: Unit tests
+        run: |
+          xcodebuild test -project KoreKani.xcodeproj -scheme KoreKani \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -only-testing:KoreKaniTests CODE_SIGNING_ALLOWED=NO -quiet
