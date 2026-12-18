@@ -6,6 +6,7 @@ import SwiftUI
 struct AppearanceView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .title3) private var sampleSize = 22.0
 
     // A ScrollView with cards, not a Form: a Form scrolled back to the top whenever the Korean font
@@ -61,7 +62,9 @@ struct AppearanceView: View {
         return Button {
             model.settings.theme = id
         } label: {
-            HStack(spacing: 16) {
+            // At accessibility sizes the name goes under the preview instead of wrapping beside it.
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 16))
+            layout {
                 ThemePreview(themeID: id, koreanFont: model.settings.koreanFont)
                     .frame(width: 124)
                     .accessibilityHidden(true)

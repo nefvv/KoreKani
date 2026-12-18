@@ -66,7 +66,7 @@ struct DebugMenuView: View {
                 }
                 action { model.resetClock() } label: { Text("settings.debug.resetClock", tableName: "Settings") }
             } header: {
-                Text("settings.debug.timeTravel", tableName: "Settings")
+                Text("settings.debug.timeTravel", tableName: "Settings").themedSecondary()
             }.themedRows()
             Section {
                 action { model.makeAllDue() } label: { Text("settings.debug.allDue", tableName: "Settings") }
@@ -78,7 +78,7 @@ struct DebugMenuView: View {
                     Text("settings.debug.reset", tableName: "Settings")
                 }
             } header: {
-                Text("settings.debug.progress", tableName: "Settings")
+                Text("settings.debug.progress", tableName: "Settings").themedSecondary()
             }.themedRows()
             Section {
                 if pending.isEmpty {
@@ -87,7 +87,7 @@ struct DebugMenuView: View {
                     ForEach(pending, id: \.self) { Text(verbatim: $0).font(.footnote.monospaced()) }
                 }
             } header: {
-                Text("settings.debug.pending", tableName: "Settings")
+                Text("settings.debug.pending", tableName: "Settings").themedSecondary()
             }.themedRows()
         }
         .themedList()

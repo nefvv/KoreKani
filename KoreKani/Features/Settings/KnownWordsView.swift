@@ -23,7 +23,7 @@ struct KnownWordsView: View {
                     }
                 }
             } footer: {
-                Text("settings.known.placement.footer", tableName: "Settings")
+                Text("settings.known.placement.footer", tableName: "Settings").themedSecondary()
             }.themedRows()
             Section {
                 ForEach(model.content.levels, id: \.level) { level in
@@ -34,7 +34,7 @@ struct KnownWordsView: View {
                     }
                 }
             } header: {
-                Text("settings.known.levels", tableName: "Settings")
+                Text("settings.known.levels", tableName: "Settings").themedSecondary()
             }.themedRows()
         }
         .themedList()
@@ -77,7 +77,7 @@ struct KnownLevelView: View {
                 .disabled(nothingToSkip)
             } footer: {
                 if !isUnlocked {
-                    Text("settings.known.locked", tableName: "Settings")
+                    Text("settings.known.locked", tableName: "Settings").themedSecondary()
                 }
             }.themedRows()
             Section {

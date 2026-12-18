@@ -199,7 +199,7 @@ Terms:
   Icon and text, never color alone; VoiceOver announces the notice.
 - **R18.3** Wrong answers, answers accepted with a typo, retries (wrong script, other word) and "Als richtig werten" SHALL behave as without speed mode.
 
-## R19 Male and female voice (owner request, planned – not built yet)
+## R19 Male and female voice (owner request)
 
 - **R19.1** WHERE the device has more than one Korean voice, pronunciation (R16) SHALL use a female or a male voice. Setting "Stimme" in Settings: "Abwechselnd" (default: each spoken word randomly uses the female or the male voice), "Weiblich", "Männlich".
 - **R19.2** WHERE no male Korean voice is installed, the setting SHALL say how to add one (iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch) and the app SHALL use the female voice.

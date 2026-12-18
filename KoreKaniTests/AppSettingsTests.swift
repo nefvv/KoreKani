@@ -99,3 +99,22 @@ private final class Flag: @unchecked Sendable {
         lock.withLock { storage = true }
     }
 }
+
+/// R19.1: the "Stimme" setting.
+@MainActor
+struct VoiceSettingTests {
+    @Test func defaultsToAlternatingAndPersists() {
+        let defaults = Fixture.defaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.voice == .alternating)
+        settings.voice = .male
+        #expect(AppSettings(defaults: defaults).voice == .male)
+        #expect(defaults.string(forKey: "settings.voice") == "male")
+    }
+
+    @Test func unknownStoredValueCountsAsDefault() {
+        let defaults = Fixture.defaults()
+        defaults.set("robot", forKey: "settings.voice")
+        #expect(AppSettings(defaults: defaults).voice == .alternating)
+    }
+}

@@ -65,7 +65,7 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 
 ## Phase 7 – Quality & release prep
 
-- [ ] **T7.1 Accessibility pass**: VoiceOver labels on all controls, Korean read in Korean, Dynamic Type at the largest sizes without truncation of the main word, color-independent indicators. *Refs: R11.5.* **Done when:** a manual check with the Accessibility Inspector is noted in the Decisions log.
+- [ ] **T7.1 Accessibility pass**: VoiceOver labels on all controls, Korean read in Korean, Dynamic Type at the largest sizes without truncation of the main word, color-independent indicators. *Refs: R11.5.* **Done when:** a manual check with the Accessibility Inspector is noted in the Decisions log. *(2026-12-18: automated part done – `AccessibilityAuditTests` audits the main screens in all five designs, dark mode and the largest text size; open: VoiceOver and Korean pronunciation by a person on a device, Accessibility Inspector check of the audit's element-less findings.)*
 - [x] **T7.2 UI tests**: onboarding → lesson → quiz → time travel → review → summary. **Done when:** green in the Simulator.
 - [ ] **T7.3 Privacy manifest** (no data collected, no tracking), placeholder app icon, launch screen. *Refs: R11.1, R11.2.* **Done when:** an archive build validates locally.
 - [ ] **T7.4 Performance check**: content load time and time to an interactive Home screen. *Refs: R11.3.* **Done when:** measured with `os_signpost` / Instruments and noted.
@@ -107,7 +107,7 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T13.1 Big review pile hint** (R2.7) – `AppModel` derives it from `dueCount`; Home shows it instead of the R2.6 hint. **Done when:** tests show the hint from 100 due on and not below, never together with R2.6, not during vacation; `comeback` profile screenshot checked.
 - [x] **T13.2 Forecast text under a pile** (R2.8). **Done when:** tests/previews cover due-now-only, nothing at all, and upcoming reviews; `comeback` screenshot checked.
 - [x] **T13.3 Wörter list opens at the current level** (R7.8). **Done when:** `level50` opens at level 50, search still works, the position is kept when switching tabs.
-- [ ] **T13.4 Male and female voice** (R19, planned). Voices: `AVSpeechSynthesisVoice.speechVoices()` filtered to ko-KR, `.gender`; prefer enhanced/premium quality; the random choice per word comes from an injected generator (no `random()` in the pronouncer). Needs a device check: which Korean voices iOS offers and whether a male one exists. **Done when:** not started.
+- [ ] **T13.4 Male and female voice** (R19). Voices: `AVSpeechSynthesisVoice.speechVoices()` filtered to ko-KR, `.gender`; prefer enhanced/premium quality; the random choice per word comes from an injected generator (no `random()` in the pronouncer). Needs a device check: which Korean voices iOS offers and whether a male one exists. **Done when:** unit tests cover the picker (built, `VoicePickerTests`); the owner hears both voices on a device (open – the Simulator has only Yuna, female).
 
 ## Phase 16 – Designs and Korean font (R22)
 
@@ -206,3 +206,7 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-17 | T16.2 | Hanji and Taegeuk use ink as accent (Home due card black/ink) | With jade and blue they looked like Garten and stock iOS in the screenshots |
 | 2026-12-17 | T16.3 | "Design & Schrift" is a ScrollView with themed cards, not a Form; Korean text sets `.fontDesign(nil)` (`hangulFont`) | A Form jumped to the top on every font change; a design's `.fontDesign` (even `.default`) made SwiftUI draw every bundled font as the system font (`KoreanFontRenderingTests` guards it) |
 | 2026-12-18 | T0.4 | CI: the Linux `swift test` job runs on every push to main and on pull requests; the macOS app job only when started by hand with "app" ticked | The repository is private: macOS minutes count ten times against the free quota, Linux minutes are cheap |
+| 2026-12-18 | T13.4 | Voices are read once off the main thread and cached; each word takes one draw from the injected generator | The voice lookup is slow IPC (it showed up in a lag log); randomness stays injectable for tests |
+| 2026-12-18 | T13.4 | The iPhone 17 Simulator has one Korean voice (Yuna, female, super-compact); the male voice can only be checked on a device | Found with `speechVoices()` in a temporary test |
+| 2026-12-18 | – | Xcode string extraction cannot follow a ternary inside `Text(…, tableName:)`; write two `Text` calls | Xcode filed two Quiz keys into Localizable.xcstrings without a translation |
+| 2026-12-18 | T7.1 | Automated `performAccessibilityAudit` in UI tests; ignores only for system parts (keyboard, tab-bar blur, disabled button) and documented false positives, each matched narrowly with a reason | Keeps the audit useful as a regression check without silencing whole issue types |

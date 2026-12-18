@@ -25,17 +25,14 @@ final class LearningLockUITests: XCTestCase {
         waitFor(toggle)
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         let first = app.secureTextFields["lock-field-1"]
-        waitFor(first)
-        first.typeText("1234")
+        type("1234", into: first)
         let second = app.secureTextFields["lock-field-2"]
-        tap(second)
-        second.typeText("1235")
+        type("1235", into: second)
         snap(app, "setup-mismatch-before")
         tap(app.buttons["lock-submit"])
         waitFor(app.staticTexts["Die beiden Passwörter sind nicht gleich."])
         snap(app, "setup-mismatch")
-        second.tap()
-        second.typeText("\u{8}4")
+        type("\u{8}4", into: second)
         tap(app.buttons["lock-submit"])
 
         // Right after setup the Kurzbefehle guide opens.
@@ -59,12 +56,11 @@ final class LearningLockUITests: XCTestCase {
         tap(app.buttons["lock-emergency"])
         let field = app.secureTextFields["lock-field-1"]
         waitFor(field)
-        field.typeText("9999")
+        type("9999", into: field)
         tap(app.buttons["lock-submit"])
         waitFor(app.staticTexts["Falsches Passwort."])
         snap(app, "emergency-wrong")
-        field.tap()
-        field.typeText("\u{8}\u{8}\u{8}\u{8}1234")
+        type("\u{8}\u{8}\u{8}\u{8}1234", into: field)
         tap(app.buttons["lock-submit"])
 
         let running = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Notfall-Entsperrung läuft bis'")).firstMatch
@@ -74,6 +70,18 @@ final class LearningLockUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// Types into a field once it really has keyboard focus: right after a sheet appears, a tap can
+    /// land before the field accepts focus ("Neither element nor any descendant has keyboard focus").
+    @MainActor private func type(_ text: String, into field: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        waitFor(field, file: file, line: line)
+        for _ in 0..<3 {
+            if (field.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+            field.tap()
+            _ = XCTWaiter.wait(for: [XCTestExpectation(description: "focus")], timeout: 0.5)
+        }
+        field.typeText(text)
+    }
 
     @MainActor private func snap(_ app: XCUIApplication, _ name: String) {
         shotNumber += 1

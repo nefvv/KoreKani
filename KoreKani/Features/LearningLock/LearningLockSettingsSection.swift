@@ -73,9 +73,9 @@ struct LearningLockSettingsSection: View {
                 }
             }
         } header: {
-            Text("learninglock.settings.header", tableName: "LearningLock")
+            Text("learninglock.settings.header", tableName: "LearningLock").themedSecondary()
         } footer: {
-            Text("learninglock.settings.footer", tableName: "LearningLock")
+            Text("learninglock.settings.footer", tableName: "LearningLock").themedSecondary()
         }.themedRows()
     }
 }
@@ -121,7 +121,7 @@ struct LearningLockGuideView: View {
                     .accessibilityElement(children: .combine)
                 }
             } footer: {
-                Text("learninglock.guide.missing", tableName: "LearningLock")
+                Text("learninglock.guide.missing", tableName: "LearningLock").themedSecondary()
             }.themedRows()
             Section {
                 Button {

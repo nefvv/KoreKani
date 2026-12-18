@@ -90,7 +90,13 @@ struct FeedbackView: View {
     private var correct: some View {
         Button(action: onContinue) {
             correctBanner(change: stageChange) {
-                Text(theme.id == .taegeuk ? "quiz.feedback.correctPlain" : "quiz.feedback.correct", tableName: "Quiz")
+                // Two plain `Text` calls, not a ternary: Xcode's string extraction cannot follow a
+                // ternary and files the keys into Localizable.xcstrings without a translation.
+                if theme.id == .taegeuk {
+                    Text("quiz.feedback.correctPlain", tableName: "Quiz")
+                } else {
+                    Text("quiz.feedback.correct", tableName: "Quiz")
+                }
             }
         }
         .buttonStyle(.plain)

@@ -6,8 +6,11 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
     @Environment(\.theme) private var theme
+    @Environment(\.pronouncer) private var pronouncer
     @State private var confirmingReset = false
     @State private var confirmingResetAgain = false
+    /// nil until the voice lookup finished (R19.2); the footer only shows for `false`.
+    @State private var hasMaleVoice: Bool?
 
     var body: some View {
         @Bindable var model = model
@@ -34,6 +37,7 @@ struct SettingsView: View {
         .themedList()
         .navigationTitle(Text("tab.settings"))
         .task { await model.refreshReminderAuthorization() }
+        .task { hasMaleVoice = await pronouncer.hasMaleVoice() }
         .alert(Text("settings.reset.first.title", tableName: "Settings"), isPresented: $confirmingReset) {
             Button(role: .cancel) {} label: { Text("common.cancel") }
             Button(role: .destructive) {
@@ -62,17 +66,19 @@ struct SettingsView: View {
             } label: {
                 Text("settings.batchSize", tableName: "Settings")
             }
+            .legiblePickerStyle()
             Picker(selection: $settings.koreanInput) {
                 Text("settings.koreanInput.auto", tableName: "Settings").tag(KoreanInputMode.auto)
                 Text("settings.koreanInput.tiles", tableName: "Settings").tag(KoreanInputMode.tiles)
             } label: {
                 Text("settings.koreanInput", tableName: "Settings")
             }
+            .legiblePickerStyle()
             Toggle(isOn: $settings.allowCorrection) {
                 Text("settings.allowCorrection", tableName: "Settings")
             }
         } header: {
-            Text("settings.section.learning", tableName: "Settings")
+            Text("settings.section.learning", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 
@@ -83,14 +89,14 @@ struct SettingsView: View {
                 AppearanceView()
             } label: {
                 LabeledContent {
-                    Text(model.settings.theme.displayName)
+                    Text(model.settings.theme.displayName).themedSecondary()
                 } label: {
                     Text("settings.appearance", tableName: "Settings")
                 }
             }
             .accessibilityIdentifier("settings-appearance")
         } header: {
-            Text("settings.section.appearance", tableName: "Settings")
+            Text("settings.section.appearance", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 
@@ -103,14 +109,29 @@ struct SettingsView: View {
                     Text("settings.autoPlayAudio", tableName: "Settings")
                 }
             } footer: {
-                Text("settings.autoPlayAudio.footer", tableName: "Settings")
+                Text("settings.autoPlayAudio.footer", tableName: "Settings").themedSecondary()
+            }.themedRows()
+            Section {
+                Picker(selection: $settings.voice) {
+                    Text("settings.voice.alternating", tableName: "Settings").tag(VoicePreference.alternating)
+                    Text("settings.voice.female", tableName: "Settings").tag(VoicePreference.female)
+                    Text("settings.voice.male", tableName: "Settings").tag(VoicePreference.male)
+                } label: {
+                    Text("settings.voice", tableName: "Settings")
+                }
+                .legiblePickerStyle()
+                .accessibilityIdentifier("voice-picker")
+            } footer: {
+                if hasMaleVoice == false {
+                    Text("settings.voice.footer.noMale", tableName: "Settings").themedSecondary()
+                }
             }.themedRows()
             Section {
                 Toggle(isOn: $settings.speedMode) {
                     Text("settings.speedMode", tableName: "Settings")
                 }
             } footer: {
-                Text("settings.speedMode.footer", tableName: "Settings")
+                Text("settings.speedMode.footer", tableName: "Settings").themedSecondary()
             }.themedRows()
         }
     }
@@ -149,7 +170,7 @@ struct SettingsView: View {
                 }
             }
         } header: {
-            Text("settings.section.reminders", tableName: "Settings")
+            Text("settings.section.reminders", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 
@@ -165,7 +186,7 @@ struct SettingsView: View {
                 Text("settings.vacation", tableName: "Settings")
             }
         } footer: {
-            Text("settings.vacation.footer", tableName: "Settings")
+            Text("settings.vacation.footer", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 
@@ -188,19 +209,19 @@ struct SettingsView: View {
                 Text("settings.known", tableName: "Settings")
             }
         } footer: {
-            Text("settings.known.footer", tableName: "Settings")
+            Text("settings.known.footer", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 
     private var aboutSection: some View {
         Section {
             LabeledContent {
-                Text(verbatim: model.appVersion)
+                Text(verbatim: model.appVersion).themedSecondary()
             } label: {
                 Text("settings.about.appVersion", tableName: "Settings")
             }
             LabeledContent {
-                Text(verbatim: model.contentVersion)
+                Text(verbatim: model.contentVersion).themedSecondary()
             } label: {
                 Text("settings.about.contentVersion", tableName: "Settings")
             }
@@ -211,10 +232,10 @@ struct SettingsView: View {
             }
             .accessibilityIdentifier("settings-font-licenses")
         } header: {
-            Text("settings.section.about", tableName: "Settings")
+            Text("settings.section.about", tableName: "Settings").themedSecondary()
         } footer: {
             // KOGL Type 1 asks for the source (content.md §5).
-            Text("settings.about.wordSource", tableName: "Settings")
+            Text("settings.about.wordSource", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 }

@@ -16,7 +16,7 @@ struct FontLicensesView: View {
                     }
                 }
             } footer: {
-                Text("settings.fontlicenses.footer", tableName: "Settings")
+                Text("settings.fontlicenses.footer", tableName: "Settings").themedSecondary()
             }.themedRows()
         }
         .themedList()

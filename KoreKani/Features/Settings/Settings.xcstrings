@@ -708,6 +708,56 @@
           }
         }
       }
+    },
+    "settings.voice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stimme"
+          }
+        }
+      }
+    },
+    "settings.voice.alternating" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abwechselnd"
+          }
+        }
+      }
+    },
+    "settings.voice.female" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiblich"
+          }
+        }
+      }
+    },
+    "settings.voice.footer.noMale" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine männliche koreanische Stimme installiert. Hinzufügen: iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch. Bis dahin wird die weibliche Stimme verwendet."
+          }
+        }
+      }
+    },
+    "settings.voice.male" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Männlich"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -80,11 +80,13 @@ import Observation
         let lockPasswordStore: any LockPasswordStore = KeychainLockPasswordStore()
         #endif
         let store = ProgressStore(container: try ProgressStore.makeContainer(inMemory: inMemory), content: content)
+        let settings = AppSettings(defaults: defaults)
+        SystemPronouncer.shared.preference = { settings.voice }
         return AppModel(
             content: content,
             store: store,
             clock: SystemClock(),
-            settings: AppSettings(defaults: defaults),
+            settings: settings,
             reminders: NotificationScheduler(),
             keyboard: KeyboardDetector(),
             randomSource: SystemRandomNumberGenerator(),

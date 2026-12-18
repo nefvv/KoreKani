@@ -52,6 +52,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
 | Speed mode (⚡): correct answers continue at once with a floating stage notice | ✅ built, owner check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
+| Male and female Korean voice (alternating at random, or fixed in Settings → Stimme) | ✅ built, device check open |
 | Five designs (Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk) and five Korean fonts, chosen in Settings → Design & Schrift | ✅ built, owner check open |
 | Checks that need a person or a real device | 🟡 open (see below) |
 | Lern-Sperre light: a Kurzbefehle automation sends chosen apps to KoreKani until the day's goal is met; emergency password | ✅ built, device check open |
@@ -78,7 +79,7 @@ is missing is their "Done when" check on a device or by a person.
 | 10 · Content v2 (5,000 words) | 4 / 5 | `████████░░` |
 | 11 · Pronunciation, vacation mode | 0 / 2 | `░░░░░░░░░░` built, owner check open |
 | 12 · Findings 3 (practice crash, speak shown words, speed mode) | 1 / 3 | `███░░░░░░░` crash fixed, device checks open |
-| 13 · Test-profile observations, voices | 3 / 4 | `███████░░░` male voice planned |
+| 13 · Test-profile observations, voices | 3 / 4 | `███████░░░` voices built, device check open |
 | 14 · Lern-Sperre, Screen Time API | 0 / 4 | `░░░░░░░░░░` planned, needs a paid account |
 | 15 · Lern-Sperre light (Kurzbefehle) | 0 / 3 | `░░░░░░░░░░` built, device check open |
 | 16 · Designs and Korean font | 2 / 3 | `███████░░░` owner check on a device open |
@@ -88,8 +89,8 @@ is missing is their "Done when" check on a device or by a person.
 pie showData
     title Tasks in specs/tasks.md
     "Done" : 40
-    "Built, waiting for a device or human check" : 20
-    "Open" : 10
+    "Built, waiting for a device or human check" : 22
+    "Open" : 8
 ```
 
 ---
@@ -162,7 +163,7 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
 - [ ] Confirm on a device that the practice crash (findings 3 #2) is gone: the cause was a missing environment in presented screens
 - [ ] Set up the Lern-Sperre light on a device (guide in Einstellungen → Lern-Sperre) and use it for a week
 - [ ] Look at all five designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
-- [ ] Male and female Korean voice, alternating at random, with a preference in Settings (spec R19, task T13.4)
+- [ ] Hear both Korean voices on the iPhone (Einstellungen → Stimme; a male voice may need a download in iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch)
 - [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
 - [ ] Release preparation: archive build, performance measurement (CI is set up: logic tests on every push; the app job runs by hand under Actions → CI → Run workflow)
 - [ ] Later: iCloud sync, recorded audio, grammar items, widgets

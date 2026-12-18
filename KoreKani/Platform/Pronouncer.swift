@@ -13,6 +13,9 @@ protocol Pronouncing: AnyObject, Sendable {
     /// Speaks `korean`; stops what is being spoken first (R16.4).
     func speak(_ korean: String)
     func stop()
+    /// Whether a male Korean voice is installed (R19.2, for the Settings footer). Looks the voices
+    /// up off the main thread, so call it from a task, not per render.
+    func hasMaleVoice() async -> Bool
 }
 
 /// The decision "speak this item's Korean word now?" for auto-play (R16.3): only with the setting
@@ -53,7 +56,7 @@ enum PronunciationAutoPlay {
 /// back (`.notifyOthersOnDeactivation`) when the last utterance finishes or is stopped.
 @MainActor
 final class SystemPronouncer: NSObject, Pronouncing {
-    static let shared = SystemPronouncer()
+    static let shared = SystemPronouncer(random: SystemRandomNumberGenerator())
 
     nonisolated private static let logger = Logger(subsystem: "KoreKani", category: "Pronouncer")
     /// Activating and deactivating the audio session can block for a while; the system warns
@@ -64,18 +67,78 @@ final class SystemPronouncer: NSObject, Pronouncing {
     /// The ko-KR voice once found. Looked up again while there is none: a voice can be
     /// downloaded while the app runs.
     private var voice: AVSpeechSynthesisVoice?
+    /// The installed ko-KR voices, looked up once off the main thread (the lookup is slow IPC).
+    /// Until it arrives, `speak` uses the system's default ko-KR voice.
+    private var picker: VoicePicker?
+    private var voiceObjects: [String: AVSpeechSynthesisVoice] = [:]
+    /// Gives the "Stimme" setting (R19.1); set by the app root, `.alternating` until then.
+    var preference: @MainActor () -> VoicePreference = { .alternating }
+    /// Injected so tests and the composition root decide the randomness of `.alternating`.
+    private var random: any RandomNumberGenerator
     /// The utterance whose end gives the audio session back; callbacks of replaced ones are
     /// ignored. Held strongly so a new utterance can never get its identity while it is current.
     private var current: AVSpeechUtterance?
     /// This pronouncer activated the audio session (other audio is lowered).
     private var sessionIsActive = false
 
-    override private init() {
+    init(random: any RandomNumberGenerator) {
+        self.random = random
         super.init()
         synthesizer.delegate = self
+        Task { await reloadVoices() }
     }
 
-    var isAvailable: Bool { koreanVoice != nil }
+    var isAvailable: Bool {
+        if let picker { return !picker.isEmpty }
+        return koreanVoice != nil
+    }
+
+    func hasMaleVoice() async -> Bool {
+        await reloadVoices().hasMaleVoice
+    }
+
+    /// Reads the installed voices off the main thread and keeps the result.
+    @discardableResult
+    private func reloadVoices() async -> VoicePicker {
+        let loaded = await Task.detached(priority: .userInitiated) { Self.installedVoices() }.value
+        picker = loaded
+        return loaded
+    }
+
+    nonisolated private static func installedVoices() -> VoicePicker {
+        let voices = AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language == "ko-KR" }
+            .map { voice in
+                let gender: VoiceGender
+                switch voice.gender {
+                case .female: gender = .female
+                case .male: gender = .male
+                default: gender = .unspecified
+                }
+                let quality: VoiceQuality
+                switch voice.quality {
+                case .premium: quality = .premium
+                case .enhanced: quality = .enhanced
+                default: quality = .standard
+                }
+                return VoiceOption(id: voice.identifier, gender: gender, quality: quality)
+            }
+        return VoicePicker(voices: voices)
+    }
+
+    /// The voice for the next word: the picker's choice once the lookup finished, else the default.
+    private func nextVoice() -> AVSpeechSynthesisVoice? {
+        // One draw from the injected source seeds this word's choice.
+        var choice = SeededGenerator(seed: random.next())
+        if let picker, let id = picker.voiceID(for: preference(), using: &choice) {
+            if let known = voiceObjects[id] { return known }
+            if let found = AVSpeechSynthesisVoice(identifier: id) {
+                voiceObjects[id] = found
+                return found
+            }
+        }
+        return koreanVoice
+    }
 
     private var koreanVoice: AVSpeechSynthesisVoice? {
         if voice == nil { voice = AVSpeechSynthesisVoice(language: "ko-KR") }
@@ -83,7 +146,7 @@ final class SystemPronouncer: NSObject, Pronouncing {
     }
 
     func speak(_ korean: String) {
-        guard let voice = koreanVoice else { return }
+        guard let voice = nextVoice() else { return }
         // The replaced utterance's cancel callback no longer matches `current`, so the session
         // stays active for the new one.
         synthesizer.stopSpeaking(at: .immediate)
@@ -161,6 +224,7 @@ private final class SharedSystemPronouncer: Pronouncing {
     var isAvailable: Bool { SystemPronouncer.shared.isAvailable }
     func speak(_ korean: String) { SystemPronouncer.shared.speak(korean) }
     func stop() { SystemPronouncer.shared.stop() }
+    func hasMaleVoice() async -> Bool { await SystemPronouncer.shared.hasMaleVoice() }
 }
 
 private struct PronouncerKey: EnvironmentKey {
@@ -179,6 +243,7 @@ extension EnvironmentValues {
 @MainActor
 final class RecordingPronouncer: Pronouncing {
     var isAvailable: Bool
+    var maleVoiceInstalled = true
     private(set) var spoken: [String] = []
     private(set) var stopCount = 0
 
@@ -193,5 +258,7 @@ final class RecordingPronouncer: Pronouncing {
     func stop() {
         stopCount += 1
     }
+
+    func hasMaleVoice() async -> Bool { maleVoiceInstalled }
 }
 #endif

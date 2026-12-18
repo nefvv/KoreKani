@@ -9,6 +9,7 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.startSession) private var startSession
     @Environment(\.theme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView {
@@ -56,15 +57,22 @@ struct HomeView: View {
             let summary = HomeSummary(progress: progress, forecast: model.forecast)
             Card {
                 VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Label {
-                            Text("home.level \(level)", tableName: "Home").font(.headline)
-                        } icon: {
-                            Image(systemName: "star.circle.fill").foregroundStyle(theme.tint)
+                    // At accessibility sizes the level and its title stack instead of wrapping letter by letter.
+                    let levelLabel = Label {
+                        Text("home.level \(level)", tableName: "Home").font(.headline)
+                    } icon: {
+                        Image(systemName: "star.circle.fill").foregroundStyle(theme.tint)
+                    }
+                    let levelTitle = Text(model.content.level(number: level)?.title(for: model.content.locale) ?? "")
+                        .font(.subheadline).foregroundStyle(theme.secondaryText)
+                    if typeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 4) { levelLabel; levelTitle }
+                    } else {
+                        HStack {
+                            levelLabel
+                            Spacer()
+                            levelTitle
                         }
-                        Spacer()
-                        Text(model.content.level(number: level)?.title(for: model.content.locale) ?? "")
-                            .font(.subheadline).foregroundStyle(theme.secondaryText)
                     }
                     ThemeProgressBar(fraction: summary.progressFraction)
                     Text("home.progress \(summary.knownCount) \(summary.threshold)", tableName: "Home")

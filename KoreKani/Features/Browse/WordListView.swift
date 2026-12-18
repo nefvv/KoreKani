@@ -27,6 +27,7 @@ struct WordListView: View {
                             }
                         } header: {
                             Text("browse.level.header \(level.level) \(level.title)", tableName: "Browse")
+                                .themedSecondary()
                                 .id(level.level)
                         }.themedRows()
                     } else {

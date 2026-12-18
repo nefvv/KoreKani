@@ -32,6 +32,18 @@ extension View {
     func themedRows() -> some View {
         modifier(ThemedRows())
     }
+
+    /// Menu picker, but a pushed list at accessibility text sizes: a menu's value is cut to
+    /// "Auto…atisch" there, a navigation row wraps it.
+    func legiblePickerStyle() -> some View {
+        modifier(LegiblePickerStyle())
+    }
+
+    /// Theme secondary text colour for Form/List section headers, footers and row values: the system
+    /// secondary label is a bit under 4.5:1 on some theme surfaces (accessibility audit, T7.1).
+    func themedSecondary() -> some View {
+        modifier(ThemedSecondary())
+    }
 }
 
 private struct AppEnvironment: ViewModifier {
@@ -67,6 +79,26 @@ private struct TextColor: ViewModifier {
 
     func body(content: Content) -> some View {
         if enabled { content.foregroundStyle(theme.text) } else { content }
+    }
+}
+
+private struct LegiblePickerStyle: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if typeSize.isAccessibilitySize {
+            content.pickerStyle(.navigationLink)
+        } else {
+            content.pickerStyle(.menu)
+        }
+    }
+}
+
+private struct ThemedSecondary: ViewModifier {
+    @Environment(\.theme) private var theme
+
+    func body(content: Content) -> some View {
+        content.foregroundStyle(theme.secondaryText)
     }
 }
 

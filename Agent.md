@@ -34,7 +34,7 @@ add a row for every new one.
   They found the slow launch at high levels (`reconcile` re-read all rows per level: 6.9 s → 0.5 s
   at level 100). Their three observations are
   fixed (Phase 13: big-pile hint R2.7, forecast text R2.8, Wörter list opens at the current level
-  R7.8). Male/female voice (R19, T13.4) is planned, not built.
+  R7.8). Male/female voice (R19, T13.4) built 2026-12-18 (`VoicePicker`, `settings.voice`); device check open.
 - Phase 12 (findings 3, spec R16.3 changed, R18, design §13, tasks T12): auto-play now on by
   default and speaks Meaning prompts when shown, Recall answers only in the feedback; speed mode
   (`settings.speedMode`, ⚡ in `SessionContainer`, `QuizSpeedMode` decision, `QuizSpeedToast`).
@@ -59,6 +59,9 @@ add a row for every new one.
   `DesignSystem/Theme/` (`AppTheme`, `ThemeID`, `KoreanFont`, `.appEnvironment(model)`, `.themedScreen()`);
   Settings → Darstellung → "Design & Schrift" (`AppearanceView`). No fixed colours in feature views:
   read the theme. `ThemeContrastTests` guard R22.3 contrast in light and dark for every design.
+- Accessibility (2026-12-18): `KoreKaniUITests/AccessibilityAuditTests` runs Apple's accessibility audit on the
+  main screens in all five designs, dark mode and the largest text size. New screens: add them there; use
+  `.themedSecondary()` for headers/footers/values on themed surfaces and `.legiblePickerStyle()` for pickers.
 - Tests: 432 in KoreanCore (`swift test`), 256 app unit tests, 27 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,

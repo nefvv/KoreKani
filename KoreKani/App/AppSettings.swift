@@ -27,6 +27,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let reminderMinutes = "settings.reminderMinutes"
         static let autoPlayAudio = "settings.autoPlayAudio"
         static let speedMode = "settings.speedMode"
+        static let voice = "settings.voice"
         static let theme = "settings.theme"
         static let koreanFont = "settings.koreanFont"
         static let vacationStart = "settings.vacationStart"
@@ -110,6 +111,17 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.autoPlayAudio) { defaults.set(newValue, forKey: Key.autoPlayAudio) }
+        }
+    }
+
+    /// "Stimme" (R19.1). Default alternating; an unknown stored value counts as the default.
+    var voice: VoicePreference {
+        get {
+            access(keyPath: \.voice)
+            return defaults.string(forKey: Key.voice).flatMap(VoicePreference.init(rawValue:)) ?? .alternating
+        }
+        set {
+            withMutation(keyPath: \.voice) { defaults.set(newValue.rawValue, forKey: Key.voice) }
         }
     }
 

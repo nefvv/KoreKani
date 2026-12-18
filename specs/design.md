@@ -556,6 +556,13 @@ unchanged but lessons are not offered, `reschedule` is called with reminders dis
 `resetProgress()` sets `vacationStart = nil`. DEBUG time travel counts as vacation time. The overload
 hint is hidden; a level-up sheet during vacation (skipping, placement) only closes, it starts no lessons.
 
+**Voices (R19, T13.4).** `Platform/VoicePicker.swift` holds the pure choice: the ko-KR voices as
+`VoiceOption` (id, gender, quality), best quality per gender (premium > enhanced > default; an untagged
+voice counts as female when none is tagged female), and `voiceID(for:using:)` with an injected
+generator (`alternating` draws per word; `female`/`male`; no male voice → female). `SystemPronouncer`
+loads `speechVoices()` once off the main thread and caches it; Settings re-checks `hasMaleVoice()` on
+appear so a voice downloaded meanwhile is noticed. Setting `settings.voice` (default `alternating`).
+
 ## 13. Speed mode (R18)
 
 `AppSettings.speedMode` (`settings.speedMode`, default off). The lightning toggle lives in

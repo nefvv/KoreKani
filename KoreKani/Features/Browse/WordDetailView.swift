@@ -72,7 +72,7 @@ struct WordDetailView: View {
             LabeledContent {
                 if let next = state.nextReviewAt {
                     VStack(alignment: .trailing) {
-                        Text(next.formatted(date: .abbreviated, time: .shortened))
+                        Text(next.formatted(date: .abbreviated, time: .shortened)).themedSecondary()
                         if next <= model.now {
                             Text("browse.due", tableName: "Browse").font(.footnote).foregroundStyle(theme.secondaryText)
                         }
@@ -82,10 +82,10 @@ struct WordDetailView: View {
                 }
             } label: { Text("browse.nextReview", tableName: "Browse") }
             LabeledContent {
-                Text(state.correctResults, format: .number)
+                Text(state.correctResults, format: .number).themedSecondary()
             } label: { Label { Text("browse.correct", tableName: "Browse") } icon: { Image(systemName: "checkmark.circle") } }
             LabeledContent {
-                Text(state.incorrectResults, format: .number)
+                Text(state.incorrectResults, format: .number).themedSecondary()
             } label: { Label { Text("browse.wrong", tableName: "Browse") } icon: { Image(systemName: "xmark.circle") } }
         }.themedRows()
     }
@@ -116,9 +116,9 @@ struct WordDetailView: View {
                 .disabled(BrowseSynonyms.adding(newSynonym, to: state.userSynonyms) == nil)
             }
         } header: {
-            Text("browse.synonyms", tableName: "Browse")
+            Text("browse.synonyms", tableName: "Browse").themedSecondary()
         } footer: {
-            Text("browse.synonyms.footer", tableName: "Browse")
+            Text("browse.synonyms.footer", tableName: "Browse").themedSecondary()
         }.themedRows()
     }
 
@@ -131,7 +131,7 @@ struct WordDetailView: View {
                     if !focused { saveNote() }
                 }
         } header: {
-            Text("browse.note", tableName: "Browse")
+            Text("browse.note", tableName: "Browse").themedSecondary()
         }.themedRows()
     }
 
