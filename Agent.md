@@ -62,7 +62,7 @@ add a row for every new one.
 - Accessibility (2026-12-18): `KoreKaniUITests/AccessibilityAuditTests` runs Apple's accessibility audit on the
   main screens in all five designs, dark mode and the largest text size. New screens: add them there; use
   `.themedSecondary()` for headers/footers/values on themed surfaces and `.legiblePickerStyle()` for pickers.
-- Tests: 432 in KoreanCore (`swift test`), 256 app unit tests, 27 UI tests (end-to-end
+- Tests: 432 in KoreanCore (`swift test`), 266 app unit tests, 36 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
@@ -144,6 +144,7 @@ session in the repo reads it. Rules for every agent:
   file as soon as it is done, keep edits idempotent (a script that sets values, not one that
   appends), and re-read your files when resumed.
 - **No git for subagents.** The coordinator commits once everything is integrated and checked.
+- UI tests share `waitFor`/`tap`/`wait(for:)`/`scrollTo` from `KoreKaniUITests/UITestSupport.swift`; don't copy them into new test files.
 - **Report** what changed, what you checked (commands + results), what is uncertain, and what you
   need outside your paths – short, no pasted files.
 - **Coordinator:** pass a model explicitly (Sonnet builds/drafts, Opus reviews), at most ~20

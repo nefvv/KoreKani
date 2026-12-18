@@ -151,7 +151,14 @@ struct SettingsView: View {
                 Text("settings.reminders", tableName: "Settings")
             }
             if model.settings.remindersEnabled {
-                DatePicker(selection: Bindable(model).reminderTime, displayedComponents: .hourAndMinute) {
+                // The label as plain content next to a label-less picker: the DatePicker's own label
+                // did not fully follow Dynamic Type (accessibility audit, 2026-12-18).
+                LabeledContent {
+                    DatePicker(selection: Bindable(model).reminderTime, displayedComponents: .hourAndMinute) {
+                        Text("settings.reminders.time", tableName: "Settings")
+                    }
+                    .labelsHidden()
+                } label: {
                     Text("settings.reminders.time", tableName: "Settings")
                 }
             }

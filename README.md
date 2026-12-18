@@ -30,8 +30,8 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | App version | **0.2.0** (build 1) |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
 | Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **256** ✅ |
-| UI tests (Simulator, end-to-end) | **27** ✅ |
+| App unit tests | **266** ✅ |
+| UI tests (Simulator, end-to-end, accessibility audit) | **36** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 

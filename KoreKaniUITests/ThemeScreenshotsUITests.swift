@@ -51,8 +51,4 @@ final class ThemeScreenshotsUITests: XCTestCase {
         attachment.lifetime = .keepAlways
         add(attachment)
     }
-
-    @MainActor private func waitFor(_ element: XCUIElement, timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(element.waitForExistence(timeout: timeout), "Missing: \(element)", file: file, line: line)
-    }
 }

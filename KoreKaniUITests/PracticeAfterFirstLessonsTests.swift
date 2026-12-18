@@ -83,9 +83,4 @@ final class PracticeAfterFirstLessonsTests: XCTestCase {
         let gone = NSPredicate(format: "exists == false OR label != %@", text)
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: gone, object: prompt)], timeout: 10)
     }
-
-    @MainActor private func tap(_ element: XCUIElement) {
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "Missing: \(element)")
-        element.tap()
-    }
 }

@@ -129,27 +129,9 @@ final class PlacementPracticeUITests: XCTestCase {
         add(attachment)
     }
 
-    @MainActor private func tap(_ element: XCUIElement, before name: String? = nil, file: StaticString = #filePath, line: UInt = #line) {
+    @MainActor private func tap(_ element: XCUIElement, before name: String, file: StaticString = #filePath, line: UInt = #line) {
         waitFor(element, file: file, line: line)
-        if let name { snap(XCUIApplication(), name) }
+        snap(XCUIApplication(), name)
         element.tap()
-    }
-
-    @MainActor private func waitFor(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "Missing: \(element)", file: file, line: line)
-    }
-
-    @MainActor private func wait(for element: XCUIElement, _ format: String, _ arguments: Any...) {
-        let predicate = NSPredicate(format: format, argumentArray: arguments)
-        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
-        XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: 10), .completed, "Timed out: \(format)")
-    }
-
-    @MainActor private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
-        var swipes = 0
-        while !(element.exists && element.isHittable), swipes < 6 {
-            app.swipeUp()
-            swipes += 1
-        }
     }
 }

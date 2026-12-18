@@ -97,15 +97,6 @@ final class TestProfileUITests: XCTestCase {
         add(attachment)
     }
 
-    @MainActor private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        waitFor(element, file: file, line: line)
-        element.tap()
-    }
-
-    @MainActor private func waitFor(_ element: XCUIElement, timeout: TimeInterval = 10, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(element.waitForExistence(timeout: timeout), "Missing: \(element)", file: file, line: line)
-    }
-
     @MainActor private func scrollToTop(_ app: XCUIApplication) {
         for _ in 0..<4 { app.swipeDown() }
     }

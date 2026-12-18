@@ -214,6 +214,10 @@ final class AccessibilityAuditTests: XCTestCase {
             // blurred bar instead of our background (the same text passes when scrolled clear).
             let bar = app.tabBars.firstMatch
             if bar.exists, !frame.isEmpty, frame.intersects(bar.frame.insetBy(dx: 0, dy: -24)) { return true }
+            // The same at the top: a row scrolled under the navigation bar's scroll-edge blur
+            // ("Stimme" in Settings when scrolled).
+            let navBar = app.navigationBars.firstMatch
+            if navBar.exists, !frame.isEmpty, frame.minY < navBar.frame.maxY { return true }
             // A syllable tile (one Hangul character): theme text on theme surface, guarded by
             // ThemeContrastTests (text/surface); the audit flags a random tile per run, with the
             // tile's soft shadow edge as the sampled background.

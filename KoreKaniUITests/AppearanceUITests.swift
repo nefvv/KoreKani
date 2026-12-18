@@ -32,7 +32,7 @@ final class AppearanceUITests: XCTestCase {
         snap(app, "appearance-pop")
 
         let font = app.buttons["font-jua"]
-        scrollTo(font, in: app)
+        scrollTo(font, in: app, maxSwipes: 8)
         XCTAssertFalse(font.isSelected)
         font.tap()
         // The tapped row stays in view: a Form used to jump to the top on a font change.
@@ -71,22 +71,5 @@ final class AppearanceUITests: XCTestCase {
         attachment.name = String(format: "%02d-", shotNumber) + name
         attachment.lifetime = .keepAlways
         add(attachment)
-    }
-
-    @MainActor private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        waitFor(element, file: file, line: line)
-        element.tap()
-    }
-
-    @MainActor private func waitFor(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "Missing: \(element)", file: file, line: line)
-    }
-
-    @MainActor private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
-        var swipes = 0
-        while !(element.exists && element.isHittable), swipes < 8 {
-            app.swipeUp()
-            swipes += 1
-        }
     }
 }

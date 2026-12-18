@@ -19,7 +19,7 @@ final class LearningLockUITests: XCTestCase {
         // Settings: the section, the switch, the password prompt.
         tap(app.tabBars.buttons["Einstellungen"])
         let toggle = app.switches["lock-toggle"]
-        scrollTo(toggle, in: app)
+        scrollTo(toggle, in: app, maxSwipes: 8)
         snap(app, "settings-lock-off")
         // The switch sits at the right edge of its row; a tap in the middle hits the label.
         waitFor(toggle)
@@ -42,7 +42,7 @@ final class LearningLockUITests: XCTestCase {
 
         // The switch is on and shows the details.
         waitFor(app.staticTexts["Notfall-Entsperrungen diese Woche"])
-        scrollTo(app.staticTexts["Notfall-Entsperrungen diese Woche"], in: app)
+        scrollTo(app.staticTexts["Notfall-Entsperrungen diese Woche"], in: app, maxSwipes: 8)
         snap(app, "settings-lock-on")
 
         // Home: the card (nothing is due, so the goal is one lesson).
@@ -89,22 +89,5 @@ final class LearningLockUITests: XCTestCase {
         attachment.name = String(format: "%02d-", shotNumber) + name
         attachment.lifetime = .keepAlways
         add(attachment)
-    }
-
-    @MainActor private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        waitFor(element, file: file, line: line)
-        element.tap()
-    }
-
-    @MainActor private func waitFor(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(element.waitForExistence(timeout: 10), "Missing: \(element)", file: file, line: line)
-    }
-
-    @MainActor private func scrollTo(_ element: XCUIElement, in app: XCUIApplication) {
-        var swipes = 0
-        while !(element.exists && element.isHittable), swipes < 8 {
-            app.swipeUp()
-            swipes += 1
-        }
     }
 }
