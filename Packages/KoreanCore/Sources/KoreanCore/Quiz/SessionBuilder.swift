@@ -63,12 +63,14 @@ public enum SessionBuilder {
     }
 }
 
-/// The two practice sets of R15.1.
+/// The practice sets of R15.1.
 public enum PracticeKind: String, Sendable, CaseIterable {
     /// Words whose lesson was passed in the last 7 days and that are still in review.
     case recentLessons
     /// Words at stage 9, skipped ones included.
     case harvested
+    /// Words that are often answered wrong (R26), see `ItemState.isDifficult`.
+    case difficult
 }
 
 extension SessionBuilder {
@@ -89,7 +91,22 @@ extension SessionBuilder {
             }
         case .harvested:
             return states.filter(\.isHarvested)
+        case .difficult:
+            return difficultStates(states)
         }
+    }
+
+    /// The difficult words (R26.1), the most wrong answers first; ties keep the given order.
+    public static func difficultStates(_ states: [ItemState]) -> [ItemState] {
+        states.filter(\.isDifficult).enumerated().sorted { a, b in
+            if a.element.incorrectResults != b.element.incorrectResults {
+                return a.element.incorrectResults > b.element.incorrectResults
+            }
+            if a.element.correctResults != b.element.correctResults {
+                return a.element.correctResults < b.element.correctResults
+            }
+            return a.offset < b.offset
+        }.map(\.element)
     }
 
     /// Up to `limit` practice entries chosen with `rng` (R15.2, design §11), each with the

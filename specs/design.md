@@ -685,3 +685,24 @@ apps stay usable, and that the shield button cannot open the app (notification w
 - `KoreanText(emphasized:)` draws the part in bold and in the tint colour, because some Korean fonts have one weight only.
 - "Immer schreiben" is a parameter (`typeMeaning`, `typed`) of the planner, `LessonQuiz` and `PlacementTest`; the core
   types do not know the setting. `LessonQuiz` and `PlacementTest` have their own `canCorrectLast` / `correctLast()`.
+
+## 19. Listening questions and difficult words (R25, R26)
+
+- `ReviewSession(listening:)` marks questions with `Question.isListening`; facet, mode and judging stay those of a Meaning
+  question, so nothing else in the core knows about it. The app passes `true` only with the setting on and a voice available.
+- `KoreanSound.key(_:)` (KoreanCore/Answer) reduces a word to its pronunciation (linking, ㅎ, neutral finals, tensing, nasals,
+  merged vowels ㅐ/ㅔ). Equal keys = not distinguishable by ear. It is for comparing only. In the shipped content 538 of 5,016
+  words are left out, most of them because the same spelling exists twice.
+- `ListeningPrompt` keeps the space of its hidden parts, so the answers do not move when the word appears.
+- `ItemState.isDifficult` and `SessionBuilder.difficultStates` use the result counts every row already has: no schema change.
+  `PracticeKind.difficult` reuses the practice session as it is.
+
+## 20. Backup (R27)
+
+- `ProgressBackup` (Persistence) is a plain `Codable` copy of the three SwiftData models plus practice days and vacations,
+  written as JSON. Dates stay plain numbers, so a round trip is exact. `format` is read first: a higher number than the app
+  knows is refused. New fields must be optional.
+- `ProgressStore.backupRows()` throws when a fetch fails, unlike the other reads: a partial backup would look complete.
+  `replaceAll(with:)` deletes and inserts in one save and rolls back on an error. `AppModel.restore` then runs the launch
+  reconciliation, so other content versions work: unknown words stay stored but unused, new words get their row.
+- 5,200 words with 40,000 answers: 5.5 MB, saving about 1 s, loading about 5 s in the debug Simulator (`ScaleAppTests`).

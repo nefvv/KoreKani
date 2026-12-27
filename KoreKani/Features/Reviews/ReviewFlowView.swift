@@ -9,6 +9,7 @@ import KoreanCore
 struct ReviewFlowView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.pronouncer) private var pronouncer
     @State private var flow: ReviewFlowModel?
     private let practice: PracticeKind?
 
@@ -31,7 +32,7 @@ struct ReviewFlowView: View {
     private func makeFlow() -> ReviewFlowModel {
         if let practice {
             return ReviewFlowModel(
-                session: model.makePracticeSession(practice),
+                session: model.makePracticeSession(practice, canSpeak: pronouncer.isAvailable),
                 allowCorrection: { [model] in model.allowCorrection },
                 save: { _ in },
                 isPractice: true,
@@ -39,7 +40,7 @@ struct ReviewFlowView: View {
             )
         }
         return ReviewFlowModel(
-            session: model.makeReviewSession(),
+            session: model.makeReviewSession(canSpeak: pronouncer.isAvailable),
             allowCorrection: { [model] in model.allowCorrection },
             save: { [model] in model.save($0) }
         )

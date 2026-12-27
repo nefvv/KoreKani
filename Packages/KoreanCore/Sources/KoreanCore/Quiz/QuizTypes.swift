@@ -54,10 +54,13 @@ public struct Question: Sendable, Equatable, Identifiable {
     public let options: [ChoiceOption]
     /// Filled for `.syllableTiles`, otherwise empty.
     public let tiles: [Tile]
+    /// A listening question (R25): the app speaks `prompt` instead of showing it. Judged like any
+    /// other Meaning question.
+    public let isListening: Bool
 
     public var itemID: String { item.id }
 
-    public init(id: Int, item: ContentItem, facet: Facet, mode: AnswerMode, prompt: String, options: [ChoiceOption] = [], tiles: [Tile] = []) {
+    public init(id: Int, item: ContentItem, facet: Facet, mode: AnswerMode, prompt: String, options: [ChoiceOption] = [], tiles: [Tile] = [], isListening: Bool = false) {
         self.id = id
         self.item = item
         self.facet = facet
@@ -65,6 +68,7 @@ public struct Question: Sendable, Equatable, Identifiable {
         self.prompt = prompt
         self.options = options
         self.tiles = tiles
+        self.isListening = isListening
     }
 }
 

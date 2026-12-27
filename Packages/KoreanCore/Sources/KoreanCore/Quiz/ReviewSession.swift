@@ -35,8 +35,13 @@ public struct ReviewSession: Sendable {
     /// Questions that must come in between before a wrongly answered one is asked again.
     private static let requeueGap = 3
 
+    /// The first stage with listening questions (R25.2): before it, the written word is still new.
+    public static let listeningStage = 3
+
     private let context: QuizContext
     private let windowSize: Int
+    /// Items whose Meaning question may be a listening question (R25); empty when that is off.
+    private let listeningItems: Set<String>
     private var rng: AnyRandomGenerator
     /// All items in session order (shuffled once at the start).
     private var records: [ItemRecord]
@@ -65,13 +70,21 @@ public struct ReviewSession: Sendable {
     ///     other-item check.
     ///   - rng: source of all randomness of the session.
     ///   - windowSize: size of the active window (design §6: 10).
-    public init<R: RandomNumberGenerator & Sendable>(entries: [ReviewEntry], context: QuizContext, rng: R, windowSize: Int = 10) {
+    ///   - listening: ask about half of the Meaning questions by ear (R25.2). The app passes `true`
+    ///     only when the setting is on and the device has a Korean voice.
+    public init<R: RandomNumberGenerator & Sendable>(entries: [ReviewEntry], context: QuizContext, rng: R, windowSize: Int = 10, listening: Bool = false) {
         var generator = AnyRandomGenerator(rng)
         var reviewed = entries.filter { !$0.plan.isEmpty }
         reviewed.shuffle(using: &generator)
 
         self.context = context
         self.windowSize = max(1, windowSize)
+        if listening {
+            let old = reviewed.filter { $0.state.stage >= Self.listeningStage }.map(\.item.id)
+            listeningItems = Set(old).subtracting(KoreanSound.soundAlikes(in: context.unlockedItems))
+        } else {
+            listeningItems = []
+        }
         self.rng = generator
         records = reviewed.map { ItemRecord(entry: $0, unansweredCount: $0.plan.count) }
         totalFacets = reviewed.reduce(0) { $0 + $1.plan.count }
@@ -272,7 +285,18 @@ public struct ReviewSession: Sendable {
         case .typingGerman, .typingKorean:
             break
         }
-        return Question(id: id, item: item, facet: planned.facet, mode: planned.mode, prompt: prompt, options: options, tiles: tiles)
+        return Question(
+            id: id, item: item, facet: planned.facet, mode: planned.mode, prompt: prompt,
+            options: options, tiles: tiles, isListening: asksByEar(key, item: item, facet: planned.facet)
+        )
+    }
+
+    /// R25.2: at random, and only the first time: after a wrong answer the word is shown.
+    private mutating func asksByEar(_ key: QuestionKey, item: ContentItem, facet: Facet) -> Bool {
+        guard facet == .meaning, listeningItems.contains(item.id),
+              pending.first(where: { $0.key == key })?.availableFrom == 0
+        else { return false }
+        return Bool.random(using: &rng)
     }
 
     private func judge(_ answer: Answer, to question: Question, userSynonyms: [String]) -> AnswerOutcome {

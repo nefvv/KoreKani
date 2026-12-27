@@ -253,6 +253,31 @@ import SwiftData
         return fetch(descriptor).compactMap(\.startedAt)
     }
 
+    func backupRows() throws -> ProgressBackup.Rows {
+        ProgressBackup.Rows(
+            items: try context.fetch(FetchDescriptor<ItemProgress>(sortBy: [SortDescriptor(\.itemID)])).map(ProgressBackup.Item.init),
+            levels: try context.fetch(FetchDescriptor<LevelProgress>(sortBy: [SortDescriptor(\.level)])).map(ProgressBackup.Level.init),
+            logs: try context.fetch(FetchDescriptor<ReviewLog>(sortBy: [SortDescriptor(\.reviewedAt), SortDescriptor(\.itemID)])).map(ProgressBackup.Log.init)
+        )
+    }
+
+    func replaceAll(with rows: ProgressBackup.Rows) throws {
+        statesCache = nil
+        do {
+            for row in try context.fetch(FetchDescriptor<ItemProgress>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<LevelProgress>()) { context.delete(row) }
+            for row in try context.fetch(FetchDescriptor<ReviewLog>()) { context.delete(row) }
+            for item in rows.items { context.insert(item.row) }
+            for level in rows.levels { context.insert(level.row) }
+            for log in rows.logs { context.insert(log.row) }
+            try context.save()
+        } catch {
+            Self.logger.error("Loading a backup failed: \(String(describing: error), privacy: .public)")
+            context.rollback()
+            throw error
+        }
+    }
+
     func resetAll(at date: Date) {
         for row in fetch(ItemProgress.self) { context.delete(row) }
         for row in fetch(LevelProgress.self) { context.delete(row) }

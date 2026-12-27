@@ -75,6 +75,38 @@ import Foundation
         #expect(!result[0].plan.isEmpty)
     }
 
+    // MARK: Difficult words (R26)
+
+    private func answered(_ index: Int, stage: Int = 3, right: Int, wrong: Int) -> ItemState {
+        var state = state(index, stage: stage, startedDaysAgo: 30)
+        state.correctResults = right
+        state.incorrectResults = wrong
+        return state
+    }
+
+    @Test(arguments: [
+        (3, 0, 1, false),  // one slip is not a pattern
+        (3, 0, 2, true),
+        (3, 4, 2, true),   // exactly a third
+        (3, 5, 2, false),  // right often enough by now
+        (8, 6, 3, true),
+        (9, 0, 5, false),  // harvested
+        (0, 0, 5, false),  // no lesson yet
+    ])
+    func difficultNeedsAPattern(stage: Int, right: Int, wrong: Int, expected: Bool) {
+        #expect(answered(0, stage: stage, right: right, wrong: wrong).isDifficult == expected)
+    }
+
+    @Test func difficultWordsComeMostMissedFirst() {
+        let states = [
+            answered(0, right: 2, wrong: 2), answered(1, right: 0, wrong: 1), answered(2, right: 3, wrong: 5),
+            answered(3, right: 1, wrong: 2), answered(4, right: 2, wrong: 2),
+        ]
+        let ids = SessionBuilder.practiceCandidates(kind: .difficult, states: states, now: Self.now).map(\.itemID)
+        #expect(ids == [2, 3, 0, 4].map { Self.items[$0].id })
+        #expect(Set(entries(.difficult, states).map(\.item.id)) == Set(ids))
+    }
+
     @Test func isCappedAndRandomButDeterministic() {
         let states = (0..<30).map { state($0, stage: 9, startedDaysAgo: 50) }
         let a = entries(.harvested, states, seed: 4)

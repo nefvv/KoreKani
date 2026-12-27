@@ -21,6 +21,7 @@ struct SettingsView: View {
             remindersSection(model: model)
             vacationSection(model: model)
             LearningLockSettingsSection()
+            BackupSection()
             resetSection
             knownSection
             aboutSection
@@ -147,6 +148,14 @@ struct SettingsView: View {
                 }
             }.themedRows()
             Section {
+                Toggle(isOn: $settings.listening) {
+                    Text("settings.listening", tableName: "Settings")
+                }
+                .accessibilityIdentifier("listening-toggle")
+            } footer: {
+                Text("settings.listening.footer", tableName: "Settings").themedSecondary()
+            }.themedRows()
+            Section {
                 Toggle(isOn: $settings.speedMode) {
                     Text("settings.speedMode", tableName: "Settings")
                 }
@@ -247,11 +256,14 @@ struct SettingsView: View {
             } label: {
                 Text("settings.about.appVersion", tableName: "Settings")
             }
+            .accessibilityElement(children: .combine)
             LabeledContent {
                 Text(verbatim: model.contentVersion).themedSecondary()
             } label: {
                 Text("settings.about.contentVersion", tableName: "Settings")
             }
+            // Alone, "1.0.0" says nothing to a VoiceOver user (accessibility audit).
+            .accessibilityElement(children: .combine)
             NavigationLink {
                 FontLicensesView()
             } label: {

@@ -671,4 +671,44 @@ import Foundation
             #expect(result.stageBefore == entry.state.stage)
         }
     }
+
+    // MARK: Listening questions (R25)
+
+    private func listeningSession(_ entries: [ReviewEntry], unlocked: [ContentItem]? = nil, seed: UInt64) -> ReviewSession {
+        ReviewSession(entries: entries, context: context(unlocked ?? Self.fillers, entries: entries), rng: SeededGenerator(seed: seed), listening: true)
+    }
+
+    /// The first question of many one-word sessions.
+    private func firstQuestions(_ entry: ReviewEntry, unlocked: [ContentItem]? = nil) -> [Question] {
+        (1...40).compactMap { listeningSession([entry], unlocked: unlocked, seed: $0).current }
+    }
+
+    @Test func aboutHalfOfTheMeaningQuestionsAreHeard() {
+        let heard = firstQuestions(entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])).filter { $0.isListening }.count
+        #expect((10...30).contains(heard))
+    }
+
+    @Test func newWordsRecallAndTheDefaultAreNeverHeard() {
+        #expect(!firstQuestions(entry(Self.fillers[0], stage: 2)).contains { $0.isListening })
+        #expect(!firstQuestions(entry(Self.fillers[0], stage: 5, plan: [Self.recallTyping])).contains { $0.isListening })
+        let off = (1...20).compactMap { makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])], seed: $0).current }
+        #expect(!off.contains { $0.isListening })
+    }
+
+    @Test func soundAlikesAreNeverHeard() {
+        let day = TestSupport.word("w.day", "낮", "Tag"), sickle = TestSupport.word("w.sickle", "낫", "Sichel")
+        let questions = firstQuestions(entry(day, stage: 5, plan: [Self.meaningTyping]), unlocked: Self.fillers + [day, sickle])
+        #expect(!questions.contains { $0.isListening })
+    }
+
+    @Test func aWrongAnswerShowsTheWordNextTime() throws {
+        let one = entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])
+        let seed = try #require((1...40).first { listeningSession([one], seed: $0).current?.isListening == true })
+        var session = listeningSession([one], seed: seed)
+        session.submit(.text("Quatschwort"))
+        session.advance()
+        let again = try #require(session.current)
+        #expect(again.itemID == one.item.id && !again.isListening)
+        #expect(session.submit(correctAnswer(for: again))?.outcome == .correct)
+    }
 }

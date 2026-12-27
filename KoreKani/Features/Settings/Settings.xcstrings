@@ -141,6 +141,146 @@
         }
       }
     },
+    "settings.backup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung"
+          }
+        }
+      }
+    },
+    "settings.backup.confirm.message %@ %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung vom %1$@. Gelernte Wörter darin: %2$lld, jetzt: %3$lld. Sie ersetzt deinen jetzigen Fortschritt samt Synonymen und Notizen."
+          }
+        }
+      }
+    },
+    "settings.backup.confirm.replace" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersetzen"
+          }
+        }
+      }
+    },
+    "settings.backup.confirm.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt ersetzen?"
+          }
+        }
+      }
+    },
+    "settings.backup.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speichert deinen Fortschritt mit eigenen Synonymen und Notizen als Datei, zum Beispiel in iCloud Drive. Einstellungen sind nicht dabei."
+          }
+        }
+      }
+    },
+    "settings.backup.last %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt gesichert: %@"
+          }
+        }
+      }
+    },
+    "settings.backup.load" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung laden"
+          }
+        }
+      }
+    },
+    "settings.backup.loadFailed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden hat nicht geklappt. Dein Fortschritt ist unverändert."
+          }
+        }
+      }
+    },
+    "settings.backup.loaded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung geladen."
+          }
+        }
+      }
+    },
+    "settings.backup.newerFormat" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Sicherung stammt aus einer neueren Version von KoreKani. Aktualisiere zuerst die App."
+          }
+        }
+      }
+    },
+    "settings.backup.save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt sichern"
+          }
+        }
+      }
+    },
+    "settings.backup.saveFailed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern hat nicht geklappt. Bitte versuch es noch einmal."
+          }
+        }
+      }
+    },
+    "settings.backup.saved" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortschritt gesichert."
+          }
+        }
+      }
+    },
+    "settings.backup.unreadable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei ist keine KoreKani-Sicherung oder sie ist beschädigt. Dein Fortschritt ist unverändert."
+          }
+        }
+      }
+    },
     "settings.batchSize" : {
       "localizations" : {
         "de" : {
@@ -565,6 +705,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Immer Silbenbausteine"
+          }
+        }
+      }
+    },
+    "settings.listening" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hörfragen"
+          }
+        }
+      }
+    },
+    "settings.listening.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etwa jedes zweite Wort hörst du in der Wiederholung nur und nennst die Bedeutung. Gilt ab Stufe Keimling III, gleich klingende Wörter sind ausgenommen."
           }
         }
       }

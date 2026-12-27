@@ -1,8 +1,8 @@
 import SwiftUI
 import KoreanCore
 
-/// "Fortschritt" (R24.2): the streak with its last week, the daily activity and the growth of the
-/// finished and harvested words. Pushed from Home.
+/// "Fortschritt" (R24.2, R26.2): the streak with its last week, the daily activity, the growth of the
+/// finished and harvested words, and the difficult words. Pushed from Home.
 struct StatsView: View {
     @Environment(AppModel.self) private var model
     /// Read once when the screen appears: the history is every log ever written.
@@ -16,6 +16,7 @@ struct StatsView: View {
                     StatsActivityCard(days: history.last(StatsRange.activityDays))
                     StatsGrowthCard(history: history)
                 }
+                StatsDifficultCard()
             }
             .padding()
         }

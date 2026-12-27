@@ -143,6 +143,13 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T18.2** "Immer schreiben" (R10.6)
 - [x] **T18.3** "Als richtig werten" in the placement test (R14.3) and the typed lesson quiz
 
+## Phase 19 – Listening, difficult words, backup (owner request, 2026-12-27)
+
+- [ ] **T19.1** Listening questions (R25). Built; done when the owner has tried them with the voices of a device.
+- [x] **T19.2** Difficult words on "Fortschritt" and in "Üben" (R26)
+- [ ] **T19.3** Backup (R27). Built, tested through the Simulator's file picker; done when a file went to iCloud Drive and back on a device.
+- [x] **T19.4** iPhone checklist for all open checks: `docs/IPHONE_CHECKLIST.md`
+
 ## Later (not v1, keep the architecture open for these)
 
 - **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
@@ -230,3 +237,7 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-24 | T17.3 | One freeze comes back every 7 days (not all three at once); practice counts for the streak | Reading of "refreshed every 7 days until 3/3"; on days with nothing due, practice is the only way to learn |
 | 2026-12-27 | T18.2 | "Immer schreiben" keeps the facets: at stages 1–2 only the meaning is asked | The owner wants to write instead of choosing, not more questions per word |
 | 2026-12-27 | T18.3 | "Als richtig werten" stays limited to typed answers, also in the placement test | A wrong tap is no unlisted synonym (R5.11); the test types after three right answers anyway |
+| 2026-12-27 | T19.1 | "Hörfragen" is off by default; about half of the Meaning questions from stage 3 on | It makes reviews harder and needs sound, so nobody should be surprised by it; new words are read first |
+| 2026-12-27 | T19.2 | Difficult = at least 2 wrong reviews and at least a third of all | One slip is no pattern, and the share lets a word leave the list once it goes well |
+| 2026-12-27 | T19.2 | From "Fortschritt" difficult words can be practised while reviews are due (the Home card still waits) | The learner opens it on purpose, and practice changes nothing |
+| 2026-12-27 | T19.3 | The backup leaves out settings and the Lern-Sperre | They are set again in a minute; the password must not lie in a file |

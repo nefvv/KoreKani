@@ -73,7 +73,12 @@ add a row for every new one.
   the word in bold after a right answer (`ExampleHighlighter`, `KoreanText(emphasized:)`), "Immer schreiben"
   (`settings.alwaysWrite`: `typeMeaning` in the planner, `typed` in `LessonQuiz` and `PlacementTest`), "Als richtig
   werten" in the placement test and the typed lesson quiz.
-- Tests: 468 in KoreanCore (`swift test`), 291 app unit tests, 44 UI tests (end-to-end
+- Phase 19 (2026-12-27, owner request, spec R15.1 changed, R25–R27, design §19–20; branch `progress-tools`): listening questions
+  (`ReviewSession(listening:)`, `Question.isListening`, `ListeningPrompt`; setting "Hörfragen", off; `KoreanSound` leaves out
+  words that sound alike), difficult words (`ItemState.isDifficult`, `PracticeKind.difficult`, `StatsDifficultCard`), backup as a
+  JSON file (`ProgressBackup`, `BackupSection`, `AppModel.makeBackup()` / `restore(_:)`; a new stored field must be added there
+  too). Checks for a person with an iPhone: `docs/IPHONE_CHECKLIST.md`.
+- Tests: 478 in KoreanCore (`swift test`), 302 app unit tests, 48 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

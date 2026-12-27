@@ -84,6 +84,7 @@ struct RootView: View {
                 case .placement: PlacementFlowView()
                 case .practiceRecent: ReviewFlowView(practice: .recentLessons)
                 case .practiceHarvested: ReviewFlowView(practice: .harvested)
+                case .practiceDifficult: ReviewFlowView(practice: .difficult)
                 }
             }
             .appEnvironment(model)

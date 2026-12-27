@@ -235,7 +235,8 @@ import Observation
 
     /// A session over every item due now (R5.2), with answer modes for the current keyboard and
     /// the Korean input setting (R10.1).
-    func makeReviewSession() -> ReviewSession {
+    /// `canSpeak`: the device has a Korean voice, so listening questions are possible (R25.2).
+    func makeReviewSession(canSpeak: Bool = false) -> ReviewSession {
         refresh()
         let entries = SessionBuilder.reviewEntries(
             states: isOnVacation ? [] : states,
@@ -246,7 +247,12 @@ import Observation
             preferTyping: prefersTypingKorean,
             typeMeaning: settings.alwaysWrite
         )
-        return ReviewSession(entries: entries, context: SessionBuilder.context(states: states, content: content), rng: nextGenerator())
+        return ReviewSession(
+            entries: entries,
+            context: SessionBuilder.context(states: states, content: content),
+            rng: nextGenerator(),
+            listening: settings.listening && canSpeak
+        )
     }
 
     /// Saves one determined result right away (R5.9, R11.4); may unlock a level.
@@ -384,7 +390,7 @@ import Observation
     }
 
     /// A review session over up to 20 practice words (R15.2). Its results must not be saved.
-    func makePracticeSession(_ kind: PracticeKind) -> ReviewSession {
+    func makePracticeSession(_ kind: PracticeKind, canSpeak: Bool = false) -> ReviewSession {
         refresh()
         var rng = nextGenerator()
         let entries = SessionBuilder.practiceEntries(
@@ -398,7 +404,12 @@ import Observation
             typeMeaning: settings.alwaysWrite,
             using: &rng
         )
-        return ReviewSession(entries: entries, context: SessionBuilder.context(states: states, content: content), rng: rng)
+        return ReviewSession(
+            entries: entries,
+            context: SessionBuilder.context(states: states, content: content),
+            rng: rng,
+            listening: settings.listening && canSpeak
+        )
     }
 
     // MARK: - Streak and progress (R23, R24)
@@ -428,6 +439,12 @@ import Observation
 
     /// Words at stage 9.
     var harvestedWordCount: Int { states.filter(\.isHarvested).count }
+
+    /// Words whose lesson was passed or skipped.
+    var learnedWordCount: Int { states.filter { $0.stage > 0 }.count }
+
+    /// R26: words that are often answered wrong, the most wrong answers first.
+    var difficultWords: [ItemState] { SessionBuilder.difficultStates(states) }
 
     /// Every word of the content.
     var totalWordCount: Int { content.levels.reduce(0) { $0 + $1.items.count } }
@@ -466,6 +483,38 @@ import Observation
         settings.practiceDays = []
         settings.vacationPeriods = []
         store.resetAll(at: clock.now())
+        loadActiveDays()
+        progressChanged()
+    }
+
+    // MARK: - Backup (R27, design §20)
+
+    /// The whole progress as it is now. Throws when the store cannot be read completely.
+    func makeBackup() throws -> ProgressBackup {
+        ProgressBackup(
+            createdAt: clock.now(),
+            appVersion: appVersion,
+            contentVersion: contentVersion,
+            rows: try store.backupRows(),
+            practiceDays: settings.practiceDays,
+            vacationPeriods: settings.vacationPeriods,
+            vacationStart: settings.vacationStart
+        )
+    }
+
+    func recordBackupSaved() {
+        settings.lastBackupAt = clock.now()
+    }
+
+    /// Replaces the whole progress; settings stay. When it throws, nothing has changed.
+    func restore(_ backup: ProgressBackup) throws {
+        try store.replaceAll(with: backup.rows)
+        settings.practiceDays = backup.practiceDays
+        settings.vacationPeriods = backup.vacationPeriods
+        settings.vacationStart = backup.vacationStart
+        // The day's goal of the Lern-Sperre is counted again from the loaded logs.
+        settings.lockGoalMetDayStart = nil
+        store.reconcile(at: clock.now())
         loadActiveDays()
         progressChanged()
     }

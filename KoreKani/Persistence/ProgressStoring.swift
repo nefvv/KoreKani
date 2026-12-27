@@ -78,6 +78,14 @@ import KoreanCore
     /// When each passed lesson happened (`ItemProgress.startedAt`).
     func lessonDates() -> [Date]
 
+    /// Everything stored, for a backup (R27). Throws instead of returning a part: a backup with
+    /// missing rows would look complete.
+    func backupRows() throws -> ProgressBackup.Rows
+
+    /// Replaces everything stored with `rows` in one save (R27.3). When it throws, the progress is
+    /// as it was. Call `reconcile(at:)` afterwards.
+    func replaceAll(with rows: ProgressBackup.Rows) throws
+
     /// "Fortschritt zurücksetzen" (R8.2): deletes every row, then reconciles again, which
     /// returns to the first-launch state.
     func resetAll(at date: Date)

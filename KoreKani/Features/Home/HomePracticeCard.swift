@@ -11,6 +11,7 @@ struct HomePracticeCard: View {
     var body: some View {
         let recent = model.practiceCount(.recentLessons)
         let harvested = model.practiceCount(.harvested)
+        let difficult = model.practiceCount(.difficult)
         Card {
             VStack(alignment: .leading, spacing: 12) {
                 Label {
@@ -25,6 +26,12 @@ struct HomePracticeCard: View {
                 if recent > 0 {
                     Button { startSession(.practiceRecent) } label: {
                         Text("home.practice.recent \(recent)", tableName: "Home")
+                    }
+                    .secondaryButtonStyle()
+                }
+                if difficult > 0 {
+                    Button { startSession(.practiceDifficult) } label: {
+                        Text("home.practice.difficult \(difficult)", tableName: "Home")
                     }
                     .secondaryButtonStyle()
                 }

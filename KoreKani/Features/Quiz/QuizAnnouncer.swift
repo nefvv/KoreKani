@@ -9,11 +9,16 @@ enum QuizAnnouncer {
     /// "Bedeutung? 물" / "Auf Koreanisch? Wasser".
     /// `prefix`: the speed-mode notice, spoken together with the next question so the two
     /// announcements do not cut each other off.
-    static func question(_ question: Question, prefix: AttributedString? = nil) {
+    /// `hidesWord`: a listening question is announced without its word, which is spoken anyway.
+    static func question(_ question: Question, hidesWord: Bool = false, prefix: AttributedString? = nil) {
         var text = prefix.map { $0 + AttributedString(". ") } ?? AttributedString()
         text += AttributedString(localized: question.facet.label)
         text += AttributedString(" ")
-        text += question.facet == .meaning ? .korean(question.prompt) : AttributedString(question.prompt)
+        if hidesWord {
+            text += AttributedString(localized: "quiz.listening.title", table: "Quiz")
+        } else {
+            text += question.facet == .meaning ? .korean(question.prompt) : AttributedString(question.prompt)
+        }
         post(text)
     }
 

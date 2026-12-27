@@ -109,6 +109,7 @@ Terms:
   - "Antwort korrigieren erlauben" (on/off),
   - reminders on/off and time (default 18:00),
   - "Fortschritt zurücksetzen",
+  - "Hörfragen" (R25) and "Sicherung" (R27),
   - "Vorwissen": skipping known words and the placement test (R13, R14),
   - an About section with app version and content version, and the source of the word list (content.md §5).
 - **R8.2** WHEN "Fortschritt zurücksetzen" is chosen, THE app SHALL ask for confirmation twice. The first confirmation SHALL say that own synonyms and notes are deleted too ("Dein Fortschritt, deine eigenen Synonyme und Notizen werden gelöscht."). On confirmation it deletes all progress and returns to the first-launch state (onboarding not shown again). Settings are kept, and pending reminders are recalculated.
@@ -173,8 +174,9 @@ Terms:
 
 ## R15 Practice mode (owner request, findings 2 #3)
 
-- **R15.1** WHEN no reviews are due, THE Home screen SHALL show a card "Üben" below the primary card with up to two secondary buttons, each only when it has words:
+- **R15.1** WHEN no reviews are due, THE Home screen SHALL show a card "Üben" below the primary card with up to three secondary buttons, each only when it has words:
   - "Letzte Lektionen üben" – words whose lesson was passed in the last 7 days and that are in stages 1–8,
+  - "Schwierige Wörter üben" – the words of R26.1,
   - "Geerntete Wörter üben" – words at stage 9 (including skipped ones).
 - **R15.2** A practice session SHALL ask up to 20 randomly chosen words of that set with the facets and answer modes of a review at the word's stage (design §5; harvested words use the stage 8 plan). It works like a review session (requeue after wrong answers, retries, "Als richtig werten").
 - **R15.3** Practice SHALL NOT change stages, schedules, statistics or the level unlock, and SHALL NOT show stage changes after answers. Its summary SHALL show the ✓/✗ counts and say that stages stay unchanged ("Beim Üben bleiben die Stufen unverändert."), without the up/down lists.
@@ -256,3 +258,22 @@ always switch the automation off; it is a self-commitment.
 - **R24.1** Home SHALL show how many words are finished ("gefestigt", stage ≥ 5) and how many of them are harvested (stage 9), and lead to the screen "Fortschritt".
 - **R24.2** "Fortschritt" SHALL show the streak with the last 7 days, a bar chart of the activity per day (reviews and lessons, last 30 days) and a chart of the finished and harvested words over time (30 days, 90 days, all).
 - **R24.3** The history comes from the stored review logs, so it covers the time before this version too. Charts have text alternatives for VoiceOver and a friendly empty state.
+
+## R25 Listening questions (owner request, 2026-12-27)
+
+- **R25.1** A listening question is a Meaning question whose Korean word is spoken instead of shown ("Was hörst du?"). The learner can hear it again as often as they like, and "Wort zeigen" shows the word without a penalty. It is answered and judged like any Meaning question; after the answer the word is shown.
+- **R25.2** WHILE "Hörfragen" is on (default off) and the device has a Korean voice, reviews and practice SHALL ask about half of the Meaning questions this way, chosen at random, for words from stage 3 on. A question that is asked again after a wrong answer SHALL show the word.
+- **R25.3** Words that sound like another unlocked word (낮/낫, 같이/가치, or the same spelling with another meaning) SHALL never be listening questions.
+- **R25.4** A listening question speaks its word when it appears, whatever "Aussprache automatisch abspielen" says.
+
+## R26 Difficult words (owner request, 2026-12-27)
+
+- **R26.1** A word is **difficult** when it is in stages 1–8, was wrong in at least 2 reviews and in at least a third of all its reviews. It leaves the list by itself when it is answered right often enough or harvested.
+- **R26.2** "Fortschritt" SHALL show the 5 words with the most wrong answers and how often each was wrong, lead to the full list and to each word's detail, and start a practice session (R15.2, R15.3) with difficult words only, also while reviews are due. Not on vacation. Without difficult words it says so.
+
+## R27 Backup (owner request, 2026-12-27)
+
+- **R27.1** Settings SHALL offer "Fortschritt sichern": the whole progress (stages, schedules, statistics, own synonyms and notes, history, streak days, vacations) as one file, saved where the learner chooses (iCloud Drive, "Auf meinem iPhone"). Settings and the Lern-Sperre password are not in it.
+- **R27.2** "Sicherung laden" SHALL read and check the chosen file completely first. A file that is damaged, not from KoreKani or from a newer app version SHALL be refused with a plain message, and nothing changes.
+- **R27.3** Before loading, THE app SHALL show the date of the backup and the number of learned words in it and now, and ask for confirmation. Loading replaces the whole progress; if it fails, the progress stays as it was.
+- **R27.4** Settings SHALL show when the progress was last saved.

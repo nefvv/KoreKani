@@ -149,6 +149,90 @@
         }
       }
     },
+    "stats.difficult.all %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wort anzeigen"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Alle %lld Wörter anzeigen"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "stats.difficult.empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine. Wörter, die du öfter falsch hast, stehen dann hier."
+          }
+        }
+      }
+    },
+    "stats.difficult.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier stehen Wörter, die in mindestens zwei Wiederholungen und in mindestens einem Drittel aller Wiederholungen falsch waren. Beim Üben ändern sich keine Stufen."
+          }
+        }
+      }
+    },
+    "stats.difficult.practice" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwierige Wörter üben"
+          }
+        }
+      }
+    },
+    "stats.difficult.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwierige Wörter"
+          }
+        }
+      }
+    },
+    "stats.difficult.wrong %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-mal falsch"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-mal falsch"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "stats.growth.empty" : {
       "localizations" : {
         "de" : {

@@ -60,6 +60,12 @@ public struct ItemState: Sendable, Equatable, Identifiable {
     /// Stage 9: no more reviews.
     public var isHarvested: Bool { stage >= 9 }
 
+    /// R26.1: still in review, wrong in at least 2 reviews and in at least a third of all. A word
+    /// leaves the list by itself once it is answered right often enough.
+    public var isDifficult: Bool {
+        isInReview && incorrectResults >= 2 && incorrectResults * 3 >= correctResults + incorrectResults
+    }
+
     /// R5.1: an item is due when its stage is 1–8 and `nextReviewAt ≤ now`.
     public func isDue(at now: Date) -> Bool {
         guard isInReview, let nextReviewAt else { return false }

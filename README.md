@@ -15,6 +15,7 @@ A Korean vocabulary app for iPhone, made for German speakers who can already rea
 Working on the code (human or agent)? Start with [`Agent.md`](Agent.md): current state, tools, rules and backlog. Several agents at once: [`docs/agents/`](docs/agents/README.md). Is everything green? `scripts/check.sh`.
 Want to try the app as a beginner, a level-50 learner or someone back after 4 months? Load a test
 profile (Debug builds only): [`docs/TEST_PROFILES.md`](docs/TEST_PROFILES.md).
+Checking the app on a real iPhone? Go through [`docs/IPHONE_CHECKLIST.md`](docs/IPHONE_CHECKLIST.md).
 
 The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/README.md): it gives the reading order for the other documents and the working rules for implementing the app.
 
@@ -29,9 +30,9 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
 | App version | **0.2.0** (build 1) |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
-| Logic tests (KoreanCore, `swift test`) | **468** ✅ |
-| App unit tests | **291** ✅ |
-| UI tests (Simulator, end-to-end, accessibility audit) | **44** ✅ |
+| Logic tests (KoreanCore, `swift test`) | **478** ✅ |
+| App unit tests | **302** ✅ |
+| UI tests (Simulator, end-to-end, accessibility audit) | **48** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -54,6 +55,9 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Speed mode (⚡): correct answers continue at once with a floating stage notice; without it they wait for "Weiter" | ✅ built, owner check open |
 | Example sentence with the word in bold after a right answer; "Immer schreiben": type every answer from the first quiz on; "Als richtig werten" also in the placement test | ✅ built, owner check open |
 | "Letzte 10": ends a review with the words already begun; "Immer Tastatur": type every Korean answer | ✅ built, owner check open |
+| Listening questions ("Hörfragen", off by default): some words are heard instead of read, "Wort zeigen" as a way out | ✅ built, device check open |
+| Difficult words: the most missed words on "Fortschritt", with their own practice session | ✅ built |
+| Backup: save the whole progress as a file (iCloud Drive) and load it again | ✅ built, device check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
 | Male and female Korean voice (alternating at random, or fixed in Settings → Stimme) | ✅ built, device check open |
 | Five designs (Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk) and five Korean fonts, chosen in Settings → Design & Schrift | ✅ built, owner check open |
@@ -88,13 +92,14 @@ is missing is their "Done when" check on a device or by a person.
 | 16 · Designs and Korean font | 2 / 3 | `███████░░░` owner check on a device open |
 | 17 · Findings 4 (grid, streak, charts, "Letzte 10", keyboard, male voice) | 2 / 4 | `█████░░░░░` male voice needs a device check, mascot later |
 | 18 · Findings 5 (example sentence, "Immer schreiben", placement correction) | 3 / 3 | `██████████` |
-| **Total** | **45 / 77** | `██████░░░░` |
+| 19 · Listening questions, difficult words, backup, iPhone checklist | 2 / 4 | `█████░░░░░` built, device checks open |
+| **Total** | **47 / 81** | `██████░░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
-    "Done" : 45
-    "Built, waiting for a device or human check" : 23
+    "Done" : 47
+    "Built, waiting for a device or human check" : 25
     "Open" : 9
 ```
 

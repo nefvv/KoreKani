@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The full-screen sessions (design §8: focus mode, no tab bar): lessons, reviews, the
-/// placement test (R14) and the two practice modes (R15).
+/// placement test (R14) and the practice modes (R15, R26).
 ///
 /// **Who owns the presentation state:** `RootView` alone. It holds the one `SessionKind?` that
 /// drives `fullScreenCover(item:)`. Any view (Home, the level-up sheet) starts a session through
@@ -15,6 +15,7 @@ enum SessionKind: String, Identifiable, Sendable {
     case placement
     case practiceRecent
     case practiceHarvested
+    case practiceDifficult
 
     var id: String { rawValue }
 }

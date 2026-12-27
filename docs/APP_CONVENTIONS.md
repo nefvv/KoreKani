@@ -65,6 +65,9 @@ level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content dr
 - Practice (R15): `showsPractice`, `practiceCount(_:)`, `makePracticeSession(_:)` (never save its results).
 - Quiz: `showsKeyboardHint(for:)` + `markKeyboardHintShown()` (R10.2), `koreanKeyboardAvailable`,
   `allowCorrection`, `content.locale`.
+- Difficult words (R26): `difficultWords` (most wrong answers first). Backup (R27): `makeBackup()`, `restore(_:)`,
+  `recordBackupSaved()`. A new stored property or model must also go into `ProgressBackup` (as an optional field).
+- Listening questions (R25): pass `canSpeak: pronouncer.isAvailable` to `makeReviewSession` / `makePracticeSession`.
 - Streak / progress (R23, R24): `streak`, `finishedWordCount`, `harvestedWordCount`, `totalWordCount`, `progressHistory()` (reads all logs: only when "Fortschritt" opens), `recordPracticeFinished()`.
 - Browse: `wordBrowserLevels` (`level`, `title`, `isUnlocked`, `itemCount`, `items`).
 - Settings / Onboarding: `settings.*` (batch size, `koreanInput`, `allowCorrection`, `onboardingDone`),
@@ -80,7 +83,7 @@ level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content dr
 
 ## Presenting lessons, reviews and sheets
 - `RootView` owns all presentation state. Start a session with
-  `@Environment(\.startSession) private var startSession` then `startSession(.lessons)`, `(.reviews)`, `(.placement)`, `(.practiceRecent)` or `(.practiceHarvested)`.
+  `@Environment(\.startSession) private var startSession` then `startSession(.lessons)`, `(.reviews)`, `(.placement)`, `(.practiceRecent)`, `(.practiceDifficult)` or `(.practiceHarvested)`.
 - `LessonFlowView` / `ReviewFlowView` are shown as `fullScreenCover`; they close with `@Environment(\.dismiss)`.
   Wrap their content in `SessionContainer(progress:onEnd:)` (X at top left, thin progress bar).
 - Level-up sheet and "Alle Level freigeschaltet": `RootView` shows `LevelUpSheet(kind:onStartLessons:)` when

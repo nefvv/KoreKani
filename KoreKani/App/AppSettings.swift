@@ -27,6 +27,8 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let koreanInput = "settings.koreanInput"
         static let allowCorrection = "settings.allowCorrection"
         static let alwaysWrite = "settings.alwaysWrite"
+        static let listening = "settings.listening"
+        static let lastBackupAt = "state.lastBackupAt"
         static let remindersEnabled = "settings.remindersEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
         static let autoPlayAudio = "settings.autoPlayAudio"
@@ -94,6 +96,31 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.alwaysWrite) { defaults.set(newValue, forKey: Key.alwaysWrite) }
+        }
+    }
+
+    /// "Hörfragen" (R25.2): some Meaning questions are heard, not read. Default off.
+    var listening: Bool {
+        get {
+            access(keyPath: \.listening)
+            return defaults.bool(forKey: Key.listening)
+        }
+        set {
+            withMutation(keyPath: \.listening) { defaults.set(newValue, forKey: Key.listening) }
+        }
+    }
+
+    /// When the progress was last saved as a file (R27.4); nil when never.
+    var lastBackupAt: Date? {
+        get {
+            access(keyPath: \.lastBackupAt)
+            return defaults.object(forKey: Key.lastBackupAt) as? Date
+        }
+        set {
+            withMutation(keyPath: \.lastBackupAt) {
+                if let newValue { defaults.set(newValue, forKey: Key.lastBackupAt) }
+                else { defaults.removeObject(forKey: Key.lastBackupAt) }
+            }
         }
     }
 

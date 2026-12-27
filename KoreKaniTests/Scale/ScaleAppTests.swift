@@ -87,4 +87,36 @@ struct ScaleAppTests {
         #expect(streak < .milliseconds(100), "streak took \(streak)")
         #expect(history < .seconds(2), "history took \(history)")
     }
+
+    /// R27: saving and loading 5,200 words with 40,000 logs. Both are rare and show a spinner or a
+    /// short pause; they must not take long enough to look broken.
+    @Test func bigBackupStaysUsable() throws {
+        let clock = ContinuousClock()
+        let model = AppModel.preview(content: Self.bigContent(), clock: FixedClock(Fixture.date), defaults: Fixture.defaults()) { store, _, now in
+            store.markLevelsKnown(through: 99, at: now)
+            for index in 0..<40_000 {
+                let row = ReviewLog()
+                row.itemID = "w.sb"
+                row.reviewedAt = now.addingTimeInterval(-Double(index) * 2_400)
+                row.fromStage = 4
+                row.toStage = 5
+                row.isReview = true
+                store.context.insert(row)
+            }
+            try? store.context.save()
+        }
+        var data = Data()
+        let save = try clock.measure { data = try model.makeBackup().encoded() }
+        var backup: ProgressBackup?
+        let read = try clock.measure { backup = try ProgressBackup.decoded(from: data) }
+        let restored = try #require(backup)
+        #expect(restored.rows.logs.count > 40_000)
+        let load = try clock.measure { try model.restore(restored) }
+        #expect(model.states.count == 5200)
+        #expect(data.count < 20_000_000, "backup has \(data.count) bytes")
+        #expect(save < .seconds(5), "saving took \(save)")
+        #expect(read < .seconds(5), "reading took \(read)")
+        #expect(load < .seconds(20), "loading took \(load)")
+        Attachment.record("bytes \(data.count), save \(save), read \(read), load \(load)", named: "backup-times.txt")
+    }
 }

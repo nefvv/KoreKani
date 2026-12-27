@@ -50,6 +50,10 @@ import KoreanCore
 /// **Auto-play (R16.3):** a Meaning question speaks its Korean prompt when it appears (also a
 /// requeued one); Recall feedback speaks in `FeedbackView`.
 ///
+/// **Listening questions (R25):** with `question.isListening` the header shows `ListeningPrompt`
+/// instead of the word, and the word is spoken whatever the auto-play setting says. The word
+/// appears after the answer or with "Wort zeigen".
+///
 /// **Identity:** flows keep one `QuestionView` in the tree for the whole quiz and must not
 /// apply `.id(question.id)`: the `AnswerTextField` stays first responder from one typing
 /// question to the next (design §8). This view keys its own input by `question.id`, so a new id
@@ -81,6 +85,8 @@ struct QuestionView: View {
     @State private var retryCount = 0
     /// The question the one-time keyboard hint is shown for (R10.2).
     @State private var hintQuestionID: Int?
+    /// The listening question whose word the learner asked to see.
+    @State private var shownWordID: Int?
     /// The speed-mode notice on screen; `id` restarts its hide timer when a new one replaces it.
     @State private var toast: Toast?
     @State private var toastCount = 0
@@ -184,13 +190,19 @@ struct QuestionView: View {
         .onAppear(perform: readKeyboardHint)
         .onChange(of: question.id) {
             readKeyboardHint()
-            QuizAnnouncer.question(question, prefix: pendingNoticeText)
+            QuizAnnouncer.question(question, hidesWord: hidesWord, prefix: pendingNoticeText)
             pendingNoticeText = nil
         }
         // Auto-play (R16.3): the Korean prompt of a Meaning question, once per question id.
         .onChange(of: question.id, initial: true) {
-            PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .prompt, enabled: model.settings.autoPlayAudio, with: pronouncer)
+            let enabled = question.isListening || model.settings.autoPlayAudio
+            PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .prompt, enabled: enabled, with: pronouncer)
         }
+    }
+
+    /// A listening question that is still to be answered by ear.
+    private var hidesWord: Bool {
+        question.isListening && shownWordID != question.id && !isAnswered && pronouncer.isAvailable
     }
 
     // MARK: Parts
@@ -200,8 +212,12 @@ struct QuestionView: View {
         VStack(spacing: 12) {
             FacetBadge(facet: question.facet)
                 .accessibilityAddTraits(.isHeader)
-            prompt
-                .accessibilityIdentifier("question-prompt")
+            if question.isListening, pronouncer.isAvailable {
+                ListeningPrompt(korean: question.prompt, showsWord: !hidesWord) { shownWordID = question.id }
+            } else {
+                prompt
+                    .accessibilityIdentifier("question-prompt")
+            }
         }
         .padding(.vertical, 20)
         .padding(.horizontal, 16)

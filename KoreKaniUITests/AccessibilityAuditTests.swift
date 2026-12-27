@@ -46,9 +46,11 @@ final class AccessibilityAuditTests: XCTestCase {
         let appearance = app.descendants(matching: .any)["settings-appearance"].firstMatch
         XCTAssertTrue(appearance.waitForExistence(timeout: 10))
         try audit(app, "settings", .all)
-        app.swipeUp()
+        drag(app, from: 0.8, to: 0.2)
         try audit(app, "settings-scrolled", .all)
-        app.swipeDown()
+        scrollTo(app.buttons["backup-load"].firstMatch, in: app)
+        try audit(app, "settings-backup", .all)
+        for _ in 0..<4 where !appearance.isHittable { app.swipeDown() }
         appearance.tap()
         XCTAssertTrue(app.buttons["theme-pop"].waitForExistence(timeout: 10))
         try audit(app, "appearance", .all)
@@ -64,6 +66,33 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "stats", .all)
         app.swipeUp()
         try audit(app, "stats-scrolled", .all)
+        // Difficult words (R26).
+        scrollTo(app.buttons["difficult-practice"].firstMatch, in: app)
+        app.swipeUp()
+        try audit(app, "stats-difficult", .all)
+        app.buttons["difficult-all"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Schwierige Wörter"].waitForExistence(timeout: 10))
+        try audit(app, "difficult-all", .all)
+    }
+
+    /// A listening question (R25) at the default and at the largest text size.
+    @MainActor func testListeningQuestion() throws {
+        for (name, types, extra) in [
+            ("listening", XCUIAccessibilityAuditType.all, []),
+            ("xxxl-listening", Self.textSet, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]),
+        ] {
+            let app = launch(theme: "garten", extra: ["-settings.listening", "YES"] + extra)
+            app.buttons["Wiederholen"].tap()
+            let play = app.buttons["listening-play"].firstMatch
+            for _ in 0..<25 where !play.waitForExistence(timeout: 2) {
+                if !answerCorrect(app) { try answerWrong(app) }
+                scrollTo(app.buttons["Weiter"], in: app)
+                if app.buttons["Weiter"].exists { app.buttons["Weiter"].tap() }
+            }
+            XCTAssertTrue(play.exists, "No listening question came up")
+            try audit(app, name, types)
+            app.terminate()
+        }
     }
 
     @MainActor func testGartenLightReview() throws {
@@ -134,6 +163,11 @@ final class AccessibilityAuditTests: XCTestCase {
         // The reminder time, further down.
         scrollTo(app2.staticTexts["Uhrzeit"].firstMatch, in: app2, maxSwipes: 16)
         try audit(app2, "xxxl-settings-reminder", Self.textSet)
+        // Backup (R27).
+        scrollTo(app2.buttons["backup-load"].firstMatch, in: app2, maxSwipes: 24)
+        // The buttons can stop under the test profile's banner: move them into view.
+        app2.swipeDown(velocity: .slow)
+        try audit(app2, "xxxl-settings-backup", Self.textSet)
     }
 
     /// The progress card on Home and "Fortschritt" (R23, R24) at the largest size.
@@ -151,6 +185,11 @@ final class AccessibilityAuditTests: XCTestCase {
             app.swipeUp()
             try audit(app, "xxxl-stats-\(part)", Self.textSet)
         }
+        scrollTo(app.buttons["difficult-all"].firstMatch, in: app, maxSwipes: 12)
+        try audit(app, "xxxl-stats-difficult", Self.textSet)
+        app.buttons["difficult-all"].firstMatch.tap()
+        XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: 10))
+        try audit(app, "xxxl-difficult-all", Self.textSet)
     }
 
     /// Word detail at the largest size (its rows are plain Form rows).
@@ -170,6 +209,14 @@ final class AccessibilityAuditTests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// Scrolls by a fixed distance (fractions of the screen height). A swipe ends somewhere else each
+    /// time, and a row that stops half under the tab bar is reported although it is fine.
+    @MainActor private func drag(_ app: XCUIApplication, from start: CGFloat, to end: CGFloat) {
+        let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: end))
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: start))
+            .press(forDuration: 0.05, thenDragTo: top, withVelocity: .default, thenHoldForDuration: 0.3)
+    }
 
     @MainActor private func launch(theme: String, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
