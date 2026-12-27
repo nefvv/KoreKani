@@ -120,6 +120,23 @@ struct AppModelServicesTests {
         #expect(!stageThree.showsKeyboardHint(for: tilesQuestion))
     }
 
+    /// "Immer Tastatur" would type Recall from stage 3 on, so the hint appears there too.
+    @Test(arguments: [3, 4, 6])
+    func keyboardHintWithAlwaysKeyboard(stage: Int) throws {
+        let model = model(keyboard: false, stage: stage)
+        model.settings.koreanInput = .keyboard
+        var session = model.makeReviewSession()
+        while let question = session.current, question.facet != .recall {
+            session.submit(Fixture.correctAnswer(to: question))
+            session.advance()
+        }
+        let recall = try #require(session.current)
+        #expect(recall.mode == .syllableTiles)
+        #expect(model.showsKeyboardHint(for: recall))
+        model.markKeyboardHintShown()
+        #expect(!model.showsKeyboardHint(for: recall))
+    }
+
     // MARK: - About, browser, lesson card
 
     @Test func versionStrings() {
@@ -146,5 +163,29 @@ struct AppModelServicesTests {
         )
         #expect(item.otherMeanings(for: "de") == ["Guten Tag", "Guten Abend"])
         #expect(item.shownExamples.map(\.ko) == ["a", "b"])
+    }
+
+    /// "Immer schreiben" (R10.6): reviews type from stage 1; an explicit choice of tiles still wins.
+    @Test(arguments: [1, 3, 4, 6])
+    func alwaysWriteTypesReviews(stage: Int) {
+        let writing = model(keyboard: true, stage: stage)
+        #expect(!writing.settings.alwaysWrite)
+        writing.settings.alwaysWrite = true
+        #expect(modes(of: writing).allSatisfy { $0.isTyping })
+
+        writing.settings.koreanInput = .tiles
+        #expect(!writing.prefersTypingKorean)
+        #expect(modes(of: writing).isDisjoint(with: [.multipleChoice, .typingKorean]))
+    }
+
+    private func modes(of model: AppModel) -> Set<AnswerMode> {
+        var session = model.makeReviewSession()
+        var modes: Set<AnswerMode> = []
+        while let question = session.current {
+            modes.insert(question.mode)
+            session.submit(Fixture.correctAnswer(to: question))
+            session.advance()
+        }
+        return modes
     }
 }

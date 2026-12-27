@@ -19,6 +19,7 @@ struct HomeView: View {
                     LearningLockHomeCard()
                 }
                 primaryCard
+                HomeProgressCard()
                 if model.showsPractice {
                     HomePracticeCard()
                 }

@@ -48,7 +48,7 @@ final class FlowUITests: XCTestCase {
 
         // Stage groups expand to per-stage counts (Keimling I–IV); VoiceOver value says so.
         let seedling = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Keimling'")).firstMatch
-        for _ in 0..<3 where !seedling.isHittable { app.swipeUp() }
+        for _ in 0..<6 where !seedling.isHittable { app.swipeUp() }
         waitFor(seedling)
         tap(seedling)
         waitFor(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Keimling IV'")).firstMatch)
@@ -95,6 +95,9 @@ final class FlowUITests: XCTestCase {
 
         // Wörter tab and one word (R7).
         tap(app.tabBars.buttons["Wörter"])
+        waitFor(app.buttons["level-tile-1"].firstMatch)
+        snap(app, "words-grid")
+        openLevel(1, in: app)
         let firstWord = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "안녕하세요")).firstMatch
         waitFor(firstWord)
         snap(app, "words-list")
@@ -169,9 +172,10 @@ final class FlowUITests: XCTestCase {
             let promptText = prompt.label
             snap(app, "\(name)-\(number)-question")
             correct.tap()
-            // `tap()` returns after the 0.6 s auto-continue on most questions; the last one still
-            // shows "Richtig!" while the cover closes or the summary comes in.
+            // Without speed mode the green feedback stays until "Weiter" (R5.5).
+            waitFor(app.buttons["Weiter"])
             if number == count { snap(app, "\(name)-\(number)-correct") }
+            app.buttons["Weiter"].tap()
             wait(for: prompt, "exists == false OR label != %@", promptText)
         }
     }

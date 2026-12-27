@@ -54,7 +54,33 @@ import Foundation
         }
     }
 
+    @Test(arguments: 1...8, flags)
+    func preferTypingTypesEveryRecallFromStageThree(stage: Int, flags: (keyboard: Bool, tiles: Bool)) {
+        let result = FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: flags.keyboard, preferTiles: flags.tiles, preferTyping: true)
+        let recall = result.first { $0.facet == .recall }?.mode
+        if stage <= 2 {
+            #expect(recall == nil)
+        } else {
+            #expect(recall == (flags.keyboard && !flags.tiles ? .typingKorean : .syllableTiles))
+        }
+        // Meaning is not affected.
+        #expect(result.first == plan(stage, keyboard: flags.keyboard, tiles: flags.tiles).first)
+    }
+
     @Test func lessonQuizIsMeaningByChoice() {
-        #expect(FacetPlanner.lessonQuiz == PlannedQuestion(facet: .meaning, mode: .multipleChoice))
+        #expect(FacetPlanner.lessonQuiz() == PlannedQuestion(facet: .meaning, mode: .multipleChoice))
+    }
+
+    /// "Immer schreiben" (R10.6): no multiple choice at any stage; the facets stay the same.
+    @Test(arguments: 1...8)
+    func typeMeaningTypesFromTheFirstStage(stage: Int) {
+        let typed = FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: true, preferTiles: false, preferTyping: true, typeMeaning: true)
+        let usual = FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: true, preferTiles: false)
+        #expect(typed.allSatisfy { $0.mode.isTyping })
+        #expect(typed.map(\.facet) == usual.map(\.facet))
+        // Without a Korean keyboard only Recall falls back to tiles.
+        let noKeyboard = FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: false, preferTiles: false, preferTyping: true, typeMeaning: true)
+        #expect(noKeyboard.allSatisfy { $0.mode == ($0.facet == .meaning ? .typingGerman : .syllableTiles) })
+        #expect(FacetPlanner.lessonQuiz(typed: true).mode == .typingGerman)
     }
 }

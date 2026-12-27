@@ -3,8 +3,8 @@ import KoreanCore
 
 /// A lesson session (T6.3), presented by `RootView` as a `fullScreenCover`: the lesson cards
 /// (R4.3, R4.4), then the lesson quiz (R4.5–R4.8). Closes itself right after the last item is
-/// passed (the correct banner shows for QuestionView's auto-continue and stays on screen while the cover
-/// slides away; Home then shows the next step, P1) and when the learner leaves with the "X".
+/// passed (after "Weiter" the correct banner stays on screen while the cover slides away; Home then
+/// shows the next step, P1) and when the learner leaves with the "X".
 /// There is no way back from the quiz to the cards: the quiz is the check of what was shown.
 struct LessonFlowView: View {
     @Environment(AppModel.self) private var model
@@ -39,10 +39,10 @@ struct LessonFlowView: View {
                 QuestionView(
                     question: question,
                     outcome: flow.shownOutcome,
-                    canCorrect: false,
+                    canCorrect: flow.canCorrect,
                     submit: { flow.submit($0) },
                     onContinue: { flow.advance() },
-                    onCorrect: {},
+                    onCorrect: { flow.correct() },
                     stageChange: flow.stageChange,
                     speedNoticeShowsStage: false
                 )

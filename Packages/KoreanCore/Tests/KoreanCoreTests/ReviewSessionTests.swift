@@ -531,6 +531,103 @@ import Foundation
         #expect(abs(session.progress - 1.0 / 3.0) < 1e-9)
     }
 
+    // MARK: "Letzte 10" (R5.12)
+
+    /// Window of 3 over 8 items of two facets each, so words are begun and unseen.
+    private func wrapUpSession(seed: UInt64) -> ReviewSession {
+        makeSession(fillerEntries(8, stage: 3), seed: seed, windowSize: 3)
+    }
+
+    /// Wraps up at `step` answers, optionally in the feedback phase and after a wrong answer,
+    /// and checks that exactly the begun items are finished.
+    private func checkWrapUp(seed: UInt64, step: Int, inFeedback: Bool, wrong: Bool) throws {
+        var session = wrapUpSession(seed: seed)
+        var seen: Set<String> = []
+        for _ in 0..<step {
+            let question = try #require(session.current)
+            seen.insert(question.itemID)
+            session.submit(correctAnswer(for: question))
+            session.advance()
+        }
+        let question = try #require(session.current)
+        seen.insert(question.itemID)
+        if inFeedback {
+            session.submit(wrong ? wrongAnswer(for: question) : correctAnswer(for: question))
+        }
+        let waiting = session.waitingItems
+        #expect(waiting > 0)
+        let phase = session.phase
+        let outcome = session.lastOutcome
+        let done = session.results.count
+
+        let left = session.wrapUp()
+
+        #expect(session.totalItems == 8 - waiting)
+        #expect(left == session.totalItems - session.results.count)
+        #expect(session.results.count == done)
+        #expect(session.waitingItems == 0)
+        #expect(session.current == question)
+        #expect(session.phase == phase)
+        #expect(session.lastOutcome == outcome)
+        let progress = session.progress
+        let total = session.totalItems
+        #expect(session.wrapUp() == left)
+        #expect(session.totalItems == total && session.progress == progress)
+
+        if inFeedback { session.advance() }
+        var last = session.progress
+        var guardCount = 0
+        while let next = session.current {
+            guardCount += 1
+            try #require(guardCount < 100)
+            seen.insert(next.itemID)
+            session.submit(correctAnswer(for: next))
+            #expect(session.progress >= last)
+            last = session.progress
+            session.advance()
+        }
+        #expect(session.phase == .finished)
+        #expect(session.progress == 1)
+        // Every begun item got all its facets; no dropped item was asked or reported.
+        #expect(session.results.count == total)
+        #expect(seen.isSubset(of: Set(session.results.map(\.itemID))))
+        #expect(Set(session.results.map(\.itemID)).count == total)
+    }
+
+    @Test(arguments: [1, 2, 3, 4] as [UInt64], [0, 2, 5])
+    func wrapUpWhileAsking(seed: UInt64, step: Int) throws {
+        try checkWrapUp(seed: seed, step: step, inFeedback: false, wrong: false)
+    }
+
+    @Test(arguments: [1, 2, 3, 4] as [UInt64], [false, true])
+    func wrapUpInFeedback(seed: UInt64, wrong: Bool) throws {
+        for step in [0, 2, 5] {
+            try checkWrapUp(seed: seed, step: step, inFeedback: true, wrong: wrong)
+        }
+    }
+
+    @Test func wrapUpKeepsAtMostTheWindowOfTen() {
+        var session = makeSession(fillerEntries(12, stage: 1))
+        #expect(session.waitingItems == 2)
+        #expect(session.wrapUp() == 10)
+        #expect(session.totalItems == 10)
+    }
+
+    @Test func wrapUpWithNothingWaitingChangesNothing() {
+        var session = makeSession(fillerEntries(9, stage: 3))
+        #expect(session.waitingItems == 0)
+        #expect(session.wrapUp() == 9)
+        #expect(session.totalItems == 9)
+        #expect(session.progress == 0)
+    }
+
+    @Test func wrapUpAfterTheEndReturnsZero() {
+        var session = makeSession(fillerEntries(12, stage: 1))
+        session.end()
+        #expect(session.wrapUp() == 0)
+        #expect(session.totalItems == 12)
+    }
+
     @Test func emptySessionIsFinishedFromTheStart() {
         let empty = makeSession([])
         #expect(empty.phase == .finished)

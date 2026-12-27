@@ -34,7 +34,8 @@ struct ReviewFlowView: View {
                 session: model.makePracticeSession(practice),
                 allowCorrection: { [model] in model.allowCorrection },
                 save: { _ in },
-                isPractice: true
+                isPractice: true,
+                practiceFinished: { [model] in model.recordPracticeFinished() }
             )
         }
         return ReviewFlowModel(
@@ -52,7 +53,7 @@ struct ReviewFlowView: View {
                 ReviewSummaryView(results: flow.results, isPractice: flow.isPractice) { dismiss() }
             }
         case .asking, .closed:
-            SessionContainer(progress: flow.progress, onEnd: { flow.end() }) {
+            SessionContainer(progress: flow.progress, onEnd: { flow.end() }, onWrapUp: flow.canWrapUp ? { flow.wrapUp() } : nil) {
                 if let question = flow.question {
                     QuestionView(
                         question: question,

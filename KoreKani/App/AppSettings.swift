@@ -1,12 +1,15 @@
 import Foundation
 import Observation
 
-/// How Recall answers are given from stage 5 on (design §5, R8.1).
+/// How Recall answers are given (design §5, R8.1, R10.5).
 enum KoreanInputMode: String, CaseIterable, Sendable {
     /// Typing when a Korean keyboard is active, otherwise syllable tiles (R10.1).
     case auto
     /// Always syllable tiles ("Immer Silbenbausteine").
     case tiles
+    /// Typing at every stage that asks Recall ("Immer Tastatur"), as long as a Korean keyboard
+    /// is active; tiles otherwise, with the hint of R10.2.
+    case keyboard
 }
 
 /// Settings and one-time flags in `UserDefaults` (design §4).
@@ -23,6 +26,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let lessonBatchSize = "settings.lessonBatchSize"
         static let koreanInput = "settings.koreanInput"
         static let allowCorrection = "settings.allowCorrection"
+        static let alwaysWrite = "settings.alwaysWrite"
         static let remindersEnabled = "settings.remindersEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
         static let autoPlayAudio = "settings.autoPlayAudio"
@@ -31,6 +35,8 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let theme = "settings.theme"
         static let koreanFont = "settings.koreanFont"
         static let vacationStart = "settings.vacationStart"
+        static let practiceDays = "state.practiceDays"
+        static let vacationPeriods = "state.vacationPeriods"
         static let lockEnabled = "settings.lockEnabled"
         static let lockStartMinutes = "settings.lockStartMinutes"
         static let lockEmergencyUntil = "state.lockEmergencyUntil"
@@ -77,6 +83,17 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.allowCorrection) { defaults.set(newValue, forKey: Key.allowCorrection) }
+        }
+    }
+
+    /// "Immer schreiben" (R10.6): every answer is typed from the first word on. Default off.
+    var alwaysWrite: Bool {
+        get {
+            access(keyPath: \.alwaysWrite)
+            return defaults.bool(forKey: Key.alwaysWrite)
+        }
+        set {
+            withMutation(keyPath: \.alwaysWrite) { defaults.set(newValue, forKey: Key.alwaysWrite) }
         }
     }
 
@@ -169,6 +186,35 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
             withMutation(keyPath: \.vacationStart) {
                 if let newValue { defaults.set(newValue, forKey: Key.vacationStart) }
                 else { defaults.removeObject(forKey: Key.vacationStart) }
+            }
+        }
+    }
+
+    /// One finished practice session per day (R23.1): the store saves nothing for practice.
+    /// Written by `AppModel` only; cleared by a progress reset.
+    var practiceDays: [Date] {
+        get {
+            access(keyPath: \.practiceDays)
+            return defaults.array(forKey: Key.practiceDays) as? [Date] ?? []
+        }
+        set {
+            withMutation(keyPath: \.practiceDays) { defaults.set(newValue, forKey: Key.practiceDays) }
+        }
+    }
+
+    /// Ended vacations (R23.4), stored as [start, end] pairs. Written by `AppModel` only;
+    /// cleared by a progress reset.
+    var vacationPeriods: [DateInterval] {
+        get {
+            access(keyPath: \.vacationPeriods)
+            let pairs = defaults.array(forKey: Key.vacationPeriods) as? [[Date]] ?? []
+            return pairs.compactMap { pair in
+                pair.count == 2 && pair[0] <= pair[1] ? DateInterval(start: pair[0], end: pair[1]) : nil
+            }
+        }
+        set {
+            withMutation(keyPath: \.vacationPeriods) {
+                defaults.set(newValue.map { [$0.start, $0.end] }, forKey: Key.vacationPeriods)
             }
         }
     }

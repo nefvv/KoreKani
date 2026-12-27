@@ -2,7 +2,7 @@ import Foundation
 
 /// What `LessonQuiz.submit` reports back.
 public struct LessonSubmission: Sendable, Equatable {
-    /// `.correct` or `.wrong(diff: nil)`.
+    /// `.correct` or `.wrong(diff: nil)`; typed answers also `.correctWithTypo` and the retry `.wrongScript`.
     public let outcome: AnswerOutcome
     /// Set when this answer passed the item. The app moves it to stage 1 right away (R4.6).
     public let passedItemID: String?
@@ -14,12 +14,14 @@ public struct LessonSubmission: Sendable, Equatable {
 }
 
 /// The quiz at the end of a lesson (R4.5–R4.8, design §6): every item once as a Meaning
-/// question in multiple-choice mode, in lesson order. A wrong answer puts the question back at
+/// question in lesson order, multiple choice or typed ("Immer schreiben", R10.6). A wrong answer puts the question back at
 /// the end of the queue. Wrong answers are not counted anywhere.
 public struct LessonQuiz: Sendable {
     private let items: [ContentItem]
     private let context: QuizContext
     private let lessonBatch: Set<String>
+    private let isTyped: Bool
+    private let userSynonyms: [String: [String]]
     private var rng: AnyRandomGenerator
     /// Indices into `items` still to be passed; the first one is on screen.
     private var queue: [Int]
@@ -37,7 +39,17 @@ public struct LessonQuiz: Sendable {
     ///   - items: the lesson batch, in lesson order.
     ///   - context: unlocked items and their stages, for the distractors. The batch itself
     ///     counts as "part of the current lesson batch" (design §5).
-    public init<R: RandomNumberGenerator & Sendable>(items: [ContentItem], context: QuizContext, rng: R) {
+    ///   - typed: the learner types the meaning instead of choosing it.
+    ///   - userSynonyms: own synonyms by item id, accepted for typed answers.
+    public init<R: RandomNumberGenerator & Sendable>(
+        items: [ContentItem],
+        context: QuizContext,
+        rng: R,
+        typed: Bool = false,
+        userSynonyms: [String: [String]] = [:]
+    ) {
+        isTyped = typed
+        self.userSynonyms = userSynonyms
         self.items = items
         self.context = context
         self.rng = AnyRandomGenerator(rng)
@@ -56,24 +68,55 @@ public struct LessonQuiz: Sendable {
         items.isEmpty ? 1 : Double(passedItemIDs.count) / Double(items.count)
     }
 
-    /// Judges the answer to `current` (a `.choice`) → `feedback`.
+    /// True right after a wrong typed answer, until `correctLast()` was used (R5.11).
+    public var canCorrectLast: Bool {
+        phase == .feedback && isTyped && lastOutcome == .wrong(diff: nil)
+    }
+
+    /// Judges the answer to `current` (`.choice`, or `.text` when typed) → `feedback`. A typed answer
+    /// in Hangul is a retry (`.wrongScript`, R6.5): the phase stays `asking`.
     /// Returns `nil` (and changes nothing) when the phase is not `asking`.
     @discardableResult
     public mutating func submit(_ answer: Answer) -> LessonSubmission? {
         guard phase == .asking, let question = current, !queue.isEmpty else { return nil }
 
-        let isCorrect = answer == .choice(itemID: question.itemID)
-        let outcome: AnswerOutcome = isCorrect ? .correct : .wrong(diff: nil)
+        let outcome = judge(answer, to: question)
+        guard !outcome.isRetry else { return LessonSubmission(outcome: outcome) }
         phase = .feedback
         lastOutcome = outcome
 
         let index = queue.removeFirst()
-        guard isCorrect else {
+        guard outcome.isCorrect else {
             queue.append(index)
             return LessonSubmission(outcome: outcome)
         }
         passedItemIDs.append(question.itemID)
         return LessonSubmission(outcome: outcome, passedItemID: question.itemID)
+    }
+
+    /// "Als richtig werten" (R5.11): the wrong typed answer just given counts as correct, so the item
+    /// is passed and not asked again. Returns `nil` (and changes nothing) unless `canCorrectLast`.
+    @discardableResult
+    public mutating func correctLast() -> LessonSubmission? {
+        guard canCorrectLast, let question = current else { return nil }
+        // `submit` just put it at the end of the queue.
+        queue.removeLast()
+        lastOutcome = .correct
+        passedItemIDs.append(question.itemID)
+        return LessonSubmission(outcome: .correct, passedItemID: question.itemID)
+    }
+
+    private func judge(_ answer: Answer, to question: Question) -> AnswerOutcome {
+        guard isTyped, case .text(let text) = answer else {
+            return answer == .choice(itemID: question.itemID) ? .correct : .wrong(diff: nil)
+        }
+        let synonyms = userSynonyms[question.itemID] ?? []
+        switch GermanAnswerChecker.check(text, item: question.item, locale: context.locale, userSynonyms: synonyms) {
+        case .correct: return .correct
+        case .correctWithTypo(let matched): return .correctWithTypo(matched: matched)
+        case .wrong: return .wrong(diff: nil)
+        case .wrongScript: return .wrongScript
+        }
     }
 
     /// Leaves `feedback`: shows the next question, or finishes when all items are passed.
@@ -95,8 +138,8 @@ public struct LessonQuiz: Sendable {
             return
         }
         let item = items[index]
-        let planned = FacetPlanner.lessonQuiz
-        let options = DistractorPicker.options(
+        let planned = FacetPlanner.lessonQuiz(typed: isTyped)
+        let options = isTyped ? [] : DistractorPicker.options(
             for: item,
             unlockedItems: context.unlockedItems,
             stages: context.stages,

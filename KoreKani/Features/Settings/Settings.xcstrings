@@ -51,6 +51,26 @@
         }
       }
     },
+    "settings.alwaysWrite" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer schreiben"
+          }
+        }
+      }
+    },
+    "settings.alwaysWrite.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit „Immer schreiben“ tippst du jede Antwort selbst, schon ab dem ersten Quiz zu einem neuen Wort. Für koreanische Antworten brauchst du die koreanische Tastatur."
+          }
+        }
+      }
+    },
     "settings.appearance" : {
       "localizations" : {
         "de" : {
@@ -515,6 +535,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "settings.koreanInput.keyboard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer Tastatur"
+          }
+        }
+      }
+    },
+    "settings.koreanInput.keyboard.hint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipp: Füge die koreanische Tastatur hinzu (Einstellungen → Allgemein → Tastatur → Tastaturen → Neue Tastatur → Koreanisch). Bis dahin nutzt die App Silbenkacheln."
           }
         }
       }

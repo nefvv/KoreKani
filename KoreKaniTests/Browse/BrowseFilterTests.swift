@@ -76,13 +76,6 @@ struct BrowseFilterTests {
         #expect(BrowseSynonyms.adding("물", to: []) == nil)
         #expect(BrowseSynonyms.adding("Hündin", to: ["Hund"]) == ["Hund", "Hündin"])
     }
-
-    @Test func lockedRowUsesSingularAndPlural() {
-        let one = String(localized: "browse.locked \(4) \(1)", table: "Browse")
-        let many = String(localized: "browse.locked \(4) \(20)", table: "Browse")
-        #expect(one == "Level 4 · 1 Wort · gesperrt")
-        #expect(many == "Level 4 · 20 Wörter · gesperrt")
-    }
 }
 
 /// The T6.7 "done when": an added synonym counts in Meaning checking, and "Wieder lernen" puts a

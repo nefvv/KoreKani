@@ -72,6 +72,12 @@ import KoreanCore
     /// passed (`ItemProgress.startedAt`; a skipped word has none). Practice saves nothing.
     func learningDayCounts(since dayStart: Date) -> LearningDayCounts
 
+    /// Every stored stage change (R24.3), in no particular order.
+    func historyLogs() -> [ProgressHistory.LogEntry]
+
+    /// When each passed lesson happened (`ItemProgress.startedAt`).
+    func lessonDates() -> [Date]
+
     /// "Fortschritt zurücksetzen" (R8.2): deletes every row, then reconciles again, which
     /// returns to the first-launch state.
     func resetAll(at date: Date)
@@ -85,6 +91,13 @@ import KoreanCore
     @discardableResult
     func unlockNextLevel(at date: Date) -> Bool
     #endif
+}
+
+extension ProgressStoring {
+    /// The instants that make their day active (R23.1): review answers and passed lessons.
+    func activeDates() -> [Date] {
+        historyLogs().filter(\.countsAsReview).map(\.date) + lessonDates()
+    }
 }
 
 /// The day's progress for the Lern-Sperre (`ProgressStoring.learningDayCounts(since:)`).

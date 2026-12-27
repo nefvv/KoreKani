@@ -4,11 +4,11 @@ import KoreanCore
 
 /// The feedback after an answer, shared by lessons and reviews (T6.4).
 ///
-/// - `.correct`: green, success haptics, continues by itself after 0.6 s, or 1.2 s with a stage
-///   change (`QuestionView` runs the timer and calls `onContinue`) or on tap. With a `stageChange`
-///   the banner shows the move (arrow + stage icon and name) below "Richtig!".
+/// - `.correct`: green, success haptics and "Weiter" (R5.5); a tap on the banner continues too
+///   (the return key is handled by `QuestionView`). With a `stageChange` the banner shows the
+///   move (arrow + stage icon and name) below "Richtig!".
 /// - `.correctWithTypo(matched:)`: green, "Kleiner Tippfehler – richtig: <matched>" (R6.2) and
-///   "Weiter": no auto-continue, so the corrected spelling can be read.
+///   "Weiter".
 /// - `.wrong(diff:)`: red, error haptics, the correct answer (Recall with the differing syllables
 ///   marked via `KoreanAnswerChecker.markDifferences`, R6.7), the Korean word and primary
 ///   meaning, "Weiter" (`onContinue`), and "Als richtig werten" (`onCorrect`) only when
@@ -45,6 +45,9 @@ struct FeedbackView: View {
                 VStack(spacing: 8) {
                     correct
                     speakRow(showsWord: true)
+                    exampleCard
+                    Button(action: onContinue) { Text("common.next") }.primaryButtonStyle()
+                        .padding(.top, 4)
                 }
             case .correctWithTypo(let matched):
                 typo(matched: matched)
@@ -82,11 +85,35 @@ struct FeedbackView: View {
         }
     }
 
+    /// The word in use after a right answer (R5.13): its first example sentence, the word in bold.
+    @ViewBuilder private var exampleCard: some View {
+        if let example = question.item.shownExamples.first {
+            Card {
+                HStack(alignment: .top, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        KoreanText(
+                            example.ko,
+                            size: .body,
+                            emphasized: ExampleHighlighter.range(of: question.item.korean, in: example.ko)
+                        )
+                        if let translation = example.translation[model.content.locale] {
+                            Text(translation).font(.subheadline).foregroundStyle(theme.secondaryText)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("example-sentence")
+                    Spacer(minLength: 0)
+                    SpeakButton(text: example.ko)
+                }
+            }
+        }
+    }
+
     private var primaryMeaning: String { question.item.meaning(for: model.content.locale).primary }
 
     // MARK: Correct
 
-    /// A tap anywhere continues at once; otherwise `QuestionView` continues by itself.
+    /// A tap on the banner continues, like "Weiter" below it.
     private var correct: some View {
         Button(action: onContinue) {
             correctBanner(change: stageChange) {
@@ -113,6 +140,7 @@ struct FeedbackView: View {
                 }
             }
             speakRow(showsWord: true)
+            exampleCard
             Button(action: onContinue) { Text("common.next") }.primaryButtonStyle()
         }
     }

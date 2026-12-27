@@ -23,10 +23,18 @@ public enum SessionBuilder {
         content: Content,
         now: Date,
         koreanKeyboardAvailable: Bool,
-        preferTiles: Bool
+        preferTiles: Bool,
+        preferTyping: Bool = false,
+        typeMeaning: Bool = false
     ) -> [ReviewEntry] {
         let plan = { (stage: Int) in
-            FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: koreanKeyboardAvailable, preferTiles: preferTiles)
+            FacetPlanner.plan(
+                stage: stage,
+                koreanKeyboardAvailable: koreanKeyboardAvailable,
+                preferTiles: preferTiles,
+                preferTyping: preferTyping,
+                typeMeaning: typeMeaning
+            )
         }
         let due = states.filter { $0.isDue(at: now) }.compactMap { state in
             content.item(id: state.itemID).map { (item: $0, state: state) }
@@ -94,6 +102,8 @@ extension SessionBuilder {
         now: Date,
         koreanKeyboardAvailable: Bool,
         preferTiles: Bool,
+        preferTyping: Bool = false,
+        typeMeaning: Bool = false,
         limit: Int = practiceLimit,
         using rng: inout R
     ) -> [ReviewEntry] {
@@ -105,7 +115,9 @@ extension SessionBuilder {
             let plan = FacetPlanner.plan(
                 stage: min(pair.state.stage, 8),
                 koreanKeyboardAvailable: koreanKeyboardAvailable,
-                preferTiles: preferTiles
+                preferTiles: preferTiles,
+                preferTyping: preferTyping,
+                typeMeaning: typeMeaning
             )
             return ReviewEntry(item: pair.item, state: pair.state, plan: plan)
         }

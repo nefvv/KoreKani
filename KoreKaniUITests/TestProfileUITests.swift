@@ -44,17 +44,18 @@ final class TestProfileUITests: XCTestCase {
         snap(app, "profile-\(id)-2-home-scrolled")
         app.tabBars.buttons["Wörter"].tap()
         if id == "level50" {
-            // R7.8: the list opens at the current level, not at level 1.
-            let header = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Level 50 '")).firstMatch
-            XCTAssertTrue(header.waitForExistence(timeout: 5), "Wörter list did not open at level 50")
-            XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Level 1 '")).firstMatch.exists)
+            // R7.8: the grid opens at the current level, not at level 1.
+            let tile = app.buttons["level-tile-50"].firstMatch
+            XCTAssertTrue(tile.waitForExistence(timeout: 5), "no tile for level 50")
+            wait(for: tile, "isHittable == true")
+            XCTAssertFalse(app.buttons["level-tile-1"].firstMatch.isHittable, "Wörter grid did not open at level 50")
         }
         snap(app, "profile-\(id)-3-words")
         if id == "level50" {
             // The position is kept when switching tabs.
             app.tabBars.buttons["Start"].tap()
             app.tabBars.buttons["Wörter"].tap()
-            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Level 50 '")).firstMatch.waitForExistence(timeout: 5))
+            wait(for: app.buttons["level-tile-50"].firstMatch, "isHittable == true")
             snap(app, "profile-level50-3b-words-again")
         }
         app.tabBars.buttons["Start"].tap()

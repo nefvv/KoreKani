@@ -21,6 +21,56 @@
         }
       }
     },
+    "browse.here" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bist hier"
+          }
+        }
+      }
+    },
+    "browse.legend.done %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld geschafft"
+          }
+        }
+      }
+    },
+    "browse.legend.harvested %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld geerntet"
+          }
+        }
+      }
+    },
+    "browse.legend.inProgress %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld in Arbeit"
+          }
+        }
+      }
+    },
+    "browse.legend.locked %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gesperrt"
+          }
+        }
+      }
+    },
     "browse.level.header %lld %@" : {
       "localizations" : {
         "de" : {
@@ -31,34 +81,22 @@
         }
       }
     },
-    "browse.locked %lld %lld" : {
+    "browse.level.range %lld %lld" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Level %1$lld · %#@words@ · gesperrt"
-          },
-          "substitutions" : {
-            "words" : {
-              "argNum" : 2,
-              "formatSpecifier" : "lld",
-              "variations" : {
-                "plural" : {
-                  "one" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Wort"
-                    }
-                  },
-                  "other" : {
-                    "stringUnit" : {
-                      "state" : "translated",
-                      "value" : "%arg Wörter"
-                    }
-                  }
-                }
-              }
-            }
+            "value" : "Level %1$lld–%2$lld"
+          }
+        }
+      }
+    },
+    "browse.level.title %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
           }
         }
       }
@@ -163,6 +201,46 @@
         }
       }
     },
+    "browse.status.done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geschafft"
+          }
+        }
+      }
+    },
+    "browse.status.harvested" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "geerntet"
+          }
+        }
+      }
+    },
+    "browse.status.inProgress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in Arbeit"
+          }
+        }
+      }
+    },
+    "browse.status.locked" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gesperrt"
+          }
+        }
+      }
+    },
     "browse.synonyms" : {
       "localizations" : {
         "de" : {
@@ -209,6 +287,80 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entfernen"
+          }
+        }
+      }
+    },
+    "browse.tile.current" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aktuelles Level"
+          }
+        }
+      }
+    },
+    "browse.tile.known %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %#@words@ gefestigt"
+          },
+          "substitutions" : {
+            "words" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Wort"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Wörtern"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "browse.tile.locked %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %1$lld, gesperrt, %#@words@"
+          },
+          "substitutions" : {
+            "words" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Wort"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Wörter"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

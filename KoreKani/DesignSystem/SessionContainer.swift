@@ -4,19 +4,23 @@ import SwiftUI
 /// (end) at the top left and a thin progress bar at the top. Used inside the full-screen
 /// cover, so there is no tab bar. A lightning button at the top right turns speed mode on and
 /// off (R18.1); it reads `AppModel.settings.speedMode`, so the model must be in the environment.
+/// With `onWrapUp` set, "Letzte 10" stands next to it (R5.12, reviews and practice).
 struct SessionContainer<Content: View>: View {
     /// 0…1.
     let progress: Double
     /// The "X": the flow decides whether to confirm, save or just close.
     let onEnd: () -> Void
+    /// "Letzte 10"; nil hides the button.
+    let onWrapUp: (() -> Void)?
     private let content: Content
     @Environment(\.pronouncer) private var pronouncer
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
 
-    init(progress: Double, onEnd: @escaping () -> Void, @ViewBuilder content: () -> Content) {
+    init(progress: Double, onEnd: @escaping () -> Void, onWrapUp: (() -> Void)? = nil, @ViewBuilder content: () -> Content) {
         self.progress = progress
         self.onEnd = onEnd
+        self.onWrapUp = onWrapUp
         self.content = content()
     }
 
@@ -38,6 +42,13 @@ struct SessionContainer<Content: View>: View {
                             } icon: {
                                 Image(systemName: "xmark")
                             }
+                        }
+                    }
+                    if let onWrapUp {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button(action: onWrapUp) { Text("common.wrapup") }
+                                .accessibilityHint(Text("common.wrapup.hint"))
+                                .accessibilityIdentifier("wrap-up-button")
                         }
                     }
                     ToolbarItem(placement: .primaryAction) {
@@ -74,6 +85,13 @@ struct SpeedModeButton: View {
 #if DEBUG
 #Preview("Session top bar, speed mode off") {
     SessionContainer(progress: 0.4, onEnd: {}) {
+        Color.clear
+    }
+    .appEnvironment(AppModel.firstLaunch)
+}
+
+#Preview("Session top bar, Letzte 10") {
+    SessionContainer(progress: 0.2, onEnd: {}, onWrapUp: {}) {
         Color.clear
     }
     .appEnvironment(AppModel.firstLaunch)

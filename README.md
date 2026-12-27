@@ -29,9 +29,9 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
 | App version | **0.2.0** (build 1) |
 | Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
-| Logic tests (KoreanCore, `swift test`) | **432** ✅ |
-| App unit tests | **266** ✅ |
-| UI tests (Simulator, end-to-end, accessibility audit) | **36** ✅ |
+| Logic tests (KoreanCore, `swift test`) | **468** ✅ |
+| App unit tests | **291** ✅ |
+| UI tests (Simulator, end-to-end, accessibility audit) | **44** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -43,14 +43,17 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Reviews with spaced repetition (9 stages, Keimling → Geerntet) | ✅ built |
 | Answer modes: multiple choice → syllable tiles → typing (German and Korean) | ✅ built |
 | Home: next step, level progress, 24-hour forecast, stage groups, hints for many new words or a big review pile | ✅ built |
-| Word browser with search, own synonyms and notes | ✅ built |
+| Word browser: grid of levels (locked, in progress, done, harvested, "Du bist hier"), search, own synonyms and notes | ✅ built |
+| Streak with 3 freezes, "Fortschritt" screen with activity and growth charts | ✅ built, owner check open |
 | Settings, daily reminders, onboarding | ✅ built |
 | Skipping known words and levels ("Vorwissen") | ✅ built |
 | Placement test (jumps ahead, ~50 questions to reach level 90) | ✅ built |
 | Practice mode for recent lessons and harvested words | ✅ built |
 | Pronunciation: speaker button on cards, examples and feedback; shown words spoken automatically (can be turned off) | ✅ built, device check open |
 | Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
-| Speed mode (⚡): correct answers continue at once with a floating stage notice | ✅ built, owner check open |
+| Speed mode (⚡): correct answers continue at once with a floating stage notice; without it they wait for "Weiter" | ✅ built, owner check open |
+| Example sentence with the word in bold after a right answer; "Immer schreiben": type every answer from the first quiz on; "Als richtig werten" also in the placement test | ✅ built, owner check open |
+| "Letzte 10": ends a review with the words already begun; "Immer Tastatur": type every Korean answer | ✅ built, owner check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
 | Male and female Korean voice (alternating at random, or fixed in Settings → Stimme) | ✅ built, device check open |
 | Five designs (Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk) and five Korean fonts, chosen in Settings → Design & Schrift | ✅ built, owner check open |
@@ -83,14 +86,16 @@ is missing is their "Done when" check on a device or by a person.
 | 14 · Lern-Sperre, Screen Time API | 0 / 4 | `░░░░░░░░░░` planned, needs a paid account |
 | 15 · Lern-Sperre light (Kurzbefehle) | 0 / 3 | `░░░░░░░░░░` built, device check open |
 | 16 · Designs and Korean font | 2 / 3 | `███████░░░` owner check on a device open |
-| **Total** | **40 / 70** | `██████░░░░` |
+| 17 · Findings 4 (grid, streak, charts, "Letzte 10", keyboard, male voice) | 2 / 4 | `█████░░░░░` male voice needs a device check, mascot later |
+| 18 · Findings 5 (example sentence, "Immer schreiben", placement correction) | 3 / 3 | `██████████` |
+| **Total** | **45 / 77** | `██████░░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
-    "Done" : 40
-    "Built, waiting for a device or human check" : 22
-    "Open" : 8
+    "Done" : 45
+    "Built, waiting for a device or human check" : 23
+    "Open" : 9
 ```
 
 ---

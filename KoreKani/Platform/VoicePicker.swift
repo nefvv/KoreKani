@@ -15,9 +15,28 @@ enum VoiceGender: Sendable, Equatable {
 
 /// A voice's quality; later cases are better (`AVSpeechSynthesisVoice.quality`).
 enum VoiceQuality: Int, Sendable, Comparable {
+    /// `synthetic`: the robotic Eloquence voices, below every recorded voice.
+    case synthetic = -1
     case standard = 0, enhanced, premium
 
     static func < (lhs: VoiceQuality, rhs: VoiceQuality) -> Bool { lhs.rawValue < rhs.rawValue }
+}
+
+/// The Eloquence voices (Eddy, Reed, Flo, …) come with the system in Korean too, but report no
+/// gender. They are the only male Korean voices on many devices, so without this table "Männlich"
+/// silently fell back to the female voice (findings 4).
+enum EloquenceVoice {
+    static func isEloquence(_ id: String) -> Bool { id.contains(".eloquence.") }
+
+    /// The gender by the voice's name, the last part of `com.apple.eloquence.ko-KR.Eddy`.
+    static func gender(ofID id: String) -> VoiceGender {
+        guard isEloquence(id), let name = id.split(separator: ".").last else { return .unspecified }
+        switch name.lowercased() {
+        case "eddy", "reed", "rocko", "grandpa": return .male
+        case "flo", "sandy", "shelley", "grandma": return .female
+        default: return .unspecified
+        }
+    }
 }
 
 /// An installed voice as a plain value, so the choice logic needs no AVFoundation.

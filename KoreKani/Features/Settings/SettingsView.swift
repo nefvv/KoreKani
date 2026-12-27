@@ -56,6 +56,14 @@ struct SettingsView: View {
         }
     }
 
+    /// R10.5, R10.6: Korean should be typed, but no Korean keyboard is active. The keyboard list is not
+    /// observable, so `now` (refreshed on activation) is read to check again after the learner
+    /// added the keyboard in iOS Settings.
+    private var needsKoreanKeyboard: Bool {
+        _ = model.now
+        return model.prefersTypingKorean && !model.koreanKeyboardAvailable
+    }
+
     private func learningSection(settings: AppSettings) -> some View {
         @Bindable var settings = settings
         return Section {
@@ -67,18 +75,30 @@ struct SettingsView: View {
                 Text("settings.batchSize", tableName: "Settings")
             }
             .legiblePickerStyle()
+            Toggle(isOn: $settings.alwaysWrite) {
+                Text("settings.alwaysWrite", tableName: "Settings")
+            }
+            .accessibilityIdentifier("always-write-toggle")
             Picker(selection: $settings.koreanInput) {
                 Text("settings.koreanInput.auto", tableName: "Settings").tag(KoreanInputMode.auto)
                 Text("settings.koreanInput.tiles", tableName: "Settings").tag(KoreanInputMode.tiles)
+                Text("settings.koreanInput.keyboard", tableName: "Settings").tag(KoreanInputMode.keyboard)
             } label: {
                 Text("settings.koreanInput", tableName: "Settings")
             }
             .legiblePickerStyle()
+            if needsKoreanKeyboard {
+                Text("settings.koreanInput.keyboard.hint", tableName: "Settings")
+                    .font(.footnote)
+                    .foregroundStyle(theme.secondaryText)
+            }
             Toggle(isOn: $settings.allowCorrection) {
                 Text("settings.allowCorrection", tableName: "Settings")
             }
         } header: {
             Text("settings.section.learning", tableName: "Settings").themedSecondary()
+        } footer: {
+            Text("settings.alwaysWrite.footer", tableName: "Settings").themedSecondary()
         }.themedRows()
     }
 

@@ -130,6 +130,19 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 
 ---
 
+## Phase 17 – Owner requests (findings 4)
+
+- [ ] **T17.1** Quiz: no auto-continue without speed mode (R5.5), "Letzte 10" (R5.12), "Immer Tastatur" (R10.5), male voice (R19.3). Built; done when the male voice is heard on a device.
+- [x] **T17.2** Wörter tab as a grid of levels (R7.1, R7.8)
+- [x] **T17.3** Streak with freezes, "Fortschritt" with charts (R23, R24)
+- [ ] **T17.4** Mascot (owner: "later")
+
+## Phase 18 – Owner requests (findings 5)
+
+- [x] **T18.1** Example sentence with the word in bold after a right answer (R5.13)
+- [x] **T18.2** "Immer schreiben" (R10.6)
+- [x] **T18.3** "Als richtig werten" in the placement test (R14.3) and the typed lesson quiz
+
 ## Later (not v1, keep the architecture open for these)
 
 - **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
@@ -210,3 +223,10 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-18 | T13.4 | The iPhone 17 Simulator has one Korean voice (Yuna, female, super-compact); the male voice can only be checked on a device | Found with `speechVoices()` in a temporary test |
 | 2026-12-18 | – | Xcode string extraction cannot follow a ternary inside `Text(…, tableName:)`; write two `Text` calls | Xcode filed two Quiz keys into Localizable.xcstrings without a translation |
 | 2026-12-18 | T7.1 | Automated `performAccessibilityAudit` in UI tests; ignores only for system parts (keyboard, tab-bar blur, disabled button) and documented false positives, each matched narrowly with a reason | Keeps the audit useful as a regression check without silencing whole issue types |
+| 2026-12-24 | T17.1 | Without speed mode a correct answer waits for "Weiter" instead of continuing after 0.6–1.2 s | Findings 4: "fast mode is off but it still goes fast"; the switch now makes a clear difference |
+| 2026-12-24 | T17.1 | "Letzte 10" keeps the active window (max 10 items) and drops the unseen rest | The window holds exactly the half-answered words the owner wants to finish |
+| 2026-12-24 | T17.1 | Eloquence voices get their gender from a name table | They report gender "unspecified" (checked with `speechVoices()` on macOS 27), so "Männlich" always fell back to Yuna |
+| 2026-12-24 | T17.2 | "Geschafft" = every word at stage ≥ 5, not the unlock threshold | Every level below the current one has passed the threshold, so that mark would say nothing |
+| 2026-12-24 | T17.3 | One freeze comes back every 7 days (not all three at once); practice counts for the streak | Reading of "refreshed every 7 days until 3/3"; on days with nothing due, practice is the only way to learn |
+| 2026-12-27 | T18.2 | "Immer schreiben" keeps the facets: at stages 1–2 only the meaning is asked | The owner wants to write instead of choosing, not more questions per word |
+| 2026-12-27 | T18.3 | "Als richtig werten" stays limited to typed answers, also in the placement test | A wrong tap is no unlisted synonym (R5.11); the test types after three right answers anyway |

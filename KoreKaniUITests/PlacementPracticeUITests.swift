@@ -107,8 +107,7 @@ final class PlacementPracticeUITests: XCTestCase {
         return app
     }
 
-    /// Taps the right or a wrong option and waits for the next question; after a wrong answer
-    /// it taps "Weiter".
+    /// Taps the right or a wrong option, then "Weiter" (R5.5), and waits for the next question.
     @MainActor private func answerChoice(_ app: XCUIApplication, right: Bool, name: String) {
         let prompt = app.descendants(matching: .any)["question-prompt"].firstMatch
         let option = app.buttons[right ? "mc-option-correct" : "mc-option-other"].firstMatch
@@ -117,7 +116,7 @@ final class PlacementPracticeUITests: XCTestCase {
         let promptText = prompt.label
         snap(app, name)
         option.tap()
-        if !right { tap(app.buttons["Weiter"]) }
+        tap(app.buttons["Weiter"])
         wait(for: prompt, "exists == false OR label != %@", promptText)
     }
 

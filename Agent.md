@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-12-17. App version 0.2.0 (build 1).
+(how app code is organised). State as of 2026-12-27. App version 0.2.0 (build 1).
 
 ## What this is
 
@@ -62,7 +62,18 @@ add a row for every new one.
 - Accessibility (2026-12-18): `KoreKaniUITests/AccessibilityAuditTests` runs Apple's accessibility audit on the
   main screens in all five designs, dark mode and the largest text size. New screens: add them there; use
   `.themedSecondary()` for headers/footers/values on themed surfaces and `.legiblePickerStyle()` for pickers.
-- Tests: 432 in KoreanCore (`swift test`), 266 app unit tests, 36 UI tests (end-to-end
+- Phase 17 (2026-12-24, findings 4, spec R5.5 changed, R5.12, R7.1/R7.8 changed, R10.5, R19.3, R23, R24, design §17;
+  branch `findings-4`): a correct answer waits for "Weiter" unless speed mode is on; "Letzte 10"
+  (`ReviewSession.wrapUp()`); "Immer Tastatur"; male voice via the Eloquence name table (`EloquenceVoice`: these
+  voices report no gender; the Simulator has only Yuna, so check on a device); Wörter tab as a level grid
+  (`BrowseGrid`); streak with freezes and "Fortschritt" (`KoreanCore/Stats`, `Features/Stats/`). The streak is
+  replayed from the review logs, nothing is stored except practice days and past vacations (`AppSettings`).
+  Built by three Sonnet agents, reviewed by Opus. Open: owner check on a device; mascot (T17.4, "later").
+- Phase 18 (2026-12-27, findings 5, spec R5.13, R10.6, R14.3 changed, design §18; same branch): example sentence with
+  the word in bold after a right answer (`ExampleHighlighter`, `KoreanText(emphasized:)`), "Immer schreiben"
+  (`settings.alwaysWrite`: `typeMeaning` in the planner, `typed` in `LessonQuiz` and `PlacementTest`), "Als richtig
+  werten" in the placement test and the typed lesson quiz.
+- Tests: 468 in KoreanCore (`swift test`), 291 app unit tests, 44 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
@@ -154,12 +165,17 @@ session in the repo reads it. Rules for every agent:
 ## Owner feedback and backlog
 
 The owner writes findings to `../KoreKani-human/KoreKani-human-findings*.md` (outside the repo). Done so far:
-stage change shown on correct answers (↑/↓ + stage, 1.2 s auto-continue), Home stage groups
+stage change shown on correct answers (↑/↓ + stage), Home stage groups
 expand to Keimling I–IV / Pflanze I–II. Simulator log noise ("cannot add handler…",
 "System gesture gate timed out", and with speech: "Error fetching voices … Using fallback voices",
 `EnhanceDialogueProcessor`, `LoudnessManager`, "AudioQueue underflow", `AddInstanceForFactory`,
 `IOSurfaceClientSetSurfaceNotify`, `PointerUI`) is not from the app. The AVAudioSession
 "UI unresponsiveness … main thread" warning was ours; activation now runs on a serial queue.
+
+More log noise seen with findings 4, also not from the app: `AVAudioBuffer … mDataByteSize (0)`,
+"unsafeForcedSync called from Swift Concurrent context", `UIKBDynamicRenderFactory`, `TUIPredictionViewCell`
+constraints (the system keyboard), "variant selector cell index", `UAFAssetSetConsistencyToken`. Unexplained: one
+"Charts: Custom UnitPoint … AxisValueLabel's anchor" line; our charts set no anchor.
 
 Findings 2 (built 2026-11-19 on branch `app-v1-findings2`, spec R13–R15, design §11, tasks T9):
 1. "Vorwissen" in Settings (own section before About): skip levels 1–n or single words ("Kenne ich").

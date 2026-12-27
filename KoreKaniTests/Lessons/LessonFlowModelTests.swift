@@ -216,4 +216,31 @@ struct LessonFlowModelTests {
         #expect(flow.shownOutcome == .correct)
         #expect(flow.stageChange == StageChange(from: 0, to: 1))
     }
+
+    // MARK: "Immer schreiben" (R10.6)
+
+    @Test func typedQuizCanOverruleAWrongAnswer() throws {
+        let model = makeModel()
+        model.settings.alwaysWrite = true
+        let flow = LessonFlowModel(model: model)
+        for _ in flow.items { flow.nextCard() }
+        let question = try #require(flow.question)
+        #expect(question.mode == .typingGerman)
+        #expect(!flow.canCorrect)
+        #expect(flow.submit(.text("ganz falsch")) == .wrong(diff: nil))
+        #expect(model.state(for: question.itemID)?.stage == 0)
+
+        // The setting "Antwort korrigieren erlauben" decides (R5.11).
+        model.settings.allowCorrection = false
+        #expect(!flow.canCorrect)
+        flow.correct()
+        #expect(model.state(for: question.itemID)?.stage == 0)
+
+        model.settings.allowCorrection = true
+        #expect(flow.canCorrect)
+        flow.correct()
+        #expect(flow.outcome == .correct)
+        #expect(flow.stageChange == StageChange(from: 0, to: 1))
+        #expect(model.state(for: question.itemID)?.stage == 1)
+    }
 }

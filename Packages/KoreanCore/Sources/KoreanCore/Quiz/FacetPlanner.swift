@@ -32,8 +32,11 @@ public struct PlannedQuestion: Sendable, Equatable, Hashable {
 
 /// Which facets a review asks at which stage, and how (design §5, R5.3, R10.1).
 public enum FacetPlanner {
-    /// The lesson quiz asks every item once: Meaning, multiple choice (R4.5).
-    public static let lessonQuiz = PlannedQuestion(facet: .meaning, mode: .multipleChoice)
+    /// The lesson quiz asks every item once: Meaning, multiple choice (R4.5), or typed with
+    /// "Immer schreiben" (R10.6).
+    public static func lessonQuiz(typed: Bool = false) -> PlannedQuestion {
+        PlannedQuestion(facet: .meaning, mode: typed ? .typingGerman : .multipleChoice)
+    }
 
     /// | Stage | Meaning         | Recall           |
     /// |-------|-----------------|------------------|
@@ -44,23 +47,36 @@ public enum FacetPlanner {
     ///
     /// ¹ syllable tiles instead when no Korean keyboard is active or `preferTiles` is set.
     ///
+    /// With `preferTyping` ("Immer Tastatur", R10.5) every Recall question is typed from stage 3 on,
+    /// as long as a Korean keyboard is active; `preferTiles` wins if both are set. With `typeMeaning`
+    /// ("Immer schreiben", R10.6) Meaning is typed from stage 1 on.
+    ///
     /// Meaning comes first in the result. Stages 0 and 9 (and anything out of range) have no
     /// reviews and return an empty plan.
-    public static func plan(stage: Int, koreanKeyboardAvailable: Bool, preferTiles: Bool) -> [PlannedQuestion] {
+    public static func plan(
+        stage: Int,
+        koreanKeyboardAvailable: Bool,
+        preferTiles: Bool,
+        preferTyping: Bool = false,
+        typeMeaning: Bool = false
+    ) -> [PlannedQuestion] {
+        let earlyMeaning: AnswerMode = typeMeaning ? .typingGerman : .multipleChoice
+        let canType = koreanKeyboardAvailable && !preferTiles
+        let earlyRecall: AnswerMode = canType && preferTyping ? .typingKorean : .syllableTiles
         let meaning: AnswerMode
         let recall: AnswerMode
         switch stage {
         case 1...2:
-            return [PlannedQuestion(facet: .meaning, mode: .multipleChoice)]
+            return [PlannedQuestion(facet: .meaning, mode: earlyMeaning)]
         case 3:
-            meaning = .multipleChoice
-            recall = .syllableTiles
+            meaning = earlyMeaning
+            recall = earlyRecall
         case 4:
             meaning = .typingGerman
-            recall = .syllableTiles
+            recall = earlyRecall
         case 5...8:
             meaning = .typingGerman
-            recall = koreanKeyboardAvailable && !preferTiles ? .typingKorean : .syllableTiles
+            recall = canType ? .typingKorean : .syllableTiles
         default:
             return []
         }

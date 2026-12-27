@@ -37,7 +37,7 @@ final class TypingFieldUITests: XCTestCase {
                 _ = app.buttons["Weiter"].waitForExistence(timeout: 3)
             case "M":
                 app.buttons["mc-option-correct"].tap()
-                usleep(1_100_000)
+                _ = app.buttons["Weiter"].waitForExistence(timeout: 3)
             case "S":
                 app.buttons.allElementsBoundByIndex.first { $0.label.count == 1 && $0.isHittable }?.tap()
                 app.buttons["Prüfen"].tap()

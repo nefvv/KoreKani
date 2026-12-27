@@ -46,7 +46,7 @@ public struct ReviewSession: Sendable {
     private var window: [Int] = []
     /// Unanswered questions of the window items.
     private var pending: [PendingQuestion] = []
-    private let totalFacets: Int
+    private var totalFacets: Int
     private var answeredFacets = 0
     private var presentedCount = 0
     private var lastItem: Int?
@@ -87,9 +87,29 @@ public struct ReviewSession: Sendable {
         phase == .feedback && correctionAvailable
     }
 
-    /// Number of items in the session.
+    /// Number of items in the session (after `wrapUp()` only those that are still asked).
     public var totalItems: Int {
         records.count
+    }
+
+    /// Items that have not entered the active window yet: what `wrapUp()` would leave for later.
+    public var waitingItems: Int {
+        records.count - nextWaiting
+    }
+
+    /// "Letzte 10" (R5.12): the session ends with the items of the active window (at most
+    /// `windowSize`), so every word already begun gets its missing facets asked. Items that were
+    /// not shown yet leave the session unanswered and stay due. The current question, its
+    /// feedback and everything already answered are untouched.
+    ///
+    /// Returns the number of items left to finish. Does nothing more when called again.
+    @discardableResult
+    public mutating func wrapUp() -> Int {
+        guard phase != .finished else { return 0 }
+        let dropped = records[nextWaiting...]
+        totalFacets -= dropped.reduce(0) { $0 + $1.entry.plan.count }
+        records.removeSubrange(nextWaiting...)
+        return window.count
     }
 
     /// Answered facets divided by all required facets, 0…1. 1 for an empty session.

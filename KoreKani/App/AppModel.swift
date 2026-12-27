@@ -36,6 +36,9 @@ import Observation
     /// Notification permission as last read (R9.4). Refreshed on every scene activation and
     /// after `setRemindersEnabled(_:)`.
     private(set) var reminderAuthorization = ReminderAuthorizationStatus.notDetermined
+    /// The start of every day with a review, a lesson or a finished practice (R23.1). Read by
+    /// `start()` and after a reset, then only extended: `refresh()` runs far too often to re-read it.
+    private(set) var activeDays: Set<Date> = []
     /// The Lern-Sperre as last evaluated (R21); `refresh()` keeps it current, also for the Shortcuts action.
     private(set) var lockGate = LockGate.off
 
@@ -98,6 +101,7 @@ import Observation
     /// Call once before the first screen: launch reconciliation (R3.2, R3.7), snapshot, reminders.
     func start() {
         store.reconcile(at: clock.now())
+        loadActiveDays()
         progressChanged()
     }
 
@@ -213,11 +217,18 @@ import Observation
 
     /// The quiz at the end of a lesson (R4.5).
     func makeLessonQuiz(items: [ContentItem]) -> LessonQuiz {
-        LessonQuiz(items: items, context: SessionBuilder.context(states: states, content: content), rng: nextGenerator())
+        LessonQuiz(
+            items: items,
+            context: SessionBuilder.context(states: states, content: content),
+            rng: nextGenerator(),
+            typed: settings.alwaysWrite,
+            userSynonyms: Dictionary(uniqueKeysWithValues: items.map { ($0.id, state(for: $0.id)?.userSynonyms ?? []) })
+        )
     }
 
     /// Saves a passed lesson quiz item right away (R4.6, R4.7).
     func passLesson(itemID: String) {
+        if state(for: itemID)?.isLessonReady == true { markActiveToday() }
         store.passLesson(itemID: itemID, at: clock.now())
         progressChanged()
     }
@@ -231,15 +242,24 @@ import Observation
             content: content,
             now: now,
             koreanKeyboardAvailable: koreanKeyboardAvailable,
-            preferTiles: settings.koreanInput == .tiles
+            preferTiles: settings.koreanInput == .tiles,
+            preferTyping: prefersTypingKorean,
+            typeMeaning: settings.alwaysWrite
         )
         return ReviewSession(entries: entries, context: SessionBuilder.context(states: states, content: content), rng: nextGenerator())
     }
 
     /// Saves one determined result right away (R5.9, R11.4); may unlock a level.
     func save(_ result: ItemResult) {
+        if state(for: result.itemID)?.isInReview == true { markActiveToday() }
         store.save(result: result, at: clock.now())
         progressChanged()
+    }
+
+    /// Korean is typed at every stage that asks it: "Immer Tastatur" (R10.5), or "Immer schreiben"
+    /// (R10.6) unless the learner explicitly chose syllable tiles.
+    var prefersTypingKorean: Bool {
+        settings.koreanInput == .keyboard || (settings.alwaysWrite && settings.koreanInput != .tiles)
     }
 
     /// Checked when a session is built (design §9).
@@ -251,7 +271,7 @@ import Observation
     /// `markKeyboardHintShown()`: afterwards this returns false.
     func showsKeyboardHint(for question: Question) -> Bool {
         guard !settings.keyboardHintShown,
-              settings.koreanInput == .auto,
+              settings.koreanInput != .tiles,
               question.facet == .recall,
               question.mode == .syllableTiles,
               !koreanKeyboardAvailable,
@@ -260,7 +280,12 @@ import Observation
               let stage = state(for: question.itemID)?.stage
         else { return false }
         let typed = PlannedQuestion(facet: .recall, mode: .typingKorean)
-        return FacetPlanner.plan(stage: stage, koreanKeyboardAvailable: true, preferTiles: false).contains(typed)
+        return FacetPlanner.plan(
+            stage: stage,
+            koreanKeyboardAvailable: true,
+            preferTiles: false,
+            preferTyping: prefersTypingKorean
+        ).contains(typed)
     }
 
     func markKeyboardHintShown() {
@@ -338,7 +363,7 @@ import Observation
 
     /// A placement test over every level of the content (R14.2).
     func makePlacementTest() -> PlacementTest {
-        PlacementTest(levels: content.levels, locale: content.locale, rng: nextGenerator())
+        PlacementTest(levels: content.levels, locale: content.locale, rng: nextGenerator(), typed: settings.alwaysWrite)
     }
 
     /// Words of levels 1…`level`, for the confirmation texts of R13.3 and R14.4.
@@ -369,9 +394,62 @@ import Observation
             now: now,
             koreanKeyboardAvailable: koreanKeyboardAvailable,
             preferTiles: settings.koreanInput == .tiles,
+            preferTyping: prefersTypingKorean,
+            typeMeaning: settings.alwaysWrite,
             using: &rng
         )
         return ReviewSession(entries: entries, context: SessionBuilder.context(states: states, content: content), rng: rng)
+    }
+
+    // MARK: - Streak and progress (R23, R24)
+
+    /// R23, replayed from the active days; the running vacation counts as paused too.
+    var streak: LearningStreak {
+        var paused = settings.vacationPeriods
+        if let start = settings.vacationStart {
+            paused.append(DateInterval(start: start, end: max(start, now)))
+        }
+        return LearningStreak.evaluate(activeDays: activeDays, pausedDays: paused, today: now, calendar: calendar)
+    }
+
+    /// Call when a practice session reaches its summary. It counts for the streak only; stages
+    /// and statistics stay as they are (R15.3).
+    func recordPracticeFinished() {
+        let date = clock.now()
+        if !settings.practiceDays.contains(where: { calendar.isDate($0, inSameDayAs: date) }) {
+            settings.practiceDays.append(date)
+        }
+        markActiveToday()
+        refresh()
+    }
+
+    /// Words at stage 5 or higher ("gefestigt", R24.1).
+    var finishedWordCount: Int { states.filter(\.isKnown).count }
+
+    /// Words at stage 9.
+    var harvestedWordCount: Int { states.filter(\.isHarvested).count }
+
+    /// Every word of the content.
+    var totalWordCount: Int { content.levels.reduce(0) { $0 + $1.items.count } }
+
+    /// Reads the whole history; only "Fortschritt" needs it.
+    func progressHistory() -> ProgressHistory {
+        ProgressHistory.build(
+            logs: store.historyLogs(),
+            lessonDates: store.lessonDates(),
+            finishedNow: finishedWordCount,
+            harvestedNow: harvestedWordCount,
+            today: clock.now(),
+            calendar: calendar
+        )
+    }
+
+    private func loadActiveDays() {
+        activeDays = Set((store.activeDates() + settings.practiceDays).map { calendar.startOfDay(for: $0) })
+    }
+
+    private func markActiveToday() {
+        activeDays.insert(calendar.startOfDay(for: clock.now()))
     }
 
     // MARK: - Settings and lifecycle (R8, R9)
@@ -385,7 +463,10 @@ import Observation
         settings.lockEmergencyUntil = nil
         settings.lockGoalMetDayStart = nil
         lockPasswords.deletePassword()
+        settings.practiceDays = []
+        settings.vacationPeriods = []
         store.resetAll(at: clock.now())
+        loadActiveDays()
         progressChanged()
     }
 
@@ -463,6 +544,8 @@ import Observation
         guard let start = settings.vacationStart else { return }
         let end = clock.now()
         store.shiftReviews(by: max(0, end.timeIntervalSince(start)), at: end)
+        // A clock that moved back (DEBUG time travel) leaves no period to remember.
+        if end >= start { settings.vacationPeriods.append(DateInterval(start: start, end: end)) }
         settings.vacationStart = nil
         progressChanged()
     }

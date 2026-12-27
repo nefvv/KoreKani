@@ -182,4 +182,63 @@ import Foundation
         }
         #expect(quiz.passedItemIDs == levelOne.prefix(5).map(\.id))
     }
+
+    // MARK: - Typed ("Immer schreiben", R10.6)
+
+    private func typedQuiz(synonyms: [String: [String]] = [:]) -> LessonQuiz {
+        LessonQuiz(items: Self.batch, context: Self.context, rng: SeededGenerator(seed: 1), typed: true, userSynonyms: synonyms)
+    }
+
+    @Test func typedQuizAsksWithoutOptionsAndChecksText() throws {
+        var quiz = typedQuiz()
+        while let question = quiz.current {
+            #expect(question.mode == .typingGerman)
+            #expect(question.options.isEmpty)
+            let result = quiz.submit(.text(question.item.meaning(for: "de").primary))
+            #expect(result?.passedItemID == question.itemID)
+            quiz.advance()
+        }
+        #expect(quiz.passedItemIDs == Self.batch.map(\.id))
+    }
+
+    @Test func typedHangulIsARetry() throws {
+        var quiz = typedQuiz()
+        let first = try #require(quiz.current)
+        #expect(quiz.submit(.text("한국"))?.outcome == .wrongScript)
+        #expect(quiz.phase == .asking)
+        #expect(quiz.current == first)
+    }
+
+    @Test func typedAnswerAcceptsOwnSynonyms() throws {
+        let id = Self.batch[0].id
+        var quiz = typedQuiz(synonyms: [id: ["Eigenwort"]])
+        #expect(quiz.submit(.text("eigenwort"))?.passedItemID == id)
+    }
+
+    @Test func correctLastPassesTheItemOnce() throws {
+        var quiz = typedQuiz()
+        let first = try #require(quiz.current)
+        #expect(!quiz.canCorrectLast)
+        quiz.submit(.text("ganz falsch"))
+        #expect(quiz.canCorrectLast)
+        #expect(quiz.correctLast()?.passedItemID == first.itemID)
+        #expect(quiz.lastOutcome == .correct)
+        #expect(quiz.correctLast() == nil)
+        quiz.advance()
+        var asked: [String] = []
+        while let question = quiz.current {
+            asked.append(question.itemID)
+            quiz.submit(.text(question.item.meaning(for: "de").primary))
+            quiz.advance()
+        }
+        #expect(!asked.contains(first.itemID))
+        #expect(quiz.passedItemIDs.count == Self.batch.count)
+    }
+
+    @Test func multipleChoiceCannotBeCorrected() throws {
+        var quiz = makeQuiz()
+        quiz.submit(try wrongChoice(for: try #require(quiz.current)))
+        #expect(!quiz.canCorrectLast)
+        #expect(quiz.correctLast() == nil)
+    }
 }

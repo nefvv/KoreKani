@@ -48,13 +48,17 @@ public struct PlacementTest: Sendable {
     public private(set) var current: Question?
     /// The outcome shown during `feedback`; `nil` in the other phases.
     public private(set) var lastOutcome: AnswerOutcome?
-    /// True once the learner answered `typingStreak` times right in a row.
-    public private(set) var isTyping = false
+    /// True once the learner answered `typingStreak` times right in a row (or from the start).
+    public private(set) var isTyping: Bool
+    /// The streak a wrong answer ended, for `correctLast()`.
+    private var streakBefore = 0
 
     /// - Parameters:
     ///   - levels: the content's levels in order (`Content.levels`).
     ///   - locale: the content locale for meanings.
-    public init<R: RandomNumberGenerator & Sendable>(levels: [Level], locale: String, rng: R) {
+    ///   - typed: type from the first question on ("Immer schreiben", R10.6).
+    public init<R: RandomNumberGenerator & Sendable>(levels: [Level], locale: String, rng: R, typed: Bool = false) {
+        isTyping = typed
         self.levels = levels.filter { !$0.items.isEmpty }
         self.locale = locale
         self.rng = AnyRandomGenerator(rng)
@@ -113,9 +117,28 @@ public struct PlacementTest: Sendable {
             if streak >= Self.typingStreak { isTyping = true }
         } else {
             wrongInLevel += 1
+            streakBefore = streak
             streak = 0
         }
         return outcome
+    }
+
+    /// True right after a wrong typed answer, until `correctLast()` was used (R5.11, R14.3).
+    public var canCorrectLast: Bool {
+        phase == .feedback && current?.mode == .typingGerman && lastOutcome == .wrong(diff: nil)
+    }
+
+    /// "Als richtig werten": the wrong typed answer just given counts as correct. The probe is only
+    /// decided in `advance()`, so a level that this answer would have failed goes on.
+    /// Returns `nil` (and changes nothing) unless `canCorrectLast`.
+    @discardableResult
+    public mutating func correctLast() -> AnswerOutcome? {
+        guard canCorrectLast else { return nil }
+        wrongInLevel -= 1
+        correctInLevel += 1
+        streak = streakBefore + 1
+        lastOutcome = .correct
+        return .correct
     }
 
     /// Leaves `feedback`: the next question, the next probe, or the end.

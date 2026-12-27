@@ -79,7 +79,7 @@ final class PracticeAfterFirstLessonsTests: XCTestCase {
         XCTAssertTrue(option.waitForExistence(timeout: 10))
         let text = prompt.label
         option.tap()
-        if !right { tap(app.buttons["Weiter"]) }
+        tap(app.buttons["Weiter"])
         let gone = NSPredicate(format: "exists == false OR label != %@", text)
         _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: gone, object: prompt)], timeout: 10)
     }

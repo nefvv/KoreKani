@@ -72,13 +72,15 @@ Terms:
 - **R5.2** A review session SHALL contain all items due at session start, in random order (design §6).
 - **R5.3** Required facets and answer modes per stage SHALL follow design §5. Recall is not asked in stages 1–2. An item SHALL NOT reach stage 5 ("known") without its meaning having been typed correctly at least once (typing starts at stage 4).
 - **R5.4** Each question SHALL clearly show which facet is asked, with its own color and label: "Bedeutung?" for Meaning, "Auf Koreanisch?" for Recall.
-- **R5.5** WHEN an answer is correct, THE app SHALL show green feedback with success haptics and continue automatically after a short moment (≤ 0.6 s) or on tap.
+- **R5.5** WHEN an answer is correct, THE app SHALL show green feedback with success haptics and wait: it continues only on "Weiter", a tap on the banner or the return key. Only speed mode (R18) continues by itself. (Changed by findings 4; before: automatically after ≤ 0.6 s.)
 - **R5.6** WHEN an answer is wrong, THE app SHALL show red feedback with error haptics, the correct answer, and the item's Korean word + primary meaning. It SHALL wait for "Weiter".
 - **R5.7** WHEN an answer is wrong, the same question SHALL be asked again later in the same session until it's answered correctly.
 - **R5.8** An item's result SHALL be determined when all its required facets have been answered correctly. It counts as **correct** only if no wrong answer was given for it in this session. Stage changes follow design §3.
 - **R5.9** THE learner SHALL be able to end a session at any time ("Beenden"). Items with a determined result SHALL be saved immediately. Partly answered items SHALL stay unchanged and remain due.
 - **R5.10** WHEN a session ends, THE app SHALL show a summary: number correct and wrong, plus a list of items that went up or down with their new stage group.
 - **R5.11** WHEN the setting "Antwort korrigieren erlauben" is on (default on) and a **typed** answer (German or Korean typing mode) was wrong, THE app SHALL offer "Als richtig werten" once for that question. It undoes the wrong answer as if it had been correct. It SHALL NOT be offered after multiple-choice or syllable-tile answers: it exists for typos and unlisted synonyms, which only typing can produce.
+- **R5.12** WHILE a review or practice session still has words that were not shown yet, its top bar SHALL offer "Letzte 10". It limits the session to the words already begun (at most 10), so each gets both its Korean and its German question; the words not shown yet stay due. The progress bar follows the shorter session. The button disappears once used or when no unseen words are left.
+- **R5.13** WHEN an answer is accepted and its feedback is shown, THE app SHALL show an example sentence of the word with its translation and a speaker button; the word is in bold (nouns without their particle, verbs and adjectives in their inflected form). In speed mode there is no feedback and so no sentence. (Findings 5)
 
 ## R6 Answer checking
 
@@ -92,9 +94,9 @@ Terms:
 
 ## R7 Word browser & detail
 
-- **R7.1** A tab "Wörter" SHALL list all unlocked levels with their items. Each item shows its Korean word, primary meaning and stage-group color plus icon. Locked levels SHALL appear as a single greyed row ("Level 4 · 20 Wörter · gesperrt").
+- **R7.1** A tab "Wörter" SHALL show all levels as a grid of squares, grouped in tens ("Level 1–10"). Each square shows the level number, a status icon and its progress, never colour alone: **gesperrt** (lock), **in Arbeit** (open), **geschafft** (every word at stage ≥ 5), **geerntet** (every word at stage 9). The learner's current level (highest unlocked) is additionally marked "Du bist hier". Tapping an open square opens the level's words (Korean word, primary meaning, stage-group colour plus icon). Locked squares cannot be opened. (Changed by findings 4; before: one long list.)
 - **R7.2** The list SHALL be searchable by Korean word or German meaning (normalized as in design §7.1).
-- **R7.8** THE Wörter list SHALL open at the learner's current level (the highest unlocked level) the first time it is shown after launch; afterwards it keeps the learner's scroll position. Search results are unaffected.
+- **R7.8** THE grid SHALL open scrolled to the learner's current level the first time it is shown after launch; afterwards it keeps the scroll position. While a search text is entered, the matching words are listed instead of the grid.
 - **R7.3** The item detail SHALL show all lesson-card content plus: stage name, next review date and time, number of correct and wrong review results, the user's own synonyms (add/remove), and the user's own note (editable).
 - **R7.4** User synonyms SHALL be used for Meaning answer checking (R6.1).
 - **R7.5** WHEN an item is at stage 9 ("Geerntet"), THE item detail SHALL offer "Wieder lernen". After one confirmation the item returns to stage 1 with its next review in 4 hours, as after a lesson (design §3). Its statistics, synonyms and note are kept.
@@ -122,6 +124,8 @@ Terms:
 
 - **R10.1** WHEN a Recall question would use typing mode and no Korean keyboard is active on the device, THE app SHALL use syllable-tile mode instead.
 - **R10.2** In that case THE app SHALL show a one-time hint explaining how to add the Korean keyboard (Einstellungen → Allgemein → Tastatur → Tastaturen → Neue Tastatur → Koreanisch) and that tiles are used until then.
+- **R10.5** Setting "Koreanische Eingabe": "Automatisch" (default: typing from stage 5), "Immer Silbenbausteine", "Immer Tastatur" (every Recall question is typed, from stage 3). WHEN "Immer Tastatur" is chosen and no Korean keyboard is active, the setting SHALL say how to add one, and tiles are used until then.
+- **R10.6** Setting "Immer schreiben" (default off): Meaning is typed at every stage, including the lesson quiz and the placement test, and Recall as with "Immer Tastatur" (R10.5) unless "Immer Silbenbausteine" is chosen. Which facets a stage asks does not change. The typing rules of R6 and "Als richtig werten" (R5.11) apply in the lesson quiz too. (Findings 5)
 - **R10.3** WHEN a typing question appears, THE app SHALL switch the keyboard to fit the facet: a Korean keyboard for Recall, a non-Korean keyboard for Meaning (design §9). The learner SHALL NOT have to switch keyboards by hand between questions.
 - **R10.4** Answer fields SHALL have autocorrection, autocapitalization, spell checking and predictive text switched off, so the system neither fixes nor suggests answers.
 
@@ -162,7 +166,7 @@ Terms:
 
 - **R14.1** The last onboarding page SHALL offer a secondary action "Ich kenne schon Wörter – Einstufungstest", which ends onboarding and starts the placement test. The "Vorwissen" screen (R13.1) SHALL offer "Einstufungstest starten" at any later time.
 - **R14.2** The test SHALL probe single levels: per probe it asks 5 randomly chosen words of that level (all of them if the level has fewer) as Meaning questions. A probe is **passed** with 4 correct answers out of 5 and **failed** with 2 wrong ones; it ends as soon as one of them is reached. Which level comes next follows design §11: it jumps ahead (levels 1, 2, 4, 8, 16, … and the last level) while probes pass, then narrows down between the highest passed and the lowest failed level. With 100 levels it SHALL need at most about 60 questions; a learner who knows nothing is done after 2. Every level up to the highest passed one counts as passed, also levels that were jumped over.
-- **R14.3** The test SHALL start in multiple-choice mode. After 3 correct answers in a row it SHALL switch to typing the German meaning for the rest of the test. Typo tolerance and the wrong-script retry apply as in reviews (R6.1–R6.3, R6.5). "Als richtig werten" is not offered.
+- **R14.3** The test SHALL start in multiple-choice mode. After 3 correct answers in a row it SHALL switch to typing the German meaning for the rest of the test. Typo tolerance and the wrong-script retry apply as in reviews (R6.1–R6.3, R6.5). "Als richtig werten" is offered after a wrong typed answer (R5.11) and counts for the level. (Changed by findings 5; before: not offered.)
 - **R14.4** The test SHALL end when the search is done (design §11), after passing the last level, or when the learner taps "X". It SHALL then show the result: the level the learner starts at, and how many words of the passed levels will be marked as known.
 - **R14.5** Only after the learner confirms the result ("Übernehmen") SHALL the words of every passed level be marked as known (R13.5). "Verwerfen" changes nothing. When no level was passed, the result says the learner starts at level 1 and only offers "Fertig".
 - **R14.6** Answers in the placement test SHALL NOT change stages or statistics of any word. Words of locked levels may appear in the test (as questions and distractors); this is the only exception to R3.6.
@@ -203,6 +207,7 @@ Terms:
 
 - **R19.1** WHERE the device has more than one Korean voice, pronunciation (R16) SHALL use a female or a male voice. Setting "Stimme" in Settings: "Abwechselnd" (default: each spoken word randomly uses the female or the male voice), "Weiblich", "Männlich".
 - **R19.2** WHERE no male Korean voice is installed, the setting SHALL say how to add one (iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch) and the app SHALL use the female voice.
+- **R19.3** Voices that report no gender but are known by name (Eloquence: Eddy, Reed, Rocko, Grandpa male; Flo, Sandy, Shelley, Grandma female) SHALL count with that gender. A recorded voice of the same gender is always preferred.
 
 ## R20 Lern-Sperre: other apps locked until the day's Korean is done (owner request, planned)
 
@@ -236,3 +241,18 @@ always switch the automation off; it is a self-commitment.
 - **R22.4** Settings SHALL offer "Koreanische Schrift", independent of the design: **Standard** (the iPhone's own Korean font, default), **Myeongjo** (serif, Nanum Myeongjo), **Rund** (Jua), **Schild** (Do Hyeon), **Kräftig** (Black Han Sans). Each choice SHALL show a sample in its font. The font SHALL apply to every Korean word on screen (prompts, tiles, options, word cards, lists, examples) and keep Dynamic Type scaling; the answer text field keeps the system font.
 - **R22.5** System parts (tab bar, navigation bars, keyboard, alerts, switches, pickers) SHALL stay iOS-styled and take the design's accent colour.
 - **R22.6** Bundled fonts SHALL be under the SIL Open Font License, with their licence texts in the app; if a font cannot be loaded, Korean text SHALL fall back to the Standard font.
+
+## R23 Streak (owner request, findings 4)
+
+- **R23.1** A calendar day is **active** when the learner answered at least one review, passed at least one lesson or finished a practice session. The streak is the number of active days in a row; today counts as soon as it is active, and a day that is not over yet never breaks it.
+- **R23.2** The learner has up to 3 freezes and starts with 3. A missed day uses one freeze automatically: the streak survives but does not grow. Without a freeze the streak ends and starts again at the next active day. Missed days without a running streak use no freeze.
+- **R23.3** WHILE fewer than 3 freezes are left, one SHALL come back every 7 days, counted from the day the first one was used (then from the last refill), until there are 3 again.
+- **R23.4** Vacation days (R17) neither count nor cost a freeze.
+- **R23.5** Home SHALL show the streak ("5 Tage in Folge"), the freezes left ("3 von 3") and, while today is not active and a streak runs, that learning today keeps it.
+- **R23.6** A progress reset clears the streak and gives 3 freezes.
+
+## R24 Fortschritt (owner request, findings 4)
+
+- **R24.1** Home SHALL show how many words are finished ("gefestigt", stage ≥ 5) and how many of them are harvested (stage 9), and lead to the screen "Fortschritt".
+- **R24.2** "Fortschritt" SHALL show the streak with the last 7 days, a bar chart of the activity per day (reviews and lessons, last 30 days) and a chart of the finished and harvested words over time (30 days, 90 days, all).
+- **R24.3** The history comes from the stored review logs, so it covers the time before this version too. Charts have text alternatives for VoiceOver and a friendly empty state.

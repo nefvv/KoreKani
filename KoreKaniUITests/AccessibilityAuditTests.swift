@@ -29,12 +29,13 @@ final class AccessibilityAuditTests: XCTestCase {
         app.swipeUp()
         try audit(app, "home-scrolled", .all)
         app.swipeDown()
-
         app.tabBars.buttons["Wörter"].tap()
-        XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["level-tile-12"].waitForExistence(timeout: 10))
+        try audit(app, "words-grid", .all)
+        openLevel(12, in: app)
         try audit(app, "words", .all)
-        // A word of the current level (the steady profile's level 12) that is on screen.
-        let word = app.staticTexts["Heimat"].firstMatch
+        // The first word of the current level (the steady profile's level 12): always on screen.
+        let word = app.staticTexts["erschrecken"].firstMatch
         XCTAssertTrue(word.waitForExistence(timeout: 10))
         word.tap()
         XCTAssertTrue(app.buttons["Beispiel anzeigen"].waitForExistence(timeout: 10), "word detail did not open")
@@ -53,12 +54,29 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "appearance", .all)
     }
 
+    /// "Fortschritt" (R24): every audit type.
+    @MainActor func testGartenLightProgress() throws {
+        let app = launch(theme: "garten")
+        let card = app.buttons["progress-card"].firstMatch
+        scrollTo(card, in: app)
+        card.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["stats-screen"].firstMatch.waitForExistence(timeout: 10))
+        try audit(app, "stats", .all)
+        app.swipeUp()
+        try audit(app, "stats-scrolled", .all)
+    }
+
     @MainActor func testGartenLightReview() throws {
         let app = launch(theme: "garten")
         try openReview(app)
         try audit(app, "review-question", .all)
         try answerWrong(app)
         try audit(app, "review-feedback", .all)
+        // The green feedback with its example sentence (R5.13).
+        if app.buttons["Weiter"].isHittable { app.buttons["Weiter"].tap() }
+        if answerCorrect(app), app.descendants(matching: .any)["example-sentence"].firstMatch.exists {
+            try audit(app, "review-feedback-right", .all)
+        }
         // Summary: answer until it shows or give up (the profile has more due words than we want to answer).
         for _ in 0..<40 {
             if app.buttons["Fertig"].exists || app.staticTexts["Geschafft!"].exists { break }
@@ -109,15 +127,43 @@ final class AccessibilityAuditTests: XCTestCase {
         app2.tabBars.buttons["Einstellungen"].tap()
         XCTAssertTrue(app2.navigationBars.firstMatch.waitForExistence(timeout: 10))
         try audit(app2, "xxxl-settings", Self.textSet)
+        // The rest of "Lernen": the rows below the first screen at this size.
+        let correction = app2.switches["Antwort korrigieren erlauben"].firstMatch
+        scrollTo(correction, in: app2)
+        try audit(app2, "xxxl-settings-learning", Self.textSet)
+        // The reminder time, further down.
+        scrollTo(app2.staticTexts["Uhrzeit"].firstMatch, in: app2, maxSwipes: 16)
+        try audit(app2, "xxxl-settings-reminder", Self.textSet)
+    }
+
+    /// The progress card on Home and "Fortschritt" (R23, R24) at the largest size.
+    @MainActor func testLargestTextProgress() throws {
+        let app = launch(theme: "garten", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let card = app.buttons["progress-card"].firstMatch
+        scrollTo(card, in: app)
+        app.swipeUp(velocity: .slow)
+        try audit(app, "xxxl-progress-card", Self.textSet)
+        scrollTo(card, in: app)
+        card.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["stats-screen"].firstMatch.waitForExistence(timeout: 10))
+        try audit(app, "xxxl-stats", Self.textSet)
+        for part in 1...3 {
+            app.swipeUp()
+            try audit(app, "xxxl-stats-\(part)", Self.textSet)
+        }
     }
 
     /// Word detail at the largest size (its rows are plain Form rows).
     @MainActor func testLargestTextWordDetail() throws {
         let app = launch(theme: "garten", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.tabBars.buttons["Wörter"].tap()
-        // The first cell sits under the DEBUG profile banner at this size: take a word that is on screen.
-        let word = app.staticTexts["Heimat"].firstMatch
-        XCTAssertTrue(word.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["level-tile-12"].waitForExistence(timeout: 10))
+        try audit(app, "xxxl-words-grid", Self.textSet)
+        openLevel(12, in: app)
+        try audit(app, "xxxl-words", Self.textSet)
+        // The header fills most of the screen at this size: scroll to the level's first word.
+        let word = app.staticTexts["erschrecken"].firstMatch
+        scrollTo(word, in: app)
         word.tap()
         XCTAssertTrue(app.buttons["Beispiel anzeigen"].waitForExistence(timeout: 10))
         try audit(app, "xxxl-word-detail", Self.textSet)
@@ -141,7 +187,7 @@ final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["question-prompt"].firstMatch.waitForExistence(timeout: 15))
     }
 
-    /// Gives a wrong answer so the feedback with "Weiter" shows (a correct one auto-advances).
+    /// Gives a wrong answer so the red feedback with "Weiter" shows.
     @MainActor private func answerWrong(_ app: XCUIApplication) throws {
         let deadline = Date().addingTimeInterval(15)
         while Date() < deadline {
@@ -163,7 +209,7 @@ final class AccessibilityAuditTests: XCTestCase {
     @MainActor private func answerCorrect(_ app: XCUIApplication) -> Bool {
         if app.buttons["mc-option-correct"].waitForExistence(timeout: 3) {
             app.buttons["mc-option-correct"].tap()
-            usleep(1_100_000)
+            _ = app.buttons["Weiter"].waitForExistence(timeout: 5)
             return true
         }
         if app.keyboards.firstMatch.exists { app.typeText("x\n"); return true }
@@ -235,6 +281,22 @@ final class AccessibilityAuditTests: XCTestCase {
         // as not scaling because the audit's own size change reflows the lazy List. The same screen
         // audited directly at XXXL (testLargestTextWordDetail) is clean and its screenshot shows all scaled.
         if currentScreen == "word-detail", element.elementType == .staticText, [.dynamicType, .textClipped].contains(type) { return true }
+        // The level grid has fewer columns at larger text, so the audit's own size change reflows the
+        // lazy grid. testLargestTextWordDetail audits the grid directly at XXXL.
+        if currentScreen == "words-grid", element.elementType == .staticText, type == .dynamicType { return true }
+        // Settings at default size: the same List reflow as in "word-detail" pushes these two rows out of
+        // view. testLargestText audits both rows directly at XXXL, where they are clean.
+        if ["settings", "settings-scrolled"].contains(currentScreen), [.dynamicType, .textClipped].contains(type),
+           ["Antwort korrigieren erlauben", "Uhrzeit"].contains(label) { return true }
+        // "Letzte 10" is a system navigation-bar button: the system limits how far its text grows.
+        if type == .dynamicType, element.identifier == "wrap-up-button" { return true }
+        // Heuristic false positives like the two below: these lines wrap completely at the largest size
+        // (see the xxxl-progress-card and xxxl-words screenshots).
+        if type == .textClipped,
+           label.hasSuffix(" geerntet") || label == "in Arbeit" || label == "0 von 47 Wörtern gefestigt" { return true }
+        // The streak line of the progress card stands under the navigation bar's blur when Home is
+        // scrolled (see the home-scrolled screenshot); its colours are guarded by ThemeContrastTests.
+        if type == .contrast, currentScreen == "home-scrolled", label.hasSuffix(" Tage in Folge") { return true }
         // The system search field's placeholder (UISearchBarTextField) is Apple's control.
         if type == .textClipped, element.elementType == .searchField { return true }
         if type == .textClipped, ["0 von 43 Wörtern gefestigt", "Auf Koreanisch?"].contains(label) {

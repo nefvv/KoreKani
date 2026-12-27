@@ -663,3 +663,25 @@ apps stay usable, and that the shield button cannot open the app (notification w
 - **Settings UI:** a "Darstellung" section links to `AppearanceView`: five design cards (mini preview:
   background, a card, the accent button, "학교" in the current Korean font) and the Korean-font list
   with a sample ("학교 · 물 · 한국어") per font. Selection is shown with a checkmark, not colour alone.
+
+## 17. Streak and progress (R23, R24)
+
+- **Pure logic in KoreanCore/Stats** (no clock, calendar injected): `LearningStreak.evaluate(activeDays:pausedDays:today:calendar:)`
+  replays the days from the first active one; nothing about freezes is stored, so the same history always gives the same
+  result. `ProgressHistory` turns log entries into the daily activity and the cumulative finished/harvested series. The series
+  is anchored at the current counts and walked backwards, so rows without a log cannot shift today's value.
+- **Sources:** `ReviewLog` (`isReview == true`, or `nil` with both stages in 1…8: a review of V1; skips go to 9, relearns
+  start at 9) and `ItemProgress.startedAt` for lessons. No schema change. Two small lists live in `AppSettings` because the
+  store does not know them: finished practice days and past vacation periods; both are cleared by a progress reset.
+- **Cost:** the active days are read once at `start()` and then extended in memory by `save`, `passLesson` and practice, because
+  `refresh()` runs every minute and after every answer. The full history is only read when "Fortschritt" opens.
+
+## 18. Example sentence and "Immer schreiben" (R5.13, R10.6)
+
+- `ExampleHighlighter.range(of:in:)` (KoreanCore/Content) finds the word in its sentence: unchanged at the start of a
+  sentence word, else by the letters of the stem with vowel contractions and the common irregular stems (last match wins,
+  the predicate stands at the end). Without a confident match the sentence is shown without bold; a test allows at most 10
+  such words in the shipped content (now 4 of 5,016).
+- `KoreanText(emphasized:)` draws the part in bold and in the tint colour, because some Korean fonts have one weight only.
+- "Immer schreiben" is a parameter (`typeMeaning`, `typed`) of the planner, `LessonQuiz` and `PlacementTest`; the core
+  types do not know the setting. `LessonQuiz` and `PlacementTest` have their own `canCorrectLast` / `correctLast()`.

@@ -81,11 +81,23 @@ final class LessonFlowModel {
     func submit(_ answer: Answer) -> AnswerOutcome? {
         guard var current = quiz, let submission = current.submit(answer) else { return nil }
         quiz = current
-        if let id = submission.passedItemID {
-            model.passLesson(itemID: id)
-            stageChange = StageChange(from: 0, to: 1)
-        }
+        record(submission)
         return submission.outcome
+    }
+
+    /// "Als richtig werten" (R5.11), only after a wrong typed answer ("Immer schreiben").
+    var canCorrect: Bool { quiz?.canCorrectLast == true && model.allowCorrection }
+
+    func correct() {
+        guard canCorrect, var current = quiz, let submission = current.correctLast() else { return }
+        quiz = current
+        record(submission)
+    }
+
+    private func record(_ submission: LessonSubmission) {
+        guard let id = submission.passedItemID else { return }
+        model.passLesson(itemID: id)
+        stageChange = StageChange(from: 0, to: 1)
     }
 
     func advance() {

@@ -26,7 +26,18 @@ enum TestProfileSeeder {
         var unlockedThrough = 1
         var unlockDates: [Int: Date] = [:]
         var settings = SettingsPlan()
+        /// The simulated reviews, for the streak and "Fortschritt".
+        var logs: [Log] = []
     }
+
+    struct Log: Sendable {
+        var itemID: String
+        var entry: ProgressHistory.LogEntry
+        var incorrectAnswers: Int
+    }
+
+    /// Only the newest reviews are stored, so that seeding the big profiles stays quick.
+    static let logLimit = 6000
 
     /// The parameters of the generic simulation.
     struct Plan: Sendable {
@@ -63,6 +74,16 @@ enum TestProfileSeeder {
             row.level = level
             row.unlockedAt = seed.unlockDates[level] ?? now
             row.levelUpShown = true
+            store.context.insert(row)
+        }
+        for log in seed.logs.sorted(by: { $0.entry.date > $1.entry.date }).prefix(logLimit) {
+            let row = ReviewLog()
+            row.itemID = log.itemID
+            row.reviewedAt = log.entry.date
+            row.fromStage = log.entry.fromStage
+            row.toStage = log.entry.toStage
+            row.incorrectAnswers = log.incorrectAnswers
+            row.isReview = log.entry.isReview
             store.context.insert(row)
         }
         store.overwrite(seed.states, at: now)
@@ -138,6 +159,7 @@ enum TestProfileSeeder {
                 seed.states.append(state)
             }
         }
+        seed.logs = learner.logs
         return seed
     }
 
@@ -211,6 +233,7 @@ enum TestProfileSeeder {
             }
         }
         seed.states = known + seed.states
+        seed.logs = learner.logs
         return seed
     }
 
@@ -253,6 +276,7 @@ enum TestProfileSeeder {
         var rng: SeededGenerator
         var accuracy = 0.9
         var latenessHours: ClosedRange<Double> = 0...6
+        private(set) var logs: [Log] = []
 
         init(seed: UInt64) {
             rng = SeededGenerator(seed: seed)
@@ -267,7 +291,13 @@ enum TestProfileSeeder {
                 if Double.random(in: 0..<1, using: &rng) >= accuracy {
                     incorrect = Double.random(in: 0..<1, using: &rng) < 0.3 ? 2 : 1
                 }
+                let before = state.stage
                 state = SRSEngine.applyReview(to: state, incorrectAnswers: incorrect, at: answeredAt)
+                logs.append(Log(
+                    itemID: state.itemID,
+                    entry: ProgressHistory.LogEntry(date: answeredAt, fromStage: before, toStage: state.stage, isReview: true),
+                    incorrectAnswers: incorrect
+                ))
             }
             return state
         }

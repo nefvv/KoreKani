@@ -19,6 +19,15 @@ extension XCTestCase {
         XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: 10), .completed, "Timed out: \(format)")
     }
 
+    /// Opens a level's word list from the grid of the Wörter tab (R7.1); the tab must be showing.
+    @MainActor func openLevel(_ level: Int, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        let tile = app.buttons["level-tile-\(level)"].firstMatch
+        waitFor(tile, file: file, line: line)
+        scrollTo(tile, in: app)
+        tile.tap()
+        waitFor(app.cells.firstMatch, file: file, line: line)
+    }
+
     /// Swipes up until the element is hittable (at most `maxSwipes` times).
     @MainActor func scrollTo(_ element: XCUIElement, in app: XCUIApplication, maxSwipes: Int = 6) {
         var swipes = 0

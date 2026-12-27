@@ -18,6 +18,7 @@ You work on exactly one feature and change nothing outside these paths:
 | Onboarding | `KoreKani/Features/Onboarding/**` (`OnboardingView`, `Onboarding.xcstrings`) | `KoreKaniTests/Onboarding/**` |
 | Placement | `KoreKani/Features/Placement/**` (`PlacementFlowView`, `PlacementFlowModel`, `Placement.xcstrings`) | `KoreKaniTests/Placement/**` |
 | Lern-Sperre | `KoreKani/Features/LearningLock/**` (`LockGate`, `LearningLockActiveIntent`, `LockPasswordSheet`, `LearningLockSettingsSection`, `LearningLockHomeCard`, `LearningLock.xcstrings`) | `KoreKaniTests/LearningLock/**` |
+| Fortschritt | `KoreKani/Features/Stats/**` (`StatsView`, streak/activity/growth cards, `Stats.xcstrings`) | `KoreKaniTests/Stats/**` |
 | KoreanCore component | `Packages/KoreanCore/Sources/KoreanCore/<Area>/<File>.swift` named in the brief | `Packages/KoreanCore/Tests/KoreanCoreTests/<File>Tests.swift` |
 | Content level(s) | `scripts/content/drafts/level-NN.json` of the assigned levels only | – (`lint_draft.py`) |
 
@@ -64,6 +65,7 @@ level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content dr
 - Practice (R15): `showsPractice`, `practiceCount(_:)`, `makePracticeSession(_:)` (never save its results).
 - Quiz: `showsKeyboardHint(for:)` + `markKeyboardHintShown()` (R10.2), `koreanKeyboardAvailable`,
   `allowCorrection`, `content.locale`.
+- Streak / progress (R23, R24): `streak`, `finishedWordCount`, `harvestedWordCount`, `totalWordCount`, `progressHistory()` (reads all logs: only when "Fortschritt" opens), `recordPracticeFinished()`.
 - Browse: `wordBrowserLevels` (`level`, `title`, `isUnlocked`, `itemCount`, `items`).
 - Settings / Onboarding: `settings.*` (batch size, `koreanInput`, `allowCorrection`, `onboardingDone`),
   `await setRemindersEnabled(_:)` (asks permission when switched on, reschedules; never call
@@ -92,8 +94,8 @@ flows. The flows own the KoreanCore session and save results; the components onl
 - `submit: (Answer) -> AnswerOutcome?`: the flow calls `session.submit`, saves `completed` / `passedItemID`
   right away and returns the outcome. Retries (`.wrongScript`, `.otherItem`) are never in
   `session.lastOutcome`; `QuestionView` handles them from this return value (shake + message).
-- `outcome` is `session.lastOutcome`; `onContinue` → `advance()`. `QuestionView` itself calls `onContinue`
-  ~0.6 s after a correct answer (R5.5): flows run no timer.
+- `outcome` is `session.lastOutcome`; `onContinue` → `advance()`. A correct answer waits for "Weiter"
+  (R5.5); only speed mode continues by itself. Flows run no timer.
 - Keep one `QuestionView` in the tree for the whole quiz, never `.id(question.id)`, so the answer field
   keeps the keyboard up between typing questions.
 Typed answers use `AnswerTextField` (`Platform/`), never `TextField`: it sets all traits, picks the keyboard

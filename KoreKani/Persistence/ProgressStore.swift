@@ -238,6 +238,21 @@ import SwiftData
         return LearningDayCounts(reviews: count(reviews), lessons: count(lessons))
     }
 
+    /// Only the four properties the history needs: there is a log for every answer ever given.
+    func historyLogs() -> [ProgressHistory.LogEntry] {
+        var descriptor = FetchDescriptor<ReviewLog>()
+        descriptor.propertiesToFetch = [\.reviewedAt, \.fromStage, \.toStage, \.isReview]
+        return fetch(descriptor).map {
+            ProgressHistory.LogEntry(date: $0.reviewedAt, fromStage: $0.fromStage, toStage: $0.toStage, isReview: $0.isReview)
+        }
+    }
+
+    func lessonDates() -> [Date] {
+        var descriptor = FetchDescriptor<ItemProgress>(predicate: #Predicate { $0.startedAt != nil })
+        descriptor.propertiesToFetch = [\.startedAt]
+        return fetch(descriptor).compactMap(\.startedAt)
+    }
+
     func resetAll(at date: Date) {
         for row in fetch(ItemProgress.self) { context.delete(row) }
         for row in fetch(LevelProgress.self) { context.delete(row) }
@@ -351,8 +366,12 @@ import SwiftData
     }
 
     private func fetch<T: PersistentModel>(_ type: T.Type) -> [T] {
+        fetch(FetchDescriptor<T>())
+    }
+
+    private func fetch<T: PersistentModel>(_ descriptor: FetchDescriptor<T>) -> [T] {
         do {
-            return try context.fetch(FetchDescriptor<T>())
+            return try context.fetch(descriptor)
         } catch {
             Self.logger.error("Fetch failed: \(String(describing: error), privacy: .public)")
             return []

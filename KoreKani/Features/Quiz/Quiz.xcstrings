@@ -22,7 +22,6 @@
       }
     },
     "quiz.feedback.correctPlain" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {

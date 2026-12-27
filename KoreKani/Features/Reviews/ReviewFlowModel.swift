@@ -20,6 +20,8 @@ final class ReviewFlowModel {
     private(set) var stageChange: StageChange?
     private let allowCorrection: () -> Bool
     private let save: (ItemResult) -> Void
+    /// Called once when a practice session reaches its summary (it counts for the streak, R23.1).
+    private let practiceFinished: () -> Void
     /// Practice (R15): results are neither saved nor shown as stage changes.
     let isPractice: Bool
 
@@ -27,11 +29,13 @@ final class ReviewFlowModel {
     ///   - allowCorrection: reads the "Antwort korrigieren erlauben" setting when asked.
     ///   - save: persists one determined result (`AppModel.save(_:)`). Never called in practice.
     ///   - isPractice: a practice session (R15.3).
-    init(session: ReviewSession, allowCorrection: @escaping () -> Bool, save: @escaping (ItemResult) -> Void, isPractice: Bool = false) {
+    ///   - practiceFinished: `AppModel.recordPracticeFinished()`; never called for a review.
+    init(session: ReviewSession, allowCorrection: @escaping () -> Bool, save: @escaping (ItemResult) -> Void, isPractice: Bool = false, practiceFinished: @escaping () -> Void = {}) {
         self.session = session
         self.allowCorrection = allowCorrection
         self.save = save
         self.isPractice = isPractice
+        self.practiceFinished = practiceFinished
         updateScreen()
     }
 
@@ -40,6 +44,16 @@ final class ReviewFlowModel {
     var progress: Double { session.progress }
     var results: [ItemResult] { session.results }
     var canCorrect: Bool { session.canCorrectLast && allowCorrection() }
+
+    /// "Letzte 10" (R5.12) is offered while words are left that were not shown yet. Using it
+    /// leaves none, so it cannot be offered twice.
+    var canWrapUp: Bool { screen == .asking && session.waitingItems > 0 }
+
+    /// Limits the session to the words already begun; the rest stay due.
+    func wrapUp() {
+        guard canWrapUp else { return }
+        session.wrapUp()
+    }
 
     /// Judges an answer; a completed item is saved before this returns. Nil when refused.
     func submit(_ answer: Answer) -> AnswerOutcome? {
@@ -73,8 +87,9 @@ final class ReviewFlowModel {
     }
 
     private func updateScreen() {
-        guard session.phase == .finished else { return }
+        guard session.phase == .finished, screen == .asking else { return }
         screen = session.results.isEmpty ? .closed : .summary
+        if isPractice, screen == .summary { practiceFinished() }
     }
 }
 

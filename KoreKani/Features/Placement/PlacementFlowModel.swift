@@ -45,6 +45,14 @@ final class PlacementFlowModel {
         test.submit(answer)
     }
 
+    /// "Als richtig werten" (R5.11, R14.3), only after a wrong typed answer.
+    var canCorrect: Bool { test.canCorrectLast && model.allowCorrection }
+
+    func correct() {
+        guard canCorrect else { return }
+        test.correctLast()
+    }
+
     func advance() {
         test.advance()
         if test.phase == .finished { screen = .result }

@@ -253,4 +253,35 @@ import Foundation
         }
         #expect(probed == [1, 2, 4, 8, 16, 32, 64, 100])
     }
+
+    // MARK: - "Als richtig werten" (R14.3, findings 5)
+
+    /// Without the correction the second wrong answer fails the level; with it the level is passed.
+    @Test func correctedTypedAnswersCountForTheLevel() throws {
+        var test = PlacementTest(levels: Self.content.levels, locale: "de", rng: SeededGenerator(seed: 7), typed: true)
+        #expect(test.current?.mode == .typingGerman)
+        let level = test.currentLevel
+        for _ in 0..<4 {
+            test.submit(.text("ganz falsch"))
+            #expect(test.canCorrectLast)
+            #expect(test.correctLast() == .correct)
+            #expect(test.lastOutcome == .correct)
+            #expect(test.correctLast() == nil)
+            test.advance()
+        }
+        #expect(test.passedLevels.last == level)
+        #expect(test.currentLevel != level)
+    }
+
+    @Test func onlyWrongTypedAnswersCanBeCorrected() throws {
+        var test = makeTest()
+        test.submit(try wrongAnswer(try #require(test.current)))
+        #expect(!test.canCorrectLast, "multiple choice")
+        #expect(test.correctLast() == nil)
+
+        var typed = PlacementTest(levels: Self.content.levels, locale: "de", rng: SeededGenerator(seed: 7), typed: true)
+        #expect(!typed.canCorrectLast, "still asking")
+        typed.submit(rightAnswer(try #require(typed.current)))
+        #expect(!typed.canCorrectLast, "already right")
+    }
 }

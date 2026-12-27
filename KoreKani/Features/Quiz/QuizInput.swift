@@ -21,7 +21,7 @@ struct QuizInput: Equatable {
     var retry: QuizRetry?
     /// A judged (non-retry) outcome came back: no second submit for this question.
     private(set) var isJudged = false
-    /// `onContinue` was called for this question (tap, "Weiter" or the timer): never again.
+    /// `onContinue` was called for this question (banner tap, "Weiter", return or speed mode): never again.
     private(set) var hasContinued = false
 
     init(question: Question) {
@@ -64,11 +64,17 @@ struct QuizInput: Equatable {
         }
     }
 
-    /// True exactly once per question: guards `onContinue` against a tap racing the timer.
+    /// True exactly once per question: guards `onContinue` against a second tap or return press.
     mutating func claimContinue() -> Bool {
         guard !hasContinued else { return false }
         hasContinued = true
         return true
+    }
+
+    /// Whether the return key goes on after the answer was judged (R5.5): only after a plainly
+    /// correct one. Typo and wrong feedback wait for "Weiter", so they are read.
+    static func returnKeyContinues(after outcome: AnswerOutcome?) -> Bool {
+        outcome == .correct
     }
 
     /// "Als richtig werten" is offered only after a wrong **typed** answer and only when the flow

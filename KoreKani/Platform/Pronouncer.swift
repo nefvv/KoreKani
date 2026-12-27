@@ -113,13 +113,13 @@ final class SystemPronouncer: NSObject, Pronouncing {
                 switch voice.gender {
                 case .female: gender = .female
                 case .male: gender = .male
-                default: gender = .unspecified
+                default: gender = EloquenceVoice.gender(ofID: voice.identifier)
                 }
                 let quality: VoiceQuality
                 switch voice.quality {
                 case .premium: quality = .premium
                 case .enhanced: quality = .enhanced
-                default: quality = .standard
+                default: quality = EloquenceVoice.isEloquence(voice.identifier) ? .synthetic : .standard
                 }
                 return VoiceOption(id: voice.identifier, gender: gender, quality: quality)
             }

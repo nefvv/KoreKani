@@ -104,4 +104,12 @@ struct QuizInputTests {
         #expect(FeedbackView.differingSyllables(in: "물", diff: []) == nil)
         #expect(FeedbackView.differingSyllables(in: "물", diff: nil) == nil)
     }
+
+    /// R5.5: the return key goes on only after a plainly correct answer.
+    @Test func returnKeyContinuesOnlyAfterACorrectAnswer() {
+        #expect(QuizInput.returnKeyContinues(after: .correct))
+        for outcome: AnswerOutcome? in [nil, .correctWithTypo(matched: "Wasser"), .wrong(diff: nil), .wrongScript] {
+            #expect(!QuizInput.returnKeyContinues(after: outcome))
+        }
+    }
 }

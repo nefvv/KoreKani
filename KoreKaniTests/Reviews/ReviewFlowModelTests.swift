@@ -324,8 +324,114 @@ struct ReviewFlowModelTests {
         #expect(flow.stageChange == nil)
     }
 
-    @Test func autoContinueDelay() {
-        #expect(StageChange.autoContinueDelay(for: nil) == .milliseconds(600))
-        #expect(StageChange.autoContinueDelay(for: StageChange(from: 1, to: 2)) == .milliseconds(1200))
+    /// R5.5: without speed mode nothing goes on by itself, with or without a stage change; only
+    /// the return key, "Weiter" or a banner tap do, and only speed mode skips the feedback.
+    @Test func correctAnswerWaitsUnlessSpeedModeIsOn() throws {
+        let flow = flow(appModel(stage: 1))
+        let question = try #require(flow.question)
+        #expect(flow.submit(Fixture.correctAnswer(to: question)) == .correct)
+        #expect(flow.question?.id == question.id)
+        #expect(flow.outcome == .correct)
+        #expect(!QuizSpeedMode.continuesAtOnce(enabled: false, answered: .correct))
+    }
+
+    // MARK: "Als richtig werten" for typed Korean (R5.11)
+
+    /// R23.1: a practice session counts for the streak once, when it reaches its summary.
+    @Test(arguments: [false, true])
+    func finishedPracticeIsReportedOnce(practice: Bool) throws {
+        let model = appModel(states: Fixture.states(content, level: 1, stage: 9, nextReview: nil))
+        var finished = 0
+        let running = ReviewFlowModel(
+            session: model.makePracticeSession(.harvested),
+            allowCorrection: { true },
+            save: { _ in },
+            isPractice: practice,
+            practiceFinished: { finished += 1 }
+        )
+        while let question = running.question {
+            #expect(finished == 0)
+            _ = running.submit(Fixture.correctAnswer(to: question))
+            running.advance()
+        }
+        running.end()
+        #expect(running.screen == .summary)
+        #expect(finished == (practice ? 1 : 0))
+    }
+
+    /// Leaving a practice session before any word is done does not count.
+    @Test func abandonedPracticeIsNotReported() {
+        let model = appModel(states: Fixture.states(content, level: 1, stage: 9, nextReview: nil))
+        var finished = 0
+        let running = ReviewFlowModel(
+            session: model.makePracticeSession(.harvested),
+            allowCorrection: { true },
+            save: { _ in },
+            isPractice: true,
+            practiceFinished: { finished += 1 }
+        )
+        running.end()
+        #expect(running.screen == .closed)
+        #expect(finished == 0)
+    }
+
+    @Test(arguments: [false, true])
+    func correctionAfterWrongTypedKorean(practice: Bool) throws {
+        // Practice asks harvested words (stage 9), a review asks due ones.
+        let model = practice
+            ? appModel(states: Fixture.states(content, level: 1, stage: 9, nextReview: nil))
+            : appModel(stage: 5)
+        var saves = 0
+        let running = ReviewFlowModel(
+            session: practice ? model.makePracticeSession(.harvested) : model.makeReviewSession(),
+            allowCorrection: { model.allowCorrection },
+            save: { _ in saves += 1 },
+            isPractice: practice
+        )
+        while let question = running.question, question.mode != .typingKorean {
+            _ = running.submit(Fixture.correctAnswer(to: question))
+            running.advance()
+        }
+        let question = try #require(running.question)
+        try #require(question.mode == .typingKorean)
+        guard case .wrong = running.submit(wrongText(for: question)) else {
+            Issue.record("expected a wrong outcome")
+            return
+        }
+        #expect(running.canCorrect)
+        #expect(QuizInput.offersCorrection(question: question, outcome: running.outcome, canCorrect: running.canCorrect))
+        running.correct()
+        #expect(running.outcome == .correct)
+        if practice { #expect(saves == 0) }
+    }
+
+    // MARK: "Letzte 10" (R5.12)
+
+    @Test func wrapUpIsOfferedOnlyWhileWordsAreUnseen() {
+        let ten = Fixture.content(itemsPerLevel: [10])
+        #expect(!flow(appModel(stage: 1, content: ten)).canWrapUp)
+    }
+
+    @Test func wrapUpFinishesTheBegunWordsAndKeepsTheRestDue() throws {
+        let many = Fixture.content(itemsPerLevel: [14])
+        let model = appModel(stage: 1, content: many)
+        var saved: [ItemResult] = []
+        let flow = flow(model, saved: { saved.append($0) })
+        let question = try #require(flow.question)
+        #expect(flow.canWrapUp)
+
+        flow.wrapUp()
+        #expect(!flow.canWrapUp)
+        #expect(flow.question?.id == question.id, "the current question stays")
+        flow.wrapUp()
+
+        answer(flow, until: 14)
+        #expect(flow.screen == .summary)
+        #expect(flow.progress == 1)
+        #expect(saved.count == 10)
+        let dropped = Set(model.states.map(\.itemID)).subtracting(saved.map(\.itemID))
+        #expect(dropped.count == 4)
+        for id in dropped { #expect(model.state(for: id)?.stage == 1) }
+        #expect(model.dueCount == 4)
     }
 }

@@ -61,4 +61,30 @@ struct ScaleAppTests {
         #expect(save < .milliseconds(200), "save took \(save)")
         #expect(model.practiceCount(.harvested) == 5148)
     }
+
+    /// R23, R24: the streak needs the review logs at every launch. 40,000 logs are about eight
+    /// answers for each of the 5,000 words, spread over three years.
+    @Test func longHistoryStaysQuick() {
+        let clock = ContinuousClock()
+        let logCount = 40_000
+        let model = AppModel.preview(content: Self.bigContent(), clock: FixedClock(Fixture.date), defaults: Fixture.defaults()) { store, _, now in
+            for index in 0..<logCount {
+                let row = ReviewLog()
+                row.itemID = "w.sb"
+                row.reviewedAt = now.addingTimeInterval(-Double(index) * 2_400)
+                row.fromStage = 4
+                row.toStage = index.isMultiple(of: 2) ? 5 : 3
+                row.isReview = true
+                store.context.insert(row)
+            }
+            try? store.context.save()
+        }
+        let launch = clock.measure { model.start() }
+        let streak = clock.measure { _ = model.streak }
+        let history = clock.measure { _ = model.progressHistory() }
+        #expect(model.activeDays.count > 1_000)
+        #expect(launch < .milliseconds(800), "start took \(launch)")
+        #expect(streak < .milliseconds(100), "streak took \(streak)")
+        #expect(history < .seconds(2), "history took \(history)")
+    }
 }

@@ -27,14 +27,18 @@ struct KoreanText: View {
     private let text: String
     private let size: Size
     private let weight: Font.Weight
+    private let emphasized: Range<String.Index>?
     @Environment(\.koreanFont) private var koreanFont
+    @Environment(\.theme) private var theme
 
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize = 64
     @ScaledMetric(relativeTo: .title) private var titleSize = 40
     @ScaledMetric(relativeTo: .title2) private var headlineSize = 28
     @ScaledMetric(relativeTo: .body) private var bodySize = 17
 
-    init(_ text: String, size: Size = .hero, weight: Font.Weight? = nil) {
+    /// `emphasized`: a part of `text` in bold and the tint colour (some Korean fonts have one weight only).
+    init(_ text: String, size: Size = .hero, weight: Font.Weight? = nil, emphasized: Range<String.Index>? = nil) {
+        self.emphasized = emphasized
         self.text = text
         self.size = size
         self.weight = weight ?? (size == .body ? .regular : .semibold)
@@ -54,8 +58,17 @@ struct KoreanText: View {
     /// caller's alignment.
     private var isDisplay: Bool { size == .hero || size == .title }
 
+    private var content: AttributedString {
+        var result = AttributedString.korean(text)
+        if let emphasized, let range = Range(emphasized, in: result) {
+            result[range].font = koreanFont.font(size: points, weight: .bold)
+            result[range].foregroundColor = theme.tint
+        }
+        return result
+    }
+
     var body: some View {
-        Text(AttributedString.korean(text))
+        Text(content)
             .hangulFont(koreanFont.font(size: points, weight: weight))
             .lineLimit(isDisplay ? (text.contains(" ") ? 2 : 1) : nil)
             .minimumScaleFactor(isDisplay ? 0.5 : 1)

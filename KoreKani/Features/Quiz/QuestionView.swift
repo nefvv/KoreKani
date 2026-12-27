@@ -28,17 +28,17 @@ import KoreanCore
 ///   typed text or placed tiles. Retries are local state of this view. After a judged outcome
 ///   this view calls `submit` no more for that question id.
 /// - `onContinue`: the flow calls `session.advance()`. Called at most once per question id:
-///   on "Weiter", on a tap on the correct banner, or **by itself** 0.6 s (1.2 s with a stage change) after `.correct`
-///   (R5.5), or at once in speed mode (below) – the flows run no timer. `.correctWithTypo` waits for "Weiter" so the corrected
-///   spelling can be read (R6.2). After "Als richtig werten" the outcome turns `.correct` and
-///   the same auto-continue applies.
+///   on "Weiter", on a tap on the correct banner, on the return key after `.correct` while the
+///   answer field has the keyboard (R5.5), or by itself in speed mode only (below). There is no
+///   timer. After "Als richtig werten" the outcome turns `.correct` and waits the same way.
+///   One return press either submits or continues, never both.
 /// - `onCorrect`: "Als richtig werten"; the flow calls `session.correctLast()` and saves its
 ///   `completed`.
 ///
 /// **Stage change (optional, default nil):** `stageChange` is set by the flow when the answer
 /// just judged completed its item (lesson pass 0 → 1, review result `stageBefore` → `stageAfter`,
 /// also after "Als richtig werten"). A correct or typo-correct feedback then shows the move
-/// ("↑ Keimling II") below "Richtig!", and auto-continue waits 1.2 s instead of 0.6 s.
+/// ("↑ Keimling II") below "Richtig!".
 /// The flow clears it when the question changes (`advance()`).
 ///
 /// **Speed mode (R18):** with `model.settings.speedMode` on when the answer is submitted, a plainly
@@ -181,12 +181,6 @@ struct QuestionView: View {
             withAnimation(.easeOut(duration: 0.25)) { toast = nil }
             pendingNoticeText = nil
         }
-        .task(id: AutoContinue(questionID: question.id, autoContinues: outcome == .correct)) {
-            guard outcome == .correct else { return }
-            try? await Task.sleep(for: StageChange.autoContinueDelay(for: stageChange))
-            guard !Task.isCancelled else { return }
-            continueOnce()
-        }
         .onAppear(perform: readKeyboardHint)
         .onChange(of: question.id) {
             readKeyboardHint()
@@ -197,13 +191,6 @@ struct QuestionView: View {
         .onChange(of: question.id, initial: true) {
             PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .prompt, enabled: model.settings.autoPlayAudio, with: pronouncer)
         }
-    }
-
-    /// Restarts the timer whenever the question or the "plain correct" state changes; a new
-    /// question cancels the pending continue, and `continueOnce` blocks a second call.
-    private struct AutoContinue: Hashable {
-        let questionID: Int
-        let autoContinues: Bool
     }
 
     // MARK: Parts
@@ -260,7 +247,7 @@ struct QuestionView: View {
                     locale: model.content.locale,
                     isAnswered: isAnswered,
                     shake: retryCount,
-                    onSubmit: submitText
+                    onSubmit: returnPressed
                 )
                 if !isAnswered {
                     Button(action: submitText) { Text("common.check") }
@@ -313,6 +300,16 @@ struct QuestionView: View {
     private func submitText() {
         guard input.canSubmitText else { return }
         send(.text(input.text))
+    }
+
+    /// The return key of the answer field: checks the text, or continues after a correct answer.
+    /// Decided in one place from the current state, so one press never does both.
+    private func returnPressed() {
+        if !isAnswered {
+            submitText()
+        } else if QuizInput.returnKeyContinues(after: outcome) {
+            continueOnce()
+        }
     }
 
     private func send(_ answer: Answer) {

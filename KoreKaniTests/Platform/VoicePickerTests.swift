@@ -65,4 +65,28 @@ struct VoicePickerTests {
         var again = SeededGenerator(seed: 7)
         #expect(picks == (0..<40).map { _ in picker.voiceID(for: .alternating, using: &again) })
     }
+
+    /// The Korean voices macOS and iOS ship: one recorded female voice and the Eloquence set,
+    /// which reports no gender (R19.3).
+    private var systemVoices: [VoiceOption] {
+        let yuna = VoiceOption(id: "com.apple.voice.compact.ko-KR.Yuna", gender: .female, quality: .standard)
+        let eloquence = ["Eddy", "Flo", "Grandma", "Grandpa", "Reed", "Rocko", "Sandy", "Shelley"].map { name in
+            let id = "com.apple.eloquence.ko-KR.\(name)"
+            return VoiceOption(id: id, gender: EloquenceVoice.gender(ofID: id), quality: .synthetic)
+        }
+        return [yuna] + eloquence
+    }
+
+    @Test func eloquenceNamesGiveTheGender() {
+        let genders = systemVoices.dropFirst().map(\.gender)
+        #expect(genders == [.male, .female, .female, .male, .male, .male, .female, .female])
+        #expect(EloquenceVoice.gender(ofID: "com.apple.voice.compact.ko-KR.Yuna") == .unspecified)
+    }
+
+    @Test func eloquenceGivesAMaleVoiceButNeverBeatsARecordedOne() {
+        #expect(pick(systemVoices, .male) == "com.apple.eloquence.ko-KR.Eddy")
+        #expect(pick(systemVoices, .female) == "com.apple.voice.compact.ko-KR.Yuna")
+        #expect(VoicePicker(voices: systemVoices).hasMaleVoice)
+        #expect(pick(systemVoices + [male], .male) == "m")
+    }
 }

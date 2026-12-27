@@ -211,6 +211,26 @@
         }
       }
     },
+    "common.wrapup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte 10"
+          }
+        }
+      }
+    },
+    "common.wrapup.hint" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet die Runde mit den angefangenen Wörtern"
+          }
+        }
+      }
+    },
     "facet.meaning.label" : {
       "localizations" : {
         "de" : {
