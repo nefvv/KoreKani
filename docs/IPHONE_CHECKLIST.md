@@ -16,7 +16,7 @@ You don't have to do it all at once. Parts 1 to 3 matter most and take about hal
 
 ## 1. Save your progress (your own data)
 
-- [ ] Einstellungen → Sicherung → "Fortschritt sichern", choose iCloud Drive. "Fortschritt gesichert."
+- [ ] Einstellungen → Daten & Sicherung → "Fortschritt sichern", choose iCloud Drive. "Fortschritt gesichert."
       appears, and the file is in the Dateien app. (T19.3)
 - [ ] Profile: Neu installiert, skip the introduction. Then "Sicherung laden" and choose that file. Your
       own words, streak and notes appear in the profile. Your real data is not changed by this. (T19.3)
@@ -31,6 +31,10 @@ Turn the volume up. Go back to your own data or use Profile: Regelmäßig dabei.
 - [ ] With "Aussprache automatisch abspielen" on, "Bedeutung?" speaks the word at once, and "Auf
       Koreanisch?" only after your answer. With it off, nothing speaks by itself. (T12.2)
 - [ ] Music from another app gets quieter while a word is spoken, then louder again. (T11.1)
+- [ ] A right answer plays a pleasant chime, a wrong one a softer low tone, both with a short vibration. The
+      spoken word starts after the chime, not on top of it. (T20.3)
+- [ ] With the silent switch on, chimes and clicks are quiet, but the speaker button still speaks. (T20.3)
+- [ ] Music from another app keeps playing when a chime sounds. (T20.3)
 - [ ] Turn on "Hörfragen" and start "Wiederholen": some words are only spoken. You understand them well
       enough to answer, and "Wort zeigen" shows the word. (T19.1)
 
@@ -61,7 +65,13 @@ Have the German and the Korean keyboard installed. Profile: Regelmäßig dabei.
 - [ ] Profile: Regelmäßig dabei. Tap the streak card on Start: "Schwierige Wörter" lists words, and its button
       practises just these. (T19.2)
 - [ ] Turn "Urlaubsmodus" on and off: while it is on, nothing is due. (T11.2)
-- [ ] Look at all five designs and the Korean fonts under "Design & Schrift", in light and dark mode. (T16.3)
+- [ ] Look at all nine designs and the Korean fonts under "Design & Schrift", in light and dark mode. (T16.3, T20.1)
+- [ ] Kani walks along the progress bar, hops after a right answer, and is not in the way. (T20.2)
+- [ ] Profile: Alles erledigt. Play each of the four games once. They are fun, not too hard, and the cherry
+      tree gets blossoms. (T20.5)
+- [ ] Profile: Regelmäßig dabei. In "Wiederholen" some questions show a sentence with a gap. The sentence
+      helps, and the text is easy to read with the keyboard open. (T20.4)
+- [ ] You find every setting quickly in the new topics. (T20.6)
 - [ ] With your own data: change a few settings, close the app completely and open it again. They are still
       set. (T6.8)
 

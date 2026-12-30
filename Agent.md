@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-12-27. App version 0.2.0 (build 1).
+(how app code is organised). State as of 2026-12-30. App version 0.2.0 (build 1).
 
 ## What this is
 
@@ -15,7 +15,7 @@ add a row for every new one.
 
 - `main` holds everything and is pushed to GitHub (`origin`, github.com/nefvv/KoreKani).
   Feature branches (`app-v1`, `app-v1-findings2`, `later-audio-vacation`) are merged; new work goes on a new branch.
-  Ask the owner before pushing or merging.
+  Ask the owner before pushing or merging (since 2026-12-30 they allow it without asking for finished, checked work).
 - All v1 features are built: KoreanCore logic, persistence, Home, lessons, reviews, quiz
   components, Wörter tab, Settings + DEBUG menu, onboarding, reminders; plus findings 2:
   skipping known words ("Vorwissen"), placement test, practice mode, content v2 (100 levels,
@@ -53,14 +53,14 @@ add a row for every new one.
   build from before this change cannot open a migrated store any more (launch failure screen, no data
   loss). Known bypasses (accepted, it is a self-commitment): vacation mode, the DEBUG menu in Debug
   builds (install a Release build on the learner's phone), "Kenne ich" on due words.
-- Phase 16 (2026-12-17, spec R22, design §16): five designs (Garten default, Hanji, Seoul bei Nacht, Pop,
+- Phase 16 (2026-12-17, spec R22, design §16): five designs (Garten, then the default, Hanji, Seoul bei Nacht, Pop,
   Taegeuk; mockups in `docs/design-ideas/`) and a separate Korean-font setting (Standard default,
   Myeongjo, Jua, Do Hyeon, Black Han Sans; bundled OFL fonts in `Resources/Fonts/`, ~10 MB).
   `DesignSystem/Theme/` (`AppTheme`, `ThemeID`, `KoreanFont`, `.appEnvironment(model)`, `.themedScreen()`);
   Settings → Darstellung → "Design & Schrift" (`AppearanceView`). No fixed colours in feature views:
   read the theme. `ThemeContrastTests` guard R22.3 contrast in light and dark for every design.
 - Accessibility (2026-12-18): `KoreKaniUITests/AccessibilityAuditTests` runs Apple's accessibility audit on the
-  main screens in all five designs, dark mode and the largest text size. New screens: add them there; use
+  main screens in all nine designs, dark mode and the largest text size. New screens: add them there; use
   `.themedSecondary()` for headers/footers/values on themed surfaces and `.legiblePickerStyle()` for pickers.
 - Phase 17 (2026-12-24, findings 4, spec R5.5 changed, R5.12, R7.1/R7.8 changed, R10.5, R19.3, R23, R24, design §17;
   branch `findings-4`): a correct answer waits for "Weiter" unless speed mode is on; "Letzte 10"
@@ -68,7 +68,7 @@ add a row for every new one.
   voices report no gender; the Simulator has only Yuna, so check on a device); Wörter tab as a level grid
   (`BrowseGrid`); streak with freezes and "Fortschritt" (`KoreanCore/Stats`, `Features/Stats/`). The streak is
   replayed from the review logs, nothing is stored except practice days and past vacations (`AppSettings`).
-  Built by three Sonnet agents, reviewed by Opus. Open: owner check on a device; mascot (T17.4, "later").
+  Built by three Sonnet agents, reviewed by Opus. Open: owner check on a device.
 - Phase 18 (2026-12-27, findings 5, spec R5.13, R10.6, R14.3 changed, design §18; same branch): example sentence with
   the word in bold after a right answer (`ExampleHighlighter`, `KoreanText(emphasized:)`), "Immer schreiben"
   (`settings.alwaysWrite`: `typeMeaning` in the planner, `typed` in `LessonQuiz` and `PlacementTest`), "Als richtig
@@ -78,6 +78,14 @@ add a row for every new one.
   words that sound alike), difficult words (`ItemState.isDifficult`, `PracticeKind.difficult`, `StatsDifficultCard`), backup as a
   JSON file (`ProgressBackup`, `BackupSection`, `AppModel.makeBackup()` / `restore(_:)`; a new stored field must be added there
   too). Checks for a person with an iPhone: `docs/IPHONE_CHECKLIST.md`.
+- Phase 20 (2026-12-30, findings 6, spec R22.1/R22.7, R28–R32, design §21–23; branch `findings-6`): four pastel designs with
+  drawn backdrops (`DesignSystem/Theme/PastelThemes.swift`, `Theme/Backdrops/`; `ThemeID.standard` = Kirschblüte), the mascot Kani
+  (`MascotView(mood:size:)`, `ThemeProgressBar(mascot:)`), sounds and vibration (`Platform/Feedback.swift`: use
+  `@Environment(\.feedbackPlayer)`, never `.sensoryFeedback`; files made by `scripts/sounds/make_sounds.py`), gap sentences
+  (`ClozeSentence`, `Question.cloze`), the tab "Spiele" (`KoreanCore/Games`, `Features/Games`; games never touch stages) and
+  settings by topic (`Features/Settings/Settings*View.swift`). Word topics for "Sortieren": `content/categories.json`
+  (AI-assigned nouns; a new word is simply missing there until someone adds it). Built by Sonnet agents (artwork: Opus), reviewed by
+  Opus. Open: owner check of sounds on a device.
 - Tests: 478 in KoreanCore (`swift test`), 302 app unit tests, 48 UI tests (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,

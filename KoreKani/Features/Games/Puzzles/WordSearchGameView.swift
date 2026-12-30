@@ -48,6 +48,7 @@ struct WordSearchGameView: View {
                 onAgain: { game.start(model) },
                 onDone: { dismiss() }
             )
+            .themedScreen()
         }
     }
 
@@ -105,6 +106,7 @@ struct WordSearchGameView: View {
         .gesture(
             DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.space))
                 .onChanged { value in
+                    if drag == nil { game.touch() }
                     let from = cell(at: value.startLocation, side: side, size: puzzle.size)
                     var to = cell(at: value.location, side: side, size: puzzle.size)
                     // Snap to the row or the column, whichever the finger followed further.

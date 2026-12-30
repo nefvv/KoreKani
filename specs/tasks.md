@@ -135,7 +135,7 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [ ] **T17.1** Quiz: no auto-continue without speed mode (R5.5), "Letzte 10" (R5.12), "Immer Tastatur" (R10.5), male voice (R19.3). Built; done when the male voice is heard on a device.
 - [x] **T17.2** Wörter tab as a grid of levels (R7.1, R7.8)
 - [x] **T17.3** Streak with freezes, "Fortschritt" with charts (R23, R24)
-- [ ] **T17.4** Mascot (owner: "later")
+- [x] **T17.4** Mascot (owner: "later")
 
 ## Phase 18 – Owner requests (findings 5)
 
@@ -152,12 +152,12 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 
 ## Phase 20 – Pastel designs, Kani, sounds, sentences, games (findings 6, 2026-12-30)
 
-- [ ] **T20.1** Four pastel designs with drawn backgrounds, Kirschblüte as default (R22.1, R22.7)
-- [ ] **T20.2** Mascot Kani on the progress bar and around the app (R30)
+- [x] **T20.1** Four pastel designs with drawn backgrounds, Kirschblüte as default (R22.1, R22.7)
+- [x] **T20.2** Mascot Kani on the progress bar and around the app (R30)
 - [ ] **T20.3** Sounds and vibration (R29). Done when the owner has heard them on a device.
-- [ ] **T20.4** Gap sentences in reviews (R28)
-- [ ] **T20.5** Tab "Spiele" with four games (R31)
-- [ ] **T20.6** Settings by topic (R32)
+- [x] **T20.4** Gap sentences in reviews (R28)
+- [x] **T20.5** Tab "Spiele" with four games (R31)
+- [x] **T20.6** Settings by topic (R32)
 
 ## Later (not v1, keep the architecture open for these)
 
@@ -256,3 +256,4 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-30 | T20.4 | Gap sentences are part of the normal reviews (on by default) and a game | The app teaches words, so the sentence is the setting of the word: same answer, same stages, no second learning system |
 | 2026-12-30 | T20.5 | Games change no stages, but count for the streak and earn "Blüten" for a cherry tree | The owner's worry was both: spacing must stay, and playing must not feel pointless |
 | 2026-12-30 | T20.5 | Games open after 10 reviews of the day or when nothing is due | Findings 6 asks for 10 "dry" words first; someone with 4 due words cannot do 10 |
+| 2026-12-30 | T20.5 | "Auflösen" in Wortsalat before any word is found earns no "Blüte" and does not count for the streak | Otherwise two taps a day would keep the streak |

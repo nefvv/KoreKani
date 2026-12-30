@@ -10,6 +10,11 @@ struct HomeForecastChart: View {
     /// Grows with Dynamic Type so the axis and count labels keep room for the bars.
     @ScaledMetric(relativeTo: .caption2) private var height: CGFloat = 140
 
+    /// The highest bar plus room for the number above it, which else stands in the card's title.
+    private var highestValue: Double {
+        Double(max(1, forecast.buckets.map(\.count).max() ?? 1)) * 1.2
+    }
+
     var body: some View {
         Chart(forecast.buckets) { bucket in
             BarMark(
@@ -34,7 +39,7 @@ struct HomeForecastChart: View {
             }
         }
         .chartYAxis(.hidden)
-        .chartYScale(domain: 0...max(1, forecast.buckets.map(\.count).max() ?? 1))
+        .chartYScale(domain: 0...highestValue)
         .frame(height: height)
     }
 }

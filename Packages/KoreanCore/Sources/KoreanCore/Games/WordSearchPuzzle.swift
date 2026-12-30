@@ -34,19 +34,26 @@ public struct WordSearchPuzzle: Sendable, Equatable {
     public private(set) var isRevealed = false
 
     public var isComplete: Bool { isRevealed || found.count == entries.count }
-    public var blossoms: Int { isRevealed || hinted.count > 1 ? 1 : hinted.isEmpty ? 3 : 2 }
+    /// 0 when the solution was shown before any word was found: that is not a finished game (R31.5).
+    public var blossoms: Int {
+        if isRevealed { return found.isEmpty ? 0 : 1 }
+        return hinted.count > 1 ? 1 : hinted.isEmpty ? 3 : 2
+    }
 
     public subscript(cell: Cell) -> Character { grid[cell.row][cell.column] }
 
-    /// Marks and returns the entry that runs between the two cells, in either direction.
-    @discardableResult
-    public mutating func select(_ first: Cell, _ last: Cell) -> Int? {
-        guard !isComplete else { return nil }
-        let index = entries.indices.first { index in
+    /// The entry that runs between the two cells, in either direction; found or not.
+    public func entry(between first: Cell, and last: Cell) -> Int? {
+        entries.indices.first { index in
             let cells = entries[index].cells
             return (cells.first == first && cells.last == last) || (cells.first == last && cells.last == first)
         }
-        guard let index, !found.contains(index) else { return nil }
+    }
+
+    /// Marks and returns the entry between the two cells; nil when there is none or it is already found.
+    @discardableResult
+    public mutating func select(_ first: Cell, _ last: Cell) -> Int? {
+        guard !isComplete, let index = entry(between: first, and: last), !found.contains(index) else { return nil }
         found.append(index)
         return index
     }

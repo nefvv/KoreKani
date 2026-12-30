@@ -30,6 +30,11 @@ final class WordSearchGameModel {
         mood = .idle
     }
 
+    /// A finger is on the grid: Kani waits again, so the next word found makes a new hop.
+    func touch() {
+        mood = .idle
+    }
+
     /// First tap marks the start, the second one the end; a cell in no line with the start moves the start.
     func tap(_ cell: Cell, model: AppModel, feedback: any FeedbackPlaying) {
         guard let puzzle, !puzzle.isComplete else { return }
@@ -51,6 +56,11 @@ final class WordSearchGameModel {
     func select(_ first: Cell, _ last: Cell, model: AppModel, feedback: any FeedbackPlaying) -> Int? {
         selected = nil
         guard let puzzle, !puzzle.isComplete else { return nil }
+        if let known = puzzle.entry(between: first, and: last), puzzle.found.contains(known) {
+            // Found before: not a mistake.
+            feedback.play(.tap)
+            return nil
+        }
         let index = self.puzzle?.select(first, last)
         mood = index == nil ? .oops : .happy
         feedback.play(index == nil ? .wrong : .correct)
@@ -78,6 +88,7 @@ final class WordSearchGameModel {
 
     /// Called only right after the puzzle became complete, so once per game.
     private func recordIfComplete(_ model: AppModel) {
-        if let puzzle, puzzle.isComplete { model.recordGameFinished(blossoms: puzzle.blossoms) }
+        // "Auflösen" before the first word is found is not a finished game.
+        if let puzzle, puzzle.isComplete, puzzle.blossoms > 0 { model.recordGameFinished(blossoms: puzzle.blossoms) }
     }
 }

@@ -377,6 +377,16 @@
         }
       }
     },
+    "games.sort.meaning %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedeutung: %@"
+          }
+        }
+      }
+    },
     "games.sort.name" : {
       "localizations" : {
         "de" : {
@@ -402,7 +412,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Richtig ist: %@"
+            "value" : "Richtiges Thema: %@"
           }
         }
       }

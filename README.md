@@ -5,8 +5,8 @@ A Korean vocabulary app for iPhone, made for German speakers who can already rea
 > **Status (December 2026):** feature-complete for v1 and running on a real iPhone.
 > **5,016 words in 100 levels**, all automated checks green. New since v1: pronunciation
 > (system Korean voice, spoken automatically), vacation mode, speed mode (⚡) and DEBUG test
-> profiles for trying the app as different learners, five designs (Garten by default) and a
-> choice of Korean font. Open: checks that need a person
+> profiles for trying the app as different learners, nine designs (Kirschblüte by default), the
+> mascot Kani, sounds, four vocabulary games and a choice of Korean font. Open: checks that need a person
 > or a device (keyboard switching, notifications, accessibility, a native check of the words)
 > and the release preparation.
 
@@ -60,7 +60,11 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Backup: save the whole progress as a file (iCloud Drive) and load it again | ✅ built, device check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
 | Male and female Korean voice (alternating at random, or fixed in Settings → Stimme) | ✅ built, device check open |
-| Five designs (Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk) and five Korean fonts, chosen in Settings → Design & Schrift | ✅ built, owner check open |
+| Nine designs: four pastel ones with a drawn background (Kirschblüte, Seoul, Jeju, Busan) plus Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk; five Korean fonts | ✅ built, owner check open |
+| Mascot Kani, a flower crab: walks along the progress bar, sleeps on Home when nothing is due (can be turned off) | ✅ built, owner check open |
+| Sounds and vibration for right, wrong, taps and finished sessions (each can be turned off) | ✅ built, device check open |
+| Gap sentences ("Lückensätze"): some Korean answers are asked inside the example sentence | ✅ built, owner check open |
+| Tab "Spiele": Buchstabenrätsel, Wortsalat, Sortieren, Lückentext; open after 10 reviews a day, change no stages, collect "Blüten" | ✅ built, owner check open |
 | Checks that need a person or a real device | 🟡 open (see below) |
 | Lern-Sperre light: a Kurzbefehle automation sends chosen apps to KoreKani until the day's goal is met; emergency password | ✅ built, device check open |
 | Lern-Sperre with the Screen Time API: real lock screen for all other apps (needs a paid developer account) | ⏳ planned (spec R20) |
@@ -90,17 +94,18 @@ is missing is their "Done when" check on a device or by a person.
 | 14 · Lern-Sperre, Screen Time API | 0 / 4 | `░░░░░░░░░░` planned, needs a paid account |
 | 15 · Lern-Sperre light (Kurzbefehle) | 0 / 3 | `░░░░░░░░░░` built, device check open |
 | 16 · Designs and Korean font | 2 / 3 | `███████░░░` owner check on a device open |
-| 17 · Findings 4 (grid, streak, charts, "Letzte 10", keyboard, male voice) | 2 / 4 | `█████░░░░░` male voice needs a device check, mascot later |
+| 17 · Findings 4 (grid, streak, charts, "Letzte 10", keyboard, male voice) | 3 / 4 | `████████░░` male voice needs a device check |
 | 18 · Findings 5 (example sentence, "Immer schreiben", placement correction) | 3 / 3 | `██████████` |
 | 19 · Listening questions, difficult words, backup, iPhone checklist | 2 / 4 | `█████░░░░░` built, device checks open |
-| **Total** | **47 / 81** | `██████░░░░` |
+| 20 · Findings 6 (pastel designs, Kani, sounds, gap sentences, games, settings by topic) | 5 / 6 | `████████░░` sounds need a device check |
+| **Total** | **53 / 87** | `██████░░░░` |
 
 ```mermaid
 pie showData
     title Tasks in specs/tasks.md
-    "Done" : 47
-    "Built, waiting for a device or human check" : 25
-    "Open" : 9
+    "Done" : 53
+    "Built, waiting for a device or human check" : 26
+    "Open" : 8
 ```
 
 ---
@@ -172,7 +177,7 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
       lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
 - [ ] Confirm on a device that the practice crash (findings 3 #2) is gone: the cause was a missing environment in presented screens
 - [ ] Set up the Lern-Sperre light on a device (guide in Einstellungen → Lern-Sperre) and use it for a week
-- [ ] Look at all five designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
+- [ ] Look at all nine designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
 - [ ] Hear both Korean voices on the iPhone (Einstellungen → Stimme; a male voice may need a download in iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch)
 - [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
 - [ ] Release preparation: archive build, performance measurement (CI is set up: logic tests on every push; the app job runs by hand under Actions → CI → Run workflow)

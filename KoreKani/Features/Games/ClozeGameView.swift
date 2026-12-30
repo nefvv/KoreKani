@@ -17,6 +17,16 @@ struct ClozeGameView: View {
             content
         }
         .task { if !game.isDealt { game.deal(model) } }
+        // VoiceOver stays on the tapped word: say what came of it, and later the next sentence.
+        .onChange(of: game.round?.chosen) { _, chosen in
+            guard let question = game.round?.current else { return }
+            let sentence = question.sentence
+            if let chosen {
+                GameAnnouncer.answer(isRight: chosen == sentence.gap, .korean(sentence.sentence))
+            } else {
+                GameAnnouncer.post(spokenGap(sentence) + AttributedString(" " + sentence.translation))
+            }
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -83,14 +93,15 @@ struct ClozeGameView: View {
 
     /// The gap has one fixed width, so it says nothing about the length of the word.
     private func gapText(_ sentence: ClozeSentence) -> some View {
-        let gapWord = String(localized: "games.cloze.gap", table: "Games")
-        return KoreanText(sentence.before + "＿＿＿" + sentence.after, size: .headline)
-            .accessibilityLabel(Text(
-                AttributedString.korean(sentence.before)
-                    + AttributedString(" \(gapWord) ")
-                    + AttributedString.korean(sentence.after)
-            ))
+        KoreanText(sentence.before + "＿＿＿" + sentence.after, size: .headline)
+            .accessibilityLabel(Text(spokenGap(sentence)))
             .accessibilityIdentifier("question-prompt")
+    }
+
+    private func spokenGap(_ sentence: ClozeSentence) -> AttributedString {
+        .korean(sentence.before)
+            + AttributedString(" " + String(localized: "games.cloze.gap", table: "Games") + " ")
+            + .korean(sentence.after)
     }
 
     private func options(of question: ClozeRound.Question, chosen: String?) -> some View {

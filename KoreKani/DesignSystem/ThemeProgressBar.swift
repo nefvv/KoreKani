@@ -44,15 +44,26 @@ struct ThemeProgressBar: View {
         min(max(filled - mascotSize / 2, 0), max(width - mascotSize, 0))
     }
 
-    /// Rocks from leg to leg while the bar moves; still with Reduce Motion.
+    private struct Step {
+        var tilt = 0.0
+        var lift = 0.0
+    }
+
+    /// Rocks from leg to leg while the bar moves; still with Reduce Motion. In speed mode a right answer
+    /// moves the bar without ever showing `.happy`: then the hop happens here (R30.1).
     private func walkingKani(_ mood: MascotMood) -> some View {
-        KeyframeAnimator(initialValue: 0.0, trigger: reduceMotion ? 0 : fraction) { tilt in
+        KeyframeAnimator(initialValue: Step(), trigger: reduceMotion ? 0 : fraction) { step in
             MascotView(mood: mood, size: Self.mascotSize)
-                .rotationEffect(.degrees(tilt), anchor: UnitPoint(x: 0.5, y: 0.92))
+                .rotationEffect(.degrees(step.tilt), anchor: UnitPoint(x: 0.5, y: 0.92))
+                .offset(y: -step.lift)
         } keyframes: { _ in
-            KeyframeTrack {
+            KeyframeTrack(\.tilt) {
                 for step in [7.0, -7, 6, -5, 3] { LinearKeyframe(step, duration: 0.1) }
                 LinearKeyframe(0, duration: 0.1)
+            }
+            KeyframeTrack(\.lift) {
+                CubicKeyframe(mood == .idle ? Self.mascotSize * 0.25 : 0, duration: 0.16)
+                CubicKeyframe(0, duration: 0.18)
             }
         }
     }

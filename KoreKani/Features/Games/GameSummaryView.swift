@@ -16,22 +16,22 @@ struct GameSummaryView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
+    @ScaledMetric(relativeTo: .largeTitle) private var blossomSize = 40
+    /// "Fertig" appears where "Weiter" was: a double tap there must not close the summary unseen.
+    @State private var takesTaps = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 MascotView(mood: blossoms >= 3 ? .celebrating : .happy)
                 Text(kind.gamesName).font(.title2.bold())
-                VStack(spacing: 4) {
-                    HStack(spacing: 8) {
-                        ForEach(0..<max(1, blossoms), id: \.self) { _ in
-                            Image(systemName: "camera.macro")
+                if blossoms > 0 {
+                    VStack(spacing: 4) {
+                        HStack(spacing: 8) {
+                            ForEach(0..<blossoms, id: \.self) { _ in BlossomIcon(size: blossomSize) }
                         }
+                        Text("games.summary.blossoms \(blossoms)", tableName: "Games").font(.headline)
                     }
-                    .font(.largeTitle)
-                    .foregroundStyle(theme.tint)
-                    .accessibilityHidden(true)
-                    Text("games.summary.blossoms \(blossoms)", tableName: "Games").font(.headline)
                 }
                 detail.foregroundStyle(theme.secondaryText)
                 Card {
@@ -51,6 +51,10 @@ struct GameSummaryView: View {
             .frame(maxWidth: .infinity)
             .padding()
         }
+        .task {
+            try? await Task.sleep(for: .milliseconds(400))
+            takesTaps = true
+        }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
                 Button(action: onAgain) { Text("games.again", tableName: "Games") }
@@ -60,6 +64,7 @@ struct GameSummaryView: View {
                     .primaryButtonStyle()
                     .accessibilityIdentifier("game-done")
             }
+            .allowsHitTesting(takesTaps)
             .padding()
             .background(theme.background)
         }

@@ -96,6 +96,33 @@ final class ProgressToolsUITests: XCTestCase {
         snap(app, "listening-2-shown")
     }
 
+    /// R28: the example sentence with a gap, answered with tiles and by keyboard; the gap is filled afterwards.
+    @MainActor func testGapSentence() {
+        for (name, input) in [("tiles", "tiles"), ("keyboard", "keyboard")] {
+            let app = launch(profile: "steady", extra: ["-settings.koreanInput", input])
+            tap(app.buttons["Wiederholen"])
+            let sentence = app.descendants(matching: .any)["cloze-sentence"].firstMatch
+            XCTAssertTrue(answerUntil(sentence, in: app), "No gap sentence came up")
+            XCTAssertTrue(sentence.label.contains("Lücke"), "VoiceOver hears the gap: \(sentence.label)")
+            // The keyboard slides in.
+            _ = app.keyboards.firstMatch.waitForExistence(timeout: 3)
+            snap(app, "gap-\(name)-1-open")
+            let top = sentence.frame.minY
+            if app.textFields.firstMatch.exists {
+                app.typeText("가\n")
+            } else {
+                app.buttons.allElementsBoundByIndex.first { $0.label.count == 1 && $0.isHittable }?.tap()
+                app.buttons["Prüfen"].tap()
+            }
+            if app.buttons["Weiter"].waitForExistence(timeout: 5) {
+                XCTAssertFalse(sentence.label.contains("Lücke"), "The gap is filled after the answer")
+                XCTAssertLessThanOrEqual(sentence.frame.minY, top + 1, "The sentence does not jump down")
+            }
+            snap(app, "gap-\(name)-2-answered")
+            app.terminate()
+        }
+    }
+
     /// Answers anything until `element` shows (at most 25 questions).
     @MainActor private func answerUntil(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
         let prompt = app.descendants(matching: .any)["question-prompt"].firstMatch

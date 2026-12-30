@@ -41,6 +41,11 @@ import Testing
         #expect(puzzle.blossoms == 2 && puzzle.hinted == [0])
         puzzle.hint()
         #expect(puzzle.blossoms == 1 && puzzle.hinted == [0, 1])
+        var given = puzzle
+        given.reveal()
+        #expect(given.isComplete && given.blossoms == 0, "nothing found, nothing earned")
+        let cells = puzzle.entries[0].cells
+        #expect(puzzle.select(cells[0], cells[cells.count - 1]) == 0)
         puzzle.reveal()
         #expect(puzzle.isComplete && puzzle.blossoms == 1)
     }

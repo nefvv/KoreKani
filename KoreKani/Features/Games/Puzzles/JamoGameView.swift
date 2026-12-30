@@ -8,6 +8,7 @@ struct JamoGameView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
     @State private var game = JamoGameModel()
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .title3) private var letterSize = 20
     @ScaledMetric(relativeTo: .body) private var lineHeight = 22
 
@@ -45,6 +46,7 @@ struct JamoGameView: View {
                 onAgain: { game.start(model) },
                 onDone: { dismiss() }
             )
+            .themedScreen()
         }
     }
 
@@ -54,7 +56,9 @@ struct JamoGameView: View {
         GeometryReader { proxy in
             let composedWidth = letterSize * 3
             let count = CGFloat(puzzle.target.count)
-            let widthFit = (proxy.size.width - 16 - composedWidth - count * Self.gap) / count
+            // The syllables stand to the right of a row; the same space on the left keeps the board in the middle.
+            let centers = !typeSize.isAccessibilitySize
+            let widthFit = (proxy.size.width - 16 - composedWidth * (centers ? 2 : 1) - count * Self.gap) / count
             let header = lineHeight * (puzzle.guesses.isEmpty ? 3.2 : 1.2) + (puzzle.usedHint ? lineHeight : 0)
             let keyboard = keyHeight * 5 + 4 * 6
             let heightFit = (proxy.size.height - header - keyboard - 32) / CGFloat(JamoPuzzle.maxTries) - Self.gap
@@ -66,6 +70,7 @@ struct JamoGameView: View {
                     VStack(spacing: Self.gap) {
                         ForEach(0..<JamoPuzzle.maxTries, id: \.self) { row in
                             tiles(puzzle, row: row, side: side, composedWidth: composedWidth)
+                                .padding(.leading, centers ? composedWidth + Self.gap : 0)
                         }
                     }
                     Spacer(minLength: 0)

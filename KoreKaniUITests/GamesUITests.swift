@@ -1,6 +1,6 @@
 import XCTest
 
-/// The tab "Spiele" (R31) with the DEBUG profiles: closed while reviews are due ("steady"), open when
+/// The tab "Spiele" (R31) with the DEBUG profiles: closed after a long break ("comeback"), open when
 /// nothing is due ("waiting"). Every game is played to its summary.
 final class GamesUITests: XCTestCase {
     private var shotNumber = 0
@@ -10,7 +10,7 @@ final class GamesUITests: XCTestCase {
     }
 
     @MainActor func testClosedUntilTheReviewsAreDone() {
-        let app = launch(profile: "steady")
+        let app = launch(profile: "comeback")
         waitFor(app.descendants(matching: .any)["games-locked"].firstMatch)
         XCTAssertFalse(app.buttons["game-sort"].firstMatch.isEnabled, "a locked game cannot be started")
         snap(app, "games-locked")

@@ -18,12 +18,27 @@ private final class GamesSilentFeedback: FeedbackPlaying {
         }
     }
 
+    private let topics = WordCategories(categoryOfItem: Dictionary(uniqueKeysWithValues: (0..<12).map {
+        (Fixture.itemID(level: 1, index: $0), $0 < 6 ? WordCategory.animals : .food)
+    }))
+
+    /// A right answer goes on at once, so a fast second tap must not answer the next word.
+    @Test func secondTapDoesNotAnswerTheNextWord() throws {
+        let model = model()
+        let game = SortGameModel(categories: topics, tapGuard: .seconds(60))
+        let feedback = GamesSilentFeedback()
+        game.deal(model)
+        let category = try #require(game.round?.current?.category)
+        game.choose(category, model: model, feedback: feedback)
+        game.choose(category, model: model, feedback: feedback)
+        #expect(game.round?.index == 1)
+        #expect(game.round?.chosen == nil)
+        #expect(feedback.cues == [.correct])
+    }
+
     @Test func finishedSortGameIsRecordedOnce() throws {
         let model = model()
-        let topics = Dictionary(uniqueKeysWithValues: (0..<12).map {
-            (Fixture.itemID(level: 1, index: $0), $0 < 6 ? WordCategory.animals : .food)
-        })
-        let game = SortGameModel(categories: WordCategories(categoryOfItem: topics))
+        let game = SortGameModel(categories: topics, tapGuard: .zero)
         let feedback = GamesSilentFeedback()
         game.deal(model)
         while let entry = game.round?.current {

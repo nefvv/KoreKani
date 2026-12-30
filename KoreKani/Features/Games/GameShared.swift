@@ -39,6 +39,21 @@ func gamesOptionIdentifier(isRight: Bool) -> String {
     return "game-option"
 }
 
+/// VoiceOver announcements of the games; they do nothing while VoiceOver is off.
+@MainActor
+enum GameAnnouncer {
+    /// "Richtig. …" or "Falsch. …"
+    static func answer(isRight: Bool, _ text: AttributedString) {
+        let result = isRight
+            ? String(localized: "games.option.right", table: "Games") : String(localized: "games.option.wrong", table: "Games")
+        post(AttributedString(result + ". ") + text)
+    }
+
+    static func post(_ text: AttributedString) {
+        AccessibilityNotification.Announcement(text).post()
+    }
+}
+
 /// An answer of a game; right and wrong show a tinted outline and a symbol (never colour alone).
 struct GameOptionButtonStyle: ButtonStyle {
     enum State { case idle, right, wrong }

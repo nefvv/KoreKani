@@ -16,6 +16,17 @@ struct SortGameView: View {
             content
         }
         .task { if !game.isDealt { game.deal(model) } }
+        // VoiceOver stays on the tapped topic: say what came of it, and the next word.
+        .onChange(of: game.round?.chosen) { _, chosen in
+            guard chosen != nil, let entry = game.round?.current else { return }
+            GameAnnouncer.answer(isRight: false, AttributedString(entry.item.meaning(for: model.content.locale).primary
+                + ". " + String(localized: "games.sort.right \(String(localized: entry.category.gamesName))", table: "Games")))
+        }
+        .onChange(of: game.round?.index) { _, index in
+            guard let index, index > 0, let entry = game.round?.current else { return }
+            let word = AttributedString.korean(entry.item.korean)
+            if game.mood == .happy { GameAnnouncer.answer(isRight: true, word) } else { GameAnnouncer.post(word) }
+        }
     }
 
     @ViewBuilder private var content: some View {
@@ -42,7 +53,7 @@ struct SortGameView: View {
                     .accessibilityIdentifier("question-prompt")
                 if round.chosen != nil {
                     VStack(spacing: 4) {
-                        Text(entry.item.meaning(for: model.content.locale).primary).font(.title3)
+                        Text("games.sort.meaning \(entry.item.meaning(for: model.content.locale).primary)", tableName: "Games").font(.title3)
                         Text("games.sort.right \(Text(entry.category.gamesName))", tableName: "Games")
                             .font(.headline)
                     }
@@ -91,9 +102,13 @@ final class SortGameModel {
     private(set) var isDealt = false
     private(set) var mood: MascotMood = .idle
     private var categories: WordCategories?
+    /// The next word has just come up: a fast second tap belongs to the word before it.
+    private var ignoresTaps = false
+    private let tapGuard: Duration
 
-    init(categories: WordCategories? = nil) {
+    init(categories: WordCategories? = nil, tapGuard: Duration = .milliseconds(350)) {
         self.categories = categories
+        self.tapGuard = tapGuard
     }
 
     func deal(_ model: AppModel) {
@@ -101,20 +116,36 @@ final class SortGameModel {
         categories = topics
         round = SortRound.make(deal: model.makeGameDeal(), categories: topics)
         mood = .idle
+        ignoresTaps = false
         isDealt = true
     }
 
     /// A right answer goes straight on; a wrong one stays until "Weiter".
     func choose(_ category: WordCategory, model: AppModel, feedback: any FeedbackPlaying) {
-        guard let isRight = round?.choose(category) else { return }
-        mood = isRight ? .happy : .oops
+        guard !ignoresTaps, let isRight = round?.choose(category) else { return }
         feedback.play(isRight ? .correct : .wrong)
         if isRight { advance(model: model, feedback: feedback) }
+        mood = isRight ? .happy : .oops
+        if isRight { guardTaps() }
+    }
+
+    private func guardTaps() {
+        guard tapGuard > .zero else { return }
+        ignoresTaps = true
+        let index = round?.index
+        Task {
+            try? await Task.sleep(for: tapGuard)
+            ignoresTaps = false
+            // Kani's hop is over after another wait; the next right answer needs a new mood to hop.
+            try? await Task.sleep(for: tapGuard)
+            if round?.index == index, round?.chosen == nil { mood = .idle }
+        }
     }
 
     func advance(model: AppModel, feedback: any FeedbackPlaying) {
         guard round?.chosen != nil else { return }
         round?.advance()
+        mood = .idle
         if let round, round.isFinished {
             feedback.play(.finish)
             model.recordGameFinished(blossoms: round.blossoms)

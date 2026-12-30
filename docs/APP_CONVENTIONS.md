@@ -19,6 +19,7 @@ You work on exactly one feature and change nothing outside these paths:
 | Placement | `KoreKani/Features/Placement/**` (`PlacementFlowView`, `PlacementFlowModel`, `Placement.xcstrings`) | `KoreKaniTests/Placement/**` |
 | Lern-Sperre | `KoreKani/Features/LearningLock/**` (`LockGate`, `LearningLockActiveIntent`, `LockPasswordSheet`, `LearningLockSettingsSection`, `LearningLockHomeCard`, `LearningLock.xcstrings`) | `KoreKaniTests/LearningLock/**` |
 | Fortschritt | `KoreKani/Features/Stats/**` (`StatsView`, streak/activity/growth cards, `Stats.xcstrings`) | `KoreKaniTests/Stats/**` |
+| Spiele | `KoreKani/Features/Games/**` (`GamesView`, the four games, `GameSummaryView`, `Games.xcstrings`, `Puzzles/Puzzles.xcstrings`) | `KoreKaniTests/Games/**` |
 | KoreanCore component | `Packages/KoreanCore/Sources/KoreanCore/<Area>/<File>.swift` named in the brief | `Packages/KoreanCore/Tests/KoreanCoreTests/<File>Tests.swift` |
 | Content level(s) | `scripts/content/drafts/level-NN.json` of the assigned levels only | – (`lint_draft.py`) |
 
@@ -69,6 +70,7 @@ level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content dr
   `recordBackupSaved()`. A new stored property or model must also go into `ProgressBackup` (as an optional field).
 - Listening questions (R25): pass `canSpeak: pronouncer.isAvailable` to `makeReviewSession` / `makePracticeSession`.
 - Streak / progress (R23, R24): `streak`, `finishedWordCount`, `harvestedWordCount`, `totalWordCount`, `progressHistory()` (reads all logs: only when "Fortschritt" opens), `recordPracticeFinished()`.
+- Games (R31): `gameGate` (runs a count query, only read it where games are shown), `makeGameDeal()`, `recordGameFinished(blossoms:)` once per finished game; start with `startSession(.game(kind))`.
 - Browse: `wordBrowserLevels` (`level`, `title`, `isUnlocked`, `itemCount`, `items`).
 - Settings / Onboarding: `settings.*` (batch size, `koreanInput`, `allowCorrection`, `onboardingDone`),
   `await setRemindersEnabled(_:)` (asks permission when switched on, reschedules; never call
@@ -122,7 +124,9 @@ by facet, keeps focus, submits on return, and reports `keyboardFits` for `Keyboa
   of the word detail: Korean (hero), meaning, "Auch: …", word class, note, examples behind "Beispiel anzeigen".
 - `.primaryButtonStyle()` (one per screen, bottom) and `.secondaryButtonStyle()` on a `Button`.
 - `.retryShake(trigger:)` (highlight instead of motion with Reduce Motion), `SessionContainer`, `KeyboardSwitchHint`.
-- Use system components, semantic colors and `.sensoryFeedback` (success / error / selection). No custom chrome.
+- Sound and vibration only through `@Environment(\.feedbackPlayer)`: `.play(.correct / .wrong / .retry / .tap / .finish / .levelUp)`, one cue per answer.
+- `MascotView(mood:size:)` for Kani; it hides itself when the setting is off, so layouts must work without it.
+- Use system components and semantic colors. No custom chrome.
 
 ## Strings
 - No user-visible text in Swift. Shared strings: `Resources/Localizable.xcstrings` (`Text("common.next")`).

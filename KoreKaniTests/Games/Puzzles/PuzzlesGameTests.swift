@@ -43,6 +43,9 @@ import Testing
         #expect(game.puzzle?.found == [0])
         #expect(cues.played == [.tap, .correct])
         #expect(model.settings.blossoms == before)
+        // The same word again is no mistake.
+        game.select(entry.cells[0], entry.cells[entry.cells.count - 1], model: model, feedback: cues)
+        #expect(cues.played == [.tap, .correct, .tap])
         game.reveal(model)
         game.reveal(model)
         #expect(model.settings.blossoms == before + 1)
