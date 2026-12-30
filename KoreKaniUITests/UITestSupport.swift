@@ -33,9 +33,12 @@ extension XCTestCase {
     @MainActor func openSettings(_ topic: String, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         tap(app.tabBars.buttons["Einstellungen"], file: file, line: line)
         let row = app.descendants(matching: .any)[topic].firstMatch
-        if !row.waitForExistence(timeout: 3) { app.navigationBars.buttons.firstMatch.tap() }
-        waitFor(row, file: file, line: line)
+        // At large text the list only knows the rows on screen, so a missing row does not mean another page.
+        let back = app.navigationBars.buttons.firstMatch
+        if !row.waitForExistence(timeout: 3), back.exists { back.tap() }
+        _ = row.waitForExistence(timeout: 2)
         scrollTo(row, in: app)
+        waitFor(row, file: file, line: line)
         row.tap()
     }
 

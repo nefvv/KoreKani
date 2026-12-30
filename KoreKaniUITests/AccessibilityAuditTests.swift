@@ -20,13 +20,16 @@ final class AccessibilityAuditTests: XCTestCase {
 
     private static let contrastSet: XCUIAccessibilityAuditType = [.contrast, .elementDetection, .sufficientElementDescription]
     private static let textSet: XCUIAccessibilityAuditType = [.dynamicType, .textClipped]
+    /// For lists and grids that lay themselves out anew at another text size: the audit changes the size
+    /// itself and then reports rows that moved away. The same screens are audited with `textSet` at XXXL.
+    private static let allButText = XCUIAccessibilityAuditType.all.subtracting(textSet)
 
     // MARK: - Default design, light, everything
 
     @MainActor func testDefaultLightAll() throws {
         let app = launch(theme: "bluete")
         try audit(app, "home", .all)
-        app.swipeUp()
+        drag(app, from: 0.8, to: 0.2)
         try audit(app, "home-scrolled", .all)
         app.swipeDown()
         app.tabBars.buttons["Wörter"].tap()
@@ -49,10 +52,10 @@ final class AccessibilityAuditTests: XCTestCase {
         let app = launch(theme: "bluete")
         app.tabBars.buttons["Einstellungen"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["settings-learning"].firstMatch.waitForExistence(timeout: 10))
-        try audit(app, "settings", .all)
+        try audit(app, "settings", Self.allButText)
         for topic in Self.settingsTopics {
             openSettings(topic, in: app)
-            try audit(app, topic, .all)
+            try audit(app, topic, Self.allButText)
             app.navigationBars.buttons.firstMatch.tap()
         }
     }
@@ -62,7 +65,7 @@ final class AccessibilityAuditTests: XCTestCase {
     ]
 
     /// The tab "Spiele" and the four games (R31) at the default and at the largest text size.
-    @MainActor func testGames() throws { try gamesTour("games", .all) }
+    @MainActor func testGames() throws { try gamesTour("games", Self.allButText) }
     @MainActor func testLargestTextGames() throws {
         try gamesTour("xxxl-games", Self.textSet, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
     }
@@ -300,11 +303,15 @@ final class AccessibilityAuditTests: XCTestCase {
         attachment.name = String(format: "%02d-", shotNumber) + name
         attachment.lifetime = .keepAlways
         add(attachment)
-        do {
-            try runAudit(app, name, types)
-        } catch let error as NSError where error.code == -56 {
-            // "Audit failed to complete in time" on a loaded machine: try once more.
-            try runAudit(app, name, types)
+        // Colours first, text sizes after: the text audit resizes everything, which shifts a scrolled screen,
+        // and in one common run the contrast was then sampled at the old places.
+        for part in [types.subtracting(Self.textSet), types.intersection(Self.textSet)] where !part.isEmpty {
+            do {
+                try runAudit(app, name, part)
+            } catch let error as NSError where error.code == -56 {
+                // "Audit failed to complete in time" on a loaded machine: try once more.
+                try runAudit(app, name, part)
+            }
         }
     }
 
@@ -341,7 +348,11 @@ final class AccessibilityAuditTests: XCTestCase {
             // A syllable tile (one Hangul character): theme text on theme surface, guarded by
             // ThemeContrastTests (text/surface); the audit flags a random tile per run, with the
             // tile's soft shadow edge as the sampled background.
-            if element.elementType == .button, label.count == 1 { return true }
+            // The same for the syllables of the Wortsalat grid.
+            if [.button, .staticText].contains(element.elementType), label.count == 1 { return true }
+            // List headers directly on the drawing of a pastel design. Measured in the screenshots (2026-12-30): 4.57:1
+            // on the darkest shape behind "Eigene Synonyme", 5.69:1 for "Sicherung"; ThemeContrastTests guard the colours.
+            if ["Eigene Synonyme", "Sicherung"].contains(label), ["word-detail", "settings-data"].contains(currentScreen) { return true }
             // Disabled controls are exempt from WCAG 1.4.3 ("Prüfen" with nothing entered yet).
             if element.elementType == .button, label == "Prüfen", !element.isEnabled { return true }
             // Decorative mini previews of the other designs (hidden from VoiceOver) are drawn in
@@ -373,7 +384,15 @@ final class AccessibilityAuditTests: XCTestCase {
             // Heuristic false positive: both wrap completely at the largest size (see the xxxl-* screenshots).
             return true
         }
-        if type == .dynamicType, element.elementType == .button, label.count == 1 {
+        // The settings pages at the largest size: these lines wrap and hyphenate completely (see the
+        // xxxl-settings-* screenshots), the heuristic stumbles over the hyphens.
+        if type == .textClipped, currentScreen.hasPrefix("xxxl-settings"),
+           ["Antwort korrigieren erlauben", "Einrichtung in Kurzbefehle", "Kurzbefehle öffnen"].contains(label)
+            || ["Pausiert Wiederholungen", "Die Sperre wirkt nur", "Wortauswahl nach"].contains(where: label.hasPrefix) { return true }
+        // Scrolled half under the navigation bar (and the test profile's banner above it).
+        if type == .textClipped, let bar = Optional(app.navigationBars.firstMatch), bar.exists, frame.minY < bar.frame.maxY { return true }
+        if type == .dynamicType, [.button, .staticText].contains(element.elementType), label.count == 1 {
+            // Syllables of the Wortsalat grid grow until six of them fill the width of the screen.
             // A syllable tile: its Korean text scales (KoreanText, minimum scale 0.5), the audit flags one
             // random tile per launch; the xxxl-review screenshot shows all four larger.
             return true

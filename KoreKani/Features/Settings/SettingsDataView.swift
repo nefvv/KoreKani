@@ -3,6 +3,7 @@ import SwiftUI
 /// "Daten & Sicherung": backup (R27), "Vorwissen" (R13) and, last, the progress reset (R8.2).
 struct SettingsDataView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.theme) private var theme
     @State private var confirmingReset = false
     @State private var confirmingResetAgain = false
 
@@ -51,7 +52,7 @@ struct SettingsDataView: View {
             Button(role: .destructive) {
                 confirmingReset = true
             } label: {
-                Text("settings.reset", tableName: "Settings")
+                Text("settings.reset", tableName: "Settings").foregroundStyle(theme.error)
             }
         }.themedRows()
     }

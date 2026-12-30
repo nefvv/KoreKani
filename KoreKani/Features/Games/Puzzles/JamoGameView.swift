@@ -128,6 +128,7 @@ struct JamoGameView: View {
             PuzzlesGlyph(text: composed.contains(where: Hangul.isHangulSyllable) ? composed : " ", size: min(letterSize, side * 0.6))
                 .foregroundStyle(theme.secondaryText)
                 .frame(width: composedWidth, alignment: .leading)
+                .accessibilityHidden(!composed.contains(where: Hangul.isHangulSyllable))
         }
     }
 
