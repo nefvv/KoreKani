@@ -345,6 +345,12 @@ final class AccessibilityAuditTests: XCTestCase {
             // ("Stimme" in Settings when scrolled).
             let navBar = app.navigationBars.firstMatch
             if navBar.exists, !frame.isEmpty, frame.minY < navBar.frame.maxY { return true }
+            // In a session the progress bar with Kani (32 pt and its spacing) belongs to that bar: "Bedeutung?"
+            // stands half under it when the feedback has scrolled up.
+            if navBar.exists, app.buttons["Beenden"].exists, !frame.isEmpty, frame.minY < navBar.frame.maxY + 44 { return true }
+            // An open gap sentence: the audit takes the tinted box of the gap (no-break spaces) for the
+            // background of the whole line. The words stand on the facet band like every other prompt.
+            if label.contains("\u{00A0}\u{00A0}") { return true }
             // A syllable tile (one Hangul character): theme text on theme surface, guarded by
             // ThemeContrastTests (text/surface); the audit flags a random tile per run, with the
             // tile's soft shadow edge as the sampled background.

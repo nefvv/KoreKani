@@ -108,6 +108,7 @@ final class ProgressToolsUITests: XCTestCase {
             _ = app.keyboards.firstMatch.waitForExistence(timeout: 3)
             snap(app, "gap-\(name)-1-open")
             let top = sentence.frame.minY
+            let textsBefore = app.staticTexts.allElementsBoundByIndex.map(\.label)
             if app.textFields.firstMatch.exists {
                 app.typeText("가\n")
             } else {
@@ -116,6 +117,7 @@ final class ProgressToolsUITests: XCTestCase {
             }
             if app.buttons["Weiter"].waitForExistence(timeout: 5) {
                 XCTAssertFalse(sentence.label.contains("Lücke"), "The gap is filled after the answer")
+                XCTAssertFalse(textsBefore.contains(sentence.label), "The answer was already on the page, unseen")
                 XCTAssertLessThanOrEqual(sentence.frame.minY, top + 1, "The sentence does not jump down")
             }
             snap(app, "gap-\(name)-2-answered")

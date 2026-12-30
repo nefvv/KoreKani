@@ -257,3 +257,4 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-30 | T20.5 | Games change no stages, but count for the streak and earn "Blüten" for a cherry tree | The owner's worry was both: spacing must stay, and playing must not feel pointless |
 | 2026-12-30 | T20.5 | Games open after 10 reviews of the day or when nothing is due | Findings 6 asks for 10 "dry" words first; someone with 4 due words cannot do 10 |
 | 2026-12-30 | T20.5 | "Auflösen" in Wortsalat before any word is found earns no "Blüte" and does not count for the streak | Otherwise two taps a day would keep the streak |
+| 2026-12-30 | T20.4 | The filled gap sentence is laid out with `hidden()`, not with opacity 0 | At opacity 0 the answer was still in the accessibility tree (found by the audit); `testGapSentence` guards it |

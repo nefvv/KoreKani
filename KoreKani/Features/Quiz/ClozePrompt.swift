@@ -21,8 +21,9 @@ struct ClozePrompt: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                sentence(filled: false).opacity(isFilled ? 0 : 1)
-                sentence(filled: true).opacity(isFilled ? 1 : 0)
+                // `hidden()`, not opacity 0: the invisible sentence must not reach VoiceOver, it has the answer.
+                sentence(filled: !isFilled).hidden()
+                sentence(filled: isFilled)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(Self.spokenSentence(cloze, isFilled: isFilled)))

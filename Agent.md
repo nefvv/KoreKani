@@ -86,7 +86,7 @@ add a row for every new one.
   settings by topic (`Features/Settings/Settings*View.swift`). Word topics for "Sortieren": `content/categories.json`
   (AI-assigned nouns; a new word is simply missing there until someone adds it). Built by Sonnet agents (artwork: Opus), reviewed by
   Opus. Open: owner check of sounds on a device.
-- Tests: 478 in KoreanCore (`swift test`), 302 app unit tests, 48 UI tests (end-to-end
+- Tests: 502 in KoreanCore (`swift test`), 317 app unit tests, 64 UI tests (about 45 min) (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
