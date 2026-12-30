@@ -6,6 +6,8 @@ extension EnvironmentValues {
     @Entry var theme: AppTheme = .garten
     /// The Korean font choice (R22.4). Set by `.appEnvironment(_:)`.
     @Entry var koreanFont: KoreanFont = .standard
+    /// "Maskottchen zeigen" (R30.3). Set by `.appEnvironment(_:)`; `MascotView` reads it.
+    @Entry var showsMascot = true
 }
 
 extension View {
@@ -55,6 +57,12 @@ private struct AppEnvironment: ViewModifier {
             .environment(model)
             .environment(\.theme, theme)
             .environment(\.koreanFont, model.settings.koreanFont)
+            .environment(\.showsMascot, model.settings.showsMascot)
+            .environment(\.feedbackPlayer, SystemFeedback.shared)
+            .onChange(of: [model.settings.sounds, model.settings.haptics], initial: true) {
+                SystemFeedback.shared.playsSounds = model.settings.sounds
+                SystemFeedback.shared.vibrates = model.settings.haptics
+            }
             .tint(theme.tint)
             .fontDesign(theme.latinDesign)
             .onChange(of: theme.id, initial: true) { WindowTheme.apply(theme) }

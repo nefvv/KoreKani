@@ -54,6 +54,8 @@ struct ProgressBackup: Codable, Equatable, Sendable {
     var vacationPeriods: [DateInterval]
     /// Set when the backup was made during a vacation: it goes on after loading.
     var vacationStart: Date?
+    /// "Blüten" of the games (R31.5); missing in backups from before the games.
+    var blossoms: Int?
 
     /// Words whose lesson was passed, for the question before loading.
     var learnedCount: Int { rows.items.filter { $0.stage > 0 }.count }

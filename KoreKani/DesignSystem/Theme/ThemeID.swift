@@ -4,6 +4,9 @@ import SwiftUI
 enum ThemeID: String, CaseIterable, Sendable, Identifiable {
     case garten, hanji, nacht, pop, taegeuk
 
+    /// The design of a learner who has not chosen one (R22.1).
+    static let standard = ThemeID.garten
+
     var id: String { rawValue }
 
     /// "Garten", "Hanji", "Seoul bei Nacht", "Pop", "Taegeuk".

@@ -1,7 +1,8 @@
+import KoreanCore
 import SwiftUI
 
 /// The full-screen sessions (design §8: focus mode, no tab bar): lessons, reviews, the
-/// placement test (R14) and the practice modes (R15, R26).
+/// placement test (R14), the practice modes (R15, R26) and the games (R31).
 ///
 /// **Who owns the presentation state:** `RootView` alone. It holds the one `SessionKind?` that
 /// drives `fullScreenCover(item:)`. Any view (Home, the level-up sheet) starts a session through
@@ -16,6 +17,19 @@ enum SessionKind: String, Identifiable, Sendable {
     case practiceRecent
     case practiceHarvested
     case practiceDifficult
+    case gameJamo
+    case gameWordSearch
+    case gameSort
+    case gameCloze
+
+    static func game(_ kind: GameKind) -> SessionKind {
+        switch kind {
+        case .jamo: .gameJamo
+        case .wordSearch: .gameWordSearch
+        case .sort: .gameSort
+        case .cloze: .gameCloze
+        }
+    }
 
     var id: String { rawValue }
 }

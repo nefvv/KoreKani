@@ -58,9 +58,12 @@ public struct Question: Sendable, Equatable, Identifiable {
     /// other Meaning question.
     public let isListening: Bool
 
+    /// Recall only: the example sentence with a gap for the word, shown with the prompt (R28).
+    public let cloze: ClozeSentence?
+
     public var itemID: String { item.id }
 
-    public init(id: Int, item: ContentItem, facet: Facet, mode: AnswerMode, prompt: String, options: [ChoiceOption] = [], tiles: [Tile] = [], isListening: Bool = false) {
+    public init(id: Int, item: ContentItem, facet: Facet, mode: AnswerMode, prompt: String, options: [ChoiceOption] = [], tiles: [Tile] = [], isListening: Bool = false, cloze: ClozeSentence? = nil) {
         self.id = id
         self.item = item
         self.facet = facet
@@ -69,6 +72,7 @@ public struct Question: Sendable, Equatable, Identifiable {
         self.options = options
         self.tiles = tiles
         self.isListening = isListening
+        self.cloze = cloze
     }
 }
 

@@ -5,6 +5,8 @@ import SwiftUI
 struct ThemeProgressBar: View {
     let fraction: Double
     var height: CGFloat = 14
+    /// With a mood, the mascot stands at the end of the filled part and walks along (R30.1).
+    var mascot: MascotMood?
     @Environment(\.theme) private var theme
 
     var body: some View {

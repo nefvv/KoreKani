@@ -38,10 +38,15 @@ public struct ReviewSession: Sendable {
     /// The first stage with listening questions (R25.2): before it, the written word is still new.
     public static let listeningStage = 3
 
+    /// The first stage with gap sentences (R28.2), as for listening questions.
+    public static let clozeStage = 3
+
     private let context: QuizContext
     private let windowSize: Int
     /// Items whose Meaning question may be a listening question (R25); empty when that is off.
     private let listeningItems: Set<String>
+    /// Some Recall questions show the example sentence with a gap (R28).
+    private let usesCloze: Bool
     private var rng: AnyRandomGenerator
     /// All items in session order (shuffled once at the start).
     private var records: [ItemRecord]
@@ -72,13 +77,15 @@ public struct ReviewSession: Sendable {
     ///   - windowSize: size of the active window (design §6: 10).
     ///   - listening: ask about half of the Meaning questions by ear (R25.2). The app passes `true`
     ///     only when the setting is on and the device has a Korean voice.
-    public init<R: RandomNumberGenerator & Sendable>(entries: [ReviewEntry], context: QuizContext, rng: R, windowSize: Int = 10, listening: Bool = false) {
+    ///   - cloze: show about half of the Recall questions with a gap sentence (R28.2).
+    public init<R: RandomNumberGenerator & Sendable>(entries: [ReviewEntry], context: QuizContext, rng: R, windowSize: Int = 10, listening: Bool = false, cloze: Bool = false) {
         var generator = AnyRandomGenerator(rng)
         var reviewed = entries.filter { !$0.plan.isEmpty }
         reviewed.shuffle(using: &generator)
 
         self.context = context
         self.windowSize = max(1, windowSize)
+        usesCloze = cloze
         if listening {
             let old = reviewed.filter { $0.state.stage >= Self.listeningStage }.map(\.item.id)
             listeningItems = Set(old).subtracting(KoreanSound.soundAlikes(in: context.unlockedItems))
@@ -287,8 +294,17 @@ public struct ReviewSession: Sendable {
         }
         return Question(
             id: id, item: item, facet: planned.facet, mode: planned.mode, prompt: prompt,
-            options: options, tiles: tiles, isListening: asksByEar(key, item: item, facet: planned.facet)
+            options: options, tiles: tiles, isListening: asksByEar(key, item: item, facet: planned.facet),
+            cloze: gapSentence(key, item: item, facet: planned.facet)
         )
+    }
+
+    /// R28.2: at random, and only words that stand unchanged in their sentence: the answer stays the word itself.
+    private mutating func gapSentence(_ key: QuestionKey, item: ContentItem, facet: Facet) -> ClozeSentence? {
+        guard usesCloze, facet == .recall, records[key.item].entry.state.stage >= Self.clozeStage,
+              let cloze = ClozeSentence.make(from: item, locale: context.locale), cloze.isDictionaryForm
+        else { return nil }
+        return Bool.random(using: &rng) ? cloze : nil
     }
 
     /// R25.2: at random, and only the first time: after a wrong answer the word is shown.

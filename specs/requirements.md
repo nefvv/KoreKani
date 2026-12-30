@@ -237,12 +237,14 @@ always switch the automation off; it is a self-commitment.
 
 ## R22 Designs and Korean font (owner request, 2026-12-17)
 
-- **R22.1** Settings SHALL offer "Design" with five designs: **Garten** (default), **Hanji**, **Seoul bei Nacht**, **Pop**, **Taegeuk** (mockups in `docs/design-ideas/`). Each choice SHALL show a small preview and its name. A change SHALL apply at once to every screen, sheet and session.
+- **R22.1** Settings SHALL offer "Design" with nine designs: four pastel ones, **Kirschblüte** (default), **Seoul**, **Jeju**, **Busan**, and **Garten**, **Hanji**, **Seoul bei Nacht**, **Pop**, **Taegeuk** (mockups of these five in `docs/design-ideas/`). Each choice SHALL show a small preview and its name. A change SHALL apply at once to every screen, sheet and session. A learner who chose a design keeps it. (Changed 2026-12-30, findings 6: pastel designs and the new default.)
 - **R22.2** A design SHALL set: screen background, card surface and card style, accent and button style, text and secondary-text colours, right/wrong/warning colours, stage and facet colours, corner radius, and the style of Latin text (Garten and Pop rounded, Hanji serif, Seoul bei Nacht and Taegeuk default). The right-answer banner SHALL take the design's signature look (Garten green panel, Hanji red seal "정답", Seoul bei Nacht glowing "정답!", Pop colour block, Taegeuk blue line).
 - **R22.3** Every design SHALL have a light and a dark variant that follow the system appearance; Seoul bei Nacht is always dark. All text SHALL keep a contrast of at least 4.5:1 (3:1 from 24 pt) against its background in both variants; colours that must be told apart SHALL also differ by icon or text, never colour alone.
 - **R22.4** Settings SHALL offer "Koreanische Schrift", independent of the design: **Standard** (the iPhone's own Korean font, default), **Myeongjo** (serif, Nanum Myeongjo), **Rund** (Jua), **Schild** (Do Hyeon), **Kräftig** (Black Han Sans). Each choice SHALL show a sample in its font. The font SHALL apply to every Korean word on screen (prompts, tiles, options, word cards, lists, examples) and keep Dynamic Type scaling; the answer text field keeps the system font.
 - **R22.5** System parts (tab bar, navigation bars, keyboard, alerts, switches, pickers) SHALL stay iOS-styled and take the design's accent colour.
 - **R22.6** Bundled fonts SHALL be under the SIL Open Font License, with their licence texts in the app; if a font cannot be loaded, Korean text SHALL fall back to the Standard font.
+
+- **R22.7** The pastel designs SHALL have a simple drawn picture behind the screen, made of flat pastel shapes: Kirschblüte blossoming branches and a few petals, Seoul the palace gate and the Namsan tower before hills, Jeju Hallasan, sea and tangerines, Busan the coloured houses of Gamcheon above the harbour. The picture SHALL stay behind cards and rows, be faint enough that R22.3 holds for text standing directly on it, stand still, and be hidden from VoiceOver. In dark mode it is an evening version.
 
 ## R23 Streak (owner request, findings 4)
 
@@ -277,3 +279,35 @@ always switch the automation off; it is a self-commitment.
 - **R27.2** "Sicherung laden" SHALL read and check the chosen file completely first. A file that is damaged, not from KoreKani or from a newer app version SHALL be refused with a plain message, and nothing changes.
 - **R27.3** Before loading, THE app SHALL show the date of the backup and the number of learned words in it and now, and ask for confirmation. Loading replaces the whole progress; if it fails, the progress stays as it was.
 - **R27.4** Settings SHALL show when the progress was last saved.
+
+## R28 Gap sentences (owner request, findings 6)
+
+- **R28.1** A gap sentence is a Recall question that also shows the word's example sentence with a gap where the word stands, and the translation of the sentence. The German prompt stays; the answer is the word itself, given and judged like any Recall answer. After the answer the gap is filled.
+- **R28.2** WHILE "Lückensätze" is on (default on), reviews and practice SHALL ask about half of the Recall questions this way, chosen at random, for words from stage 3 on whose dictionary form stands in the sentence. Inflected words (놀랐어요) only appear in the game (R31.8).
+
+## R29 Sounds and vibration (owner request, findings 6)
+
+- **R29.1** A right answer SHALL play a short, pleasant rising chime, a wrong one a short, soft falling tone that is clearly different and not punishing; both with vibration. A finished session or game and a new level SHALL have their own short sound. Taps on answers, tiles and letters SHALL give a very quiet click and a light vibration.
+- **R29.2** Sounds SHALL follow the iPhone's silent switch, never stop music or a podcast, and not cover the spoken word: after an answer the pronunciation starts when the chime is over. In speed mode the right chime plays too.
+- **R29.3** Settings SHALL offer "Töne" and "Vibration", both on by default. The sounds are made by a script in the repository, so they need no licence.
+
+## R30 Mascot (owner request, findings 6)
+
+- **R30.1** The mascot is **Kani**, a small pink flower crab (꽃게, "Blütenkrabbe") with a cherry blossom on its head. In lessons, reviews, practice, the placement test and games it SHALL stand at the end of the filled part of the progress bar and walk sideways along with it, hop after a right answer and look startled after a wrong one.
+- **R30.2** Kani SHALL also appear where there is something to say: on Home (asleep when nothing is due), in the summaries, the level-up sheet, the games and the settings. It is never in the way of a control and never blames.
+- **R30.3** Settings SHALL offer "Maskottchen zeigen" (default on). With Reduce Motion Kani changes its pose without moving. It is hidden from VoiceOver.
+
+## R31 Games (owner request, findings 6)
+
+- **R31.1** A tab "Spiele" SHALL offer four games built only from the learner's own learned words (stage 1–9): Buchstabenrätsel, Wortsalat, Sortieren, Lückentext.
+- **R31.2** The games SHALL open each day after 10 reviews, or as soon as nothing is due; until then the tab says how many are left and leads to the reviews. With fewer than 10 learned words it says so and leads to the lessons.
+- **R31.3** A game with too few suitable words SHALL say so instead of starting. A game lasts about 1–3 minutes, has no time limit, and can be left at any time.
+- **R31.4** Games SHALL NOT change stages, schedules or statistics: the pauses between reviews are what makes words stick. Words that are due are used last, so a game does not give a review away.
+- **R31.5** So that playing still counts: a finished game counts for the streak and earns 1–3 "Blüten". The total makes a cherry tree on the games screen blossom, step by step. "Blüten" are part of the backup and of "Fortschritt zurücksetzen".
+- **R31.6** **Buchstabenrätsel**: guess a word of 4–6 letters (jamo as typed on the Korean keyboard, 학교 = ㅎㅏㄱㄱㅛ) in 6 tries; every try marks each letter as right place, wrong place or not in the word, by colour and symbol. The German meaning can be shown as a hint. **Wortsalat**: find 5–6 words in a grid of syllables, written to the right or downwards; the German meanings are the clues.
+- **R31.7** **Sortieren**: put 10 words one after another into one of 2–3 topics (Tiere, Essen, Küche …); after a wrong choice the meaning and the right topic are shown.
+- **R31.8** **Lückentext**: 8 sentences with a gap and their translation, four words to choose from, in the form they have in a sentence.
+
+## R32 Settings by topic (owner request, findings 6)
+
+- **R32.1** Settings SHALL open with a short list of topics, each with a coloured symbol, its name and a line that says what is inside or its current value: Lernen, Ton & Vibration, Design & Schrift, Erinnerungen & Pausen, Lern-Sperre, Daten & Sicherung, Über KoreKani. Every setting that existed before SHALL still be there, at most one topic deep.

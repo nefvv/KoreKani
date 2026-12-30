@@ -150,6 +150,15 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [ ] **T19.3** Backup (R27). Built, tested through the Simulator's file picker; done when a file went to iCloud Drive and back on a device.
 - [x] **T19.4** iPhone checklist for all open checks: `docs/IPHONE_CHECKLIST.md`
 
+## Phase 20 – Pastel designs, Kani, sounds, sentences, games (findings 6, 2026-12-30)
+
+- [ ] **T20.1** Four pastel designs with drawn backgrounds, Kirschblüte as default (R22.1, R22.7)
+- [ ] **T20.2** Mascot Kani on the progress bar and around the app (R30)
+- [ ] **T20.3** Sounds and vibration (R29). Done when the owner has heard them on a device.
+- [ ] **T20.4** Gap sentences in reviews (R28)
+- [ ] **T20.5** Tab "Spiele" with four games (R31)
+- [ ] **T20.6** Settings by topic (R32)
+
 ## Later (not v1, keep the architecture open for these)
 
 - **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
@@ -241,3 +250,9 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-27 | T19.2 | Difficult = at least 2 wrong reviews and at least a third of all | One slip is no pattern, and the share lets a word leave the list once it goes well |
 | 2026-12-27 | T19.2 | From "Fortschritt" difficult words can be practised while reviews are due (the Home card still waits) | The learner opens it on purpose, and practice changes nothing |
 | 2026-12-27 | T19.3 | The backup leaves out settings and the Lern-Sperre | They are set again in a minute; the password must not lie in a file |
+| 2026-12-30 | T20.1 | Four pastel designs (Kirschblüte, Seoul, Jeju, Busan), Kirschblüte is the default; whoever chose a design keeps it | Findings 6: blossom background, Korean sights, pastel colours, "new default"; the old five stay selectable |
+| 2026-12-30 | T20.2 | The mascot is a flower crab called Kani | 꽃게 (crab) literally is "flower crab", which fits the blossoms; crabs walk sideways, like a progress bar; and "Kani" is in the app's name |
+| 2026-12-30 | T20.3 | Sounds follow the silent switch, the pronunciation still does not | Clicks and chimes in a quiet room would annoy; the spoken word is the content |
+| 2026-12-30 | T20.4 | Gap sentences are part of the normal reviews (on by default) and a game | The app teaches words, so the sentence is the setting of the word: same answer, same stages, no second learning system |
+| 2026-12-30 | T20.5 | Games change no stages, but count for the streak and earn "Blüten" for a cherry tree | The owner's worry was both: spacing must stay, and playing must not feel pointless |
+| 2026-12-30 | T20.5 | Games open after 10 reviews of the day or when nothing is due | Findings 6 asks for 10 "dry" words first; someone with 4 due words cannot do 10 |

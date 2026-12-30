@@ -251,7 +251,8 @@ import Observation
             entries: entries,
             context: SessionBuilder.context(states: states, content: content),
             rng: nextGenerator(),
-            listening: settings.listening && canSpeak
+            listening: settings.listening && canSpeak,
+            cloze: settings.gapSentences
         )
     }
 
@@ -408,7 +409,8 @@ import Observation
             entries: entries,
             context: SessionBuilder.context(states: states, content: content),
             rng: rng,
-            listening: settings.listening && canSpeak
+            listening: settings.listening && canSpeak,
+            cloze: settings.gapSentences
         )
     }
 
@@ -432,6 +434,30 @@ import Observation
         }
         markActiveToday()
         refresh()
+    }
+
+    // MARK: - Games (R31)
+
+    /// Whether the games may be played now. Runs a count query, so read it only where games are shown.
+    var gameGate: GameGate {
+        GameGate.evaluate(
+            learnedWords: learnedWordCount,
+            reviewsToday: store.learningDayCounts(since: calendar.startOfDay(for: now)).reviews,
+            dueCount: dueCount
+        )
+    }
+
+    /// Words and randomness for one game.
+    func makeGameDeal() -> GameDeal {
+        refresh()
+        return GameDeal.make(states: states, content: content, now: now, rng: nextGenerator())
+    }
+
+    /// Call when a game is finished. It counts for the streak and collects "Blüten"; stages and
+    /// statistics stay as they are (R31.4, R31.5).
+    func recordGameFinished(blossoms: Int) {
+        settings.blossoms += max(0, blossoms)
+        recordPracticeFinished()
     }
 
     /// Words at stage 5 or higher ("gefestigt", R24.1).
@@ -482,6 +508,7 @@ import Observation
         lockPasswords.deletePassword()
         settings.practiceDays = []
         settings.vacationPeriods = []
+        settings.blossoms = 0
         store.resetAll(at: clock.now())
         loadActiveDays()
         progressChanged()
@@ -498,7 +525,8 @@ import Observation
             rows: try store.backupRows(),
             practiceDays: settings.practiceDays,
             vacationPeriods: settings.vacationPeriods,
-            vacationStart: settings.vacationStart
+            vacationStart: settings.vacationStart,
+            blossoms: settings.blossoms
         )
     }
 
@@ -512,6 +540,7 @@ import Observation
         settings.practiceDays = backup.practiceDays
         settings.vacationPeriods = backup.vacationPeriods
         settings.vacationStart = backup.vacationStart
+        settings.blossoms = max(0, backup.blossoms ?? 0)
         // The day's goal of the Lern-Sperre is counted again from the loaded logs.
         settings.lockGoalMetDayStart = nil
         store.reconcile(at: clock.now())

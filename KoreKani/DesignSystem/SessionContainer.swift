@@ -12,15 +12,24 @@ struct SessionContainer<Content: View>: View {
     let onEnd: () -> Void
     /// "Letzte 10"; nil hides the button.
     let onWrapUp: (() -> Void)?
+    /// How the mascot on the progress bar looks (R30.1).
+    let mood: MascotMood
+    /// Games have no speed mode.
+    let showsSpeedMode: Bool
     private let content: Content
     @Environment(\.pronouncer) private var pronouncer
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
 
-    init(progress: Double, onEnd: @escaping () -> Void, onWrapUp: (() -> Void)? = nil, @ViewBuilder content: () -> Content) {
+    init(
+        progress: Double, onEnd: @escaping () -> Void, onWrapUp: (() -> Void)? = nil,
+        mood: MascotMood = .idle, showsSpeedMode: Bool = true, @ViewBuilder content: () -> Content
+    ) {
         self.progress = progress
         self.onEnd = onEnd
         self.onWrapUp = onWrapUp
+        self.mood = mood
+        self.showsSpeedMode = showsSpeedMode
         self.content = content()
     }
 
@@ -29,7 +38,7 @@ struct SessionContainer<Content: View>: View {
             content
                 .themedScreen()
                 .safeAreaInset(edge: .top, spacing: 0) {
-                    ThemeProgressBar(fraction: progress, height: 8)
+                    ThemeProgressBar(fraction: progress, height: 8, mascot: mood)
                         .padding(.horizontal)
                         .accessibilityHidden(true)
                 }
@@ -51,8 +60,10 @@ struct SessionContainer<Content: View>: View {
                                 .accessibilityIdentifier("wrap-up-button")
                         }
                     }
-                    ToolbarItem(placement: .primaryAction) {
-                        SpeedModeButton(isOn: Bindable(model.settings).speedMode)
+                    if showsSpeedMode {
+                        ToolbarItem(placement: .primaryAction) {
+                            SpeedModeButton(isOn: Bindable(model.settings).speedMode)
+                        }
                     }
                 }
         }

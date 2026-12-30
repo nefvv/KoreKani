@@ -28,6 +28,11 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let allowCorrection = "settings.allowCorrection"
         static let alwaysWrite = "settings.alwaysWrite"
         static let listening = "settings.listening"
+        static let gapSentences = "settings.gapSentences"
+        static let sounds = "settings.sounds"
+        static let haptics = "settings.haptics"
+        static let showsMascot = "settings.showsMascot"
+        static let blossoms = "state.blossoms"
         static let lastBackupAt = "state.lastBackupAt"
         static let remindersEnabled = "settings.remindersEnabled"
         static let reminderMinutes = "settings.reminderMinutes"
@@ -110,6 +115,61 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
     }
 
+    /// "Lückensätze" (R28.2): some Recall questions show the example sentence with a gap. Default on.
+    var gapSentences: Bool {
+        get {
+            access(keyPath: \.gapSentences)
+            return defaults.object(forKey: Key.gapSentences) == nil ? true : defaults.bool(forKey: Key.gapSentences)
+        }
+        set {
+            withMutation(keyPath: \.gapSentences) { defaults.set(newValue, forKey: Key.gapSentences) }
+        }
+    }
+
+    /// "Töne" (R29.3): right, wrong and tap sounds. Default on.
+    var sounds: Bool {
+        get {
+            access(keyPath: \.sounds)
+            return defaults.object(forKey: Key.sounds) == nil ? true : defaults.bool(forKey: Key.sounds)
+        }
+        set {
+            withMutation(keyPath: \.sounds) { defaults.set(newValue, forKey: Key.sounds) }
+        }
+    }
+
+    /// "Vibration" (R29.3). Default on.
+    var haptics: Bool {
+        get {
+            access(keyPath: \.haptics)
+            return defaults.object(forKey: Key.haptics) == nil ? true : defaults.bool(forKey: Key.haptics)
+        }
+        set {
+            withMutation(keyPath: \.haptics) { defaults.set(newValue, forKey: Key.haptics) }
+        }
+    }
+
+    /// "Maskottchen zeigen" (R30.3). Default on.
+    var showsMascot: Bool {
+        get {
+            access(keyPath: \.showsMascot)
+            return defaults.object(forKey: Key.showsMascot) == nil ? true : defaults.bool(forKey: Key.showsMascot)
+        }
+        set {
+            withMutation(keyPath: \.showsMascot) { defaults.set(newValue, forKey: Key.showsMascot) }
+        }
+    }
+
+    /// "Blüten" collected in the games (R31.5). Part of the backup and of the progress reset.
+    var blossoms: Int {
+        get {
+            access(keyPath: \.blossoms)
+            return defaults.integer(forKey: Key.blossoms)
+        }
+        set {
+            withMutation(keyPath: \.blossoms) { defaults.set(newValue, forKey: Key.blossoms) }
+        }
+    }
+
     /// When the progress was last saved as a file (R27.4); nil when never.
     var lastBackupAt: Date? {
         get {
@@ -184,7 +244,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
     var theme: ThemeID {
         get {
             access(keyPath: \.theme)
-            return defaults.string(forKey: Key.theme).flatMap(ThemeID.init(rawValue:)) ?? .garten
+            return defaults.string(forKey: Key.theme).flatMap(ThemeID.init(rawValue:)) ?? .standard
         }
         set {
             withMutation(keyPath: \.theme) { defaults.set(newValue.rawValue, forKey: Key.theme) }

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The tabs of the app.
 enum AppTab: Hashable {
-    case home, words, settings
+    case home, words, games, settings
 }
 
 /// What the level-up sheet shows (design §3 "Sheets").
@@ -66,6 +66,9 @@ struct RootView: View {
             Tab("tab.words", systemImage: "character.book.closed", value: AppTab.words) {
                 NavigationStack { WordListView() }
             }
+            Tab("tab.games", systemImage: "gamecontroller", value: AppTab.games) {
+                NavigationStack { GamesView() }
+            }
             Tab("tab.settings", systemImage: "gearshape", value: AppTab.settings) {
                 NavigationStack { SettingsView() }
             }
@@ -85,6 +88,10 @@ struct RootView: View {
                 case .practiceRecent: ReviewFlowView(practice: .recentLessons)
                 case .practiceHarvested: ReviewFlowView(practice: .harvested)
                 case .practiceDifficult: ReviewFlowView(practice: .difficult)
+                case .gameJamo: JamoGameView()
+                case .gameWordSearch: WordSearchGameView()
+                case .gameSort: SortGameView()
+                case .gameCloze: ClozeGameView()
                 }
             }
             .appEnvironment(model)

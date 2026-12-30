@@ -706,3 +706,18 @@ apps stay usable, and that the shield button cannot open the app (notification w
   `replaceAll(with:)` deletes and inserts in one save and rolls back on an error. `AppModel.restore` then runs the launch
   reconciliation, so other content versions work: unknown words stay stored but unused, new words get their row.
 - 5,200 words with 40,000 answers: 5.5 MB, saving about 1 s, loading about 5 s in the debug Simulator (`ScaleAppTests`).
+
+## 21. Pastel designs and Kani (R22.7, R30)
+
+- `ThemeID` gains `bluete`, `seoul`, `jeju`, `busan`; `ThemeID.standard` is the default for a missing setting. `AppTheme.backdrop` (optional) names the drawing; `ThemedScreen` puts it between the background colour and the content. Shapes only, no image files.
+- `MascotView(mood:size:)` draws Kani as vector shapes; `ThemeProgressBar(mascot:)` places it on the bar. Moods: idle, happy, oops, sleeping, celebrating, thinking. `\.showsMascot` comes from the settings through `.appEnvironment`.
+
+## 22. Gap sentences, sounds (R28, R29)
+
+- `ClozeSentence.make(from:locale:)` (KoreanCore) cuts the first usable example with `ExampleHighlighter`. `ReviewSession(cloze:)` sets `Question.cloze`; judging is unchanged.
+- `FeedbackPlaying` (`Platform/Feedback.swift`, `\.feedbackPlayer`): `play(_ cue:)`. Sounds are system sounds (`AudioServicesPlaySystemSoundWithCompletion`): they follow the silent switch, mix with other audio and leave the audio session of the pronunciation alone. Made by `scripts/sounds/make_sounds.py` into `Resources/Sounds/`.
+
+## 23. Games (R31)
+
+- KoreanCore `Games/`: `GameKind`, `GameGate`, `GameDeal` (learned words in playing order + generator), one value-type puzzle per game, `WordCategories` (`content/categories.json`, word id lists per topic).
+- `AppModel.gameGate`, `makeGameDeal()`, `recordGameFinished(blossoms:)`. `SessionKind.game(_:)` presents a game as full-screen cover in a `SessionContainer(showsSpeedMode: false)`; every game ends with `GameSummaryView`.

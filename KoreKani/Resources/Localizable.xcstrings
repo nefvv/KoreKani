@@ -453,6 +453,16 @@
         }
       }
     },
+    "tab.games" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spiele"
+          }
+        }
+      }
+    },
     "tab.home" : {
       "localizations" : {
         "de" : {
