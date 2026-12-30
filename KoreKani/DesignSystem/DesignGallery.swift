@@ -5,11 +5,21 @@ import KoreanCore
 /// Every design-system component on one screen (T6.1). DEBUG only, used by the previews below,
 /// so the section titles are not localized.
 struct DesignGallery: View {
-    var theme: AppTheme = .garten
+    var theme: AppTheme = .bluete
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                section("Kani") {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 96))]) {
+                        ForEach(MascotMood.allCases, id: \.self) { MascotView(mood: $0, size: 96) }
+                    }
+                    ThemeProgressBar(fraction: 0.4, height: 8, mascot: .idle)
+                    ThemeProgressBar(fraction: 0.4)
+                }
+                section("Cherry tree") {
+                    BlossomTreeView(blossoms: 60)
+                }
                 section("Stages") {
                     ForEach(Stage.allCases, id: \.self) { StageChip(stage: $0) }
                 }
@@ -78,6 +88,26 @@ struct DesignGallery: View {
             content()
         }
     }
+}
+
+#Preview("Kirschblüte light") {
+    DesignGallery(theme: .bluete).preferredColorScheme(.light)
+}
+
+#Preview("Kirschblüte dark") {
+    DesignGallery(theme: .bluete).preferredColorScheme(.dark)
+}
+
+#Preview("Seoul") {
+    DesignGallery(theme: .seoul)
+}
+
+#Preview("Jeju") {
+    DesignGallery(theme: .jeju)
+}
+
+#Preview("Busan") {
+    DesignGallery(theme: .busan)
 }
 
 #Preview("Garten light") {

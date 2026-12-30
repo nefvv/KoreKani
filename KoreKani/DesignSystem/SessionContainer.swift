@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The focus-mode frame of lessons and reviews (design §8): its own `NavigationStack`, an "X"
-/// (end) at the top left and a thin progress bar at the top. Used inside the full-screen
+/// (end) at the top left and a thin progress bar with Kani at the top. Used inside the full-screen
 /// cover, so there is no tab bar. A lightning button at the top right turns speed mode on and
 /// off (R18.1); it reads `AppModel.settings.speedMode`, so the model must be in the environment.
 /// With `onWrapUp` set, "Letzte 10" stands next to it (R5.12, reviews and practice).
@@ -37,7 +37,9 @@ struct SessionContainer<Content: View>: View {
         NavigationStack {
             content
                 .themedScreen()
-                .safeAreaInset(edge: .top, spacing: 0) {
+                // A bar with a hard edge, not an inset: scrolled text must not show through behind Kani.
+                .scrollEdgeEffectStyle(.hard, for: .top)
+                .safeAreaBar(edge: .top, spacing: 0) {
                     ThemeProgressBar(fraction: progress, height: 8, mascot: mood)
                         .padding(.horizontal)
                         .accessibilityHidden(true)
@@ -76,10 +78,12 @@ struct SessionContainer<Content: View>: View {
 struct SpeedModeButton: View {
     @Binding var isOn: Bool
     @Environment(\.theme) private var theme
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
 
     var body: some View {
         Button {
             isOn.toggle()
+            feedbackPlayer.play(.tap)
         } label: {
             Label {
                 Text("common.speedmode")
@@ -89,7 +93,6 @@ struct SpeedModeButton: View {
         }
         .tint(isOn ? theme.warning : nil)
         .accessibilityValue(isOn ? Text("common.on") : Text("common.off"))
-        .sensoryFeedback(.selection, trigger: isOn)
     }
 }
 

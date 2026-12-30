@@ -73,7 +73,7 @@ final class PlacementPracticeUITests: XCTestCase {
         waitFor(app.buttons["Neue Wörter lernen"])
 
         // Vorwissen (R13): skip levels 1–2.
-        tap(app.tabBars.buttons["Einstellungen"])
+        openSettings("settings-data", in: app)
         let known = app.buttons["Vorwissen"]
         scrollTo(known, in: app)
         snap(app, "settings-known-section")

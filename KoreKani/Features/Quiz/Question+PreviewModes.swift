@@ -14,6 +14,17 @@ extension Question {
         return Question(id: 4, item: base.item, facet: .recall, mode: .typingKorean, prompt: base.prompt)
     }
 
+    /// Recall with the example sentence as a gap (R28).
+    static var previewCloze: Question {
+        let content = try? ContentLoader.loadBundled(preferredLanguages: ["de"])
+        for item in content?.allItems ?? [] {
+            if let cloze = ClozeSentence.make(from: item, locale: "de"), cloze.isDictionaryForm {
+                return Question(id: 6, item: item, facet: .recall, mode: .typingKorean, prompt: item.recallPrompt(for: "de"), cloze: cloze)
+            }
+        }
+        return previewTypingKorean
+    }
+
     /// Recall of a one-syllable word as pick-1-of-4 tiles.
     static var previewRecallSingle: Question {
         let content = try? ContentLoader.loadBundled(preferredLanguages: ["de"])

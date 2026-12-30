@@ -8,6 +8,10 @@ final class ThemeScreenshotsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    @MainActor func testBluete() { run("bluete") }
+    @MainActor func testSeoul() { run("seoul") }
+    @MainActor func testJeju() { run("jeju") }
+    @MainActor func testBusan() { run("busan") }
     @MainActor func testGarten() { run("garten") }
     @MainActor func testHanji() { run("hanji") }
     @MainActor func testNacht() { run("nacht") }
@@ -30,6 +34,7 @@ final class ThemeScreenshotsUITests: XCTestCase {
         waitFor(row)
         row.tap()
         waitFor(app.buttons["theme-\(theme)"])
+        scrollTo(app.buttons["theme-\(theme)"], in: app)
         XCTAssertTrue(app.buttons["theme-\(theme)"].isSelected)
         snap(app, "theme-\(theme)-3-appearance")
 

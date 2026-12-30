@@ -4,12 +4,12 @@ import KoreanCore
 
 /// The feedback after an answer, shared by lessons and reviews (T6.4).
 ///
-/// - `.correct`: green, success haptics and "Weiter" (R5.5); a tap on the banner continues too
+/// - `.correct`: green, the right chime and "Weiter" (R5.5); a tap on the banner continues too
 ///   (the return key is handled by `QuestionView`). With a `stageChange` the banner shows the
 ///   move (arrow + stage icon and name) below "Richtig!".
 /// - `.correctWithTypo(matched:)`: green, "Kleiner Tippfehler – richtig: <matched>" (R6.2) and
 ///   "Weiter".
-/// - `.wrong(diff:)`: red, error haptics, the correct answer (Recall with the differing syllables
+/// - `.wrong(diff:)`: red, the wrong tone, the correct answer (Recall with the differing syllables
 ///   marked via `KoreanAnswerChecker.markDifferences`, R6.7), the Korean word and primary
 ///   meaning, "Weiter" (`onContinue`), and "Als richtig werten" (`onCorrect`) only when
 ///   `canCorrect` and the question was typed (R5.11, R5.6).
@@ -57,10 +57,15 @@ struct FeedbackView: View {
                 EmptyView()
             }
         }
-        .onAppear {
+        .task {
             // Auto-play (R16.3): once when a judged feedback appears, and only after a Recall
             // question (a Meaning question already spoke its prompt); retries show nothing.
+            // It starts after the chime (R29.2); moving on cancels it.
             guard Self.isJudged(outcome) else { return }
+            if let delay = QuizCues.delay(followsCue: true, sounds: model.settings.sounds) {
+                try? await Task.sleep(for: delay)
+                guard !Task.isCancelled else { return }
+            }
             PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .feedback, enabled: model.settings.autoPlayAudio, with: pronouncer)
         }
     }
@@ -87,7 +92,8 @@ struct FeedbackView: View {
 
     /// The word in use after a right answer (R5.13): its first example sentence, the word in bold.
     @ViewBuilder private var exampleCard: some View {
-        if let example = question.item.shownExamples.first {
+        // A gap question already shows its sentence above (R28).
+        if let example = question.item.shownExamples.first(where: { $0.ko != question.cloze?.sentence }) {
             Card {
                 HStack(alignment: .top, spacing: 8) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -149,6 +155,7 @@ struct FeedbackView: View {
 
     /// Garten: accent panel with the stage chip. Hanji: red seal stamp. Seoul bei Nacht: glowing
     /// "정답!". Pop: colour block with ink outline and hard shadow. Taegeuk: thin line with a check.
+    /// The four pastel designs: a plain bordered panel with a green check.
     @ViewBuilder private func correctBanner<Head: View>(change: StageChange?, @ViewBuilder head: () -> Head) -> some View {
         let body = VStack(alignment: .leading, spacing: 8) {
             head().font(.title3.weight(.bold))
@@ -193,6 +200,19 @@ struct FeedbackView: View {
             .overlay(shape.strokeBorder(theme.border, lineWidth: 3))
             .background(shape.fill(theme.border).offset(x: 4, y: 4))
             .padding(.trailing, 4).padding(.bottom, 4)
+            .accessibilityElement(children: .combine)
+        case .bluete, .seoul, .jeju, .busan:
+            // A calm panel, not the accent colour: pink could be read as "wrong".
+            let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(theme.success)
+                    .accessibilityHidden(true)
+                body
+            }
+            .foregroundStyle(theme.text)
+            .padding(16)
+            .background(theme.surface, in: shape)
+            .overlay(shape.strokeBorder(theme.border, lineWidth: 1))
             .accessibilityElement(children: .combine)
         case .taegeuk:
             VStack(alignment: .leading, spacing: 10) {
@@ -407,6 +427,13 @@ struct FeedbackView: View {
     FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.theme, .taegeuk)
+        .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
+}
+
+#Preview("Correct, Kirschblüte") {
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+        .padding().environment(AppModel.firstLaunch)
+        .environment(\.theme, .bluete)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 

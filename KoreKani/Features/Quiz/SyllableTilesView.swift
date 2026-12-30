@@ -16,8 +16,7 @@ struct SyllableTilesView: View {
 
     /// Tile width grows with Dynamic Type so a syllable never gets clipped.
     @ScaledMetric(relativeTo: .title2) private var tileWidth = 64
-    /// Counts taps only: a reset for the next question must not trigger the selection haptic.
-    @State private var taps = 0
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
     @Environment(\.theme) private var theme
 
     private var columns: [GridItem] { [GridItem(.adaptive(minimum: tileWidth), spacing: 10)] }
@@ -32,7 +31,6 @@ struct SyllableTilesView: View {
                     .disabled(!board.canSubmit)
             }
         }
-        .sensoryFeedback(.selection, trigger: taps)
     }
 
     private var placedRow: some View {
@@ -64,7 +62,7 @@ struct SyllableTilesView: View {
 
     private func tileButton(_ tile: Tile, hint: Text) -> some View {
         Button {
-            taps += 1
+            feedbackPlayer.play(.tap)
             onToggle(tile.id)
         } label: {
             KoreanText(String(tile.syllable), size: .headline)

@@ -9,7 +9,7 @@ Fails when
 A "key used in Swift" is a string literal starting with an area prefix and a dot, e.g.
 "home.title" or "reminder.body \\(count)". The table is the `tableName:` / `table:` argument of
 the enclosing call, else Localizable. Area prefixes: the shared ones below plus the lowercase
-name of every Features/<Name>/<Name>.xcstrings. SF Symbol names, UserDefaults keys
+name of every .xcstrings below Features/. SF Symbol names, UserDefaults keys
 (AppSettings.swift, Persistence/), notification ids ("reminder-0") and literals in
 `systemImage:` / `systemName:` arguments are ignored. Append `// check-strings:ignore` to a line
 to skip it. Keys with interpolations are written "key %lld" in the catalog.
@@ -39,7 +39,7 @@ def normalize(key: str) -> str:
 
 def load_catalogs():
     catalogs = {"Localizable": ROOT / "KoreKani/Resources/Localizable.xcstrings"}
-    for path in sorted((APP / "Features").glob("*/*.xcstrings")):
+    for path in sorted((APP / "Features").glob("**/*.xcstrings")):
         catalogs[path.stem] = path
     result, problems = {}, []
     for table, path in catalogs.items():

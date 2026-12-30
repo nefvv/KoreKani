@@ -65,6 +65,20 @@ struct ThemeContrastTests {
         #expect(value >= 4.5, "pop \(style.rawValue) onHighlight/success = \(value)")
     }
 
+    /// Text standing directly on the drawn picture (R22.7). The shapes are opaque, so the worst case
+    /// is the text on a plain area of each colour of the drawing.
+    @Test(arguments: ThemeID.allCases, [UIUserInterfaceStyle.light, .dark])
+    func textOnBackdrop(id: ThemeID, style: UIUserInterfaceStyle) {
+        let theme = AppTheme.theme(for: id)
+        let p = theme.palette
+        for (index, ink) in (theme.backdrop?.inks ?? []).enumerated() {
+            for (name, color) in [("text", p.text), ("secondaryText", p.secondaryText), ("tint", p.tint)] {
+                let value = ratio(color, ink, style)
+                #expect(value >= 4.5, "\(id) \(style.rawValue) \(name) on backdrop ink \(index) = \(value)")
+            }
+        }
+    }
+
     /// Text drawn over a 15 % tint of the error, facet and stage colours (banner, badges, chips).
     @Test(arguments: ThemeID.allCases, [UIUserInterfaceStyle.light, .dark])
     func textOnTints(id: ThemeID, style: UIUserInterfaceStyle) {

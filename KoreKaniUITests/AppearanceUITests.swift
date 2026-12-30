@@ -19,16 +19,18 @@ final class AppearanceUITests: XCTestCase {
         snap(app, "settings")
         tap(app.descendants(matching: .any)["settings-appearance"].firstMatch)
 
-        let garten = app.buttons["theme-garten"]
+        let standard = app.buttons["theme-bluete"]
+        waitFor(standard)
+        XCTAssertTrue(standard.isSelected, "Kirschblüte is the default design")
+        snap(app, "appearance-bluete")
         let pop = app.buttons["theme-pop"]
-        waitFor(pop)
-        XCTAssertTrue(garten.isSelected, "Garten is the default design")
+        scrollTo(pop, in: app)
         XCTAssertFalse(pop.isSelected)
-        snap(app, "appearance-garten")
+        snap(app, "appearance-more")
 
         pop.tap()
         XCTAssertTrue(pop.isSelected, "the checkmark moved to Pop")
-        XCTAssertFalse(garten.isSelected)
+        XCTAssertFalse(standard.isSelected)
         snap(app, "appearance-pop")
 
         let font = app.buttons["font-jua"]
@@ -52,6 +54,7 @@ final class AppearanceUITests: XCTestCase {
         // Seoul bei Nacht forces dark; switching back to Garten must make the window light again.
         tap(app.tabBars.buttons["Einstellungen"])
         tap(appearanceRow)
+        scrollTo(app.buttons["theme-nacht"], in: app)
         tap(app.buttons["theme-nacht"])
         XCTAssertTrue(app.buttons["theme-nacht"].isSelected)
         snap(app, "appearance-nacht")

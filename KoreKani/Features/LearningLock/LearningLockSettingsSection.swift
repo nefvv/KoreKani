@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The "Lern-Sperre" section of Settings (R21.1). Switching on and off, the start time and the
+/// The controls on the "Lern-Sperre" page of Settings (R21.1, `SettingsLockView`). Switching on and off, the start time and the
 /// password all go through `LockPasswordSheet`, so none of them changes without the password.
 struct LearningLockSettingsSection: View {
     @Environment(AppModel.self) private var model
@@ -72,8 +72,6 @@ struct LearningLockSettingsSection: View {
                     Image(systemName: "arrow.up.forward.app")
                 }
             }
-        } header: {
-            Text("learninglock.settings.header", tableName: "LearningLock").themedSecondary()
         } footer: {
             Text("learninglock.settings.footer", tableName: "LearningLock").themedSecondary()
         }.themedRows()

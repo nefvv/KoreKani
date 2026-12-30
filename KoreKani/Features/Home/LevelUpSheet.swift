@@ -10,6 +10,9 @@ struct LevelUpSheet: View {
     let onStartLessons: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
+    @Environment(\.showsMascot) private var showsMascot
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
+    @State private var hasPlayed = false
 
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 56
 
@@ -27,14 +30,23 @@ struct LevelUpSheet: View {
         }
         .background { HomeConfetti() }
         .themedScreen()
+        .onAppear {
+            guard !hasPlayed else { return }
+            hasPlayed = true
+            feedbackPlayer.play(.levelUp)
+        }
     }
 
     private var message: some View {
         VStack(spacing: 16) {
-            Image(systemName: "party.popper.fill")
-                .font(.system(size: iconSize))
-                .foregroundStyle(theme.tint)
-                .accessibilityHidden(true)
+            if showsMascot {
+                MascotView(mood: .celebrating, size: 150)
+            } else {
+                Image(systemName: "party.popper.fill")
+                    .font(.system(size: iconSize))
+                    .foregroundStyle(theme.tint)
+                    .accessibilityHidden(true)
+            }
             switch kind {
             case .levelUp(let level, let newWordCount):
                 Text("home.levelup.title \(level)", tableName: "Home")

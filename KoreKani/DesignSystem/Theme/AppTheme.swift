@@ -12,6 +12,8 @@ struct AppTheme: Sendable, Equatable {
     let latinDesign: Font.Design
     /// Only Seoul bei Nacht: dark in both appearances.
     let forcesDark: Bool
+    /// The drawn picture behind the screens; only the pastel designs have one (R22.7).
+    var backdrop: Backdrop?
 
     var background: Color { palette.background.color }
     var surface: Color { palette.surface.color }
@@ -45,6 +47,10 @@ struct AppTheme: Sendable, Equatable {
 
     static func theme(for id: ThemeID) -> AppTheme {
         switch id {
+        case .bluete: .bluete
+        case .seoul: .seoul
+        case .jeju: .jeju
+        case .busan: .busan
         case .garten: .garten
         case .hanji: .hanji
         case .nacht: .nacht

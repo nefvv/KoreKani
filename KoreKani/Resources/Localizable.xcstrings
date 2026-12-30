@@ -161,6 +161,26 @@
         }
       }
     },
+    "common.theme.bluete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirschblüte"
+          }
+        }
+      }
+    },
+    "common.theme.busan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busan"
+          }
+        }
+      }
+    },
     "common.theme.garten" : {
       "localizations" : {
         "de" : {
@@ -181,6 +201,16 @@
         }
       }
     },
+    "common.theme.jeju" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeju"
+          }
+        }
+      }
+    },
     "common.theme.nacht" : {
       "localizations" : {
         "de" : {
@@ -197,6 +227,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pop"
+          }
+        }
+      }
+    },
+    "common.theme.seoul" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seoul"
           }
         }
       }

@@ -3,7 +3,7 @@ import UIKit
 
 extension EnvironmentValues {
     /// The current design (R22). Set by `.appEnvironment(_:)` from `AppSettings.theme`.
-    @Entry var theme: AppTheme = .garten
+    @Entry var theme: AppTheme = AppTheme.theme(for: .standard)
     /// The Korean font choice (R22.4). Set by `.appEnvironment(_:)`.
     @Entry var koreanFont: KoreanFont = .standard
     /// "Maskottchen zeigen" (R30.3). Set by `.appEnvironment(_:)`; `MascotView` reads it.
@@ -18,7 +18,7 @@ extension View {
         modifier(AppEnvironment(model: model))
     }
 
-    /// Theme background behind the screen (ignoring the safe areas); lists and forms show it
+    /// Theme background and backdrop (R22.7) behind the screen (ignoring the safe areas); lists and forms show it
     /// instead of their grouped background.
     func themedScreen() -> some View {
         modifier(ThemedScreen(setsTextColor: true))
@@ -77,7 +77,7 @@ private struct ThemedScreen: ViewModifier {
         content
             .scrollContentBackground(.hidden)
             .modifier(TextColor(enabled: setsTextColor))
-            .background(theme.background.ignoresSafeArea())
+            .background { ThemeBackground().ignoresSafeArea() }
     }
 }
 

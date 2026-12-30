@@ -12,10 +12,21 @@ struct ReviewSummaryView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.theme) private var theme
+    @Environment(\.showsMascot) private var showsMascot
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
+    @State private var playedFinish = false
 
     var body: some View {
         let summary = ReviewSummary(results: results)
         List {
+            if showsMascot {
+                // Celebrates a mostly right session, otherwise just stands by (R30.2: never blames).
+                Section {
+                    MascotView(mood: summary.correct > summary.wrong ? .celebrating : .idle, size: 110)
+                        .frame(maxWidth: .infinity)
+                }
+                .listRowBackground(Color.clear)
+            }
             Section {
                 Label {
                     Text("reviews.summary.correct \(summary.correct)", tableName: "Reviews")
@@ -49,6 +60,16 @@ struct ReviewSummaryView: View {
         }
         .navigationTitle(Text("reviews.summary.title", tableName: "Reviews"))
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            guard !playedFinish else { return }
+            // In speed mode the last right chime is still sounding.
+            if let delay = QuizCues.delay(followsCue: true, sounds: model.settings.sounds) {
+                try? await Task.sleep(for: delay)
+                guard !Task.isCancelled else { return }
+            }
+            playedFinish = true
+            feedbackPlayer.play(.finish)
+        }
     }
 
     @ViewBuilder

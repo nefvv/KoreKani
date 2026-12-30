@@ -28,6 +28,17 @@ extension XCTestCase {
         waitFor(app.cells.firstMatch, file: file, line: line)
     }
 
+    /// Opens a topic page of the settings (R32), e.g. "settings-data". Each tab keeps its page, so it
+    /// may first have to go back to the list of topics.
+    @MainActor func openSettings(_ topic: String, in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        tap(app.tabBars.buttons["Einstellungen"], file: file, line: line)
+        let row = app.descendants(matching: .any)[topic].firstMatch
+        if !row.waitForExistence(timeout: 3) { app.navigationBars.buttons.firstMatch.tap() }
+        waitFor(row, file: file, line: line)
+        scrollTo(row, in: app)
+        row.tap()
+    }
+
     /// Swipes up until the element is hittable (at most `maxSwipes` times).
     @MainActor func scrollTo(_ element: XCUIElement, in app: XCUIApplication, maxSwipes: Int = 6) {
         var swipes = 0

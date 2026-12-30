@@ -22,6 +22,8 @@ final class LessonFlowModel {
     private(set) var cardIndex = 0
     private(set) var phase: Phase
     private(set) var quiz: LessonQuiz?
+    /// Every item was passed (not left with the "X"): the lesson ends with its own sound.
+    private(set) var isCompleted = false
     /// The question (and its feedback) on screen when the quiz finished or was left, so the
     /// correct banner stays visible while the cover slides away instead of a blank screen.
     private(set) var closingQuestion: Question?
@@ -107,7 +109,11 @@ final class LessonFlowModel {
         let shown = (current.current, current.lastOutcome)
         current.advance()
         quiz = current
-        if current.phase == .finished { stageChange = change; finish(showing: shown) }
+        if current.phase == .finished {
+            stageChange = change
+            isCompleted = true
+            finish(showing: shown)
+        }
     }
 
     /// The "X" (R4.7): passed items are already saved, the rest stay lesson-ready.

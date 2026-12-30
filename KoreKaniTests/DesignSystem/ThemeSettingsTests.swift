@@ -8,7 +8,7 @@ import UIKit
 struct ThemeSettingsTests {
     @Test func defaults() {
         let settings = AppSettings(defaults: Fixture.defaults())
-        #expect(settings.theme == .garten)
+        #expect(settings.theme == .bluete)
         #expect(settings.koreanFont == .standard)
     }
 
@@ -29,7 +29,7 @@ struct ThemeSettingsTests {
         defaults.set("neon", forKey: "settings.theme")
         defaults.set("comicSans", forKey: "settings.koreanFont")
         let settings = AppSettings(defaults: defaults)
-        #expect(settings.theme == .garten)
+        #expect(settings.theme == .bluete)
         #expect(settings.koreanFont == .standard)
     }
 
@@ -40,6 +40,14 @@ struct ThemeSettingsTests {
             #expect(UIFont(name: name, size: 20) != nil, "\(name) not registered")
         }
         #expect(UIFont(name: "NanumMyeongjoBold", size: 20) != nil)
+    }
+
+    /// R22.7: exactly the four pastel designs, which come first, have a picture, each its own.
+    @Test func onlyThePastelDesignsHaveABackdrop() {
+        let withBackdrop = ThemeID.allCases.filter { $0.theme.backdrop != nil }
+        #expect(withBackdrop == [.bluete, .seoul, .jeju, .busan])
+        #expect(Array(ThemeID.allCases.prefix(4)) == withBackdrop)
+        #expect(withBackdrop.compactMap(\.theme.backdrop) == Backdrop.allCases)
     }
 
     @Test func everyThemeIDHasItsTheme() {

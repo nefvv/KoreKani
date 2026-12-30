@@ -1,9 +1,9 @@
 import XCTest
 
 /// T7.1 / R11.5: automated accessibility audit (`performAccessibilityAudit`) of the main screens.
-/// - Garten, light: every audit type on Home, Wörter, a word detail, Settings, Design & Schrift,
-///   a review question, its feedback and the summary.
-/// - Garten dark and the other four designs: contrast, element detection, descriptions.
+/// - Kirschblüte (the default), light: every audit type on Home, Wörter, a word detail, every settings
+///   page, the games, a review question, its feedback and the summary.
+/// - Kirschblüte dark and the other eight designs: contrast, element detection, descriptions.
 /// - Largest accessibility text size: dynamic type and clipped text.
 /// A screenshot is attached per audited screen. Issues are only ignored in `isKnownNotOurs`.
 final class AccessibilityAuditTests: XCTestCase {
@@ -21,10 +21,10 @@ final class AccessibilityAuditTests: XCTestCase {
     private static let contrastSet: XCUIAccessibilityAuditType = [.contrast, .elementDetection, .sufficientElementDescription]
     private static let textSet: XCUIAccessibilityAuditType = [.dynamicType, .textClipped]
 
-    // MARK: - Garten, light, everything
+    // MARK: - Default design, light, everything
 
-    @MainActor func testGartenLightAll() throws {
-        let app = launch(theme: "garten")
+    @MainActor func testDefaultLightAll() throws {
+        let app = launch(theme: "bluete")
         try audit(app, "home", .all)
         app.swipeUp()
         try audit(app, "home-scrolled", .all)
@@ -42,23 +42,49 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(app, "word-detail", .all)
         app.navigationBars.buttons.firstMatch.tap()
 
+    }
+
+    /// The settings (R32): the topics and every topic page.
+    @MainActor func testDefaultLightSettings() throws {
+        let app = launch(theme: "bluete")
         app.tabBars.buttons["Einstellungen"].tap()
-        let appearance = app.descendants(matching: .any)["settings-appearance"].firstMatch
-        XCTAssertTrue(appearance.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any)["settings-learning"].firstMatch.waitForExistence(timeout: 10))
         try audit(app, "settings", .all)
-        drag(app, from: 0.8, to: 0.2)
-        try audit(app, "settings-scrolled", .all)
-        scrollTo(app.buttons["backup-load"].firstMatch, in: app)
-        try audit(app, "settings-backup", .all)
-        for _ in 0..<4 where !appearance.isHittable { app.swipeDown() }
-        appearance.tap()
-        XCTAssertTrue(app.buttons["theme-pop"].waitForExistence(timeout: 10))
-        try audit(app, "appearance", .all)
+        for topic in Self.settingsTopics {
+            openSettings(topic, in: app)
+            try audit(app, topic, .all)
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+    }
+
+    private static let settingsTopics = [
+        "settings-learning", "settings-sound", "settings-appearance", "settings-pauses", "settings-lock", "settings-data", "settings-about",
+    ]
+
+    /// The tab "Spiele" and the four games (R31) at the default and at the largest text size.
+    @MainActor func testGames() throws { try gamesTour("games", .all) }
+    @MainActor func testLargestTextGames() throws {
+        try gamesTour("xxxl-games", Self.textSet, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+    }
+
+    @MainActor private func gamesTour(_ name: String, _ types: XCUIAccessibilityAuditType, extra: [String] = []) throws {
+        let app = launch(theme: "bluete", profile: "waiting", extra: extra)
+        app.tabBars.buttons["Spiele"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["games-blossoms"].firstMatch.waitForExistence(timeout: 10))
+        try audit(app, name, types)
+        for game in ["game-jamo", "game-wordSearch", "game-sort", "game-cloze"] {
+            let card = app.buttons[game].firstMatch
+            scrollTo(card, in: app, maxSwipes: 10)
+            card.tap()
+            XCTAssertTrue(app.buttons["Beenden"].firstMatch.waitForExistence(timeout: 10))
+            try audit(app, "\(name)-\(game)", types)
+            app.buttons["Beenden"].firstMatch.tap()
+        }
     }
 
     /// "Fortschritt" (R24): every audit type.
-    @MainActor func testGartenLightProgress() throws {
-        let app = launch(theme: "garten")
+    @MainActor func testDefaultLightProgress() throws {
+        let app = launch(theme: "bluete")
         let card = app.buttons["progress-card"].firstMatch
         scrollTo(card, in: app)
         card.tap()
@@ -81,7 +107,7 @@ final class AccessibilityAuditTests: XCTestCase {
             ("listening", XCUIAccessibilityAuditType.all, []),
             ("xxxl-listening", Self.textSet, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]),
         ] {
-            let app = launch(theme: "garten", extra: ["-settings.listening", "YES"] + extra)
+            let app = launch(theme: "bluete", extra: ["-settings.listening", "YES"] + extra)
             app.buttons["Wiederholen"].tap()
             let play = app.buttons["listening-play"].firstMatch
             for _ in 0..<25 where !play.waitForExistence(timeout: 2) {
@@ -95,8 +121,8 @@ final class AccessibilityAuditTests: XCTestCase {
         }
     }
 
-    @MainActor func testGartenLightReview() throws {
-        let app = launch(theme: "garten")
+    @MainActor func testDefaultLightReview() throws {
+        let app = launch(theme: "bluete")
         try openReview(app)
         try audit(app, "review-question", .all)
         try answerWrong(app)
@@ -118,10 +144,15 @@ final class AccessibilityAuditTests: XCTestCase {
 
     // MARK: - Dark and other designs
 
-    @MainActor func testGartenDark() throws {
+    @MainActor func testDefaultDark() throws {
         XCUIDevice.shared.appearance = .dark
-        try contrastTour(theme: "garten", name: "garten-dark")
+        try contrastTour(theme: "bluete", name: "bluete-dark")
     }
+
+    @MainActor func testSeoul() throws { try contrastTour(theme: "seoul", name: "seoul") }
+    @MainActor func testJeju() throws { try contrastTour(theme: "jeju", name: "jeju") }
+    @MainActor func testBusan() throws { try contrastTour(theme: "busan", name: "busan") }
+    @MainActor func testGarten() throws { try contrastTour(theme: "garten", name: "garten") }
 
     @MainActor func testHanji() throws { try contrastTour(theme: "hanji", name: "hanji") }
     @MainActor func testNacht() throws { try contrastTour(theme: "nacht", name: "nacht") }
@@ -145,34 +176,30 @@ final class AccessibilityAuditTests: XCTestCase {
     // MARK: - Largest text
 
     @MainActor func testLargestText() throws {
-        let app = launch(theme: "garten", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let app = launch(theme: "bluete", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         try audit(app, "xxxl-home", Self.textSet)
         try openReview(app)
         try audit(app, "xxxl-review", Self.textSet)
         try answerWrong(app)
         try audit(app, "xxxl-feedback", Self.textSet)
         app.terminate()
-        let app2 = launch(theme: "garten", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let app2 = launch(theme: "bluete", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app2.tabBars.buttons["Einstellungen"].tap()
         XCTAssertTrue(app2.navigationBars.firstMatch.waitForExistence(timeout: 10))
         try audit(app2, "xxxl-settings", Self.textSet)
-        // The rest of "Lernen": the rows below the first screen at this size.
-        let correction = app2.switches["Antwort korrigieren erlauben"].firstMatch
-        scrollTo(correction, in: app2)
-        try audit(app2, "xxxl-settings-learning", Self.textSet)
-        // The reminder time, further down.
-        scrollTo(app2.staticTexts["Uhrzeit"].firstMatch, in: app2, maxSwipes: 16)
-        try audit(app2, "xxxl-settings-reminder", Self.textSet)
-        // Backup (R27).
-        scrollTo(app2.buttons["backup-load"].firstMatch, in: app2, maxSwipes: 24)
-        // The buttons can stop under the test profile's banner: move them into view.
-        app2.swipeDown(velocity: .slow)
-        try audit(app2, "xxxl-settings-backup", Self.textSet)
+        // Every topic page, scrolled once: at this size a page is several screens long.
+        for topic in Self.settingsTopics {
+            openSettings(topic, in: app2)
+            try audit(app2, "xxxl-\(topic)", Self.textSet)
+            drag(app2, from: 0.8, to: 0.2)
+            try audit(app2, "xxxl-\(topic)-scrolled", Self.textSet)
+            app2.navigationBars.buttons.firstMatch.tap()
+        }
     }
 
     /// The progress card on Home and "Fortschritt" (R23, R24) at the largest size.
     @MainActor func testLargestTextProgress() throws {
-        let app = launch(theme: "garten", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let app = launch(theme: "bluete", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         let card = app.buttons["progress-card"].firstMatch
         scrollTo(card, in: app)
         app.swipeUp(velocity: .slow)
@@ -194,7 +221,7 @@ final class AccessibilityAuditTests: XCTestCase {
 
     /// Word detail at the largest size (its rows are plain Form rows).
     @MainActor func testLargestTextWordDetail() throws {
-        let app = launch(theme: "garten", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let app = launch(theme: "bluete", extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         app.tabBars.buttons["Wörter"].tap()
         XCTAssertTrue(app.buttons["level-tile-12"].waitForExistence(timeout: 10))
         try audit(app, "xxxl-words-grid", Self.textSet)
@@ -218,9 +245,9 @@ final class AccessibilityAuditTests: XCTestCase {
             .press(forDuration: 0.05, thenDragTo: top, withVelocity: .default, thenHoldForDuration: 0.3)
     }
 
-    @MainActor private func launch(theme: String, extra: [String] = []) -> XCUIApplication {
+    @MainActor private func launch(theme: String, profile: String = "steady", extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uitest-reset", "-profile", "steady", "-settings.theme", theme,
+        app.launchArguments = ["-uitest-reset", "-profile", profile, "-settings.theme", theme,
                                "-settings.autoPlayAudio", "NO"] + extra
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Start"].waitForExistence(timeout: 90), "Home did not appear")
@@ -319,10 +346,10 @@ final class AccessibilityAuditTests: XCTestCase {
             if element.elementType == .button, label == "Prüfen", !element.isEnabled { return true }
             // Decorative mini previews of the other designs (hidden from VoiceOver) are drawn in
             // that design's own colours: "학교" and the combined theme rows around them.
-            if ["학교", "Garten", "Hanji", "Seoul bei Nacht", "Pop", "Taegeuk"].contains(label), frame.height >= 90 { return true }
+            if ["학교", "Kirschblüte", "Seoul", "Jeju", "Busan", "Garten", "Hanji", "Seoul bei Nacht", "Pop", "Taegeuk"].contains(label), frame.height >= 90 { return true }
             // Large navigation titles in the forced-dark design are white on #0D0B1E (checked in
             // ThemeContrastTests); the audit mis-samples the title's scroll-edge blur.
-            if element.elementType == .staticText, ["Start", "Wörter", "Einstellungen"].contains(label), frame.minY < 200 { return true }
+            if element.elementType == .staticText, ["Start", "Wörter", "Spiele", "Einstellungen"].contains(label), frame.minY < 200 { return true }
         }
         // Word detail at default size: the lower List rows (progress section, synonyms footer) are reported
         // as not scaling because the audit's own size change reflows the lazy List. The same screen
@@ -331,10 +358,6 @@ final class AccessibilityAuditTests: XCTestCase {
         // The level grid has fewer columns at larger text, so the audit's own size change reflows the
         // lazy grid. testLargestTextWordDetail audits the grid directly at XXXL.
         if currentScreen == "words-grid", element.elementType == .staticText, type == .dynamicType { return true }
-        // Settings at default size: the same List reflow as in "word-detail" pushes these two rows out of
-        // view. testLargestText audits both rows directly at XXXL, where they are clean.
-        if ["settings", "settings-scrolled"].contains(currentScreen), [.dynamicType, .textClipped].contains(type),
-           ["Antwort korrigieren erlauben", "Uhrzeit"].contains(label) { return true }
         // "Letzte 10" is a system navigation-bar button: the system limits how far its text grows.
         if type == .dynamicType, element.identifier == "wrap-up-button" { return true }
         // Heuristic false positives like the two below: these lines wrap completely at the largest size

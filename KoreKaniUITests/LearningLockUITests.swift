@@ -17,7 +17,7 @@ final class LearningLockUITests: XCTestCase {
         tap(app.buttons["Überspringen"])
 
         // Settings: the section, the switch, the password prompt.
-        tap(app.tabBars.buttons["Einstellungen"])
+        openSettings("settings-lock", in: app)
         let toggle = app.switches["lock-toggle"]
         scrollTo(toggle, in: app, maxSwipes: 8)
         snap(app, "settings-lock-off")

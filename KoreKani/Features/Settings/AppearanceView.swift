@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// "Design & Schrift" (R22.1, R22.4, design §16): the five designs as small previews and the
-/// Korean font list with a sample. A choice applies at once; the checkmark marks the selection
-/// (not colour alone). Pushed from the "Darstellung" section of `SettingsView`.
+/// "Design & Schrift" (R22.1, R22.4, design §16, §21): the mascot switch, the designs as small
+/// preview tiles (pastel ones first) and the Korean font list with a sample. A choice applies at
+/// once; the checkmark marks the selection (not colour alone). Pushed from `SettingsView`.
 struct AppearanceView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
@@ -14,12 +14,9 @@ struct AppearanceView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                group(Text("settings.appearance.section.design", tableName: "Settings")) {
-                    ForEach(Array(ThemeID.allCases.enumerated()), id: \.element) { index, id in
-                        if index > 0 { Divider() }
-                        themeRow(id)
-                    }
-                }
+                mascotCard
+                themeGroup(Text("settings.appearance.pastel", tableName: "Settings"), Self.pastel)
+                themeGroup(Text("settings.appearance.classic", tableName: "Settings"), Self.classic)
                 group(
                     Text("settings.appearance.section.font", tableName: "Settings"),
                     footer: Text("settings.appearance.font.footer", tableName: "Settings")
@@ -37,14 +34,55 @@ struct AppearanceView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    /// The raw values of the pastel designs (R22.7), in the order shown.
+    private static let pastelOrder = ["bluete", "seoul", "jeju", "busan"]
+    private static let pastel = pastelOrder.compactMap(ThemeID.init(rawValue:))
+    private static let classic = ThemeID.allCases.filter { !pastelOrder.contains($0.rawValue) }
+
+    private var mascotCard: some View {
+        @Bindable var settings = model.settings
+        return Card {
+            Toggle(isOn: $settings.showsMascot) {
+                Text("settings.mascot", tableName: "Settings")
+                    .foregroundStyle(theme.text)
+            }
+            .accessibilityIdentifier("mascot-toggle")
+        }
+    }
+
+    /// A heading and the tiles of some designs, two side by side (one at accessibility sizes).
+    @ViewBuilder private func themeGroup(_ header: Text, _ ids: [ThemeID]) -> some View {
+        if !ids.isEmpty {
+            let columns = typeSize.isAccessibilitySize ? 1 : 2
+            VStack(alignment: .leading, spacing: 8) {
+                heading(header)
+                Grid(alignment: .top, horizontalSpacing: 12, verticalSpacing: 12) {
+                    ForEach(Array(stride(from: 0, to: ids.count, by: columns)), id: \.self) { start in
+                        GridRow {
+                            ForEach(ids[start..<min(start + columns, ids.count)]) { themeTile($0) }
+                            // Keeps a lone last tile as wide as the others.
+                            if columns == 2, start + 1 == ids.count {
+                                Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func heading(_ text: Text) -> some View {
+        text
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(theme.secondaryText)
+            .padding(.horizontal, 4)
+            .accessibilityAddTraits(.isHeader)
+    }
+
     /// A header, the rows on one themed card, and an optional footer (the look of a Form section).
     private func group<Rows: View>(_ header: Text, footer: Text? = nil, @ViewBuilder rows: () -> Rows) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            header
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(theme.secondaryText)
-                .padding(.horizontal, 4)
-                .accessibilityAddTraits(.isHeader)
+            heading(header)
             Card {
                 VStack(spacing: 0) { rows() }
             }
@@ -57,24 +95,31 @@ struct AppearanceView: View {
         }
     }
 
-    private func themeRow(_ id: ThemeID) -> some View {
+    private func themeTile(_ id: ThemeID) -> some View {
         let selected = model.settings.theme == id
         return Button {
             model.settings.theme = id
         } label: {
-            // At accessibility sizes the name goes under the preview instead of wrapping beside it.
-            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 16))
-            layout {
+            VStack(spacing: 8) {
                 ThemePreview(themeID: id, koreanFont: model.settings.koreanFont)
-                    .frame(width: 124)
                     .accessibilityHidden(true)
-                Text(id.displayName)
-                    .font(.headline)
-                    .foregroundStyle(theme.text)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                checkmark(selected)
+                HStack(spacing: 6) {
+                    Text(id.displayName)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(theme.text)
+                        .multilineTextAlignment(.center)
+                    checkmark(selected)
+                }
             }
-            .padding(.vertical, 10)
+            .padding(8)
+            .frame(maxWidth: .infinity, minHeight: 44, maxHeight: .infinity, alignment: .top)
+            .background(theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay {
+                if selected {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(theme.tint, lineWidth: 2)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -142,8 +187,16 @@ private struct ThemePreview: View {
                 .frame(width: 56, height: 12)
         }
         .padding(10)
+        // Room below the card for the design's drawing (R22.7).
+        .padding(.bottom, preview.backdrop == nil ? 0 : 56)
         .frame(maxWidth: .infinity)
-        .background(preview.background, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background {
+            ZStack {
+                preview.background
+                if let backdrop = preview.backdrop { BackdropView(backdrop: backdrop) }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
         .overlay {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(preview.border, lineWidth: 1)

@@ -1,5 +1,156 @@
+import KoreanCore
 import SwiftUI
 
+/// "Lückentext" (R31.8): a sentence with a gap, its translation and four words to choose from.
 struct ClozeGameView: View {
-    var body: some View { Color.clear }
+    @Environment(AppModel.self) private var model
+    @Environment(\.feedbackPlayer) private var feedback
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.theme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var game = ClozeGameModel()
+
+    var body: some View {
+        SessionContainer(
+            progress: game.round?.progress ?? 0, onEnd: { dismiss() }, mood: game.mood, showsSpeedMode: false
+        ) {
+            content
+        }
+        .task { if !game.isDealt { game.deal(model) } }
+    }
+
+    @ViewBuilder private var content: some View {
+        if let round = game.round {
+            if let question = round.current {
+                view(of: question, chosen: round.chosen)
+            } else {
+                GameSummaryView(
+                    kind: .cloze, blossoms: round.blossoms,
+                    detail: Text("games.cloze.detail \(round.correctCount) \(round.questions.count)", tableName: "Games"),
+                    words: round.questions.map(\.item), onAgain: { game.deal(model) }, onDone: { dismiss() }
+                )
+            }
+        } else if game.isDealt {
+            GameUnavailableView(message: Text("games.cloze.few", tableName: "Games")) { dismiss() }
+        }
+    }
+
+    private func view(of question: ClozeRound.Question, chosen: String?) -> some View {
+        let sentence = question.sentence
+        return ScrollView {
+            VStack(spacing: 20) {
+                Card {
+                    VStack(spacing: 8) {
+                        if chosen == nil {
+                            gapText(sentence)
+                        } else {
+                            let full = sentence.sentence
+                            let start = full.index(full.startIndex, offsetBy: sentence.before.count)
+                            KoreanText(
+                                full, size: .headline,
+                                emphasized: start..<full.index(start, offsetBy: sentence.gap.count)
+                            )
+                        }
+                        Text(sentence.translation).foregroundStyle(theme.secondaryText)
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                }
+                if chosen != nil {
+                    HStack(spacing: 8) {
+                        VStack(spacing: 2) {
+                            KoreanText(question.item.korean, size: .headline)
+                            Text(question.item.meaning(for: model.content.locale).primary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        SpeakButton(text: sentence.sentence)
+                    }
+                }
+                options(of: question, chosen: chosen)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding()
+        }
+        .safeAreaInset(edge: .bottom) {
+            if chosen != nil {
+                Button { game.advance(model: model, feedback: feedback) } label: { Text("common.next") }
+                    .primaryButtonStyle()
+                    .padding()
+            }
+        }
+    }
+
+    /// The gap has one fixed width, so it says nothing about the length of the word.
+    private func gapText(_ sentence: ClozeSentence) -> some View {
+        let gapWord = String(localized: "games.cloze.gap", table: "Games")
+        return KoreanText(sentence.before + "＿＿＿" + sentence.after, size: .headline)
+            .accessibilityLabel(Text(
+                AttributedString.korean(sentence.before)
+                    + AttributedString(" \(gapWord) ")
+                    + AttributedString.korean(sentence.after)
+            ))
+            .accessibilityIdentifier("question-prompt")
+    }
+
+    private func options(of question: ClozeRound.Question, chosen: String?) -> some View {
+        let columns = typeSize.isAccessibilitySize ? 1 : 2
+        return Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+            ForEach(Array(stride(from: 0, to: question.options.count, by: columns)), id: \.self) { start in
+                GridRow {
+                    ForEach(question.options[start..<min(start + columns, question.options.count)], id: \.self) { option in
+                        let isRight = option == question.sentence.gap
+                        Button { game.choose(option, feedback: feedback) } label: {
+                            KoreanText(option, size: .headline)
+                        }
+                        .buttonStyle(GameOptionButtonStyle(
+                            state: chosen == nil ? .idle : isRight ? .right : option == chosen ? .wrong : .idle
+                        ))
+                        .disabled(chosen != nil)
+                        .accessibilityIdentifier(gamesOptionIdentifier(isRight: isRight))
+                    }
+                }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
 }
+
+/// The running game; a finished round is recorded exactly once, by the step that finishes it.
+@Observable @MainActor
+final class ClozeGameModel {
+    private(set) var round: ClozeRound?
+    private(set) var isDealt = false
+    private(set) var mood: MascotMood = .idle
+
+    func deal(_ model: AppModel) {
+        let unlocked = model.content.levels
+            .filter { model.unlockedLevels.contains($0.level) }
+            .flatMap(\.items)
+        round = ClozeRound.make(deal: model.makeGameDeal(), unlocked: unlocked)
+        mood = .idle
+        isDealt = true
+    }
+
+    func choose(_ option: String, feedback: any FeedbackPlaying) {
+        guard let isRight = round?.choose(option) else { return }
+        mood = isRight ? .happy : .oops
+        feedback.play(isRight ? .correct : .wrong)
+    }
+
+    func advance(model: AppModel, feedback: any FeedbackPlaying) {
+        guard round?.chosen != nil else { return }
+        round?.advance()
+        mood = .idle
+        if let round, round.isFinished {
+            feedback.play(.finish)
+            model.recordGameFinished(blossoms: round.blossoms)
+        }
+    }
+}
+
+#if DEBUG
+#Preview {
+    ClozeGameView().appEnvironment(AppModel.gamesPreview)
+}
+#endif

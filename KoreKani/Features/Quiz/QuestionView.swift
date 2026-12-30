@@ -60,7 +60,7 @@ import KoreanCore
 /// (also a requeued question) starts with empty input.
 ///
 /// Also shows the facet band (`FacetBadge` on the facet color, R5.4), the prompt (`KoreanText`
-/// for Meaning, text for Recall), haptics (`.sensoryFeedback`), VoiceOver announcements of new
+/// for Meaning, text for Recall), sounds and haptics (`feedbackPlayer`, one cue per answer, R29), VoiceOver announcements of new
 /// questions, retries and feedback, and the one-time keyboard hint of R10.2
 /// (`model.showsKeyboardHint(for:)`, then `model.markKeyboardHintShown()`). Reads the content
 /// locale from `model.content.locale`. Covers R5.4–R5.6, R6.2, R6.5–R6.7, R10.2–R10.4, R11.5.
@@ -76,6 +76,7 @@ struct QuestionView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.pronouncer) private var pronouncer
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.theme) private var theme
 
@@ -92,6 +93,8 @@ struct QuestionView: View {
     @State private var toastCount = 0
     /// The question whose plainly correct answer goes on at once (R18.2), set in `send`.
     @State private var speedQuestionID: Int?
+    /// A speed-mode chime has just started: the next prompt is spoken after it (R29.2).
+    @State private var followsCue = false
     /// Spoken together with the next question's announcement.
     @State private var pendingNoticeText: AttributedString?
 
@@ -154,9 +157,12 @@ struct QuestionView: View {
             .scrollBounceBehavior(.basedOnSize)
             .onChange(of: outcome) { _, new in
                 guard let new else { return }
+                // Also "Als richtig werten": `.wrong` turning `.correct` chimes.
+                if let cue = QuizCues.cue(for: new) { feedbackPlayer.play(cue) }
                 if continuesAtOnce {
                     // `stageChange` is the flow's value for this answer by now (set in `submit`).
                     showToast(QuizSpeedNotice(stageChange: stageChange, showsStage: speedNoticeShowsStage))
+                    followsCue = true
                     continueOnce()
                     return
                 }
@@ -165,14 +171,6 @@ struct QuestionView: View {
                 QuizAnnouncer.feedback(new, question: question, locale: model.content.locale, stageChange: stageChange)
             }
         }
-        .sensoryFeedback(trigger: outcome) { _, new in
-            switch new {
-            case .some(.correct), .some(.correctWithTypo): .success
-            case .some(.wrong): .error
-            default: nil
-            }
-        }
-        .sensoryFeedback(.warning, trigger: retryCount)
         .overlay(alignment: .top) {
             if let toast {
                 QuizSpeedToast(notice: toast.notice)
@@ -194,7 +192,14 @@ struct QuestionView: View {
             pendingNoticeText = nil
         }
         // Auto-play (R16.3): the Korean prompt of a Meaning question, once per question id.
-        .onChange(of: question.id, initial: true) {
+        // Cancelled when the question changes before a chime is over.
+        .task(id: question.id) {
+            let delay = QuizCues.delay(followsCue: followsCue, sounds: model.settings.sounds)
+            followsCue = false
+            if let delay {
+                try? await Task.sleep(for: delay)
+                guard !Task.isCancelled else { return }
+            }
             let enabled = question.isListening || model.settings.autoPlayAudio
             PronunciationAutoPlay.speak(question.item, facet: question.facet, at: .prompt, enabled: enabled, with: pronouncer)
         }
@@ -209,17 +214,25 @@ struct QuestionView: View {
 
     /// The facet band: label and icon on the facet's color across the full width (R5.4).
     private var header: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: question.cloze == nil ? 12 : 8) {
             FacetBadge(facet: question.facet)
                 .accessibilityAddTraits(.isHeader)
-            if question.isListening, pronouncer.isAvailable {
+            if let cloze = question.cloze {
+                // Smaller than usual: it has to fit above the keyboard.
+                ClozePrompt(cloze: cloze, isFilled: isAnswered)
+                Text(question.prompt)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(theme.text)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("question-prompt")
+            } else if question.isListening, pronouncer.isAvailable {
                 ListeningPrompt(korean: question.prompt, showsWord: !hidesWord) { shownWordID = question.id }
             } else {
                 prompt
                     .accessibilityIdentifier("question-prompt")
             }
         }
-        .padding(.vertical, 20)
+        .padding(.vertical, question.cloze == nil ? 20 : 12)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
         .background(theme.facetColor(question.facet).opacity(0.12), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -336,6 +349,7 @@ struct QuestionView: View {
         update { $0.record(result) }
         if result.isRetry, let retry = input.retry {
             retryCount += 1
+            feedbackPlayer.play(.retry)
             QuizAnnouncer.retry(retry, facet: question.facet)
         }
     }

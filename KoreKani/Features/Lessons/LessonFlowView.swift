@@ -9,12 +9,13 @@ import KoreanCore
 struct LessonFlowView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
     /// Created once on appear, so the batch is taken once (R4.2), not on every view update.
     @State private var flow: LessonFlowModel?
     @State private var isClosing = false
 
     var body: some View {
-        SessionContainer(progress: flow?.progress ?? 0, onEnd: end) {
+        SessionContainer(progress: flow?.progress ?? 0, onEnd: end, mood: MascotMood(outcome: flow?.shownOutcome)) {
             if let flow {
                 content(flow)
             }
@@ -23,7 +24,9 @@ struct LessonFlowView: View {
             if flow == nil { flow = LessonFlowModel(model: model) }
         }
         .onChange(of: flow?.phase) { _, phase in
-            if phase == .finished { close() }
+            guard phase == .finished else { return }
+            if flow?.isCompleted == true { playFinish() }
+            close()
         }
     }
 
@@ -50,6 +53,15 @@ struct LessonFlowView: View {
             }
         case .empty:
             LessonEmptyView(onClose: close)
+        }
+    }
+
+    /// The player outlives the closing cover; the wait lets a speed-mode chime end.
+    private func playFinish() {
+        let delay = QuizCues.delay(followsCue: true, sounds: model.settings.sounds)
+        Task { [feedbackPlayer] in
+            if let delay { try? await Task.sleep(for: delay) }
+            feedbackPlayer.play(.finish)
         }
     }
 

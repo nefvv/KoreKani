@@ -54,7 +54,7 @@ struct ReviewFlowView: View {
                 ReviewSummaryView(results: flow.results, isPractice: flow.isPractice) { dismiss() }
             }
         case .asking, .closed:
-            SessionContainer(progress: flow.progress, onEnd: { flow.end() }, onWrapUp: flow.canWrapUp ? { flow.wrapUp() } : nil) {
+            SessionContainer(progress: flow.progress, onEnd: { flow.end() }, onWrapUp: flow.canWrapUp ? { flow.wrapUp() } : nil, mood: MascotMood(outcome: flow.outcome)) {
                 if let question = flow.question {
                     QuestionView(
                         question: question,

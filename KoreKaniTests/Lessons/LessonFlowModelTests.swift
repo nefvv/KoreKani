@@ -62,6 +62,7 @@ struct LessonFlowModelTests {
         }
         #expect(passed == 5)
         #expect(flow.phase == .finished)
+        #expect(flow.isCompleted)
         #expect(flow.progress == 1)
         #expect((0..<5).allSatisfy { stage(model, $0) == 1 })
     }
@@ -103,6 +104,7 @@ struct LessonFlowModelTests {
         _ = flow.submit(wrongAnswer(to: third))
         flow.end()
         #expect(flow.phase == .finished)
+        #expect(!flow.isCompleted)
         for index in 0..<5 {
             let id = Fixture.itemID(level: 1, index: index)
             #expect(model.state(for: id)?.stage == (passedIDs.contains(id) ? 1 : 0))

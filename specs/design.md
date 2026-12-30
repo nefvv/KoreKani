@@ -627,7 +627,7 @@ apps stay usable, and that the shield button cannot open the app (notification w
 
 ## 16. Designs and Korean font (R22)
 
-- **`DesignSystem/Theme/`** (new): `ThemeID` (`garten`, `hanji`, `nacht`, `pop`, `taegeuk`;
+- **`DesignSystem/Theme/`** (new): `ThemeID` (`bluete`, `seoul`, `jeju`, `busan` since Phase 20, `garten`, `hanji`, `nacht`, `pop`, `taegeuk`;
   String raw values, `CaseIterable`), `AppTheme` (one value per ID: colour tokens, `CardStyle`,
   corner radius, `ButtonLook`, `Font.Design` for Latin text, `forcesDark`), and `KoreanFont`
   (`standard`, `myeongjo`, `jua`, `doHyeon`, `blackHanSans`; PostScript name, display name, and
@@ -641,14 +641,14 @@ apps stay usable, and that the shield button cannot open the app (notification w
   Hanji and Taegeuk fill with ink (`accent`), so their Home differs from Garten's green. Light values come
   from the mockups (`docs/design-ideas/project/*.dc.html`); dark values are chosen to pass R22.3.
   Seoul bei Nacht uses its dark values in both and sets `forcesDark`.
-- **Environment:** `@Entry var theme: AppTheme = .garten` and `@Entry var koreanFont: KoreanFont =
+- **Environment:** `@Entry var theme: AppTheme = .theme(for: .standard)` and `@Entry var koreanFont: KoreanFont =
   .standard`. One modifier `.appEnvironment(model)` passes the model, theme, Korean font, `.tint`,
   `.fontDesign`; on appear and on every design change `WindowTheme.apply` sets each window's
   `overrideUserInterfaceStyle` (`.dark` for `forcesDark`, else `.unspecified`) and `tintColor` (so
   alerts take the tint and leaving Seoul bei Nacht restores the system appearance). The app root and every
   presented sheet/cover use it instead of a bare `.environment(model)` (keeps the crash fix of
   T12.1).
-- **Settings keys:** `settings.theme` (default `garten`), `settings.koreanFont` (default
+- **Settings keys:** `settings.theme` (default `ThemeID.standard` = `bluete`), `settings.koreanFont` (default
   `standard`); unknown stored values fall back to the defaults.
 - **Fonts:** `KoreKani/Resources/Fonts/` holds the `.ttf` files and one `OFL-<Family>.txt` each;
   `FontRegistry` registers them lazily on first use of a non-Standard font with

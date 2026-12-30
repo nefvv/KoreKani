@@ -19,6 +19,10 @@ enum QuizAnnouncer {
         } else {
             text += question.facet == .meaning ? .korean(question.prompt) : AttributedString(question.prompt)
         }
+        if let cloze = question.cloze {
+            text += AttributedString(". ") + ClozePrompt.spokenSentence(cloze, isFilled: false)
+            text += AttributedString(" " + cloze.translation)
+        }
         post(text)
     }
 

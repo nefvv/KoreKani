@@ -54,7 +54,7 @@ final class Findings5UITests: XCTestCase {
         snap(app, "f5-example")
         tap(app.buttons["Weiter"])
         tap(app.buttons["Beenden"])
-        tap(app.tabBars.buttons["Einstellungen"])
+        openSettings("settings-learning", in: app)
         waitFor(app.switches["always-write-toggle"].firstMatch)
         snap(app, "f5-settings")
     }

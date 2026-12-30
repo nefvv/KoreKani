@@ -91,9 +91,7 @@ struct HomeView: View {
         case .reviews(let count):
             HomeDueCard {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("home.reviews.count \(count)", tableName: "Home")
-                        .font(.largeTitle.weight(.bold))
-                        .foregroundStyle(theme.onAccent)
+                    dueHeadline(Text("home.reviews.count \(count)", tableName: "Home"), mood: .happy)
                     Button { startSession(.reviews) } label: {
                         Text("home.reviews.title", tableName: "Home")
                     }
@@ -103,9 +101,7 @@ struct HomeView: View {
         case .lessons(let count):
             HomeDueCard {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("home.lessons.count \(count)", tableName: "Home")
-                        .font(.largeTitle.weight(.bold))
-                        .foregroundStyle(theme.onAccent)
+                    dueHeadline(Text("home.lessons.count \(count)", tableName: "Home"), mood: .idle)
                     Button { startSession(.lessons) } label: {
                         Text("home.lessons.title", tableName: "Home")
                     }
@@ -114,18 +110,49 @@ struct HomeView: View {
             }
         case .waiting(let next):
             Card {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("home.done.title", tableName: "Home").font(.title3.weight(.semibold))
-                    nextReviewText(next).foregroundStyle(theme.secondaryText)
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("home.done.title", tableName: "Home").font(.title3.weight(.semibold))
+                        nextReviewText(next).foregroundStyle(theme.secondaryText)
+                    }
+                    .accessibilityElement(children: .combine)
+                    Spacer(minLength: 0)
+                    mascot(.sleeping)
                 }
-                .accessibilityElement(children: .combine)
             }
         case .allLearned:
             Card {
-                Text("home.allLearned", tableName: "Home").font(.title3.weight(.semibold))
+                HStack(spacing: 12) {
+                    Text("home.allLearned", tableName: "Home").font(.title3.weight(.semibold))
+                    Spacer(minLength: 0)
+                    mascot(.happy)
+                }
             }
         case .vacation(let since):
             HomeVacationCard(since: since)
+        }
+    }
+
+    /// The number on the accent card, with Kani standing on the button below it.
+    private func dueHeadline(_ count: Text, mood: MascotMood) -> some View {
+        HStack(spacing: 8) {
+            count
+                .font(.largeTitle.weight(.bold))
+                .foregroundStyle(theme.onAccent)
+            Spacer(minLength: 0)
+            mascot(mood)
+                // The gap to the button (16) and the empty strip below Kani's feet.
+                .padding(.bottom, -16 - Self.mascotSize * KaniArtwork.footMargin)
+        }
+        .zIndex(1)
+    }
+
+    private static let mascotSize: CGFloat = 76
+
+    /// Kani beside the main message (R30.2); at accessibility sizes the text needs the room.
+    @ViewBuilder private func mascot(_ mood: MascotMood) -> some View {
+        if !typeSize.isAccessibilitySize {
+            MascotView(mood: mood, size: Self.mascotSize)
         }
     }
 
@@ -271,6 +298,10 @@ private struct HomeOnAccentButtonBody: View {
 
 #Preview("Only lessons, dark") {
     NavigationStack { HomeView() }.appEnvironment(AppModel.onlyLessons).preferredColorScheme(.dark)
+}
+
+#Preview("Reviews and lessons, Seoul") {
+    NavigationStack { HomeView().environment(\.theme, .seoul) }.appEnvironment(AppModel.reviewsAndLessons)
 }
 
 #Preview("Reviews and lessons, Pop") {

@@ -15,6 +15,8 @@ struct CardStyle: Sendable, Equatable {
     var borderWidth: CGFloat
     var shadow: Shadow
 
+    /// Pastel designs: soft card with a fine line, so it stands clear of the backdrop.
+    static let pastel = CardStyle(cornerRadius: 24, borderWidth: 1, shadow: .none)
     /// Garten: soft filled card.
     static let soft = CardStyle(cornerRadius: 24, borderWidth: 0, shadow: .none)
     /// Hanji: surface with a 1 pt border.

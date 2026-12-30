@@ -9,7 +9,7 @@ final class ProgressToolsUITests: XCTestCase {
     /// The whole way through the system's file picker: save, reset, load, everything is back.
     @MainActor func testBackupSurvivesAReset() {
         let app = launch(profile: "firstWeek")
-        tap(app.tabBars.buttons["Einstellungen"])
+        openSettings("settings-data", in: app)
         let save = app.buttons["backup-save"].firstMatch
         scrollTo(save, in: app, maxSwipes: 12)
         snap(app, "backup-1-section")
@@ -32,6 +32,7 @@ final class ProgressToolsUITests: XCTestCase {
         tap(app.alerts.buttons["Endgültig zurücksetzen"])
         tap(app.tabBars.buttons["Start"])
         XCTAssertFalse(app.buttons["Wiederholen"].exists, "The reset left no reviews")
+        // The tab still shows "Daten & Sicherung".
         tap(app.tabBars.buttons["Einstellungen"])
 
         let load = app.buttons["backup-load"].firstMatch

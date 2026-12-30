@@ -81,6 +81,16 @@
         }
       }
     },
+    "settings.appearance.classic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klassisch"
+          }
+        }
+      }
+    },
     "settings.appearance.font.footer" : {
       "localizations" : {
         "de" : {
@@ -91,12 +101,12 @@
         }
       }
     },
-    "settings.appearance.section.design" : {
+    "settings.appearance.pastel" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Design"
+            "value" : "Pastell"
           }
         }
       }
@@ -497,6 +507,68 @@
         }
       }
     },
+    "settings.gapSentences" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lückensätze"
+          }
+        }
+      }
+    },
+    "settings.gapSentences.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manchmal fragt die Wiederholung ein Wort mit seinem Beispielsatz: Im Satz ist eine Lücke, dort fehlt das Wort."
+          }
+        }
+      }
+    },
+    "settings.haptics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration"
+          }
+        }
+      }
+    },
+    "settings.header.learned %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wort gelernt"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wörter gelernt"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settings.header.level %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level %lld"
+          }
+        }
+      }
+    },
     "settings.known" : {
       "localizations" : {
         "de" : {
@@ -729,6 +801,16 @@
         }
       }
     },
+    "settings.mascot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maskottchen zeigen"
+          }
+        }
+      }
+    },
     "settings.reminders" : {
       "localizations" : {
         "de" : {
@@ -829,42 +911,22 @@
         }
       }
     },
-    "settings.section.about" : {
+    "settings.sounds" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über"
+            "value" : "Töne"
           }
         }
       }
     },
-    "settings.section.appearance" : {
+    "settings.sounds.footer" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Darstellung"
-          }
-        }
-      }
-    },
-    "settings.section.learning" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lernen"
-          }
-        }
-      }
-    },
-    "settings.section.reminders" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erinnerungen"
+            "value" : "Kurze Klänge bei richtigen und falschen Antworten. Ist dein iPhone stummgeschaltet, bleiben sie still."
           }
         }
       }
@@ -885,6 +947,198 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richtige Antworten gehen sofort zur nächsten Frage."
+          }
+        }
+      }
+    },
+    "settings.summary.batch %lld" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wort pro Lektion"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Wörter pro Lektion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settings.summary.data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherung, Vorwissen, Zurücksetzen"
+          }
+        }
+      }
+    },
+    "settings.summary.lockOff" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "settings.summary.lockOn %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An, ab %@"
+          }
+        }
+      }
+    },
+    "settings.summary.noReminder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Erinnerung"
+          }
+        }
+      }
+    },
+    "settings.summary.reminder %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerung um %@"
+          }
+        }
+      }
+    },
+    "settings.summary.reminderDenied" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen ausgeschaltet"
+          }
+        }
+      }
+    },
+    "settings.summary.sound.both" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Töne und Vibration an"
+          }
+        }
+      }
+    },
+    "settings.summary.sound.haptics" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Vibration"
+          }
+        }
+      }
+    },
+    "settings.summary.sound.none" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Töne und Vibration"
+          }
+        }
+      }
+    },
+    "settings.summary.sound.sounds" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Töne"
+          }
+        }
+      }
+    },
+    "settings.summary.vacation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Urlaubsmodus an"
+          }
+        }
+      }
+    },
+    "settings.summary.version %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "settings.topic.about" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über KoreKani"
+          }
+        }
+      }
+    },
+    "settings.topic.data" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten & Sicherung"
+          }
+        }
+      }
+    },
+    "settings.topic.learning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lernen"
+          }
+        }
+      }
+    },
+    "settings.topic.pauses" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungen & Pausen"
+          }
+        }
+      }
+    },
+    "settings.topic.sound" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton & Vibration"
           }
         }
       }

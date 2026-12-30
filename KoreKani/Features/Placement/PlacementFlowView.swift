@@ -11,7 +11,7 @@ struct PlacementFlowView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        SessionContainer(progress: flow?.progress ?? 0, onEnd: { flow?.end() }) {
+        SessionContainer(progress: flow?.progress ?? 0, onEnd: { flow?.end() }, mood: MascotMood(outcome: flow?.outcome)) {
             if let flow {
                 content(flow)
             }
@@ -87,7 +87,10 @@ private struct PlacementIntroView: View {
 
 private struct PlacementResultView: View {
     let flow: PlacementFlowModel
+    @Environment(AppModel.self) private var model
     @Environment(\.theme) private var theme
+    @Environment(\.feedbackPlayer) private var feedbackPlayer
+    @State private var playedFinish = false
 
     var body: some View {
         ScrollView {
@@ -125,6 +128,15 @@ private struct PlacementResultView: View {
                 }
             }
             .padding()
+        }
+        .task {
+            guard !playedFinish else { return }
+            if let delay = QuizCues.delay(followsCue: true, sounds: model.settings.sounds) {
+                try? await Task.sleep(for: delay)
+                guard !Task.isCancelled else { return }
+            }
+            playedFinish = true
+            feedbackPlayer.play(.finish)
         }
     }
 

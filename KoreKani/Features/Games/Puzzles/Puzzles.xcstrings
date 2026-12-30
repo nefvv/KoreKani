@@ -1,0 +1,250 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "puzzles.hint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.rule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errate das Wort so, wie du es tippst. Du hast 6 Versuche."
+          }
+        }
+      }
+    },
+    "puzzles.jamo.syllables %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Das Wort hat %lld Silbe"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Das Wort hat %lld Silben"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "puzzles.jamo.meaning %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedeutung: %@"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.mark.correct": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "richtige Stelle"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.mark.present": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "andere Stelle"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.mark.absent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht im Wort"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.delete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.solved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöst!"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.answer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Wort war:"
+          }
+        }
+      }
+    },
+    "puzzles.jamo.summary.solved %lld": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "In %lld Versuch gelöst"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "In %lld Versuchen gelöst"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "puzzles.jamo.summary.failed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesmal nicht gelöst. Beim nächsten Mal klappt es."
+          }
+        }
+      }
+    },
+    "puzzles.jamo.unavailable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für dieses Rätsel fehlt dir noch ein Wort mit 4 bis 6 Buchstaben. Lern einfach weiter."
+          }
+        }
+      }
+    },
+    "puzzles.search.rule": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finde die Wörter, nach rechts oder unten. Zieh darüber oder tipp erste und letzte Silbe an."
+          }
+        }
+      }
+    },
+    "puzzles.search.cell %lld %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeile %1$lld, Spalte %2$lld"
+          }
+        }
+      }
+    },
+    "puzzles.search.cell.found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gefunden"
+          }
+        }
+      }
+    },
+    "puzzles.search.cell.hint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp: hier beginnt ein Wort"
+          }
+        }
+      }
+    },
+    "puzzles.search.found.announcement %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefunden: %@"
+          }
+        }
+      }
+    },
+    "puzzles.search.reveal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auflösen"
+          }
+        }
+      }
+    },
+    "puzzles.search.reveal.title": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Wörter zeigen?"
+          }
+        }
+      }
+    },
+    "puzzles.search.summary %lld %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld Wörtern gefunden"
+          }
+        }
+      }
+    },
+    "puzzles.search.unavailable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für den Wortsalat fehlen dir noch ein paar Wörter mit 2 bis 4 Silben. Lern einfach weiter."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
