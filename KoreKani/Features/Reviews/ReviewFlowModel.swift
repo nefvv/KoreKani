@@ -20,20 +20,23 @@ final class ReviewFlowModel {
     private(set) var stageChange: StageChange?
     private let allowCorrection: () -> Bool
     private let save: (ItemResult) -> Void
+    private let storeSynonym: (_ itemID: String, _ text: String) -> String?
     /// Called once when a practice session reaches its summary (it counts for the streak, R23.1).
     private let practiceFinished: () -> Void
     /// Practice (R15): results are neither saved nor shown as stage changes.
     let isPractice: Bool
 
     /// - Parameters:
-    ///   - allowCorrection: reads the "Antwort korrigieren erlauben" setting when asked.
+    ///   - allowCorrection: reads the "Nochmal tippen erlauben" setting when asked.
     ///   - save: persists one determined result (`AppModel.save(_:)`). Never called in practice.
+    ///   - storeSynonym: `AppModel.addSynonym(itemID:_:)`; also used in practice (R7.9).
     ///   - isPractice: a practice session (R15.3).
     ///   - practiceFinished: `AppModel.recordPracticeFinished()`; never called for a review.
-    init(session: ReviewSession, allowCorrection: @escaping () -> Bool, save: @escaping (ItemResult) -> Void, isPractice: Bool = false, practiceFinished: @escaping () -> Void = {}) {
+    init(session: ReviewSession, allowCorrection: @escaping () -> Bool, save: @escaping (ItemResult) -> Void, storeSynonym: @escaping (_ itemID: String, _ text: String) -> String? = { _, _ in nil }, isPractice: Bool = false, practiceFinished: @escaping () -> Void = {}) {
         self.session = session
         self.allowCorrection = allowCorrection
         self.save = save
+        self.storeSynonym = storeSynonym
         self.isPractice = isPractice
         self.practiceFinished = practiceFinished
         updateScreen()
@@ -43,7 +46,7 @@ final class ReviewFlowModel {
     var outcome: AnswerOutcome? { session.lastOutcome }
     var progress: Double { session.progress }
     var results: [ItemResult] { session.results }
-    var canCorrect: Bool { session.canCorrectLast && allowCorrection() }
+    var canRetype: Bool { session.canRetypeLast && allowCorrection() }
 
     /// "Letzte 10" (R5.12) is offered while words are left that were not shown yet. Using it
     /// leaves none, so it cannot be offered twice.
@@ -68,10 +71,19 @@ final class ReviewFlowModel {
         updateScreen()
     }
 
-    /// "Als richtig werten" (R5.11), only when `canCorrect`.
-    func correct() {
-        guard canCorrect, let submission = session.correctLast() else { return }
-        record(submission.completed)
+    /// "Nochmal tippen" (R5.11), only when `canRetype`.
+    func retype() {
+        guard canRetype else { return }
+        session.retypeLast()
+    }
+
+    /// "Synonym hinzufügen" for the current word (R7.9). A wrong typed answer that is right with it
+    /// counts as correct, unless the setting forbids taking answers back.
+    /// - Returns: false when `text` adds nothing.
+    func addSynonym(_ text: String) -> Bool {
+        guard let id = question?.itemID, let synonym = storeSynonym(id, text) else { return false }
+        if let submission = session.addSynonym(synonym, acceptsLast: allowCorrection()) { record(submission.completed) }
+        return true
     }
 
     /// The "X" (R5.9): determined results are already saved, partly answered items stay due.

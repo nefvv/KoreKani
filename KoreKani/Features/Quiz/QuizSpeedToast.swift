@@ -60,7 +60,7 @@ struct QuizSpeedToast: View {
 }
 
 #Preview("Notice over a question") {
-    QuestionView(question: Question.previewMeaning, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewMeaning, outcome: nil, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .overlay(alignment: .top) { QuizSpeedToast(notice: .moved(StageChange(from: 1, to: 2))) }
         .environment(AppModel.firstLaunch)
 }

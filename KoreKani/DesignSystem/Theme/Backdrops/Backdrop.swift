@@ -4,7 +4,7 @@ import SwiftUI
 /// the middle. Every shape is drawn opaque in one of its `inks`, so text on the picture never
 /// stands on anything darker than those (light) or lighter (dark); ThemeContrastTests checks them.
 enum Backdrop: Sendable, Equatable, CaseIterable {
-    case bluete, seoul, jeju, busan
+    case bluete, seoul, jeju, busan, herbst, winter, boseong, gyeongju
 
     /// Every colour of the drawing (light = day, dark = evening).
     var inks: [ThemeColor] {
@@ -13,6 +13,10 @@ enum Backdrop: Sendable, Equatable, CaseIterable {
         case .seoul: SeoulScene.inks
         case .jeju: JejuScene.inks
         case .busan: BusanScene.inks
+        case .herbst: HerbstScene.inks
+        case .winter: WinterScene.inks
+        case .boseong: BoseongScene.inks
+        case .gyeongju: GyeongjuScene.inks
         }
     }
 
@@ -22,6 +26,10 @@ enum Backdrop: Sendable, Equatable, CaseIterable {
         case .seoul: SeoulScene.draw(top: top, bottom: bottom)
         case .jeju: JejuScene.draw(top: top, bottom: bottom)
         case .busan: BusanScene.draw(top: top, bottom: bottom)
+        case .herbst: HerbstScene.draw(top: top, bottom: bottom)
+        case .winter: WinterScene.draw(top: top, bottom: bottom)
+        case .boseong: BoseongScene.draw(top: top, bottom: bottom)
+        case .gyeongju: GyeongjuScene.draw(top: top, bottom: bottom)
         }
     }
 }

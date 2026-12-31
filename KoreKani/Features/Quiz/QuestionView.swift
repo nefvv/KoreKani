@@ -15,8 +15,8 @@ import KoreanCore
 ///   whitespace-only text; `KeyboardSwitchHint` when `keyboardFits` is false).
 /// - `outcome`: `session.lastOutcome`: nil while asking, else `.correct`, `.correctWithTypo` or
 ///   `.wrong`, which show `FeedbackView`. (Retries never appear here, see `submit`.)
-/// - `canCorrect`: the flow passes `session.canCorrectLast && model.allowCorrection` (reviews)
-///   or `false` (lesson quiz) (R5.11). "Als richtig werten" additionally appears only after a
+/// - `canRetype`: the flow passes `session.canRetypeLast && model.allowCorrection` (reviews)
+///   or `false` (lesson quiz) (R5.11). "Nochmal tippen" additionally appears only after a
 ///   `.wrong` outcome on a typing question, whatever is passed.
 ///
 /// **Callbacks**
@@ -30,19 +30,21 @@ import KoreanCore
 /// - `onContinue`: the flow calls `session.advance()`. Called at most once per question id:
 ///   on "Weiter", on a tap on the correct banner, on the return key after `.correct` while the
 ///   answer field has the keyboard (R5.5), or by itself in speed mode only (below). There is no
-///   timer. After "Als richtig werten" the outcome turns `.correct` and waits the same way.
+///   timer. When a new synonym (R7.9) turns the outcome `.correct`, it waits the same way.
 ///   One return press either submits or continues, never both.
-/// - `onCorrect`: "Als richtig werten"; the flow calls `session.correctLast()` and saves its
-///   `completed`.
+/// - `onRetype`: "Nochmal tippen"; the flow calls `session.retypeLast()`: the same question (same id)
+///   is asked again, and this view empties its field.
+/// - `onAddSynonym`: stores an own synonym (R7.9) and returns whether it was new; the outcome may turn
+///   from `.wrong` to `.correct`. Nil (placement test): no button.
 ///
 /// **Stage change (optional, default nil):** `stageChange` is set by the flow when the answer
 /// just judged completed its item (lesson pass 0 → 1, review result `stageBefore` → `stageAfter`,
-/// also after "Als richtig werten"). A correct or typo-correct feedback then shows the move
+/// also after a new synonym). A correct or typo-correct feedback then shows the move
 /// ("↑ Keimling II") below "Richtig!".
 /// The flow clears it when the question changes (`advance()`).
 ///
 /// **Speed mode (R18):** with `model.settings.speedMode` on when the answer is submitted, a plainly
-/// correct answer (not a typo, not "Als richtig werten") shows no feedback: `onContinue` is called
+/// correct answer (not a typo, not one a new synonym accepted) shows no feedback: `onContinue` is called
 /// as soon as the outcome arrives, and `QuizSpeedToast` shows over the next question for ~1.5 s
 /// (the overlay lives here, so it survives the question change).
 /// `speedNoticeShowsStage` is false for the lesson quiz, whose notice is always plain.
@@ -67,10 +69,11 @@ import KoreanCore
 struct QuestionView: View {
     let question: Question
     let outcome: AnswerOutcome?
-    let canCorrect: Bool
+    let canRetype: Bool
     let submit: (Answer) -> AnswerOutcome?
     let onContinue: () -> Void
-    let onCorrect: () -> Void
+    let onRetype: () -> Void
+    let onAddSynonym: ((String) -> Bool)?
     let stageChange: StageChange?
     let speedNoticeShowsStage: Bool
 
@@ -108,19 +111,21 @@ struct QuestionView: View {
     init(
         question: Question,
         outcome: AnswerOutcome?,
-        canCorrect: Bool,
+        canRetype: Bool,
         submit: @escaping (Answer) -> AnswerOutcome?,
         onContinue: @escaping () -> Void,
-        onCorrect: @escaping () -> Void,
+        onRetype: @escaping () -> Void,
+        onAddSynonym: ((String) -> Bool)? = nil,
         stageChange: StageChange? = nil,
         speedNoticeShowsStage: Bool = true
     ) {
         self.question = question
         self.outcome = outcome
-        self.canCorrect = canCorrect
+        self.canRetype = canRetype
         self.submit = submit
         self.onContinue = onContinue
-        self.onCorrect = onCorrect
+        self.onRetype = onRetype
+        self.onAddSynonym = onAddSynonym
         self.stageChange = stageChange
         self.speedNoticeShowsStage = speedNoticeShowsStage
         _stored = State(initialValue: QuizInput(question: question))
@@ -148,7 +153,10 @@ struct QuestionView: View {
                         keyboardHint
                     }
                     if let outcome, !continuesAtOnce {
-                        FeedbackView(question: question, outcome: outcome, canCorrect: canCorrect, onContinue: continueOnce, onCorrect: onCorrect, stageChange: stageChange)
+                        FeedbackView(
+                            question: question, outcome: outcome, canRetype: canRetype, onContinue: continueOnce, onRetype: retype,
+                            onAddSynonym: onAddSynonym, typedMeaning: question.mode == .typingGerman ? input.text : "", stageChange: stageChange
+                        )
                             .id(Self.feedbackAnchor)
                     }
                 }
@@ -157,7 +165,7 @@ struct QuestionView: View {
             .scrollBounceBehavior(.basedOnSize)
             .onChange(of: outcome) { _, new in
                 guard let new else { return }
-                // Also "Als richtig werten": `.wrong` turning `.correct` chimes.
+                // Also a new synonym: `.wrong` turning `.correct` chimes.
                 if let cue = QuizCues.cue(for: new) { feedbackPlayer.play(cue) }
                 if continuesAtOnce {
                     // `stageChange` is the flow's value for this answer by now (set in `submit`).
@@ -367,6 +375,13 @@ struct QuestionView: View {
         onContinue()
     }
 
+    /// "Nochmal tippen" (R5.11): the same question with an empty field.
+    private func retype() {
+        onRetype()
+        stored = QuizInput(question: question)
+        QuizAnnouncer.question(question, hidesWord: hidesWord, prefix: nil)
+    }
+
     private func readKeyboardHint() {
         guard hintQuestionID != question.id, model.showsKeyboardHint(for: question) else { return }
         hintQuestionID = question.id
@@ -376,105 +391,105 @@ struct QuestionView: View {
 
 #if DEBUG
 #Preview("Meaning, multiple choice") {
-    QuestionView(question: Question.previewMeaning, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewMeaning, outcome: nil, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Meaning, multiple choice, correct") {
-    QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewMeaning, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Stage change: up in a lesson") {
-    QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+    QuestionView(question: Question.previewMeaning, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {},
                  stageChange: StageChange(from: 0, to: 1))
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Stage change: up in a review") {
-    QuestionView(question: Question.previewRecall, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+    QuestionView(question: Question.previewRecall, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {},
                  stageChange: StageChange(from: 1, to: 2))
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Stage change: down after a mistake") {
-    QuestionView(question: Question.previewTypingGerman, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+    QuestionView(question: Question.previewTypingGerman, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {},
                  stageChange: StageChange(from: 6, to: 5))
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Stage change: partial facet (Richtig!)") {
-    QuestionView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+    QuestionView(question: Question.previewMeaning, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {},
                  stageChange: nil)
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Stage change: reaching Geerntet") {
-    QuestionView(question: Question.previewRecall, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+    QuestionView(question: Question.previewRecall, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {},
                  stageChange: StageChange(from: 8, to: 9))
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Stage change: typo, up") {
-    QuestionView(question: Question.previewTypingGerman, outcome: .correctWithTypo(matched: "Wasser"), canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {},
+    QuestionView(question: Question.previewTypingGerman, outcome: .correctWithTypo(matched: "Wasser"), canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {},
                  stageChange: StageChange(from: 4, to: 5))
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Meaning, multiple choice, wrong") {
-    QuestionView(question: Question.previewMeaning, outcome: .wrong(diff: nil), canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewMeaning, outcome: .wrong(diff: nil), canRetype: true, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Meaning, typing German") {
-    QuestionView(question: Question.previewTypingGerman, outcome: nil, canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingGerman, outcome: nil, canRetype: true, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Meaning, typo accepted") {
-    QuestionView(question: Question.previewTypingGerman, outcome: .correctWithTypo(matched: "Wasser"), canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingGerman, outcome: .correctWithTypo(matched: "Wasser"), canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Meaning, typing, wrong") {
-    QuestionView(question: Question.previewTypingGerman, outcome: .wrong(diff: nil), canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingGerman, outcome: .wrong(diff: nil), canRetype: true, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Retry: wrong script (type and submit)") {
-    QuestionView(question: Question.previewTypingGerman, outcome: nil, canCorrect: false,
-                 submit: { _ in .wrongScript }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingGerman, outcome: nil, canRetype: false,
+                 submit: { _ in .wrongScript }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Recall, typing Korean") {
-    QuestionView(question: Question.previewTypingKorean, outcome: nil, canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingKorean, outcome: nil, canRetype: true, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Recall, typing Korean, wrong with diff") {
-    QuestionView(question: Question.previewTypingKorean, outcome: .wrong(diff: [0]), canCorrect: true, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingKorean, outcome: .wrong(diff: [0]), canRetype: true, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Retry: other item (type and submit)") {
-    QuestionView(question: Question.previewTypingKorean, outcome: nil, canCorrect: false,
-                 submit: { _ in .otherItem(hint: "ich") }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewTypingKorean, outcome: nil, canRetype: false,
+                 submit: { _ in .otherItem(hint: "ich") }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Recall, tiles") {
-    QuestionView(question: Question.previewRecall, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewRecall, outcome: nil, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Recall, tiles, correct") {
-    QuestionView(question: Question.previewRecall, outcome: .correct, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewRecall, outcome: .correct, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
 #Preview("Recall, tiles, wrong with diff") {
-    QuestionView(question: Question.previewRecall, outcome: .wrong(diff: [0]), canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewRecall, outcome: .wrong(diff: [0]), canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 
@@ -484,12 +499,12 @@ struct QuestionView: View {
     let model = AppModel.preview(keyboard: FixedKeyboardDetector(isKoreanKeyboardActive: false)) { store, _, now in
         store.overwrite([ItemState(itemID: question.itemID, stage: 5, unlockedAt: now, startedAt: now, nextReviewAt: now)], at: now)
     }
-    return QuestionView(question: question, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    return QuestionView(question: question, outcome: nil, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(model)
 }
 
 #Preview("Recall, one syllable") {
-    QuestionView(question: Question.previewRecallSingle, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewRecallSingle, outcome: nil, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 #endif

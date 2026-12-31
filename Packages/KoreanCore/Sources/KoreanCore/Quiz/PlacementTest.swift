@@ -50,7 +50,7 @@ public struct PlacementTest: Sendable {
     public private(set) var lastOutcome: AnswerOutcome?
     /// True once the learner answered `typingStreak` times right in a row (or from the start).
     public private(set) var isTyping: Bool
-    /// The streak a wrong answer ended, for `correctLast()`.
+    /// The streak a wrong answer ended, for `retypeLast()`.
     private var streakBefore = 0
 
     /// - Parameters:
@@ -123,22 +123,23 @@ public struct PlacementTest: Sendable {
         return outcome
     }
 
-    /// True right after a wrong typed answer, until `correctLast()` was used (R5.11, R14.3).
-    public var canCorrectLast: Bool {
+    /// True right after a wrong typed answer: `retypeLast()` can take it back (R5.11, R14.3).
+    public var canRetypeLast: Bool {
         phase == .feedback && current?.mode == .typingGerman && lastOutcome == .wrong(diff: nil)
     }
 
-    /// "Als richtig werten": the wrong typed answer just given counts as correct. The probe is only
-    /// decided in `advance()`, so a level that this answer would have failed goes on.
-    /// Returns `nil` (and changes nothing) unless `canCorrectLast`.
+    /// "Nochmal tippen": takes the wrong typed answer back and asks the same question again. The
+    /// probe is only decided in `advance()`, so a level this answer would have failed goes on.
+    /// Returns false (and changes nothing) unless `canRetypeLast`.
     @discardableResult
-    public mutating func correctLast() -> AnswerOutcome? {
-        guard canCorrectLast else { return nil }
+    public mutating func retypeLast() -> Bool {
+        guard canRetypeLast else { return false }
+        sampleIndex -= 1
         wrongInLevel -= 1
-        correctInLevel += 1
-        streak = streakBefore + 1
-        lastOutcome = .correct
-        return .correct
+        streak = streakBefore
+        phase = .asking
+        lastOutcome = nil
+        return true
     }
 
     /// Leaves `feedback`: the next question, the next probe, or the end.

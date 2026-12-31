@@ -22,7 +22,7 @@ struct QuizSpeedModeTests {
         #expect(!QuizSpeedMode.continuesAtOnce(enabled: true, answered: .otherItem(hint: "ich")))
     }
 
-    /// "Als richtig werten" never goes through `submit`: the answer that was submitted is the
+    /// A new synonym never goes through `submit`: the answer that was submitted is the
     /// `.wrong` one, so the later `.correct` keeps the normal feedback and waits for "Weiter".
     @Test func markingWrongAsCorrectDoesNotContinue() {
         #expect(!QuizSpeedMode.continuesAtOnce(enabled: true, answered: .wrong(diff: [0])))

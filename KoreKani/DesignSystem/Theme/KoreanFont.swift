@@ -5,10 +5,12 @@ import CoreText
 /// The Korean font choice (R22.4). The raw value is stored in `settings.koreanFont`.
 enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
     case standard, myeongjo, jua, doHyeon, blackHanSans
+    case gowunDodum, dongle, gaegu, nanumPen, singleDay, yeonSung, eastSeaDokdo
 
     var id: String { rawValue }
 
-    /// "Standard", "Myeongjo", "Rund", "Schild", "Kräftig".
+    /// "Standard", "Myeongjo", "Rund", "Schild", "Kräftig", "Sanft", "Knubbelig", "Schulheft", "Handschrift", "Herzchen",
+    /// "Ladenschild", "Pinsel".
     var displayName: LocalizedStringResource {
         switch self {
         case .standard: LocalizedStringResource("common.koreanfont.standard")
@@ -16,6 +18,13 @@ enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
         case .jua: LocalizedStringResource("common.koreanfont.jua")
         case .doHyeon: LocalizedStringResource("common.koreanfont.dohyeon")
         case .blackHanSans: LocalizedStringResource("common.koreanfont.blackhansans")
+        case .gowunDodum: LocalizedStringResource("common.koreanfont.gowundodum")
+        case .dongle: LocalizedStringResource("common.koreanfont.dongle")
+        case .gaegu: LocalizedStringResource("common.koreanfont.gaegu")
+        case .nanumPen: LocalizedStringResource("common.koreanfont.nanumpen")
+        case .singleDay: LocalizedStringResource("common.koreanfont.singleday")
+        case .yeonSung: LocalizedStringResource("common.koreanfont.yeonsung")
+        case .eastSeaDokdo: LocalizedStringResource("common.koreanfont.eastseadokdo")
         }
     }
 
@@ -27,6 +36,13 @@ enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
         case .jua: "Jua-Regular"
         case .doHyeon: "DoHyeon-Regular"
         case .blackHanSans: "BlackHanSans-Regular"
+        case .gowunDodum: "GowunDodum-Regular"
+        case .dongle: "Dongle-Regular"
+        case .gaegu: "Gaegu-Bold"
+        case .nanumPen: "NanumPen-Regular"
+        case .singleDay: "SingleDay-Regular"
+        case .yeonSung: "YeonSung-Regular"
+        case .eastSeaDokdo: "EastSeaDokdo-Regular"
         }
     }
 
@@ -36,6 +52,16 @@ enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
         return postScriptName
     }
 
+    /// Some fonts draw their letters small inside the line; this makes all of them about equally big.
+    private var scale: CGFloat {
+        switch self {
+        case .dongle, .eastSeaDokdo: 1.3
+        case .nanumPen: 1.22
+        case .singleDay, .yeonSung: 1.1
+        default: 1
+        }
+    }
+
     /// A font of `size` points. `size` is already scaled by the caller's `@ScaledMetric`, so the
     /// custom fonts are fixed-size. Falls back to the system font when the font is not registered
     /// (R22.6).
@@ -43,7 +69,7 @@ enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
         guard let name = postScriptName(for: weight), FontRegistry.isAvailable(name) else {
             return .system(size: size, weight: weight)
         }
-        return .custom(name, fixedSize: size)
+        return .custom(name, fixedSize: size * scale)
     }
 
     /// Family name for the licence list (a proper name, not translated); nil for the system font.
@@ -54,6 +80,13 @@ enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
         case .jua: "Jua"
         case .doHyeon: "Do Hyeon"
         case .blackHanSans: "Black Han Sans"
+        case .gowunDodum: "Gowun Dodum"
+        case .dongle: "Dongle"
+        case .gaegu: "Gaegu"
+        case .nanumPen: "Nanum Pen Script"
+        case .singleDay: "Single Day"
+        case .yeonSung: "BM Yeonsung"
+        case .eastSeaDokdo: "East Sea Dokdo"
         }
     }
 
@@ -65,6 +98,13 @@ enum KoreanFont: String, CaseIterable, Sendable, Identifiable {
         case .jua: "OFL-Jua"
         case .doHyeon: "OFL-DoHyeon"
         case .blackHanSans: "OFL-BlackHanSans"
+        case .gowunDodum: "OFL-GowunDodum"
+        case .dongle: "OFL-Dongle"
+        case .gaegu: "OFL-Gaegu"
+        case .nanumPen: "OFL-NanumPen"
+        case .singleDay: "OFL-SingleDay"
+        case .yeonSung: "OFL-YeonSung"
+        case .eastSeaDokdo: "OFL-EastSeaDokdo"
         }
     }
 

@@ -45,12 +45,12 @@ final class PlacementFlowModel {
         test.submit(answer)
     }
 
-    /// "Als richtig werten" (R5.11, R14.3), only after a wrong typed answer.
-    var canCorrect: Bool { test.canCorrectLast && model.allowCorrection }
+    /// "Nochmal tippen" (R5.11, R14.3), only after a wrong typed answer.
+    var canRetype: Bool { test.canRetypeLast && model.allowCorrection }
 
-    func correct() {
-        guard canCorrect else { return }
-        test.correctLast()
+    func retype() {
+        guard canRetype else { return }
+        test.retypeLast()
     }
 
     func advance() {

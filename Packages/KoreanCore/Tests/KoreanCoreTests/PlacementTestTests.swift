@@ -254,34 +254,37 @@ import Foundation
         #expect(probed == [1, 2, 4, 8, 16, 32, 64, 100])
     }
 
-    // MARK: - "Als richtig werten" (R14.3, findings 5)
+    // MARK: - "Nochmal tippen" (R14.3)
 
-    /// Without the correction the second wrong answer fails the level; with it the level is passed.
-    @Test func correctedTypedAnswersCountForTheLevel() throws {
+    /// Without taking them back, the second wrong answer fails the level.
+    @Test func retypedAnswersCountForTheLevel() throws {
         var test = PlacementTest(levels: Self.content.levels, locale: "de", rng: SeededGenerator(seed: 7), typed: true)
         #expect(test.current?.mode == .typingGerman)
         let level = test.currentLevel
         for _ in 0..<4 {
+            let question = try #require(test.current)
             test.submit(.text("ganz falsch"))
-            #expect(test.canCorrectLast)
-            #expect(test.correctLast() == .correct)
-            #expect(test.lastOutcome == .correct)
-            #expect(test.correctLast() == nil)
+            #expect(test.canRetypeLast)
+            #expect(test.retypeLast() == true)
+            #expect(test.current == question)
+            #expect(test.phase == .asking)
+            #expect(test.retypeLast() == false)
+            test.submit(rightAnswer(question))
             test.advance()
         }
         #expect(test.passedLevels.last == level)
         #expect(test.currentLevel != level)
     }
 
-    @Test func onlyWrongTypedAnswersCanBeCorrected() throws {
+    @Test func onlyWrongTypedAnswersCanBeRetyped() throws {
         var test = makeTest()
         test.submit(try wrongAnswer(try #require(test.current)))
-        #expect(!test.canCorrectLast, "multiple choice")
-        #expect(test.correctLast() == nil)
+        #expect(!test.canRetypeLast, "multiple choice")
+        #expect(test.retypeLast() == false)
 
         var typed = PlacementTest(levels: Self.content.levels, locale: "de", rng: SeededGenerator(seed: 7), typed: true)
-        #expect(!typed.canCorrectLast, "still asking")
+        #expect(!typed.canRetypeLast, "still asking")
         typed.submit(rightAnswer(try #require(typed.current)))
-        #expect(!typed.canCorrectLast, "already right")
+        #expect(!typed.canRetypeLast, "already right")
     }
 }

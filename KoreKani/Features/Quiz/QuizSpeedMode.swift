@@ -23,7 +23,7 @@ enum QuizSpeedMode {
     /// `QuestionView` when `submit` returns, before the flow's outcome reaches the view, so the
     /// feedback is never inserted for it (its auto-play would speak a Recall answer over the next
     /// question). Only a plainly correct answer with speed mode on: a typo, a wrong answer and a
-    /// retry never do, and "Als richtig werten" turns an earlier `.wrong` into `.correct` without a
+    /// retry never do, and a new synonym (R7.9) turns an earlier `.wrong` into `.correct` without a
     /// new `submit`, so it keeps the normal feedback. Toggling ⚡ while a feedback is up changes
     /// nothing for that question.
     static func continuesAtOnce(enabled: Bool, answered: AnswerOutcome) -> Bool {

@@ -75,7 +75,7 @@ struct AnswerTextField: UIViewRepresentable {
             )
         }
         field.wantsFocus = isFocused
-        if isFocused, !field.isFirstResponder, field.window != nil {
+        if isFocused, !field.isFirstResponder, field.window != nil, !field.isBehindDialog {
             field.becomeFirstResponder()
         } else if !isFocused, field.isFirstResponder {
             field.resignFirstResponder()
@@ -178,6 +178,16 @@ final class AnswerUITextField: UITextField {
     var keyboardFitsFacet: Bool {
         guard let language = super.textInputMode?.primaryLanguage else { return true }
         return KeyboardLanguage.fits(recall: facet == .recall, language: language)
+    }
+
+    /// A dialog with its own text field ("Synonym hinzufügen") is in front: it keeps the keyboard.
+    var isBehindDialog: Bool {
+        var responder: UIResponder? = self
+        while let current = responder {
+            if let controller = current as? UIViewController { return controller.presentedViewController != nil }
+            responder = current.next
+        }
+        return false
     }
 
     override func didMoveToWindow() {

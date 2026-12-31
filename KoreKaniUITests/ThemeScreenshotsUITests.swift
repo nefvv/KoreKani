@@ -12,6 +12,10 @@ final class ThemeScreenshotsUITests: XCTestCase {
     @MainActor func testSeoul() { run("seoul") }
     @MainActor func testJeju() { run("jeju") }
     @MainActor func testBusan() { run("busan") }
+    @MainActor func testHerbst() { run("herbst") }
+    @MainActor func testWinter() { run("winter") }
+    @MainActor func testBoseong() { run("boseong") }
+    @MainActor func testGyeongju() { run("gyeongju") }
     @MainActor func testGarten() { run("garten") }
     @MainActor func testHanji() { run("hanji") }
     @MainActor func testNacht() { run("nacht") }

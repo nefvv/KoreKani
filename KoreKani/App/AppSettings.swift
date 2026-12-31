@@ -30,6 +30,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let listening = "settings.listening"
         static let gapSentences = "settings.gapSentences"
         static let sounds = "settings.sounds"
+        static let soundsWhenMuted = "settings.soundsWhenMuted"
         static let haptics = "settings.haptics"
         static let showsMascot = "settings.showsMascot"
         static let blossoms = "state.blossoms"
@@ -82,7 +83,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
     }
 
-    /// "Antwort korrigieren erlauben" (R5.11). Default on.
+    /// "Nochmal tippen erlauben" (R5.11). Default on.
     var allowCorrection: Bool {
         get {
             access(keyPath: \.allowCorrection)
@@ -134,6 +135,17 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.sounds) { defaults.set(newValue, forKey: Key.sounds) }
+        }
+    }
+
+    /// "Auch bei stummem iPhone" (R29.4): the sounds ignore the silent switch. Default on.
+    var soundsWhenMuted: Bool {
+        get {
+            access(keyPath: \.soundsWhenMuted)
+            return defaults.object(forKey: Key.soundsWhenMuted) == nil ? true : defaults.bool(forKey: Key.soundsWhenMuted)
+        }
+        set {
+            withMutation(keyPath: \.soundsWhenMuted) { defaults.set(newValue, forKey: Key.soundsWhenMuted) }
         }
     }
 

@@ -21,7 +21,9 @@ public struct LessonQuiz: Sendable {
     private let context: QuizContext
     private let lessonBatch: Set<String>
     private let isTyped: Bool
-    private let userSynonyms: [String: [String]]
+    private var userSynonyms: [String: [String]]
+    /// The last typed answer.
+    private var lastText = ""
     private var rng: AnyRandomGenerator
     /// Indices into `items` still to be passed; the first one is on screen.
     private var queue: [Int]
@@ -68,8 +70,8 @@ public struct LessonQuiz: Sendable {
         items.isEmpty ? 1 : Double(passedItemIDs.count) / Double(items.count)
     }
 
-    /// True right after a wrong typed answer, until `correctLast()` was used (R5.11).
-    public var canCorrectLast: Bool {
+    /// True right after a wrong typed answer: `retypeLast()` can take it back (R5.11).
+    public var canRetypeLast: Bool {
         phase == .feedback && isTyped && lastOutcome == .wrong(diff: nil)
     }
 
@@ -84,6 +86,7 @@ public struct LessonQuiz: Sendable {
         guard !outcome.isRetry else { return LessonSubmission(outcome: outcome) }
         phase = .feedback
         lastOutcome = outcome
+        if case .text(let text) = answer { lastText = text }
 
         let index = queue.removeFirst()
         guard outcome.isCorrect else {
@@ -94,12 +97,26 @@ public struct LessonQuiz: Sendable {
         return LessonSubmission(outcome: outcome, passedItemID: question.itemID)
     }
 
-    /// "Als richtig werten" (R5.11): the wrong typed answer just given counts as correct, so the item
-    /// is passed and not asked again. Returns `nil` (and changes nothing) unless `canCorrectLast`.
+    /// "Nochmal tippen" (R5.11): takes the wrong typed answer back and asks the same question again.
+    /// Returns false (and changes nothing) unless `canRetypeLast`.
     @discardableResult
-    public mutating func correctLast() -> LessonSubmission? {
-        guard canCorrectLast, let question = current else { return nil }
+    public mutating func retypeLast() -> Bool {
+        guard canRetypeLast else { return false }
         // `submit` just put it at the end of the queue.
+        queue.insert(queue.removeLast(), at: 0)
+        phase = .asking
+        lastOutcome = nil
+        return true
+    }
+
+    /// "Synonym hinzufügen" (R7.9): accepts `synonym` for the current item from now on. With
+    /// `acceptsLast`, a wrong typed answer that is right with it counts as correct, so the item is
+    /// passed and not asked again; only then something is returned.
+    @discardableResult
+    public mutating func addSynonym(_ synonym: String, acceptsLast: Bool = true) -> LessonSubmission? {
+        guard let question = current else { return nil }
+        userSynonyms[question.itemID, default: []].append(synonym)
+        guard acceptsLast, canRetypeLast, judge(.text(lastText), to: question).isCorrect else { return nil }
         queue.removeLast()
         lastOutcome = .correct
         passedItemIDs.append(question.itemID)

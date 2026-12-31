@@ -29,7 +29,7 @@ public struct ReviewEntry: Sendable, Equatable {
     public let item: ContentItem
     /// The state at session start: its stage is the result's `stageBefore`, its user synonyms
     /// are accepted for Meaning answers (R7.4).
-    public let state: ItemState
+    public private(set) var state: ItemState
     /// The facets to ask and their modes, from `FacetPlanner`.
     public let plan: [PlannedQuestion]
 
@@ -37,6 +37,10 @@ public struct ReviewEntry: Sendable, Equatable {
         self.item = item
         self.state = state
         self.plan = plan
+    }
+
+    mutating func addSynonym(_ synonym: String) {
+        state.userSynonyms.append(synonym)
     }
 }
 
@@ -148,7 +152,7 @@ public enum QuizPhase: Sendable, Equatable {
     case finished
 }
 
-/// What `submit` and `correctLast` report back.
+/// What `submit` and `addSynonym` report back.
 public struct Submission: Sendable, Equatable {
     public let outcome: AnswerOutcome
     /// Set when this answer completed its item: all required facets are answered. The app saves

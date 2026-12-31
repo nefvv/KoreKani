@@ -51,6 +51,10 @@ struct AppTheme: Sendable, Equatable {
         case .seoul: .seoul
         case .jeju: .jeju
         case .busan: .busan
+        case .herbst: .herbst
+        case .winter: .winter
+        case .boseong: .boseong
+        case .gyeongju: .gyeongju
         case .garten: .garten
         case .hanji: .hanji
         case .nacht: .nacht

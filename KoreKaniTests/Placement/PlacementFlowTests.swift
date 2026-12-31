@@ -192,8 +192,8 @@ struct PlacementFlowTests {
         #expect(model.states.allSatisfy { $0.stage == 9 && $0.correctResults == 0 })
     }
 
-    /// R14.3 (findings 5): a wrong typed answer can be overruled, unless the setting forbids it.
-    @Test func wrongTypedAnswersCanBeOverruled() throws {
+    /// R14.3 (findings 5): a wrong typed answer can be typed again, unless the setting forbids it.
+    @Test func wrongTypedAnswersCanBeRetyped() throws {
         let model = model(content: Fixture.content(itemsPerLevel: [5, 5, 5]))
         model.settings.alwaysWrite = true
         let flow = PlacementFlowModel(model: model)
@@ -201,13 +201,13 @@ struct PlacementFlowTests {
         #expect(flow.question?.mode == .typingGerman)
         _ = flow.submit(.text("ganz falsch"))
         model.settings.allowCorrection = false
-        #expect(!flow.canCorrect)
-        flow.correct()
+        #expect(!flow.canRetype)
+        flow.retype()
         #expect(flow.outcome == .wrong(diff: nil))
         model.settings.allowCorrection = true
-        #expect(flow.canCorrect)
-        flow.correct()
-        #expect(flow.outcome == .correct)
-        #expect(!flow.canCorrect)
+        #expect(flow.canRetype)
+        flow.retype()
+        #expect(flow.outcome == nil)
+        #expect(!flow.canRetype)
     }
 }

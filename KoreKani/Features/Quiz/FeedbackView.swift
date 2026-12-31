@@ -11,17 +11,21 @@ import KoreanCore
 ///   "Weiter".
 /// - `.wrong(diff:)`: red, the wrong tone, the correct answer (Recall with the differing syllables
 ///   marked via `KoreanAnswerChecker.markDifferences`, R6.7), the Korean word and primary
-///   meaning, "Weiter" (`onContinue`), and "Als richtig werten" (`onCorrect`) only when
-///   `canCorrect` and the question was typed (R5.11, R5.6).
+///   meaning, "Weiter" (`onContinue`), and "Nochmal tippen" (`onRetype`) only when
+///   `canRetype` and the question was typed (R5.11, R5.6).
 /// - `.wrongScript` / `.otherItem(hint:)` are retries, not feedback: `QuestionView` shows them
 ///   ("Achte auf die Frage: <label>", "Auch richtig – gesucht ist aber: <hint>", R6.5, R6.6).
 /// Never color alone: icon and text as well (R11.5).
 struct FeedbackView: View {
     let question: Question
     let outcome: AnswerOutcome
-    let canCorrect: Bool
+    let canRetype: Bool
     let onContinue: () -> Void
-    let onCorrect: () -> Void
+    let onRetype: () -> Void
+    /// Stores an own synonym and says whether it was new (R7.9); nil: no button (placement test).
+    var onAddSynonym: ((String) -> Bool)?
+    /// What was typed for a meaning, as a first suggestion for the synonym.
+    var typedMeaning = ""
     /// Set when this answer completed its item; shown below "Richtig!" (owner request).
     var stageChange: StageChange?
 
@@ -30,13 +34,16 @@ struct FeedbackView: View {
     @Environment(\.theme) private var theme
     @Environment(\.koreanFont) private var koreanFont
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isAddingSynonym = false
+    @State private var newSynonym = ""
+    @State private var synonymNote: SynonymNote?
     @ScaledMetric(relativeTo: .title) private var answerSize = 34
     @ScaledMetric(relativeTo: .title) private var sealSize = 64
     @ScaledMetric(relativeTo: .title) private var sealGlyphSize = 24
 
     var body: some View {
         // A VStack, not a Group: a Group would hand `onAppear` to the switched branch, which
-        // appears anew when "Als richtig werten" turns `.wrong` into `.correct`. This way
+        // appears anew when a new synonym turns `.wrong` into `.correct`. This way
         // auto-play runs once per answer: `QuestionView` inserts this view for each judged
         // outcome (except an answer that speed mode takes straight on) and removes it on `advance()`.
         VStack(spacing: 0) {
@@ -56,6 +63,13 @@ struct FeedbackView: View {
             case .wrongScript, .otherItem:
                 EmptyView()
             }
+        }
+        .alert(Text("quiz.synonym.title \(question.item.korean)", tableName: "Quiz"), isPresented: $isAddingSynonym) {
+            TextField(text: $newSynonym) { Text("quiz.synonym.placeholder", tableName: "Quiz") }
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+            Button(action: saveSynonym) { Text("quiz.synonym.save", tableName: "Quiz") }
+        } message: {
+            Text("quiz.synonym.message", tableName: "Quiz")
         }
         .task {
             // Auto-play (R16.3): once when a judged feedback appears, and only after a Recall
@@ -79,15 +93,66 @@ struct FeedbackView: View {
 
     /// The speaker button for the item's Korean word (R16.2), outside the banner (which is a
     /// button or one combined VoiceOver element). `showsWord`: where the banner does not already
-    /// show the Korean word. Nothing without a Korean voice, so the feedback looks as before.
+    /// show the Korean word. Without a Korean voice only "Synonym" is left, at the end of the row (R7.9).
     @ViewBuilder private func speakRow(showsWord: Bool) -> some View {
-        if pronouncer.isAvailable {
+        if pronouncer.isAvailable || onAddSynonym != nil {
             HStack(spacing: 8) {
-                if showsWord { KoreanText(question.item.korean, size: .body, weight: .semibold) }
-                SpeakButton(text: question.item.korean)
+                if pronouncer.isAvailable {
+                    if showsWord { KoreanText(question.item.korean, size: .body, weight: .semibold) }
+                    SpeakButton(text: question.item.korean)
+                }
+                Spacer(minLength: 0)
+                if onAddSynonym != nil { synonymButton }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        if let synonymNote {
+            Label {
+                switch synonymNote {
+                case .saved(let synonym): Text("quiz.synonym.saved \(synonym)", tableName: "Quiz")
+                case .refused: Text("quiz.synonym.refused", tableName: "Quiz")
+                }
+            } icon: {
+                Image(systemName: synonymNote.isSaved ? "checkmark.circle.fill" : "info.circle.fill")
+                    .foregroundStyle(synonymNote.isSaved ? theme.success : theme.warning)
+            }
+            .font(.footnote)
+            .foregroundStyle(theme.text)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityIdentifier("synonym-note")
+        }
+    }
+
+    private var synonymButton: some View {
+        Button {
+            // Only a wrong answer is worth suggesting; a typo is already accepted.
+            if case .wrong = outcome { newSynonym = typedMeaning } else { newSynonym = "" }
+            isAddingSynonym = true
+        } label: {
+            Label { Text("quiz.synonym.button", tableName: "Quiz") } icon: { Image(systemName: "plus") }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(theme.tint)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("quiz.synonym.add", tableName: "Quiz"))
+        .accessibilityIdentifier("add-synonym")
+    }
+
+    private func saveSynonym() {
+        let text = newSynonym.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let onAddSynonym, !text.isEmpty else { return }
+        let note = onAddSynonym(text) ? SynonymNote.saved(text) : .refused
+        synonymNote = note
+        AccessibilityNotification.Announcement(
+            note.isSaved ? String(localized: "quiz.synonym.saved \(text)", table: "Quiz") : String(localized: "quiz.synonym.refused", table: "Quiz")
+        ).post()
+    }
+
+    private enum SynonymNote: Equatable {
+        case saved(String), refused
+
+        var isSaved: Bool { self != .refused }
     }
 
     /// The word in use after a right answer (R5.13): its first example sentence, the word in bold.
@@ -155,7 +220,7 @@ struct FeedbackView: View {
 
     /// Garten: accent panel with the stage chip. Hanji: red seal stamp. Seoul bei Nacht: glowing
     /// "정답!". Pop: colour block with ink outline and hard shadow. Taegeuk: thin line with a check.
-    /// The four pastel designs: a plain bordered panel with a green check.
+    /// The pastel designs: a plain bordered panel with a green check.
     @ViewBuilder private func correctBanner<Head: View>(change: StageChange?, @ViewBuilder head: () -> Head) -> some View {
         let body = VStack(alignment: .leading, spacing: 8) {
             head().font(.title3.weight(.bold))
@@ -201,7 +266,7 @@ struct FeedbackView: View {
             .background(shape.fill(theme.border).offset(x: 4, y: 4))
             .padding(.trailing, 4).padding(.bottom, 4)
             .accessibilityElement(children: .combine)
-        case .bluete, .seoul, .jeju, .busan:
+        case .bluete, .seoul, .jeju, .busan, .herbst, .winter, .boseong, .gyeongju:
             // A calm panel, not the accent colour: pink could be read as "wrong".
             let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
             HStack(alignment: .top, spacing: 12) {
@@ -294,8 +359,8 @@ struct FeedbackView: View {
             speakRow(showsWord: false)
             VStack(spacing: 8) {
                 Button(action: onContinue) { Text("common.next") }.primaryButtonStyle()
-                if QuizInput.offersCorrection(question: question, outcome: outcome, canCorrect: canCorrect) {
-                    Button(action: onCorrect) { Text("quiz.feedback.markCorrect", tableName: "Quiz") }
+                if QuizInput.offersRetype(question: question, outcome: outcome, canRetype: canRetype) {
+                    Button(action: onRetype) { Text("quiz.feedback.retype", tableName: "Quiz") }
                         .secondaryButtonStyle()
                 }
             }
@@ -379,90 +444,90 @@ struct FeedbackView: View {
 
 #if DEBUG
 #Preview("Correct") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, up to Keimling II") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {}, stageChange: StageChange(from: 1, to: 2))
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, down after a mistake") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 6, to: 5))
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {}, stageChange: StageChange(from: 6, to: 5))
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, unchanged at Keimling I") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 1))
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {}, stageChange: StageChange(from: 1, to: 1))
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, Hanji") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {}, stageChange: StageChange(from: 1, to: 2))
         .padding().environment(AppModel.firstLaunch)
         .environment(\.theme, .hanji)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, Seoul bei Nacht") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {}, stageChange: StageChange(from: 1, to: 2))
         .padding().background(AppTheme.nacht.background).environment(AppModel.firstLaunch)
         .environment(\.theme, .nacht)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, Pop") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.theme, .pop)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, Taegeuk") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.theme, .taegeuk)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Correct, Kirschblüte") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correct, canCorrect: false, onContinue: {}, onCorrect: {}, stageChange: StageChange(from: 1, to: 2))
+    FeedbackView(question: Question.previewMeaning, outcome: .correct, canRetype: false, onContinue: {}, onRetype: {}, stageChange: StageChange(from: 1, to: 2))
         .padding().environment(AppModel.firstLaunch)
         .environment(\.theme, .bluete)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Typo") {
-    FeedbackView(question: Question.previewMeaning, outcome: .correctWithTypo(matched: "Wasser"), canCorrect: false, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewMeaning, outcome: .correctWithTypo(matched: "Wasser"), canRetype: false, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, multiple choice") {
-    FeedbackView(question: Question.previewMeaning, outcome: .wrong(diff: nil), canCorrect: false, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewMeaning, outcome: .wrong(diff: nil), canRetype: false, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, typed German, can correct") {
-    FeedbackView(question: Question.previewTypingGerman, outcome: .wrong(diff: nil), canCorrect: true, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewTypingGerman, outcome: .wrong(diff: nil), canRetype: true, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, typed Korean, syllable diff, can correct") {
-    FeedbackView(question: Question.previewTypingKorean, outcome: .wrong(diff: [0]), canCorrect: true, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewTypingKorean, outcome: .wrong(diff: [0]), canRetype: true, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }
 
 #Preview("Wrong, recall tiles, syllable diff") {
-    FeedbackView(question: Question.previewRecall, outcome: .wrong(diff: [0]), canCorrect: false, onContinue: {}, onCorrect: {})
+    FeedbackView(question: Question.previewRecall, outcome: .wrong(diff: [0]), canRetype: false, onContinue: {}, onRetype: {})
         .padding().environment(AppModel.firstLaunch)
         .environment(\.pronouncer, RecordingPronouncer(isAvailable: true))
 }

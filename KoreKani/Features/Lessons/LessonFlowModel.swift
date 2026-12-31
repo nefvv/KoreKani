@@ -87,13 +87,23 @@ final class LessonFlowModel {
         return submission.outcome
     }
 
-    /// "Als richtig werten" (R5.11), only after a wrong typed answer ("Immer schreiben").
-    var canCorrect: Bool { quiz?.canCorrectLast == true && model.allowCorrection }
+    /// "Nochmal tippen" (R5.11), only after a wrong typed answer ("Immer schreiben").
+    var canRetype: Bool { quiz?.canRetypeLast == true && model.allowCorrection }
 
-    func correct() {
-        guard canCorrect, var current = quiz, let submission = current.correctLast() else { return }
+    func retype() {
+        guard canRetype else { return }
+        quiz?.retypeLast()
+    }
+
+    /// "Synonym hinzufügen" for the current word (R7.9), as in a review.
+    /// - Returns: false when `text` adds nothing.
+    func addSynonym(_ text: String) -> Bool {
+        guard phase == .quiz, var current = quiz, let id = question?.itemID,
+              let synonym = model.addSynonym(itemID: id, text) else { return false }
+        let submission = current.addSynonym(synonym, acceptsLast: model.allowCorrection)
         quiz = current
-        record(submission)
+        if let submission { record(submission) }
+        return true
     }
 
     private func record(_ submission: LessonSubmission) {

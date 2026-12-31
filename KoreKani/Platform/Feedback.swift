@@ -19,6 +19,7 @@ enum FeedbackCue: String, CaseIterable, Sendable {
 
     /// The file name (without ".wav") in the bundle, written by `scripts/sounds/make_sounds.py`.
     var soundName: String { "cue-\(rawValue)" }
+    var soundURL: URL? { Bundle.main.url(forResource: soundName, withExtension: "wav") }
 }
 
 /// Plays a cue as sound and vibration, each only when its setting is on.
@@ -27,27 +28,43 @@ protocol FeedbackPlaying: AnyObject, Sendable {
     func play(_ cue: FeedbackCue)
 }
 
-/// Sounds are system sounds marked as UI sounds: they follow the silent switch, mix with music
-/// and never touch the audio session of the pronunciation (design §22). Nothing is loaded before
-/// the first cue, so creating it costs the launch nothing.
+/// Two ways to sound (design §22): by default through `AudioSessionControl`, which is heard on a muted
+/// iPhone too (R29.4); without that setting as system sounds, which follow the silent switch.
+/// Both mix with music. Nothing is loaded before the first cue, so creating it costs the launch nothing.
 @MainActor
 final class SystemFeedback: FeedbackPlaying {
     static let shared = SystemFeedback()
     var playsSounds = true
+    /// Sounds are heard although the iPhone is muted.
+    var playsWhenMuted = true
     var vibrates = true
 
+    private var hasPrepared = false
     private var soundIDs: [FeedbackCue: SystemSoundID] = [:]
     private lazy var notification = UINotificationFeedbackGenerator()
     private lazy var impact = UIImpactFeedbackGenerator(style: .light)
 
     func play(_ cue: FeedbackCue) {
-        if playsSounds, let id = soundID(for: cue) { AudioServicesPlaySystemSound(id) }
+        if playsSounds { sound(cue) }
         if vibrates { vibrate(cue) }
+    }
+
+    private func sound(_ cue: FeedbackCue) {
+        guard playsWhenMuted else {
+            if let id = soundID(for: cue) { AudioServicesPlaySystemSound(id) }
+            return
+        }
+        guard let url = cue.soundURL else { return }
+        AudioSessionControl.shared.playCue(at: url)
+        if !hasPrepared {
+            hasPrepared = true
+            AudioSessionControl.shared.prepareCues(at: FeedbackCue.allCases.compactMap(\.soundURL))
+        }
     }
 
     private func soundID(for cue: FeedbackCue) -> SystemSoundID? {
         if let id = soundIDs[cue] { return id }
-        guard let url = Bundle.main.url(forResource: cue.soundName, withExtension: "wav") else { return nil }
+        guard let url = cue.soundURL else { return nil }
         var id: SystemSoundID = 0
         guard AudioServicesCreateSystemSoundID(url as CFURL, &id) == kAudioServicesNoError else { return nil }
         var isUISound: UInt32 = 1
