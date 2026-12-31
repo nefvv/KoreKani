@@ -22,12 +22,12 @@
       },
       "examples": [
         {
-          "ko": "김밥 주세요.",
+          "ko": "소풍 가는 날에는 엄마가 김밥을 싸요.",
           "translation": {
-            "de": "Kimbap, bitte."
+            "de": "Wenn wir einen Ausflug machen, rollt Mama Kimbap."
           },
           "literal": {
-            "de": "Kimbap geben-Sie-bitte"
+            "de": "Ausflug gehender Tag-am-(Thema) Mama-(Subjekt) Kimbap-(Objekt) rollen-(höflich)"
           }
         }
       ],
@@ -51,12 +51,12 @@
       },
       "examples": [
         {
-          "ko": "차를 마셔요.",
+          "ko": "추운 날에는 따뜻한 차가 좋아요.",
           "translation": {
-            "de": "Ich trinke Tee."
+            "de": "An kalten Tagen tut warmer Tee gut."
           },
           "literal": {
-            "de": "Tee-(Objekt) trinken-(höflich)"
+            "de": "kalter Tag-am-(Thema) warmer Tee-(Subjekt) gut-(höflich)"
           }
         }
       ],
@@ -85,12 +85,12 @@
       },
       "examples": [
         {
-          "ko": "주스를 좋아해요.",
+          "ko": "아이가 새 옷에 주스를 쏟았어요.",
           "translation": {
-            "de": "Ich mag Saft."
+            "de": "Das Kind hat Saft auf die neuen Sachen gekleckert."
           },
           "literal": {
-            "de": "Saft-(Objekt) mögen-(höflich)"
+            "de": "Kind-(Subjekt) neue Kleidung-auf Saft-(Objekt) verschütten-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -119,12 +119,12 @@
       },
       "examples": [
         {
-          "ko": "맥주 주세요.",
+          "ko": "더운 날에는 치킨하고 맥주예요!",
           "translation": {
-            "de": "Ein Bier, bitte."
+            "de": "An heißen Tagen heißt es: Hähnchen und Bier!"
           },
           "literal": {
-            "de": "Bier geben-Sie-bitte"
+            "de": "heißer Tag-am-(Thema) Brathähnchen-und Bier-ist-(höflich)!"
           }
         }
       ],
@@ -150,12 +150,12 @@
       },
       "examples": [
         {
-          "ko": "술을 마셔요?",
+          "ko": "아버지는 술을 마시면 노래해요.",
           "translation": {
-            "de": "Trinkst du Alkohol?"
+            "de": "Wenn Vater Alkohol trinkt, singt er."
           },
           "literal": {
-            "de": "Alkohol-(Objekt) trinken-(höflich)?"
+            "de": "Vater-(Thema) Alkohol-(Objekt) trinken-wenn singen-(höflich)"
           }
         }
       ],
@@ -183,12 +183,12 @@
       },
       "examples": [
         {
-          "ko": "사과를 먹어요.",
+          "ko": "누가 제 빵을 먹었어요?",
           "translation": {
-            "de": "Ich esse einen Apfel."
+            "de": "Wer hat mein Brot gegessen?"
           },
           "literal": {
-            "de": "Apfel-(Objekt) essen-(höflich)"
+            "de": "wer-(Subjekt) mein Brot-(Objekt) essen-(Vergangenheit)-(höflich)?"
           }
         }
       ],
@@ -221,12 +221,12 @@
       },
       "examples": [
         {
-          "ko": "물을 마셔요.",
+          "ko": "물을 하루에 여덟 잔 마셔요.",
           "translation": {
-            "de": "Ich trinke Wasser."
+            "de": "Ich trinke acht Gläser Wasser am Tag."
           },
           "literal": {
-            "de": "Wasser-(Objekt) trinken-(höflich)"
+            "de": "Wasser-(Objekt) Tag-pro acht Glas trinken-(höflich)"
           }
         }
       ],
@@ -258,12 +258,12 @@
       },
       "examples": [
         {
-          "ko": "김치가 맛있어요.",
+          "ko": "이 집 김밥이 진짜 맛있어요.",
           "translation": {
-            "de": "Der Kimchi ist lecker."
+            "de": "Der Kimbap in diesem Laden ist richtig lecker."
           },
           "literal": {
-            "de": "Kimchi-(Subjekt) lecker-sein-(höflich)"
+            "de": "dieses Haus Kimbap-(Subjekt) echt lecker-(höflich)"
           }
         }
       ],
@@ -295,12 +295,12 @@
       },
       "examples": [
         {
-          "ko": "커피가 맛없어요.",
+          "ko": "제가 만든 빵은 맛없어요. 돌 같아요.",
           "translation": {
-            "de": "Der Kaffee schmeckt nicht."
+            "de": "Mein selbst gebackenes Brot schmeckt nicht. Es ist wie Stein."
           },
           "literal": {
-            "de": "Kaffee-(Subjekt) nicht-lecker-sein-(höflich)"
+            "de": "ich-(Subjekt) gemachtes Brot-(Thema) nicht-lecker-(höflich). Stein wie-sein-(höflich)"
           }
         }
       ],
@@ -328,12 +328,12 @@
       },
       "examples": [
         {
-          "ko": "저는 배고파요.",
+          "ko": "배고파요! 냉장고에 아무것도 없어요.",
           "translation": {
-            "de": "Ich habe Hunger."
+            "de": "Ich habe Hunger! Im Kühlschrank ist gar nichts."
           },
           "literal": {
-            "de": "ich-(Thema) hungrig-sein-(höflich)"
+            "de": "hungrig-(höflich)! Kühlschrank-in gar-nichts nicht-vorhanden-(höflich)"
           }
         }
       ],
@@ -358,12 +358,12 @@
       },
       "examples": [
         {
-          "ko": "우리 가족이에요.",
+          "ko": "설날에는 온 가족이 모여요.",
           "translation": {
-            "de": "Das ist meine Familie."
+            "de": "An Neujahr kommt die ganze Familie zusammen."
           },
           "literal": {
-            "de": "unsere Familie-ist-(höflich)"
+            "de": "Neujahr-an-(Thema) ganze Familie-(Subjekt) sich-versammeln-(höflich)"
           }
         }
       ],
@@ -393,12 +393,12 @@
       },
       "examples": [
         {
-          "ko": "어머니는 선생님이에요.",
+          "ko": "어머니께 매주 전화해요.",
           "translation": {
-            "de": "Meine Mutter ist Lehrerin."
+            "de": "Ich rufe meine Mutter jede Woche an."
           },
           "literal": {
-            "de": "Mutter-(Thema) Lehrer-ist-(höflich)"
+            "de": "Mutter-an jede-Woche telefonieren-(höflich)"
           }
         }
       ],
@@ -426,12 +426,12 @@
       },
       "examples": [
         {
-          "ko": "아버지는 집에 있어요.",
+          "ko": "아버지는 텔레비전 앞에서 주무세요.",
           "translation": {
-            "de": "Mein Vater ist zu Hause."
+            "de": "Vater schläft vor dem Fernseher."
           },
           "literal": {
-            "de": "Vater-(Thema) Haus-in sein-(höflich)"
+            "de": "Vater-(Thema) Fernseher vor schlafen-(ehrend)-(höflich)"
           }
         }
       ],
@@ -459,12 +459,12 @@
       },
       "examples": [
         {
-          "ko": "제 부모님이에요.",
+          "ko": "부모님께 꽃을 드렸어요.",
           "translation": {
-            "de": "Das sind meine Eltern."
+            "de": "Ich habe meinen Eltern Blumen geschenkt."
           },
           "literal": {
-            "de": "meine Eltern-sind-(höflich)"
+            "de": "Eltern-an Blume-(Objekt) geben-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -491,12 +491,12 @@
       },
       "examples": [
         {
-          "ko": "형이 있어요.",
+          "ko": "형은 키가 큰데 저는 작아요.",
           "translation": {
-            "de": "Ich habe einen älteren Bruder."
+            "de": "Mein großer Bruder ist groß, aber ich bin klein."
           },
           "literal": {
-            "de": "älterer-Bruder-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "großer-Bruder-(Thema) Körpergröße-(Subjekt) groß-aber ich-(Thema) klein-(höflich)"
           }
         }
       ],
@@ -523,12 +523,12 @@
       },
       "examples": [
         {
-          "ko": "오빠는 학생이에요.",
+          "ko": "오빠가 제 과자를 다 먹었어요.",
           "translation": {
-            "de": "Mein älterer Bruder ist Student."
+            "de": "Mein großer Bruder hat alle meine Kekse gegessen."
           },
           "literal": {
-            "de": "älterer-Bruder-(Thema) Student-ist-(höflich)"
+            "de": "großer-Bruder-(Subjekt) meine Kekse-(Objekt) alle essen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -555,12 +555,12 @@
       },
       "examples": [
         {
-          "ko": "누나가 있어요.",
+          "ko": "누나는 화나면 정말 무서워요.",
           "translation": {
-            "de": "Ich habe eine ältere Schwester."
+            "de": "Wenn meine große Schwester wütend ist, macht sie mir Angst."
           },
           "literal": {
-            "de": "ältere-Schwester-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "große-Schwester-(Thema) wütend-wenn wirklich furchterregend-(höflich)"
           }
         }
       ],
@@ -587,12 +587,12 @@
       },
       "examples": [
         {
-          "ko": "언니는 선생님이에요.",
+          "ko": "언니 옷을 몰래 입었어요.",
           "translation": {
-            "de": "Meine ältere Schwester ist Lehrerin."
+            "de": "Ich habe heimlich die Sachen meiner großen Schwester angezogen."
           },
           "literal": {
-            "de": "ältere-Schwester-(Thema) Lehrer-ist-(höflich)"
+            "de": "große-Schwester Kleidung-(Objekt) heimlich anziehen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -621,12 +621,12 @@
       },
       "examples": [
         {
-          "ko": "동생은 학생이에요.",
+          "ko": "동생이 제 휴대폰을 숨겼어요.",
           "translation": {
-            "de": "Mein jüngerer Bruder ist Schüler."
+            "de": "Mein kleiner Bruder hat mein Handy versteckt."
           },
           "literal": {
-            "de": "jüngeres-Geschwister-(Thema) Schüler-ist-(höflich)"
+            "de": "jüngeres-Geschwister-(Subjekt) mein Handy-(Objekt) verstecken-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -651,12 +651,12 @@
       },
       "examples": [
         {
-          "ko": "할머니는 물을 마셔요.",
+          "ko": "할머니는 항상 \"더 먹어!\"라고 하세요.",
           "translation": {
-            "de": "Oma trinkt Wasser."
+            "de": "Oma sagt immer: „Iss noch mehr!“"
           },
           "literal": {
-            "de": "Großmutter-(Thema) Wasser-(Objekt) trinken-(höflich)"
+            "de": "Oma-(Thema) immer „mehr iss!“ sagen-(ehrend)-(höflich)"
           }
         }
       ],
@@ -681,12 +681,12 @@
       },
       "examples": [
         {
-          "ko": "할아버지는 차를 마셔요.",
+          "ko": "할아버지는 공원에서 친구들과 장기를 두세요.",
           "translation": {
-            "de": "Opa trinkt Tee."
+            "de": "Opa spielt mit seinen Freunden im Park Janggi (koreanisches Schach)."
           },
           "literal": {
-            "de": "Großvater-(Thema) Tee-(Objekt) trinken-(höflich)"
+            "de": "Opa-(Thema) Park-in Freunde-mit Janggi-(Objekt) spielen-(ehrend)-(höflich)"
           }
         }
       ],
@@ -714,12 +714,12 @@
       },
       "examples": [
         {
-          "ko": "아들이 있어요.",
+          "ko": "아들이 처음으로 \"엄마\"라고 했어요.",
           "translation": {
-            "de": "Ich habe einen Sohn."
+            "de": "Mein Sohn hat zum ersten Mal „Mama“ gesagt."
           },
           "literal": {
-            "de": "Sohn-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "Sohn-(Subjekt) zum-ersten-Mal „Mama“ sagen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -743,12 +743,12 @@
       },
       "examples": [
         {
-          "ko": "딸이 있어요.",
+          "ko": "우리 딸은 커서 의사가 되고 싶어 해요.",
           "translation": {
-            "de": "Ich habe eine Tochter."
+            "de": "Unsere Tochter möchte einmal Ärztin werden."
           },
           "literal": {
-            "de": "Tochter-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "unsere Tochter-(Thema) erwachsen-dann Arzt-(Subjekt) werden-wollen-(höflich)"
           }
         }
       ],
@@ -778,12 +778,12 @@
       },
       "examples": [
         {
-          "ko": "아이가 학교에 가요.",
+          "ko": "아이가 버스에서 잠들었어요.",
           "translation": {
-            "de": "Das Kind geht zur Schule."
+            "de": "Das Kind ist im Bus eingeschlafen."
           },
           "literal": {
-            "de": "Kind-(Subjekt) Schule-zu gehen-(höflich)"
+            "de": "Kind-(Subjekt) Bus-in einschlafen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -818,12 +818,12 @@
       },
       "examples": [
         {
-          "ko": "저는 남자예요.",
+          "ko": "안경 쓴 남자가 우리를 보고 있어요.",
           "translation": {
-            "de": "Ich bin ein Mann."
+            "de": "Ein Mann mit Brille schaut uns an."
           },
           "literal": {
-            "de": "ich-(Thema) Mann-bin-(höflich)"
+            "de": "Brille tragender Mann-(Subjekt) uns-(Objekt) ansehen-gerade-(höflich)"
           }
         }
       ],
@@ -851,12 +851,12 @@
       },
       "examples": [
         {
-          "ko": "여자 친구가 있어요.",
+          "ko": "저 여자가 우리 새 선생님이에요.",
           "translation": {
-            "de": "Ich habe eine feste Freundin."
+            "de": "Die Frau dort ist unsere neue Lehrerin."
           },
           "literal": {
-            "de": "Frau Freund-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "jene Frau-(Subjekt) unsere neue Lehrerin-ist-(höflich)"
           }
         }
       ],
@@ -886,12 +886,12 @@
       },
       "examples": [
         {
-          "ko": "우리 선생님이에요.",
+          "ko": "선생님, 숙제를 집에 두고 왔어요.",
           "translation": {
-            "de": "Das ist unser Lehrer."
+            "de": "Frau Lehrerin, ich habe die Hausaufgaben zu Hause vergessen."
           },
           "literal": {
-            "de": "unser Lehrer-ist-(höflich)"
+            "de": "Lehrerin, Hausaufgabe-(Objekt) Haus-in liegenlassen-und kommen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -922,12 +922,12 @@
       },
       "examples": [
         {
-          "ko": "저는 학생이에요.",
+          "ko": "시험 기간에는 학생들이 잠을 못 자요.",
           "translation": {
-            "de": "Ich bin Schüler."
+            "de": "In der Prüfungszeit bekommen die Schüler keinen Schlaf."
           },
           "literal": {
-            "de": "ich-(Thema) Schüler-bin-(höflich)"
+            "de": "Prüfung Zeitraum-in-(Thema) Schüler-(Subjekt) Schlaf-(Objekt) nicht-können schlafen-(höflich)"
           }
         }
       ],
@@ -956,12 +956,12 @@
       },
       "examples": [
         {
-          "ko": "우리는 친구예요.",
+          "ko": "우리 내일 영화 볼까요?",
           "translation": {
-            "de": "Wir sind Freunde."
+            "de": "Wollen wir morgen einen Film schauen?"
           },
           "literal": {
-            "de": "wir-(Thema) Freund-sind-(höflich)"
+            "de": "wir morgen Film sehen-wollen-wir?"
           }
         }
       ],
@@ -985,12 +985,12 @@
       },
       "examples": [
         {
-          "ko": "누구예요?",
+          "ko": "이 밤에 누구세요?",
           "translation": {
-            "de": "Wer ist das?"
+            "de": "Wer ist da, mitten in der Nacht?"
           },
           "literal": {
-            "de": "wer-ist-(höflich)?"
+            "de": "diese Nacht-in wer-ist-(ehrend)-(höflich)?"
           }
         }
       ],
@@ -1022,9 +1022,12 @@
       },
       "examples": [
         {
-          "ko": "셋, 넷, 다섯!",
+          "ko": "우리 식구는 넷인데 의자는 셋이에요.",
           "translation": {
-            "de": "Drei, vier, fünf!"
+            "de": "Wir sind zu viert, aber es gibt nur drei Stühle."
+          },
+          "literal": {
+            "de": "unsere Familienmitglieder-(Thema) vier-sind-aber Stuhl-(Thema) drei-ist-(höflich)"
           }
         }
       ],
@@ -1049,12 +1052,12 @@
       },
       "examples": [
         {
-          "ko": "사과가 다섯 개예요.",
+          "ko": "고양이가 새끼를 다섯 마리 낳았어요.",
           "translation": {
-            "de": "Das sind fünf Äpfel."
+            "de": "Die Katze hat fünf Junge bekommen."
           },
           "literal": {
-            "de": "Apfel-(Subjekt) fünf Stück-sind-(höflich)"
+            "de": "Katze-(Subjekt) Junges-(Objekt) fünf Tier gebären-(Vergangenheit)-(höflich)"
           }
         }
       ],

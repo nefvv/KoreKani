@@ -131,6 +131,11 @@ struct FeedbackView: View {
             Label { Text("quiz.synonym.button", tableName: "Quiz") } icon: { Image(systemName: "plus") }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(theme.tint)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                // A solid pill: the row stands on the drawn picture of a pastel design (R22.7).
+                .background(theme.surface, in: Capsule())
+                .overlay { Capsule().strokeBorder(theme.border) }
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
         }

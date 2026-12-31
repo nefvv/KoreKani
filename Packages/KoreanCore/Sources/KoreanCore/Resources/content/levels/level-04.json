@@ -25,12 +25,12 @@
       },
       "examples": [
         {
-          "ko": "제 돈이에요.",
+          "ko": "돈은 없지만 시간은 많아요.",
           "translation": {
-            "de": "Das ist mein Geld."
+            "de": "Geld habe ich keins, aber viel Zeit."
           },
           "literal": {
-            "de": "mein Geld-ist-(höflich)"
+            "de": "Geld-(Thema) nicht-vorhanden-aber Zeit-(Thema) viel-(höflich)"
           }
         }
       ],
@@ -57,12 +57,12 @@
       },
       "examples": [
         {
-          "ko": "열쇠가 가방에 있어요.",
+          "ko": "열쇠가 없어서 문 앞에서 기다려요.",
           "translation": {
-            "de": "Der Schlüssel ist in der Tasche."
+            "de": "Ich habe keinen Schlüssel und warte vor der Tür."
           },
           "literal": {
-            "de": "Schlüssel-(Subjekt) Tasche-in vorhanden-sein-(höflich)"
+            "de": "Schlüssel-(Subjekt) nicht-vorhanden-weil Tür vor warten-(höflich)"
           }
         }
       ],
@@ -96,12 +96,12 @@
       },
       "examples": [
         {
-          "ko": "제 물건이에요.",
+          "ko": "잃어버린 물건은 여기서 찾으세요.",
           "translation": {
-            "de": "Das sind meine Sachen."
+            "de": "Verlorene Sachen bekommen Sie hier zurück."
           },
           "literal": {
-            "de": "mein Ding-ist-(höflich)"
+            "de": "verlorene Sache-(Thema) hier suchen-Sie-bitte"
           }
         }
       ],
@@ -138,12 +138,12 @@
       },
       "examples": [
         {
-          "ko": "방에 책이 있어요.",
+          "ko": "냉장고에 케이크가 있어요. 제 거예요!",
           "translation": {
-            "de": "Im Zimmer ist ein Buch."
+            "de": "Im Kühlschrank ist Kuchen. Das ist meiner!"
           },
           "literal": {
-            "de": "Zimmer-in Buch-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "Kühlschrank-in Kuchen-(Subjekt) vorhanden-sein-(höflich). mein Ding-ist-(höflich)!"
           }
         }
       ],
@@ -172,12 +172,12 @@
       },
       "examples": [
         {
-          "ko": "집에 우유가 없어요.",
+          "ko": "시간이 없어요. 택시를 타요!",
           "translation": {
-            "de": "Zu Hause ist keine Milch."
+            "de": "Wir haben keine Zeit. Nehmen wir ein Taxi!"
           },
           "literal": {
-            "de": "Haus-in Milch-(Subjekt) nicht-vorhanden-(höflich)"
+            "de": "Zeit-(Subjekt) nicht-vorhanden-(höflich). Taxi-(Objekt) nehmen-(höflich)!"
           }
         }
       ],
@@ -206,12 +206,12 @@
       },
       "examples": [
         {
-          "ko": "오늘 집에 있어요.",
+          "ko": "오늘은 제 생일이에요!",
           "translation": {
-            "de": "Heute bin ich zu Hause."
+            "de": "Heute habe ich Geburtstag!"
           },
           "literal": {
-            "de": "heute Haus-in sein-(höflich)"
+            "de": "heute-(Thema) mein Geburtstag-ist-(höflich)!"
           }
         }
       ],
@@ -241,12 +241,12 @@
       },
       "examples": [
         {
-          "ko": "내일 학교에 가요.",
+          "ko": "다이어트는 내일부터 할게요.",
           "translation": {
-            "de": "Morgen gehe ich zur Schule."
+            "de": "Die Diät fange ich morgen an."
           },
           "literal": {
-            "de": "morgen Schule-zu gehen-(höflich)"
+            "de": "Diät-(Thema) morgen-ab machen-werde-(höflich)"
           }
         }
       ],
@@ -274,12 +274,12 @@
       },
       "examples": [
         {
-          "ko": "어제 학교에 갔어요.",
+          "ko": "어제 너무 늦게 잤어요.",
           "translation": {
-            "de": "Gestern war ich in der Schule."
+            "de": "Gestern bin ich viel zu spät ins Bett gegangen."
           },
           "literal": {
-            "de": "gestern Schule-zu gehen-(Vergangenheit)-(höflich)"
+            "de": "gestern zu spät schlafen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -303,12 +303,12 @@
       },
       "examples": [
         {
-          "ko": "월요일에 학교에 가요.",
+          "ko": "월요일 아침이 제일 힘들어요.",
           "translation": {
-            "de": "Am Montag gehe ich zur Schule."
+            "de": "Der Montagmorgen ist am schlimmsten."
           },
           "literal": {
-            "de": "Montag-am Schule-zu gehen-(höflich)"
+            "de": "Montag Morgen-(Subjekt) am-meisten anstrengend-(höflich)"
           }
         }
       ],
@@ -336,12 +336,12 @@
       },
       "examples": [
         {
-          "ko": "오늘은 화요일이에요.",
+          "ko": "화요일마다 요가를 해요.",
           "translation": {
-            "de": "Heute ist Dienstag."
+            "de": "Jeden Dienstag mache ich Yoga."
           },
           "literal": {
-            "de": "heute-(Thema) Dienstag-ist-(höflich)"
+            "de": "Dienstag-jeden Yoga-(Objekt) machen-(höflich)"
           }
         }
       ],
@@ -366,12 +366,12 @@
       },
       "examples": [
         {
-          "ko": "내일은 수요일이에요.",
+          "ko": "수요일에는 영화가 더 싸요.",
           "translation": {
-            "de": "Morgen ist Mittwoch."
+            "de": "Mittwochs ist Kino billiger."
           },
           "literal": {
-            "de": "morgen-(Thema) Mittwoch-ist-(höflich)"
+            "de": "Mittwoch-am-(Thema) Film-(Subjekt) mehr billig-(höflich)"
           }
         }
       ],
@@ -396,12 +396,12 @@
       },
       "examples": [
         {
-          "ko": "목요일에 집에 있어요.",
+          "ko": "목요일까지 숙제를 내야 해요.",
           "translation": {
-            "de": "Am Donnerstag bin ich zu Hause."
+            "de": "Bis Donnerstag muss ich die Hausaufgaben abgeben."
           },
           "literal": {
-            "de": "Donnerstag-am Haus-in sein-(höflich)"
+            "de": "Donnerstag-bis Hausaufgabe-(Objekt) abgeben-müssen-(höflich)"
           }
         }
       ],
@@ -426,12 +426,12 @@
       },
       "examples": [
         {
-          "ko": "금요일에 친구 집에 가요.",
+          "ko": "드디어 금요일이에요! 치킨 먹어요!",
           "translation": {
-            "de": "Am Freitag gehe ich zu einem Freund."
+            "de": "Endlich Freitag! Es gibt Hähnchen!"
           },
           "literal": {
-            "de": "Freitag-am Freund Haus-zu gehen-(höflich)"
+            "de": "endlich Freitag-ist-(höflich)! Brathähnchen essen-(höflich)!"
           }
         }
       ],
@@ -457,12 +457,12 @@
       },
       "examples": [
         {
-          "ko": "토요일에 커피를 마셔요.",
+          "ko": "토요일에는 열두 시까지 자요.",
           "translation": {
-            "de": "Am Samstag trinke ich Kaffee."
+            "de": "Samstags schlafe ich bis zwölf."
           },
           "literal": {
-            "de": "Samstag-am Kaffee-(Objekt) trinken-(höflich)"
+            "de": "Samstag-am-(Thema) zwölf Uhr-bis schlafen-(höflich)"
           }
         }
       ],
@@ -490,12 +490,12 @@
       },
       "examples": [
         {
-          "ko": "일요일에 아빠는 집에 있어요.",
+          "ko": "일요일 저녁은 조금 슬퍼요.",
           "translation": {
-            "de": "Am Sonntag ist Papa zu Hause."
+            "de": "Sonntagabend ist immer ein bisschen traurig."
           },
           "literal": {
-            "de": "Sonntag-am Papa-(Thema) Haus-in sein-(höflich)"
+            "de": "Sonntag Abend-(Thema) ein-bisschen traurig-(höflich)"
           }
         }
       ],
@@ -524,9 +524,12 @@
       },
       "examples": [
         {
-          "ko": "일, 이, 삼!",
+          "ko": "일 층에 빵집이 있어서 위험해요.",
           "translation": {
-            "de": "Eins, zwei, drei!"
+            "de": "Im Erdgeschoss ist eine Bäckerei, das ist gefährlich."
+          },
+          "literal": {
+            "de": "eins Stockwerk-in Bäckerei-(Subjekt) vorhanden-weil gefährlich-(höflich)"
           }
         }
       ],
@@ -551,9 +554,12 @@
       },
       "examples": [
         {
-          "ko": "이, 사, 육!",
+          "ko": "교실은 이 층에 있어요.",
           "translation": {
-            "de": "Zwei, vier, sechs!"
+            "de": "Das Klassenzimmer ist im ersten Stock (koreanisch: 2. Stock)."
+          },
+          "literal": {
+            "de": "Klassenzimmer-(Thema) zwei Stockwerk-in sein-(höflich)"
           }
         }
       ],
@@ -582,9 +588,12 @@
       },
       "examples": [
         {
-          "ko": "삼, 육, 구!",
+          "ko": "라면은 삼 분이면 돼요.",
           "translation": {
-            "de": "Drei, sechs, neun!"
+            "de": "Instantnudeln brauchen nur drei Minuten."
+          },
+          "literal": {
+            "de": "Ramyeon-(Thema) drei Minute-wenn genug-(höflich)"
           }
         }
       ],
@@ -617,9 +626,12 @@
       },
       "examples": [
         {
-          "ko": "사, 오, 육!",
+          "ko": "엘리베이터에 사 층이 없어요.",
           "translation": {
-            "de": "Vier, fünf, sechs!"
+            "de": "Im Aufzug gibt es keinen vierten Stock."
+          },
+          "literal": {
+            "de": "Aufzug-in vier Stockwerk-(Subjekt) nicht-vorhanden-(höflich)"
           }
         }
       ],
@@ -644,9 +656,12 @@
       },
       "examples": [
         {
-          "ko": "삼, 사, 오!",
+          "ko": "오 분만 더 잘게요.",
           "translation": {
-            "de": "Drei, vier, fünf!"
+            "de": "Ich schlafe nur noch fünf Minuten."
+          },
+          "literal": {
+            "de": "fünf Minute-nur mehr schlafen-werde-(höflich)"
           }
         }
       ],
@@ -671,9 +686,12 @@
       },
       "examples": [
         {
-          "ko": "육, 칠, 팔!",
+          "ko": "육 개월 동안 한국어를 배웠어요.",
           "translation": {
-            "de": "Sechs, sieben, acht!"
+            "de": "Ich habe sechs Monate Koreanisch gelernt."
+          },
+          "literal": {
+            "de": "sechs Monat während Koreanisch-(Objekt) lernen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -702,9 +720,12 @@
       },
       "examples": [
         {
-          "ko": "칠, 팔, 구!",
+          "ko": "버스가 칠 분 후에 와요.",
           "translation": {
-            "de": "Sieben, acht, neun!"
+            "de": "Der Bus kommt in sieben Minuten."
+          },
+          "literal": {
+            "de": "Bus-(Subjekt) sieben Minute nach kommen-(höflich)"
           }
         }
       ],
@@ -734,9 +755,12 @@
       },
       "examples": [
         {
-          "ko": "팔, 구, 십!",
+          "ko": "팔월에는 너무 더워요.",
           "translation": {
-            "de": "Acht, neun, zehn!"
+            "de": "Im August ist es viel zu heiß."
+          },
+          "literal": {
+            "de": "acht-Monat-in-(Thema) zu heiß-(höflich)"
           }
         }
       ],
@@ -767,9 +791,12 @@
       },
       "examples": [
         {
-          "ko": "구, 팔, 칠!",
+          "ko": "구월에는 하늘이 높고 파래요.",
           "translation": {
-            "de": "Neun, acht, sieben!"
+            "de": "Im September ist der Himmel hoch und blau."
+          },
+          "literal": {
+            "de": "neun-Monat-in-(Thema) Himmel-(Subjekt) hoch-und blau-(höflich)"
           }
         }
       ],
@@ -799,9 +826,12 @@
       },
       "examples": [
         {
-          "ko": "십, 구, 팔!",
+          "ko": "십 분 늦었는데 버스가 갔어요.",
           "translation": {
-            "de": "Zehn, neun, acht!"
+            "de": "Ich war zehn Minuten zu spät, und der Bus war weg."
+          },
+          "literal": {
+            "de": "zehn Minute verspätet-(Vergangenheit)-aber Bus-(Subjekt) gehen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -830,12 +860,12 @@
       },
       "examples": [
         {
-          "ko": "친구 집에 가요.",
+          "ko": "퇴근하고 바로 집에 가요.",
           "translation": {
-            "de": "Ich gehe zu einem Freund."
+            "de": "Nach der Arbeit gehe ich direkt nach Hause."
           },
           "literal": {
-            "de": "Freund Haus-zu gehen-(höflich)"
+            "de": "Feierabend-machen-und direkt Haus-zu gehen-(höflich)"
           }
         }
       ],
@@ -859,12 +889,12 @@
       },
       "examples": [
         {
-          "ko": "친구가 집에 와요.",
+          "ko": "친구가 부산에서 와요.",
           "translation": {
-            "de": "Ein Freund kommt zu mir nach Hause."
+            "de": "Ein Freund kommt aus Busan."
           },
           "literal": {
-            "de": "Freund-(Subjekt) Haus-zu kommen-(höflich)"
+            "de": "Freund-(Subjekt) Busan-aus kommen-(höflich)"
           }
         }
       ],
@@ -895,12 +925,12 @@
       },
       "examples": [
         {
-          "ko": "뭐 해요?",
+          "ko": "주말에 보통 뭐 해요?",
           "translation": {
-            "de": "Was machst du?"
+            "de": "Was machst du normalerweise am Wochenende?"
           },
           "literal": {
-            "de": "was machen-(höflich)?"
+            "de": "Wochenende-am normalerweise was machen-(höflich)?"
           }
         }
       ],
@@ -936,12 +966,12 @@
       },
       "examples": [
         {
-          "ko": "책을 봐요.",
+          "ko": "밤새 드라마를 봤어요.",
           "translation": {
-            "de": "Ich schaue mir das Buch an."
+            "de": "Ich habe die ganze Nacht eine Serie geschaut."
           },
           "literal": {
-            "de": "Buch-(Objekt) schauen-(höflich)"
+            "de": "ganze-Nacht Serie-(Objekt) sehen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -970,12 +1000,12 @@
       },
       "examples": [
         {
-          "ko": "침대에서 자요.",
+          "ko": "쉿! 아기가 자요.",
           "translation": {
-            "de": "Ich schlafe im Bett."
+            "de": "Psst! Das Baby schläft."
           },
           "literal": {
-            "de": "Bett-in schlafen-(höflich)"
+            "de": "psst! Baby-(Subjekt) schlafen-(höflich)"
           }
         }
       ],
@@ -1004,12 +1034,12 @@
       },
       "examples": [
         {
-          "ko": "아빠는 집에서 일해요.",
+          "ko": "언니는 밤에 병원에서 일해요.",
           "translation": {
-            "de": "Papa arbeitet zu Hause."
+            "de": "Meine große Schwester arbeitet nachts im Krankenhaus."
           },
           "literal": {
-            "de": "Papa-(Thema) Haus-in arbeiten-(höflich)"
+            "de": "große-Schwester-(Thema) Nacht-in Krankenhaus-in arbeiten-(höflich)"
           }
         }
       ],
@@ -1039,12 +1069,12 @@
       },
       "examples": [
         {
-          "ko": "학교에서 공부해요.",
+          "ko": "카페에서 공부하면 잠이 안 와요.",
           "translation": {
-            "de": "Ich lerne in der Schule."
+            "de": "Wenn ich im Café lerne, werde ich nicht müde."
           },
           "literal": {
-            "de": "Schule-in lernen-(höflich)"
+            "de": "Café-in lernen-wenn Schlaf-(Subjekt) nicht kommen-(höflich)"
           }
         }
       ],
@@ -1074,12 +1104,12 @@
       },
       "examples": [
         {
-          "ko": "음악을 들어요.",
+          "ko": "지하철에서 항상 음악을 들어요.",
           "translation": {
-            "de": "Ich höre Musik."
+            "de": "In der U-Bahn höre ich immer Musik."
           },
           "literal": {
-            "de": "Musik-(Objekt) hören-(höflich)"
+            "de": "U-Bahn-in immer Musik-(Objekt) hören-(höflich)"
           }
         }
       ],
@@ -1110,12 +1140,12 @@
       },
       "examples": [
         {
-          "ko": "책을 읽어요.",
+          "ko": "할머니가 큰 소리로 신문을 읽어요.",
           "translation": {
-            "de": "Ich lese ein Buch."
+            "de": "Oma liest laut die Zeitung."
           },
           "literal": {
-            "de": "Buch-(Objekt) lesen-(höflich)"
+            "de": "Oma-(Subjekt) große Stimme-mit Zeitung-(Objekt) lesen-(höflich)"
           }
         }
       ],
@@ -1144,12 +1174,12 @@
       },
       "examples": [
         {
-          "ko": "이름을 써요.",
+          "ko": "매일 밤 일기를 써요.",
           "translation": {
-            "de": "Ich schreibe meinen Namen."
+            "de": "Jeden Abend schreibe ich Tagebuch."
           },
           "literal": {
-            "de": "Name-(Objekt) schreiben-(höflich)"
+            "de": "jede Nacht Tagebuch-(Objekt) schreiben-(höflich)"
           }
         }
       ],

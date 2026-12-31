@@ -21,12 +21,12 @@
       },
       "examples": [
         {
-          "ko": "빵 여섯 개 주세요.",
+          "ko": "저는 아침 여섯 시에 뛰어요.",
           "translation": {
-            "de": "Sechs Brötchen, bitte."
+            "de": "Ich gehe morgens um sechs Uhr laufen."
           },
           "literal": {
-            "de": "Brot sechs Stück geben-Sie-bitte"
+            "de": "ich-(Thema) Morgen sechs Uhr-um rennen-(höflich)"
           }
         }
       ],
@@ -56,12 +56,12 @@
       },
       "examples": [
         {
-          "ko": "일곱 시예요.",
+          "ko": "무지개는 일곱 가지 색이에요.",
           "translation": {
-            "de": "Es ist sieben Uhr."
+            "de": "Der Regenbogen hat sieben Farben."
           },
           "literal": {
-            "de": "sieben Uhr-ist-(höflich)"
+            "de": "Regenbogen-(Thema) sieben Sorten Farbe-ist-(höflich)"
           }
         }
       ],
@@ -91,12 +91,12 @@
       },
       "examples": [
         {
-          "ko": "아이가 여덟 명이에요.",
+          "ko": "문어는 다리가 여덟 개예요.",
           "translation": {
-            "de": "Es sind acht Kinder."
+            "de": "Ein Krake hat acht Arme."
           },
           "literal": {
-            "de": "Kind-(Subjekt) acht Personen-sind-(höflich)"
+            "de": "Krake-(Thema) Bein-(Subjekt) acht Stück-ist-(höflich)"
           }
         }
       ],
@@ -126,12 +126,12 @@
       },
       "examples": [
         {
-          "ko": "아홉 시에 학교에 가요.",
+          "ko": "아홉 시인데 아직도 침대에 있어요.",
           "translation": {
-            "de": "Um neun Uhr gehe ich zur Schule."
+            "de": "Es ist neun Uhr, und ich bin immer noch im Bett."
           },
           "literal": {
-            "de": "neun Uhr-um Schule-zu gehen-(höflich)"
+            "de": "neun Uhr-ist-aber immer-noch Bett-in sein-(höflich)"
           }
         }
       ],
@@ -161,12 +161,12 @@
       },
       "examples": [
         {
-          "ko": "우리는 열 명이에요.",
+          "ko": "열까지 세고 나를 찾아!",
           "translation": {
-            "de": "Wir sind zehn."
+            "de": "Zähl bis zehn und such mich!"
           },
           "literal": {
-            "de": "wir-(Thema) zehn Personen-sind-(höflich)"
+            "de": "zehn-bis zählen-und mich-(Objekt) such!"
           }
         }
       ],
@@ -192,12 +192,12 @@
       },
       "examples": [
         {
-          "ko": "사과가 몇 개예요?",
+          "ko": "오늘 커피를 몇 잔 마셨어요?",
           "translation": {
-            "de": "Wie viele Äpfel sind es?"
+            "de": "Wie viele Tassen Kaffee hast du heute getrunken?"
           },
           "literal": {
-            "de": "Apfel-(Subjekt) wie-viele Stück-sind-(höflich)?"
+            "de": "heute Kaffee-(Objekt) wie-viele Glas trinken-(Vergangenheit)-(höflich)?"
           }
         }
       ],
@@ -223,12 +223,12 @@
       },
       "examples": [
         {
-          "ko": "사과 열 개 주세요.",
+          "ko": "귤 한 개만 더 먹을게요.",
           "translation": {
-            "de": "Zehn Äpfel, bitte."
+            "de": "Ich esse nur noch eine Mandarine."
           },
           "literal": {
-            "de": "Apfel zehn Stück geben-Sie-bitte"
+            "de": "Mandarine ein Stück-nur mehr essen-werde-(höflich)"
           }
         }
       ],
@@ -254,12 +254,12 @@
       },
       "examples": [
         {
-          "ko": "몇 명이에요?",
+          "ko": "모두 세 명인데 피자는 한 조각이에요.",
           "translation": {
-            "de": "Wie viele Personen sind es?"
+            "de": "Wir sind zu dritt, aber es gibt nur ein Stück Pizza."
           },
           "literal": {
-            "de": "wie-viele Personen-sind-(höflich)?"
+            "de": "alle drei Personen-sind-aber Pizza-(Thema) ein Stück-ist-(höflich)"
           }
         }
       ],
@@ -290,12 +290,12 @@
       },
       "examples": [
         {
-          "ko": "아이가 여덟 살이에요.",
+          "ko": "우리 할머니는 아흔 살인데 아직 춤을 추세요.",
           "translation": {
-            "de": "Das Kind ist acht Jahre alt."
+            "de": "Unsere Oma ist neunzig und tanzt noch."
           },
           "literal": {
-            "de": "Kind-(Subjekt) acht Jahre-ist-(höflich)"
+            "de": "unsere Oma-(Thema) neunzig Jahre-ist-aber noch Tanz-(Objekt) tanzen-(ehrend)-(höflich)"
           }
         }
       ],
@@ -322,12 +322,12 @@
       },
       "examples": [
         {
-          "ko": "몇 시예요?",
+          "ko": "벌써 열두 시예요. 이제 자야 해요.",
           "translation": {
-            "de": "Wie spät ist es?"
+            "de": "Es ist schon zwölf Uhr. Jetzt muss ich schlafen."
           },
           "literal": {
-            "de": "wie-viele Uhr-ist-(höflich)?"
+            "de": "schon zwölf Uhr-ist-(höflich). jetzt schlafen-müssen-(höflich)"
           }
         }
       ],
@@ -359,12 +359,12 @@
       },
       "examples": [
         {
-          "ko": "몇 번 먹어요?",
+          "ko": "이 노래를 백 번 들었어요.",
           "translation": {
-            "de": "Wie oft isst du?"
+            "de": "Ich habe dieses Lied hundertmal gehört."
           },
           "literal": {
-            "de": "wie-viele Mal essen-(höflich)?"
+            "de": "dieses Lied-(Objekt) hundert Mal hören-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -399,12 +399,12 @@
       },
       "examples": [
         {
-          "ko": "커피 몇 잔 마셔요?",
+          "ko": "따뜻한 물 한 잔 주세요.",
           "translation": {
-            "de": "Wie viele Tassen Kaffee trinkst du?"
+            "de": "Ein Glas warmes Wasser, bitte."
           },
           "literal": {
-            "de": "Kaffee wie-viele Glas trinken-(höflich)?"
+            "de": "warmes Wasser ein Glas geben-Sie-bitte"
           }
         }
       ],
@@ -434,12 +434,12 @@
       },
       "examples": [
         {
-          "ko": "물 몇 병 마셔요?",
+          "ko": "친구가 생일에 와인 한 병을 가져왔어요.",
           "translation": {
-            "de": "Wie viele Flaschen Wasser trinkst du?"
+            "de": "Ein Freund hat zum Geburtstag eine Flasche Wein mitgebracht."
           },
           "literal": {
-            "de": "Wasser wie-viele Flasche trinken-(höflich)?"
+            "de": "Freund-(Subjekt) Geburtstag-an Wein eine Flasche-(Objekt) mitbringen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -473,12 +473,12 @@
       },
       "examples": [
         {
-          "ko": "생선 다섯 마리 주세요.",
+          "ko": "옆집에 고양이가 열 마리 있어요.",
           "translation": {
-            "de": "Fünf Fische, bitte."
+            "de": "Nebenan gibt es zehn Katzen."
           },
           "literal": {
-            "de": "Fisch fünf Tier geben-Sie-bitte"
+            "de": "Nachbarhaus-in Katze-(Subjekt) zehn Tier vorhanden-sein-(höflich)"
           }
         }
       ],
@@ -508,12 +508,12 @@
       },
       "examples": [
         {
-          "ko": "하나, 둘, 셋은 숫자예요.",
+          "ko": "한국 사람은 사라는 숫자를 싫어해요.",
           "translation": {
-            "de": "Eins, zwei, drei sind Zahlen."
+            "de": "Koreaner mögen die Zahl Vier nicht."
           },
           "literal": {
-            "de": "eins, zwei, drei-(Thema) Zahlen-sind-(höflich)"
+            "de": "Korea Mensch-(Thema) vier-genannte Zahl-(Objekt) nicht-mögen-(höflich)"
           }
         }
       ],
@@ -544,12 +544,12 @@
       },
       "examples": [
         {
-          "ko": "나이가 몇 살이에요?",
+          "ko": "선생님 나이는 비밀이에요.",
           "translation": {
-            "de": "Wie alt bist du?"
+            "de": "Das Alter unserer Lehrerin ist ein Geheimnis."
           },
           "literal": {
-            "de": "Alter-(Subjekt) wie-viele Jahre-ist-(höflich)?"
+            "de": "Lehrerin Alter-(Thema) Geheimnis-ist-(höflich)"
           }
         }
       ],
@@ -582,12 +582,12 @@
       },
       "examples": [
         {
-          "ko": "조금 먹어요.",
+          "ko": "한국어를 조금 할 수 있어요.",
           "translation": {
-            "de": "Ich esse ein bisschen."
+            "de": "Ich kann ein bisschen Koreanisch."
           },
           "literal": {
-            "de": "ein-bisschen essen-(höflich)"
+            "de": "Koreanisch-(Objekt) ein-bisschen können-(höflich)"
           }
         }
       ],
@@ -619,12 +619,12 @@
       },
       "examples": [
         {
-          "ko": "많이 먹어요.",
+          "ko": "많이 드세요! 아직 더 있어요.",
           "translation": {
-            "de": "Ich esse viel."
+            "de": "Greifen Sie zu! Es ist noch mehr da."
           },
           "literal": {
-            "de": "viel essen-(höflich)"
+            "de": "viel essen-Sie-bitte! noch mehr vorhanden-sein-(höflich)"
           }
         }
       ],
@@ -658,12 +658,12 @@
       },
       "examples": [
         {
-          "ko": "제 방이에요.",
+          "ko": "제 방은 작지만 따뜻해요.",
           "translation": {
-            "de": "Das ist mein Zimmer."
+            "de": "Mein Zimmer ist klein, aber warm."
           },
           "literal": {
-            "de": "mein Zimmer-ist-(höflich)"
+            "de": "mein Zimmer-(Thema) klein-aber warm-(höflich)"
           }
         }
       ],
@@ -692,12 +692,12 @@
       },
       "examples": [
         {
-          "ko": "방에 문이 하나 있어요.",
+          "ko": "문을 열었는데 아무도 없었어요.",
           "translation": {
-            "de": "Das Zimmer hat eine Tür."
+            "de": "Ich habe die Tür aufgemacht, aber niemand war da."
           },
           "literal": {
-            "de": "Zimmer-in Tür-(Subjekt) eins vorhanden-sein-(höflich)"
+            "de": "Tür-(Objekt) öffnen-(Vergangenheit)-aber niemand nicht-vorhanden-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -724,12 +724,12 @@
       },
       "examples": [
         {
-          "ko": "방에 창문이 둘 있어요.",
+          "ko": "더워요. 창문 좀 열어 주세요.",
           "translation": {
-            "de": "Im Zimmer sind zwei Fenster."
+            "de": "Mir ist heiß. Mach bitte das Fenster auf."
           },
           "literal": {
-            "de": "Zimmer-in Fenster-(Subjekt) zwei vorhanden-sein-(höflich)"
+            "de": "heiß-(höflich). Fenster ein-bisschen öffnen-bitte"
           }
         }
       ],
@@ -756,12 +756,12 @@
       },
       "examples": [
         {
-          "ko": "책상에 책이 있어요.",
+          "ko": "고양이가 제 책상 위에서 자요.",
           "translation": {
-            "de": "Auf dem Schreibtisch liegt ein Buch."
+            "de": "Die Katze schläft auf meinem Schreibtisch."
           },
           "literal": {
-            "de": "Schreibtisch-auf Buch-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "Katze-(Subjekt) mein Schreibtisch auf schlafen-(höflich)"
           }
         }
       ],
@@ -788,12 +788,12 @@
       },
       "examples": [
         {
-          "ko": "의자가 둘 있어요.",
+          "ko": "이 의자는 우리 고양이 자리예요.",
           "translation": {
-            "de": "Es gibt zwei Stühle."
+            "de": "Dieser Stuhl gehört unserer Katze."
           },
           "literal": {
-            "de": "Stuhl-(Subjekt) zwei vorhanden-sein-(höflich)"
+            "de": "dieser Stuhl-(Thema) unsere Katze Platz-ist-(höflich)"
           }
         }
       ],
@@ -824,12 +824,12 @@
       },
       "examples": [
         {
-          "ko": "침대는 방에 있어요.",
+          "ko": "주말에는 침대에서 안 나가요.",
           "translation": {
-            "de": "Das Bett ist im Zimmer."
+            "de": "Am Wochenende komme ich nicht aus dem Bett."
           },
           "literal": {
-            "de": "Bett-(Thema) Zimmer-in sein-(höflich)"
+            "de": "Wochenende-am-(Thema) Bett-aus nicht hinausgehen-(höflich)"
           }
         }
       ],
@@ -858,12 +858,12 @@
       },
       "examples": [
         {
-          "ko": "엄마는 부엌에 있어요.",
+          "ko": "부엌에서 이상한 냄새가 나요.",
           "translation": {
-            "de": "Mama ist in der Küche."
+            "de": "In der Küche riecht es komisch."
           },
           "literal": {
-            "de": "Mama-(Thema) Küche-in sein-(höflich)"
+            "de": "Küche-in seltsamer Geruch-(Subjekt) herauskommen-(höflich)"
           }
         }
       ],
@@ -886,12 +886,12 @@
       },
       "examples": [
         {
-          "ko": "아빠는 거실에 있어요.",
+          "ko": "온 가족이 거실에서 드라마를 봐요.",
           "translation": {
-            "de": "Papa ist im Wohnzimmer."
+            "de": "Die ganze Familie schaut im Wohnzimmer eine Serie."
           },
           "literal": {
-            "de": "Papa-(Thema) Wohnzimmer-in sein-(höflich)"
+            "de": "ganze Familie-(Subjekt) Wohnzimmer-in Serie-(Objekt) sehen-(höflich)"
           }
         }
       ],
@@ -922,12 +922,12 @@
       },
       "examples": [
         {
-          "ko": "책이 집에 있어요.",
+          "ko": "이 책을 읽고 울었어요.",
           "translation": {
-            "de": "Das Buch ist zu Hause."
+            "de": "Bei diesem Buch habe ich geweint."
           },
           "literal": {
-            "de": "Buch-(Subjekt) Haus-in sein-(höflich)"
+            "de": "dieses Buch-(Objekt) lesen-und weinen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -958,12 +958,12 @@
       },
       "examples": [
         {
-          "ko": "가방에 책이 있어요.",
+          "ko": "가방이 무거워요. 뭐가 들었어요?",
           "translation": {
-            "de": "In der Tasche ist ein Buch."
+            "de": "Die Tasche ist schwer. Was ist da drin?"
           },
           "literal": {
-            "de": "Tasche-in Buch-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "Tasche-(Subjekt) schwer-(höflich). was-(Subjekt) drin-sein-(höflich)?"
           }
         }
       ],
@@ -996,12 +996,12 @@
       },
       "examples": [
         {
-          "ko": "제 휴대폰이 없어요.",
+          "ko": "휴대폰을 택시에 두고 내렸어요.",
           "translation": {
-            "de": "Mein Handy ist nicht da."
+            "de": "Ich habe mein Handy im Taxi liegen lassen."
           },
           "literal": {
-            "de": "mein Handy-(Subjekt) nicht-vorhanden-(höflich)"
+            "de": "Handy-(Objekt) Taxi-in liegenlassen-und aussteigen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -1030,12 +1030,12 @@
       },
       "examples": [
         {
-          "ko": "집에 컴퓨터가 있어요.",
+          "ko": "컴퓨터가 또 멈췄어요.",
           "translation": {
-            "de": "Zu Hause gibt es einen Computer."
+            "de": "Der Computer hat sich schon wieder aufgehängt."
           },
           "literal": {
-            "de": "Haus-in Computer-(Subjekt) vorhanden-sein-(höflich)"
+            "de": "Computer-(Subjekt) wieder stehenbleiben-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -1063,12 +1063,12 @@
       },
       "examples": [
         {
-          "ko": "방에 시계가 없어요.",
+          "ko": "이 시계는 할아버지의 선물이에요.",
           "translation": {
-            "de": "Im Zimmer gibt es keine Uhr."
+            "de": "Diese Uhr ist ein Geschenk von Opa."
           },
           "literal": {
-            "de": "Zimmer-in Uhr-(Subjekt) nicht-vorhanden-(höflich)"
+            "de": "diese Uhr-(Thema) Opa-von Geschenk-ist-(höflich)"
           }
         }
       ],
@@ -1100,12 +1100,12 @@
       },
       "examples": [
         {
-          "ko": "엄마 옷이에요.",
+          "ko": "입을 옷이 하나도 없어요. 다 세탁기에 있어요.",
           "translation": {
-            "de": "Das ist Mamas Kleidung."
+            "de": "Ich habe nichts anzuziehen. Alles ist in der Waschmaschine."
           },
           "literal": {
-            "de": "Mama Kleidung-ist-(höflich)"
+            "de": "anzuziehende Kleidung-(Subjekt) eins-auch nicht-vorhanden-(höflich). alles Waschmaschine-in sein-(höflich)"
           }
         }
       ],
@@ -1133,12 +1133,12 @@
       },
       "examples": [
         {
-          "ko": "아빠 신발이에요.",
+          "ko": "한국에서는 집에서 신발을 벗어요.",
           "translation": {
-            "de": "Das sind Papas Schuhe."
+            "de": "In Korea zieht man zu Hause die Schuhe aus."
           },
           "literal": {
-            "de": "Papa Schuhe-ist-(höflich)"
+            "de": "Korea-in-(Thema) Haus-in Schuhe-(Objekt) ausziehen-(höflich)"
           }
         }
       ],

@@ -1,0 +1,171 @@
+# 1
+안녕하세요|안녕하세요! 저는 옆집에 사는 민수예요.|Hallo! Ich bin Minsu von nebenan.
+감사합니다|선물 감사합니다! 정말 예뻐요.|Danke für das Geschenk! Es ist wirklich schön.|Geschenk danke-(höflich)! wirklich hübsch-(höflich)
+네|네, 저도 커피 한 잔 주세요.|Ja, für mich bitte auch einen Kaffee.|ja, ich-auch Kaffee eine Tasse geben-Sie-bitte
+아니요|아니요, 저는 학생이 아니에요.|Nein, ich bin kein Schüler.|nein, ich-(Thema) Schüler-(Subjekt) nicht-sein-(höflich)
+저|저는 아침마다 커피를 마셔요.|Ich trinke jeden Morgen Kaffee.|ich-(Thema) jeden-Morgen Kaffee-(Objekt) trinken-(höflich)
+나|나는 고양이가 제일 좋아.|Ich mag Katzen am liebsten.|ich-(Thema) Katze-(Subjekt) am-meisten gut
+이름|우리 고양이 이름은 김치예요.|Unsere Katze heißt Kimchi.|unsere Katze Name-(Thema) Kimchi-ist-(höflich)
+사람|저 사람은 매일 여기서 커피를 마셔요.|Der Mensch da trinkt hier jeden Tag Kaffee.|jener Mensch-(Thema) jeden-Tag hier Kaffee-(Objekt) trinken-(höflich)
+친구|친구하고 같이 라면을 먹어요.|Ich esse mit einem Freund Instantnudeln.|Freund-mit zusammen Ramyeon-(Objekt) essen-(höflich)
+엄마|엄마, 오늘 저녁은 뭐예요?|Mama, was gibt es heute Abend?|Mama, heute Abendessen-(Thema) was-ist-(höflich)?
+아빠|아빠는 요리를 잘해요. 그런데 부엌이 엉망이에요.|Papa kocht gut. Aber die Küche ist ein Chaos.|Papa-(Thema) Kochen-(Objekt) gut-können-(höflich). aber Küche-(Subjekt) Chaos-ist-(höflich)
+집|비가 와요. 빨리 집에 가요!|Es regnet. Schnell nach Hause!|Regen-(Subjekt) kommen-(höflich). schnell Haus-zu gehen-(höflich)!
+학교|학교에 늦었어요! 뛰어요!|Wir sind zu spät für die Schule! Lauf!|Schule-zu spät-sein-(Vergangenheit)-(höflich)! rennen-(höflich)!
+물|김치가 매워요. 물 주세요!|Das Kimchi ist scharf. Wasser, bitte!|Kimchi-(Subjekt) scharf-(höflich). Wasser geben-Sie-bitte!
+밥|밥 먹었어요? 같이 먹어요!|Hast du schon gegessen? Iss mit uns!|Reis essen-(Vergangenheit)-(höflich)? zusammen essen-(höflich)!
+커피|커피가 없으면 저는 못 일어나요.|Ohne Kaffee komme ich nicht hoch.|Kaffee-(Subjekt) nicht-vorhanden-wenn ich-(Thema) nicht-können aufstehen-(höflich)
+우유|고양이가 제 우유를 마셨어요.|Die Katze hat meine Milch getrunken.|Katze-(Subjekt) meine Milch-(Objekt) trinken-(Vergangenheit)-(höflich)
+하나|빵이 하나 남았어요. 누가 먹어요?|Ein Brot ist noch übrig. Wer isst es?|Brot-(Subjekt) eins übrig-bleiben-(Vergangenheit)-(höflich). wer-(Subjekt) essen-(höflich)?
+둘|우리 둘만 아는 이야기예요.|Das wissen nur wir zwei.|wir zwei-nur wissende Geschichte-ist-(höflich)
+셋|하나, 둘, 셋! 김치!|Eins, zwei, drei! Kimchi! (statt „Cheese“)|eins, zwei, drei! Kimchi!
+음식|할머니 음식이 세상에서 제일 맛있어요.|Omas Essen ist das beste der Welt.|Oma Essen-(Subjekt) Welt-in am-meisten lecker-(höflich)
+빵|아침에 따뜻한 빵 냄새가 나요.|Morgens duftet es nach warmem Brot.|Morgen-am warmes Brot Geruch-(Subjekt) herauskommen-(höflich)
+고기|친구들과 고기를 구워 먹어요.|Ich grille mit Freunden Fleisch.|Freunde-mit Fleisch-(Objekt) braten-und essen-(höflich)
+생선|고양이가 생선 옆에 앉아 있어요.|Die Katze sitzt neben dem Fisch.|Katze-(Subjekt) Fisch neben sitzen-(höflich)
+김치|할머니가 김치를 또 보내셨어요.|Oma hat schon wieder Kimchi geschickt.|Oma-(Subjekt) Kimchi-(Objekt) wieder schicken-(Vergangenheit)-(höflich)
+과일|밥을 먹은 다음에 과일을 먹어요.|Nach dem Essen gibt es Obst.|Reis-(Objekt) gegessen danach Obst-(Objekt) essen-(höflich)
+사과|하루에 사과 하나, 의사가 필요 없어요.|Ein Apfel am Tag, und man braucht keinen Arzt.|Tag-pro Apfel eins, Arzt-(Subjekt) Bedarf nicht-vorhanden-(höflich)
+채소|동생은 채소만 남겨요.|Mein kleiner Bruder lässt nur das Gemüse übrig.|jüngeres-Geschwister-(Thema) Gemüse-nur übrig-lassen-(höflich)
+계란|라면에 계란도 넣어 주세요.|Bitte auch ein Ei in die Nudeln.|Ramyeon-in Ei-auch hineintun-bitte
+라면|밤 열두 시에 라면을 끓여요.|Um Mitternacht koche ich mir Instantnudeln.|Nacht zwölf Uhr-um Ramyeon-(Objekt) kochen-(höflich)
+# 2
+김밥|소풍 가는 날에는 엄마가 김밥을 싸요.|Wenn wir einen Ausflug machen, rollt Mama Kimbap.|Ausflug gehender Tag-am-(Thema) Mama-(Subjekt) Kimbap-(Objekt) rollen-(höflich)
+차|추운 날에는 따뜻한 차가 좋아요.|An kalten Tagen tut warmer Tee gut.|kalter Tag-am-(Thema) warmer Tee-(Subjekt) gut-(höflich)
+주스|아이가 새 옷에 주스를 쏟았어요.|Das Kind hat Saft auf die neuen Sachen gekleckert.|Kind-(Subjekt) neue Kleidung-auf Saft-(Objekt) verschütten-(Vergangenheit)-(höflich)
+맥주|더운 날에는 치킨하고 맥주예요!|An heißen Tagen heißt es: Hähnchen und Bier!|heißer Tag-am-(Thema) Brathähnchen-und Bier-ist-(höflich)!
+술|아버지는 술을 마시면 노래해요.|Wenn Vater Alkohol trinkt, singt er.|Vater-(Thema) Alkohol-(Objekt) trinken-wenn singen-(höflich)
+먹다|누가 제 빵을 먹었어요?|Wer hat mein Brot gegessen?|wer-(Subjekt) mein Brot-(Objekt) essen-(Vergangenheit)-(höflich)?
+마시다|물을 하루에 여덟 잔 마셔요.|Ich trinke acht Gläser Wasser am Tag.|Wasser-(Objekt) Tag-pro acht Glas trinken-(höflich)
+맛있다|이 집 김밥이 진짜 맛있어요.|Der Kimbap in diesem Laden ist richtig lecker.|dieses Haus Kimbap-(Subjekt) echt lecker-(höflich)
+맛없다|제가 만든 빵은 맛없어요. 돌 같아요.|Mein selbst gebackenes Brot schmeckt nicht. Es ist wie Stein.|ich-(Subjekt) gemachtes Brot-(Thema) nicht-lecker-(höflich). Stein wie-sein-(höflich)
+배고프다|배고파요! 냉장고에 아무것도 없어요.|Ich habe Hunger! Im Kühlschrank ist gar nichts.|hungrig-(höflich)! Kühlschrank-in gar-nichts nicht-vorhanden-(höflich)
+가족|설날에는 온 가족이 모여요.|An Neujahr kommt die ganze Familie zusammen.|Neujahr-an-(Thema) ganze Familie-(Subjekt) sich-versammeln-(höflich)
+어머니|어머니께 매주 전화해요.|Ich rufe meine Mutter jede Woche an.|Mutter-an jede-Woche telefonieren-(höflich)
+아버지|아버지는 텔레비전 앞에서 주무세요.|Vater schläft vor dem Fernseher.|Vater-(Thema) Fernseher vor schlafen-(ehrend)-(höflich)
+부모님|부모님께 꽃을 드렸어요.|Ich habe meinen Eltern Blumen geschenkt.|Eltern-an Blume-(Objekt) geben-(Vergangenheit)-(höflich)
+형|형은 키가 큰데 저는 작아요.|Mein großer Bruder ist groß, aber ich bin klein.|großer-Bruder-(Thema) Körpergröße-(Subjekt) groß-aber ich-(Thema) klein-(höflich)
+오빠|오빠가 제 과자를 다 먹었어요.|Mein großer Bruder hat alle meine Kekse gegessen.|großer-Bruder-(Subjekt) meine Kekse-(Objekt) alle essen-(Vergangenheit)-(höflich)
+누나|누나는 화나면 정말 무서워요.|Wenn meine große Schwester wütend ist, macht sie mir Angst.|große-Schwester-(Thema) wütend-wenn wirklich furchterregend-(höflich)
+언니|언니 옷을 몰래 입었어요.|Ich habe heimlich die Sachen meiner großen Schwester angezogen.|große-Schwester Kleidung-(Objekt) heimlich anziehen-(Vergangenheit)-(höflich)
+동생|동생이 제 휴대폰을 숨겼어요.|Mein kleiner Bruder hat mein Handy versteckt.|jüngeres-Geschwister-(Subjekt) mein Handy-(Objekt) verstecken-(Vergangenheit)-(höflich)
+할머니|할머니는 항상 "더 먹어!"라고 하세요.|Oma sagt immer: „Iss noch mehr!“|Oma-(Thema) immer „mehr iss!“ sagen-(ehrend)-(höflich)
+할아버지|할아버지는 공원에서 친구들과 장기를 두세요.|Opa spielt mit seinen Freunden im Park Janggi (koreanisches Schach).|Opa-(Thema) Park-in Freunde-mit Janggi-(Objekt) spielen-(ehrend)-(höflich)
+아들|아들이 처음으로 "엄마"라고 했어요.|Mein Sohn hat zum ersten Mal „Mama“ gesagt.|Sohn-(Subjekt) zum-ersten-Mal „Mama“ sagen-(Vergangenheit)-(höflich)
+딸|우리 딸은 커서 의사가 되고 싶어 해요.|Unsere Tochter möchte einmal Ärztin werden.|unsere Tochter-(Thema) erwachsen-dann Arzt-(Subjekt) werden-wollen-(höflich)
+아이|아이가 버스에서 잠들었어요.|Das Kind ist im Bus eingeschlafen.|Kind-(Subjekt) Bus-in einschlafen-(Vergangenheit)-(höflich)
+남자|안경 쓴 남자가 우리를 보고 있어요.|Ein Mann mit Brille schaut uns an.|Brille tragender Mann-(Subjekt) uns-(Objekt) ansehen-gerade-(höflich)
+여자|저 여자가 우리 새 선생님이에요.|Die Frau dort ist unsere neue Lehrerin.|jene Frau-(Subjekt) unsere neue Lehrerin-ist-(höflich)
+선생님|선생님, 숙제를 집에 두고 왔어요.|Frau Lehrerin, ich habe die Hausaufgaben zu Hause vergessen.|Lehrerin, Hausaufgabe-(Objekt) Haus-in liegenlassen-und kommen-(Vergangenheit)-(höflich)
+학생|시험 기간에는 학생들이 잠을 못 자요.|In der Prüfungszeit bekommen die Schüler keinen Schlaf.|Prüfung Zeitraum-in-(Thema) Schüler-(Subjekt) Schlaf-(Objekt) nicht-können schlafen-(höflich)
+우리|우리 내일 영화 볼까요?|Wollen wir morgen einen Film schauen?|wir morgen Film sehen-wollen-wir?
+누구|이 밤에 누구세요?|Wer ist da, mitten in der Nacht?|diese Nacht-in wer-ist-(ehrend)-(höflich)?
+넷|우리 식구는 넷인데 의자는 셋이에요.|Wir sind zu viert, aber es gibt nur drei Stühle.|unsere Familienmitglieder-(Thema) vier-sind-aber Stuhl-(Thema) drei-ist-(höflich)
+다섯|고양이가 새끼를 다섯 마리 낳았어요.|Die Katze hat fünf Junge bekommen.|Katze-(Subjekt) Junges-(Objekt) fünf Tier gebären-(Vergangenheit)-(höflich)
+# 3
+여섯|저는 아침 여섯 시에 뛰어요.|Ich gehe morgens um sechs Uhr laufen.|ich-(Thema) Morgen sechs Uhr-um rennen-(höflich)
+일곱|무지개는 일곱 가지 색이에요.|Der Regenbogen hat sieben Farben.|Regenbogen-(Thema) sieben Sorten Farbe-ist-(höflich)
+여덟|문어는 다리가 여덟 개예요.|Ein Krake hat acht Arme.|Krake-(Thema) Bein-(Subjekt) acht Stück-ist-(höflich)
+아홉|아홉 시인데 아직도 침대에 있어요.|Es ist neun Uhr, und ich bin immer noch im Bett.|neun Uhr-ist-aber immer-noch Bett-in sein-(höflich)
+열|열까지 세고 나를 찾아!|Zähl bis zehn und such mich!|zehn-bis zählen-und mich-(Objekt) such!
+몇|오늘 커피를 몇 잔 마셨어요?|Wie viele Tassen Kaffee hast du heute getrunken?|heute Kaffee-(Objekt) wie-viele Glas trinken-(Vergangenheit)-(höflich)?
+개|귤 한 개만 더 먹을게요.|Ich esse nur noch eine Mandarine.|Mandarine ein Stück-nur mehr essen-werde-(höflich)
+명|모두 세 명인데 피자는 한 조각이에요.|Wir sind zu dritt, aber es gibt nur ein Stück Pizza.|alle drei Personen-sind-aber Pizza-(Thema) ein Stück-ist-(höflich)
+살|우리 할머니는 아흔 살인데 아직 춤을 추세요.|Unsere Oma ist neunzig und tanzt noch.|unsere Oma-(Thema) neunzig Jahre-ist-aber noch Tanz-(Objekt) tanzen-(ehrend)-(höflich)
+시|벌써 열두 시예요. 이제 자야 해요.|Es ist schon zwölf Uhr. Jetzt muss ich schlafen.|schon zwölf Uhr-ist-(höflich). jetzt schlafen-müssen-(höflich)
+번|이 노래를 백 번 들었어요.|Ich habe dieses Lied hundertmal gehört.|dieses Lied-(Objekt) hundert Mal hören-(Vergangenheit)-(höflich)
+잔|따뜻한 물 한 잔 주세요.|Ein Glas warmes Wasser, bitte.|warmes Wasser ein Glas geben-Sie-bitte
+병|친구가 생일에 와인 한 병을 가져왔어요.|Ein Freund hat zum Geburtstag eine Flasche Wein mitgebracht.|Freund-(Subjekt) Geburtstag-an Wein eine Flasche-(Objekt) mitbringen-(Vergangenheit)-(höflich)
+마리|옆집에 고양이가 열 마리 있어요.|Nebenan gibt es zehn Katzen.|Nachbarhaus-in Katze-(Subjekt) zehn Tier vorhanden-sein-(höflich)
+숫자|한국 사람은 사라는 숫자를 싫어해요.|Koreaner mögen die Zahl Vier nicht.|Korea Mensch-(Thema) vier-genannte Zahl-(Objekt) nicht-mögen-(höflich)
+나이|선생님 나이는 비밀이에요.|Das Alter unserer Lehrerin ist ein Geheimnis.|Lehrerin Alter-(Thema) Geheimnis-ist-(höflich)
+조금|한국어를 조금 할 수 있어요.|Ich kann ein bisschen Koreanisch.|Koreanisch-(Objekt) ein-bisschen können-(höflich)
+많이|많이 드세요! 아직 더 있어요.|Greifen Sie zu! Es ist noch mehr da.|viel essen-Sie-bitte! noch mehr vorhanden-sein-(höflich)
+방|제 방은 작지만 따뜻해요.|Mein Zimmer ist klein, aber warm.|mein Zimmer-(Thema) klein-aber warm-(höflich)
+문|문을 열었는데 아무도 없었어요.|Ich habe die Tür aufgemacht, aber niemand war da.|Tür-(Objekt) öffnen-(Vergangenheit)-aber niemand nicht-vorhanden-(Vergangenheit)-(höflich)
+창문|더워요. 창문 좀 열어 주세요.|Mir ist heiß. Mach bitte das Fenster auf.|heiß-(höflich). Fenster ein-bisschen öffnen-bitte
+책상|고양이가 제 책상 위에서 자요.|Die Katze schläft auf meinem Schreibtisch.|Katze-(Subjekt) mein Schreibtisch auf schlafen-(höflich)
+의자|이 의자는 우리 고양이 자리예요.|Dieser Stuhl gehört unserer Katze.|dieser Stuhl-(Thema) unsere Katze Platz-ist-(höflich)
+침대|주말에는 침대에서 안 나가요.|Am Wochenende komme ich nicht aus dem Bett.|Wochenende-am-(Thema) Bett-aus nicht hinausgehen-(höflich)
+부엌|부엌에서 이상한 냄새가 나요.|In der Küche riecht es komisch.|Küche-in seltsamer Geruch-(Subjekt) herauskommen-(höflich)
+거실|온 가족이 거실에서 드라마를 봐요.|Die ganze Familie schaut im Wohnzimmer eine Serie.|ganze Familie-(Subjekt) Wohnzimmer-in Serie-(Objekt) sehen-(höflich)
+책|이 책을 읽고 울었어요.|Bei diesem Buch habe ich geweint.|dieses Buch-(Objekt) lesen-und weinen-(Vergangenheit)-(höflich)
+가방|가방이 무거워요. 뭐가 들었어요?|Die Tasche ist schwer. Was ist da drin?|Tasche-(Subjekt) schwer-(höflich). was-(Subjekt) drin-sein-(höflich)?
+휴대폰|휴대폰을 택시에 두고 내렸어요.|Ich habe mein Handy im Taxi liegen lassen.|Handy-(Objekt) Taxi-in liegenlassen-und aussteigen-(Vergangenheit)-(höflich)
+컴퓨터|컴퓨터가 또 멈췄어요.|Der Computer hat sich schon wieder aufgehängt.|Computer-(Subjekt) wieder stehenbleiben-(Vergangenheit)-(höflich)
+시계|이 시계는 할아버지의 선물이에요.|Diese Uhr ist ein Geschenk von Opa.|diese Uhr-(Thema) Opa-von Geschenk-ist-(höflich)
+옷|입을 옷이 하나도 없어요. 다 세탁기에 있어요.|Ich habe nichts anzuziehen. Alles ist in der Waschmaschine.|anzuziehende Kleidung-(Subjekt) eins-auch nicht-vorhanden-(höflich). alles Waschmaschine-in sein-(höflich)
+신발|한국에서는 집에서 신발을 벗어요.|In Korea zieht man zu Hause die Schuhe aus.|Korea-in-(Thema) Haus-in Schuhe-(Objekt) ausziehen-(höflich)
+# 4
+돈|돈은 없지만 시간은 많아요.|Geld habe ich keins, aber viel Zeit.|Geld-(Thema) nicht-vorhanden-aber Zeit-(Thema) viel-(höflich)
+열쇠|열쇠가 없어서 문 앞에서 기다려요.|Ich habe keinen Schlüssel und warte vor der Tür.|Schlüssel-(Subjekt) nicht-vorhanden-weil Tür vor warten-(höflich)
+물건|잃어버린 물건은 여기서 찾으세요.|Verlorene Sachen bekommen Sie hier zurück.|verlorene Sache-(Thema) hier suchen-Sie-bitte
+있다|냉장고에 케이크가 있어요. 제 거예요!|Im Kühlschrank ist Kuchen. Das ist meiner!|Kühlschrank-in Kuchen-(Subjekt) vorhanden-sein-(höflich). mein Ding-ist-(höflich)!
+없다|시간이 없어요. 택시를 타요!|Wir haben keine Zeit. Nehmen wir ein Taxi!|Zeit-(Subjekt) nicht-vorhanden-(höflich). Taxi-(Objekt) nehmen-(höflich)!
+오늘|오늘은 제 생일이에요!|Heute habe ich Geburtstag!|heute-(Thema) mein Geburtstag-ist-(höflich)!
+내일|다이어트는 내일부터 할게요.|Die Diät fange ich morgen an.|Diät-(Thema) morgen-ab machen-werde-(höflich)
+어제|어제 너무 늦게 잤어요.|Gestern bin ich viel zu spät ins Bett gegangen.|gestern zu spät schlafen-(Vergangenheit)-(höflich)
+월요일|월요일 아침이 제일 힘들어요.|Der Montagmorgen ist am schlimmsten.|Montag Morgen-(Subjekt) am-meisten anstrengend-(höflich)
+화요일|화요일마다 요가를 해요.|Jeden Dienstag mache ich Yoga.|Dienstag-jeden Yoga-(Objekt) machen-(höflich)
+수요일|수요일에는 영화가 더 싸요.|Mittwochs ist Kino billiger.|Mittwoch-am-(Thema) Film-(Subjekt) mehr billig-(höflich)
+목요일|목요일까지 숙제를 내야 해요.|Bis Donnerstag muss ich die Hausaufgaben abgeben.|Donnerstag-bis Hausaufgabe-(Objekt) abgeben-müssen-(höflich)
+금요일|드디어 금요일이에요! 치킨 먹어요!|Endlich Freitag! Es gibt Hähnchen!|endlich Freitag-ist-(höflich)! Brathähnchen essen-(höflich)!
+토요일|토요일에는 열두 시까지 자요.|Samstags schlafe ich bis zwölf.|Samstag-am-(Thema) zwölf Uhr-bis schlafen-(höflich)
+일요일|일요일 저녁은 조금 슬퍼요.|Sonntagabend ist immer ein bisschen traurig.|Sonntag Abend-(Thema) ein-bisschen traurig-(höflich)
+일|일 층에 빵집이 있어서 위험해요.|Im Erdgeschoss ist eine Bäckerei, das ist gefährlich.|eins Stockwerk-in Bäckerei-(Subjekt) vorhanden-weil gefährlich-(höflich)
+이|교실은 이 층에 있어요.|Das Klassenzimmer ist im ersten Stock (koreanisch: 2. Stock).|Klassenzimmer-(Thema) zwei Stockwerk-in sein-(höflich)
+삼|라면은 삼 분이면 돼요.|Instantnudeln brauchen nur drei Minuten.|Ramyeon-(Thema) drei Minute-wenn genug-(höflich)
+사|엘리베이터에 사 층이 없어요.|Im Aufzug gibt es keinen vierten Stock.|Aufzug-in vier Stockwerk-(Subjekt) nicht-vorhanden-(höflich)
+오|오 분만 더 잘게요.|Ich schlafe nur noch fünf Minuten.|fünf Minute-nur mehr schlafen-werde-(höflich)
+육|육 개월 동안 한국어를 배웠어요.|Ich habe sechs Monate Koreanisch gelernt.|sechs Monat während Koreanisch-(Objekt) lernen-(Vergangenheit)-(höflich)
+칠|버스가 칠 분 후에 와요.|Der Bus kommt in sieben Minuten.|Bus-(Subjekt) sieben Minute nach kommen-(höflich)
+팔|팔월에는 너무 더워요.|Im August ist es viel zu heiß.|acht-Monat-in-(Thema) zu heiß-(höflich)
+구|구월에는 하늘이 높고 파래요.|Im September ist der Himmel hoch und blau.|neun-Monat-in-(Thema) Himmel-(Subjekt) hoch-und blau-(höflich)
+십|십 분 늦었는데 버스가 갔어요.|Ich war zehn Minuten zu spät, und der Bus war weg.|zehn Minute verspätet-(Vergangenheit)-aber Bus-(Subjekt) gehen-(Vergangenheit)-(höflich)
+가다|퇴근하고 바로 집에 가요.|Nach der Arbeit gehe ich direkt nach Hause.|Feierabend-machen-und direkt Haus-zu gehen-(höflich)
+오다|친구가 부산에서 와요.|Ein Freund kommt aus Busan.|Freund-(Subjekt) Busan-aus kommen-(höflich)
+하다|주말에 보통 뭐 해요?|Was machst du normalerweise am Wochenende?|Wochenende-am normalerweise was machen-(höflich)?
+보다|밤새 드라마를 봤어요.|Ich habe die ganze Nacht eine Serie geschaut.|ganze-Nacht Serie-(Objekt) sehen-(Vergangenheit)-(höflich)
+자다|쉿! 아기가 자요.|Psst! Das Baby schläft.|psst! Baby-(Subjekt) schlafen-(höflich)
+일하다|언니는 밤에 병원에서 일해요.|Meine große Schwester arbeitet nachts im Krankenhaus.|große-Schwester-(Thema) Nacht-in Krankenhaus-in arbeiten-(höflich)
+공부하다|카페에서 공부하면 잠이 안 와요.|Wenn ich im Café lerne, werde ich nicht müde.|Café-in lernen-wenn Schlaf-(Subjekt) nicht kommen-(höflich)
+듣다|지하철에서 항상 음악을 들어요.|In der U-Bahn höre ich immer Musik.|U-Bahn-in immer Musik-(Objekt) hören-(höflich)
+읽다|할머니가 큰 소리로 신문을 읽어요.|Oma liest laut die Zeitung.|Oma-(Subjekt) große Stimme-mit Zeitung-(Objekt) lesen-(höflich)
+쓰다|매일 밤 일기를 써요.|Jeden Abend schreibe ich Tagebuch.|jede Nacht Tagebuch-(Objekt) schreiben-(höflich)
+# 5
+말하다|천천히 말해 주세요. 아직 배우고 있어요.|Sprechen Sie bitte langsam. Ich lerne noch.|langsam sprechen-bitte. noch lernen-gerade-(höflich)
+사다|우유만 사러 갔는데 과자도 샀어요.|Ich wollte nur Milch kaufen, und dann wurden es auch noch Kekse.|Milch-nur kaufen-um-zu gehen-(Vergangenheit)-aber Kekse-auch kaufen-(Vergangenheit)-(höflich)
+만나다|우리 역 앞에서 일곱 시에 만나요.|Treffen wir uns um sieben vor dem Bahnhof.|wir Bahnhof vor sieben Uhr-um treffen-(höflich)
+살다|우리 삼촌은 섬에서 혼자 살아요.|Mein Onkel lebt allein auf einer Insel.|unser Onkel-(Thema) Insel-auf allein leben-(höflich)
+알다|이 노래 알아요? 요즘 정말 유명해요.|Kennst du dieses Lied? Es ist gerade sehr bekannt.|dieses Lied kennen-(höflich)? zurzeit wirklich berühmt-(höflich)
+모르다|저도 몰라요. 지도를 볼까요?|Ich weiß es auch nicht. Wollen wir auf die Karte schauen?|ich-auch nicht-wissen-(höflich). Karte-(Objekt) ansehen-wollen-wir?
+주다|고양이에게 밥을 줬어요?|Hast du der Katze etwas zu fressen gegeben?|Katze-an Reis-(Objekt) geben-(Vergangenheit)-(höflich)?
+받다|생일에 편지를 받아서 울었어요.|Zum Geburtstag habe ich einen Brief bekommen und geweint.|Geburtstag-an Brief-(Objekt) bekommen-weil weinen-(Vergangenheit)-(höflich)
+배우다|요즘 할머니한테서 요리를 배워요.|Zurzeit lerne ich von Oma kochen.|zurzeit Oma-von Kochen-(Objekt) lernen-(höflich)
+좋아하다|저는 비 오는 날을 좋아해요.|Ich mag Regentage.|ich-(Thema) Regen kommender Tag-(Objekt) mögen-(höflich)
+좋다|이 카페는 조용해서 좋아요.|Dieses Café ist gut, weil es so ruhig ist.|dieses Café-(Thema) ruhig-weil gut-(höflich)
+나쁘다|잠을 못 자서 기분이 나빠요.|Ich habe schlecht geschlafen und bin mies gelaunt.|Schlaf-(Objekt) nicht-können schlafen-weil Stimmung-(Subjekt) schlecht-(höflich)
+크다|이 신발은 저한테 너무 커요.|Diese Schuhe sind mir zu groß.|diese Schuhe-(Thema) mir-für zu groß-(höflich)
+작다|글씨가 작아서 못 읽어요.|Die Schrift ist so klein, dass ich sie nicht lesen kann.|Schrift-(Subjekt) klein-weil nicht-können lesen-(höflich)
+많다|숙제가 많아서 못 놀아요.|Ich habe so viele Hausaufgaben, dass ich nicht rauskann.|Hausaufgabe-(Subjekt) viel-weil nicht-können spielen-(höflich)
+적다|이 식당은 양이 적어요.|In diesem Restaurant sind die Portionen klein.|dieses Restaurant-(Thema) Menge-(Subjekt) wenig-(höflich)
+비싸다|딸기가 비싸서 하나만 먹었어요.|Erdbeeren sind teuer, darum habe ich nur eine gegessen.|Erdbeere-(Subjekt) teuer-weil eins-nur essen-(Vergangenheit)-(höflich)
+싸다|시장이 마트보다 싸요.|Auf dem Markt ist es billiger als im Supermarkt.|Markt-(Subjekt) Supermarkt-als billig-(höflich)
+덥다|더워서 아이스크림을 두 개 먹었어요.|Es war so heiß, dass ich zwei Eis gegessen habe.|heiß-weil Eis-(Objekt) zwei Stück essen-(Vergangenheit)-(höflich)
+춥다|밖이 추워요. 장갑을 끼세요.|Draußen ist es kalt. Zieh Handschuhe an.|draußen-(Subjekt) kalt-(höflich). Handschuhe-(Objekt) anziehen-Sie-bitte
+길다|화장실 줄이 너무 길어요.|Die Schlange vor der Toilette ist viel zu lang.|Toilette Schlange-(Subjekt) zu lang-(höflich)
+짧다|방학이 너무 짧아요!|Die Ferien sind viel zu kurz!|Ferien-(Subjekt) zu kurz-(höflich)!
+쉽다|라면은 요리하기 쉬워요.|Instantnudeln sind leicht zu kochen.|Ramyeon-(Thema) kochen leicht-(höflich)
+어렵다|한국어는 어렵지만 재미있어요.|Koreanisch ist schwierig, macht aber Spaß.|Koreanisch-(Thema) schwierig-aber spannend-(höflich)
+빠르다|제 동생은 저보다 빨라요.|Mein kleiner Bruder ist schneller als ich.|mein jüngeres-Geschwister-(Thema) mir-als schnell-(höflich)
+느리다|인터넷이 느려서 답답해요.|Das Internet ist so langsam, das nervt.|Internet-(Subjekt) langsam-weil frustrierend-(höflich)
+멀다|집이 멀어서 일찍 나가요.|Ich wohne weit weg, darum gehe ich früh los.|Haus-(Subjekt) weit-weil früh hinausgehen-(höflich)
+가깝다|바다가 가까워서 자주 수영해요.|Das Meer ist nah, darum schwimme ich oft.|Meer-(Subjekt) nah-weil oft schwimmen-(höflich)
+예쁘다|벚꽃이 피면 이 길이 정말 예뻐요.|Wenn die Kirschen blühen, ist dieser Weg wunderschön.|Kirschblüte-(Subjekt) blühen-wenn dieser Weg-(Subjekt) wirklich hübsch-(höflich)
+재미있다|이 게임은 재미있어서 멈출 수 없어요.|Das Spiel macht so viel Spaß, dass ich nicht aufhören kann.|dieses Spiel-(Thema) spannend-weil aufhören nicht-können-(höflich)
+가게|이 가게는 밤에도 문을 열어요.|Dieser Laden hat auch nachts offen.|dieser Laden-(Thema) Nacht-in-auch Tür-(Objekt) öffnen-(höflich)
+식당|이 식당은 메뉴가 하나뿐이에요.|In diesem Restaurant gibt es nur ein einziges Gericht.|dieses Restaurant-(Thema) Gericht-(Subjekt) eins-nur-ist-(höflich)
+역|역까지 뛰면 삼 분이에요.|Wenn man rennt, sind es drei Minuten bis zum Bahnhof.|Bahnhof-bis rennen-wenn drei Minute-ist-(höflich)
+병원|이가 아픈데 병원에 가기 싫어요.|Ich habe Zahnschmerzen, will aber nicht zum Arzt.|Zahn-(Subjekt) schmerzen-aber Krankenhaus-in gehen nicht-mögen-(höflich)
+화장실|화장실이 어디예요? 급해요!|Wo ist die Toilette? Es ist dringend!|Toilette-(Subjekt) wo-ist-(höflich)? dringend-(höflich)!
+은행|은행은 네 시에 문을 닫아요.|Die Bank macht um vier zu.|Bank-(Thema) vier Uhr-um Tür-(Objekt) schließen-(höflich)

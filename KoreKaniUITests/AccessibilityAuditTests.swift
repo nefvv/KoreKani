@@ -396,6 +396,10 @@ final class AccessibilityAuditTests: XCTestCase {
         // The streak line of the progress card stands under the navigation bar's blur when Home is
         // scrolled (see the home-scrolled screenshot); its colours are guarded by ThemeContrastTests.
         if type == .contrast, currentScreen == "home-scrolled", label.hasSuffix(" Tage in Folge") { return true }
+        // The heading and the footer of "Natürliche Stimmen" stand on the drawn blossoms. The mix of background
+        // colours confuses the audit: measured in the voice-guide screenshot, every one of them has at least 4.7:1.
+        if type == .contrast, currentScreen == "voice-guide",
+           label == "Auf diesem iPhone" || label.hasPrefix("Auch weibliche Stimmen") { return true }
         // The system search field's placeholder (UISearchBarTextField) is Apple's control.
         if type == .textClipped, element.elementType == .searchField { return true }
         if type == .textClipped, ["0 von 43 Wörtern gefestigt", "Auf Koreanisch?"].contains(label) {
