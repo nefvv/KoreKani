@@ -159,6 +159,14 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T20.5** Tab "Spiele" with four games (R31)
 - [x] **T20.6** Settings by topic (R32)
 
+## Phase 21 – First test on a real iPhone (2026-12-31)
+
+- [x] **T21.1** "Nochmal tippen" instead of "Als richtig werten" (R5.11), "Synonym" after every answer (R7.9)
+- [ ] **T21.2** Sounds on a muted iPhone (R29.4). Done when the owner has heard them with the switch on silent.
+- [ ] **T21.3** "Natürliche Stimmen" and no robot voice in "Abwechselnd" (R19.1, R19.4). Done when Minsu speaks on the owner's iPhone.
+- [x] **T21.4** Four more pastel designs (R22.1, R22.7) and seven more fonts (R22.4)
+- [ ] **T21.5** Example sentences as small scenes (content.md §4). Levels 1–30 done, 31–100 open; the main user has not judged the style yet.
+
 ## Later (not v1, keep the architecture open for these)
 
 - **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
@@ -259,3 +267,10 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-30 | T20.5 | "Auflösen" in Wortsalat before any word is found earns no "Blüte" and does not count for the streak | Otherwise two taps a day would keep the streak |
 | 2026-12-30 | T20.4 | The filled gap sentence is laid out with `hidden()`, not with opacity 0 | At opacity 0 the answer was still in the accessibility tree (found by the audit); `testGapSentence` guards it |
 | 2026-12-31 | T20.1 | Question card and feedback box have a solid base under their tint (`tintedBox`), the tile tray does not | On a small iPhone the drawn trees showed through behind "Leider falsch"; behind the tray a colour flashes on "nochmal versuchen", which a solid base would hide |
+| 2026-12-31 | T21.1 | "Nochmal tippen" replaces "Als richtig werten" and can be used again and again; an unlisted meaning is added as a synonym instead | iPhone test: the owner doesn't want a wrong answer to count, only to type it again |
+| 2026-12-31 | T21.1 | A new synonym also makes the wrong typed answer right that it matches | Otherwise the learner would add it and still be marked wrong for the same word |
+| 2026-12-31 | T21.2 | Sounds play on a muted iPhone by default, with a switch (replaces T20.3's "follow the silent switch") | Owner request in the iPhone test; the switch is there for quiet rooms |
+| 2026-12-31 | T21.3 | No bundled or online voice; the app shows how to load Apple's natural voices | They are free, work offline and sound like people; Apple gives apps no way to load them. A bundled speech model would add hundreds of MB and be a big project of its own |
+| 2026-12-31 | T21.3 | "Abwechselnd" leaves out the Eloquence voices while there is a better female voice | The owner found the male voice "very robotic"; "Männlich" still offers it to whoever wants it |
+| 2026-12-31 | T21.4 | The audit rule for the page "Natürliche Stimmen" ignores contrast for its heading and footer | Measured in the screenshot: at least 4.7:1 on every colour of the drawing; the audit is confused by the mix |
+| 2026-12-31 | T21.5 | New sentences for levels 1–30 first, the word-by-word line only in levels 1–6 as before | Every learner meets these first, and the main user can judge the style before 3,600 more follow |

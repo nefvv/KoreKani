@@ -31,7 +31,7 @@ level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content dr
 
 - Keep the **name and initializer of every stub** as it is: other features and `RootView` call them
   (`HomeView()`, `LevelUpSheet(kind:onStartLessons:)`, `LessonFlowView()`, `ReviewFlowView()`,
-  `QuestionView(question:outcome:canCorrect:submit:onContinue:onCorrect:)`, `FeedbackView(...)`,
+  `QuestionView(question:outcome:canRetype:submit:onContinue:onRetype:onAddSynonym:)`, `FeedbackView(...)`,
   `WordListView()`, `WordDetailView(itemID:)`, `SettingsView()`, `DebugMenuView()`, `OnboardingView()`).
   Add as many new files and private subviews in your folder as you like.
 - Lessons and Reviews use `QuestionView` while the Quiz agent builds it in parallel: code against the
@@ -94,7 +94,7 @@ level, `KoreKaniTests/Scale/`, `KoreKaniUITests/`, `scripts/` (except content dr
   `WordListView`, `SettingsView`. Flows and sheets bring their own where needed.
 
 ## Shared question components (`Features/Quiz`)
-`QuestionView(question:outcome:canCorrect:submit:onContinue:onCorrect:)` and `FeedbackView` are used by both
+`QuestionView(question:outcome:canRetype:submit:onContinue:onRetype:onAddSynonym:)` and `FeedbackView` are used by both
 flows. The flows own the KoreanCore session and save results; the components only render and call back.
 - `submit: (Answer) -> AnswerOutcome?`: the flow calls `session.submit`, saves `completed` / `passedItemID`
   right away and returns the outcome. Retries (`.wrongScript`, `.otherItem`) are never in

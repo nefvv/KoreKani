@@ -54,7 +54,7 @@ content/
 | `meanings.<locale>.recallHint` | string | (✓) | Recall prompt. **Required** when another item in the content shares an accepted meaning (e.g. 나 / 저 → "ich (informell)" / "ich (höflich)"). |
 | `meanings.<locale>.note` | string | – | One or two short sentences: usage, politeness, pitfalls |
 | `examples` | [Example] | – | 0–2 examples |
-| `examples[].ko` | string | ✓ | Very easy sentence, polite 요-form by default |
+| `examples[].ko` | string | ✓ | Small concrete scene in easy Korean (§4), polite 요-form by default |
 | `examples[].translation.<locale>` | string | ✓ | Natural German |
 | `examples[].literal.<locale>` | string | – | Word-by-word gloss, pieces joined with "-" |
 | `requires` | [id] | – | Reserved for grammar/phrases (not used in v1) |
@@ -80,9 +80,12 @@ content/
 2. **German meanings:** nouns without articles ("Wasser", not "das Wasser"). Verbs as infinitive ("gehen"). Korean adjectives (descriptive verbs) as "groß sein", with "groß" also accepted.
 3. **Accepted answers:** include common synonyms a learner would naturally type (Haus / Zuhause / Wohnung for 집). Don't include anything that would be wrong in a typical context.
 4. **Examples:**
-   - at most about 6 words,
-   - the meaning is clear from context,
-   - use mostly words from the same or earlier levels,
+   - a small, concrete scene instead of a pattern sentence: "고양이가 제 우유를 마셨어요", not "우유를 마셔요". Some
+     humour is welcome. No sentence twice. (Owner request after the iPhone test, 2026-12-31),
+   - easy: 3 to 8 words, 10 at most, one or two short sentences, everyday vocabulary, simple endings,
+   - the sentence helps to guess the word, because it is also shown with a gap (R28); so the word
+     stands in it only once,
+   - no Latin letters in the Korean sentence,
    - polite 요-form unless the item is informal (then mark it in the note),
    - the German translation is natural, not literal. Use `literal` for the gloss.
 5. **Politeness:** when an item is only informal or only polite, say so in `note` and in `recallHint` if needed.
@@ -135,7 +138,7 @@ Output only JSON matching this structure: {paste the level-01.json structure and
 Rules:
 - follow these authoring rules: {paste section 4}
 - IDs: "w." + Revised Romanization, lowercase, no hyphens
-- meanings in German ("de"); polite 요-form examples, max ~6 words, natural German translation
+- meanings in German ("de"); polite 요-form examples that show a small concrete scene (see 4.), natural German translation
 - add "recallHint" when a German meaning is shared with another item (also with earlier levels)
 - no romanization in any learner-visible field
 ```
@@ -146,6 +149,9 @@ Rules:
 |---|---|---|---|---|
 | 1–6 (the 200 v1 words, regrouped) | ✓ | ✓ | – | – |
 | 7–100 (AI-drafted, AI-reviewed, 2026-11) | ✓ | ✓ | – | – |
+
+Content 1.1.0 (2026-12-31): the example sentences of levels 1–30 (1,386 words) are rewritten in the new style
+(`scripts/content/examples/`, AI-written); levels 31–100 still have the short ones of 1.0.0.
 
 Content 1.0.0: 100 levels, 5016 words (19 plan words dropped as grammar or as alternative
 forms, which became `acceptedKorean` of their main word). Drafted by Sonnet subagents, reviewed

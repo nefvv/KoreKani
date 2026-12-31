@@ -33,6 +33,19 @@ cd Packages/KoreanCore && swift test --filter ContentValidatorTests
 `level-plan.json` is frozen: ids never change once a level shipped. `plan_levels.py` refuses to
 overwrite it.
 
+## Rewriting example sentences
+
+`examples/levels-NNN-NNN.txt` holds the sentences of the new style: `# <level>`, then one line per word in
+the order of the draft: `word|Korean|German` and, in levels 1–6, `|word by word`.
+
+```sh
+python3 scripts/content/apply_examples.py --check   # order, Latin letters, doubles, length
+python3 scripts/content/apply_examples.py           # puts them into the drafts; then build and test
+```
+
+`swift test --filter ExampleHighlighterTests` tells whether the word is found in each sentence. Done: levels
+1–30. New syllables must exist in all bundled fonts (`KoreanFontRenderingTests`).
+
 ## Drafting one level
 
 Input: the output of `slice N` plus the ids/meanings of all shipped items (for overlaps).
@@ -58,8 +71,8 @@ Rules (content.md §4 applies in full):
   nothing that would be wrong in a typical context. Verbs as infinitive, adjectives "groß sein".
 - `recallHint` whenever another item (any level) shares an accepted meaning; hints must differ
   and must not give away the Korean. Prefer keeping `accepted` narrow over adding hints.
-- One example per word: polite 요-form, at most about 6 words, mostly words from the same or
-  earlier levels, natural German translation.
+- One example per word: polite 요-form, a small concrete scene in 3 to 8 easy words (specs/content.md §4),
+  the word only once, natural German translation.
 - `note` only when it helps (politeness, typical use, a pitfall); one or two short sentences.
 - No romanization in learner-visible fields.
 

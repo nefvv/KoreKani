@@ -5,7 +5,7 @@ A Korean vocabulary app for iPhone, made for German speakers who can already rea
 > **Status (December 2026):** feature-complete for v1 and running on a real iPhone.
 > **5,016 words in 100 levels**, all automated checks green. New since v1: pronunciation
 > (system Korean voice, spoken automatically), vacation mode, speed mode (⚡) and DEBUG test
-> profiles for trying the app as different learners, nine designs (Kirschblüte by default), the
+> profiles for trying the app as different learners, 13 designs (Kirschblüte by default), the
 > mascot Kani, sounds, four vocabulary games and a choice of Korean font. Open: checks that need a person
 > or a device (keyboard switching, notifications, accessibility, a native check of the words)
 > and the release preparation.
@@ -27,12 +27,12 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 
 | | |
 |---|---|
-| Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence |
+| Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence (levels 1–30: rewritten as small scenes) |
 | App version | **0.2.0** (build 1) |
-| Content version | 1.0.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
-| Logic tests (KoreanCore, `swift test`) | **502** ✅ |
-| App unit tests | **317** ✅ |
-| UI tests (Simulator, end-to-end, accessibility audit) | **64** ✅ |
+| Content version | 1.1.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
+| Logic tests (KoreanCore, `swift test`) | **506** ✅ |
+| App unit tests | **320** ✅ |
+| UI tests (Simulator, end-to-end, accessibility audit) | **72** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -53,16 +53,16 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Pronunciation: speaker button on cards, examples and feedback; shown words spoken automatically (can be turned off) | ✅ built, device check open |
 | Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
 | Speed mode (⚡): correct answers continue at once with a floating stage notice; without it they wait for "Weiter" | ✅ built, owner check open |
-| Example sentence with the word in bold after a right answer; "Immer schreiben": type every answer from the first quiz on; "Als richtig werten" also in the placement test | ✅ built, owner check open |
+| Example sentence with the word in bold after a right answer; "Immer schreiben": type every answer from the first quiz on; "Nochmal tippen" after a slip of the finger; own synonyms right after an answer | ✅ built, owner check open |
 | "Letzte 10": ends a review with the words already begun; "Immer Tastatur": type every Korean answer | ✅ built, owner check open |
 | Listening questions ("Hörfragen", off by default): some words are heard instead of read, "Wort zeigen" as a way out | ✅ built, device check open |
 | Difficult words: the most missed words on "Fortschritt", with their own practice session | ✅ built |
 | Backup: save the whole progress as a file (iCloud Drive) and load it again | ✅ built, device check open |
 | Test profiles (DEBUG): 10 ready-made learners, from fresh install to level 100, plus time travel | ✅ built |
-| Male and female Korean voice (alternating at random, or fixed in Settings → Stimme) | ✅ built, device check open |
-| Nine designs: four pastel ones with a drawn background (Kirschblüte, Seoul, Jeju, Busan) plus Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk; five Korean fonts | ✅ built, owner check open |
+| Male and female Korean voice (alternating at random, or fixed in Settings → Stimme), always the best installed one; "Natürliche Stimmen" shows how to load better ones | ✅ built, device check open |
+| 13 designs: eight pastel ones with a drawn background (Kirschblüte, Seoul, Jeju, Busan, Herbst, Winter, Boseong, Gyeongju) plus Garten, Hanji, Seoul bei Nacht, Pop, Taegeuk; twelve Korean fonts | ✅ built, owner check open |
 | Mascot Kani, a flower crab: walks along the progress bar, sleeps on Home when nothing is due (can be turned off) | ✅ built, owner check open |
-| Sounds and vibration for right, wrong, taps and finished sessions (each can be turned off) | ✅ built, device check open |
+| Sounds and vibration for right, wrong, taps and finished sessions (each can be turned off), by default also on a muted iPhone | ✅ built, device check open |
 | Gap sentences ("Lückensätze"): some Korean answers are asked inside the example sentence | ✅ built, owner check open |
 | Tab "Spiele": Buchstabenrätsel, Wortsalat, Sortieren, Lückentext; open after 10 reviews a day, change no stages, collect "Blüten" | ✅ built, owner check open |
 | Checks that need a person or a real device | 🟡 open (see below) |
@@ -177,8 +177,9 @@ Not yet done: a check by a native speaker. Pipeline and rules: [`scripts/content
       lag and audio dropouts were measured as Simulator-only and should not appear on an iPhone
 - [ ] Confirm on a device that the practice crash (findings 3 #2) is gone: the cause was a missing environment in presented screens
 - [ ] Set up the Lern-Sperre light on a device (guide in Einstellungen → Lern-Sperre) and use it for a week
-- [ ] Look at all nine designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
-- [ ] Hear both Korean voices on the iPhone (Einstellungen → Stimme; a male voice may need a download in iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch)
+- [ ] Example sentences of levels 31–100 in the new style (levels 1–30 are done)
+- [ ] Look at all 13 designs and the Korean fonts on the iPhone (Einstellungen → Design & Schrift); mockups in `docs/design-ideas/`
+- [ ] Hear both Korean voices on the iPhone (Einstellungen → Ton & Vibration; load the natural male voice "Minsu" as shown under "Natürliche Stimmen")
 - [ ] Lern-Sperre (spec R20, Phase 14): first a paid Apple Developer account and a device test of the Screen Time API
 - [ ] Release preparation: archive build, performance measurement (CI is set up: logic tests on every push; the app job runs by hand under Actions → CI → Run workflow)
 - [ ] Later: iCloud sync, recorded audio, grammar items, widgets

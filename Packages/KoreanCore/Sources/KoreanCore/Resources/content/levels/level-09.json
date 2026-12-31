@@ -672,9 +672,9 @@
       },
       "examples": [
         {
-          "ko": "할머니께 자리를 드렸어요.",
+          "ko": "버스에서 할머니께 자리를 양보했어요.",
           "translation": {
-            "de": "Ich habe einer alten Dame meinen Platz gegeben."
+            "de": "Im Bus habe ich einer alten Dame meinen Platz überlassen."
           }
         }
       ]
@@ -792,9 +792,9 @@
       },
       "examples": [
         {
-          "ko": "얼굴에 뭐가 생겼어요!",
+          "ko": "내일이 파티인데 얼굴에 여드름이 생겼어요!",
           "translation": {
-            "de": "In meinem Gesicht ist ein Pickel aufgetaucht!"
+            "de": "Morgen ist die Party, und ich habe einen Pickel bekommen!"
           }
         }
       ]

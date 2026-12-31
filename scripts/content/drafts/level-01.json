@@ -561,12 +561,12 @@
       },
       "examples": [
         {
-          "ko": "빵이 하나 남았어요. 누가 먹어요?",
+          "ko": "빵이 하나 남았어요. 누가 먹을래요?",
           "translation": {
-            "de": "Ein Brot ist noch übrig. Wer isst es?"
+            "de": "Ein Brot ist noch übrig. Wer möchte es?"
           },
           "literal": {
-            "de": "Brot-(Subjekt) eins übrig-bleiben-(Vergangenheit)-(höflich). wer-(Subjekt) essen-(höflich)?"
+            "de": "Brot-(Subjekt) eins übrig-bleiben-(Vergangenheit)-(höflich). wer-(Subjekt) essen-wollen-(höflich)?"
           }
         }
       ],

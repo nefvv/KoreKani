@@ -1216,12 +1216,12 @@
       },
       "examples": [
         {
-          "ko": "저는 커서 가수가 되고 싶었어요.",
+          "ko": "저는 원래 가수가 되고 싶었어요.",
           "translation": {
-            "de": "Ich wollte früher Sängerin werden."
+            "de": "Eigentlich wollte ich mal Sänger werden."
           },
           "literal": {
-            "de": "ich-(Thema) erwachsen-dann Sänger-(Subjekt) werden-wollen-(Vergangenheit)-(höflich)"
+            "de": "ich-(Thema) ursprünglich Sänger-(Subjekt) werden-wollen-(Vergangenheit)-(höflich)"
           }
         }
       ]

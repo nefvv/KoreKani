@@ -16,7 +16,7 @@
 밥|밥 먹었어요? 같이 먹어요!|Hast du schon gegessen? Iss mit uns!|Reis essen-(Vergangenheit)-(höflich)? zusammen essen-(höflich)!
 커피|커피가 없으면 저는 못 일어나요.|Ohne Kaffee komme ich nicht hoch.|Kaffee-(Subjekt) nicht-vorhanden-wenn ich-(Thema) nicht-können aufstehen-(höflich)
 우유|고양이가 제 우유를 마셨어요.|Die Katze hat meine Milch getrunken.|Katze-(Subjekt) meine Milch-(Objekt) trinken-(Vergangenheit)-(höflich)
-하나|빵이 하나 남았어요. 누가 먹어요?|Ein Brot ist noch übrig. Wer isst es?|Brot-(Subjekt) eins übrig-bleiben-(Vergangenheit)-(höflich). wer-(Subjekt) essen-(höflich)?
+하나|빵이 하나 남았어요. 누가 먹을래요?|Ein Brot ist noch übrig. Wer möchte es?|Brot-(Subjekt) eins übrig-bleiben-(Vergangenheit)-(höflich). wer-(Subjekt) essen-wollen-(höflich)?
 둘|우리 둘만 아는 이야기예요.|Das wissen nur wir zwei.|wir zwei-nur wissende Geschichte-ist-(höflich)
 셋|하나, 둘, 셋! 김치!|Eins, zwei, drei! Kimchi! (statt „Cheese“)|eins, zwei, drei! Kimchi!
 음식|할머니 음식이 세상에서 제일 맛있어요.|Omas Essen ist das beste der Welt.|Oma Essen-(Subjekt) Welt-in am-meisten lecker-(höflich)

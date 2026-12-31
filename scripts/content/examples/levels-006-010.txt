@@ -34,7 +34,7 @@
 기분|새 신발을 신으면 기분이 좋아요.|Mit neuen Schuhen habe ich gute Laune.|neue Schuhe-(Objekt) anziehen-wenn Stimmung-(Subjekt) gut-(höflich)
 날씨|날씨가 좋아서 밖에서 점심을 먹어요.|Das Wetter ist schön, wir essen draußen zu Mittag.|Wetter-(Subjekt) gut-weil draußen Mittagessen-(Objekt) essen-(höflich)
 것|제일 매운 것으로 주세요.|Geben Sie mir bitte das Schärfste.|am-meisten scharfes Ding-(Objekt) geben-Sie-bitte
-되다|저는 커서 가수가 되고 싶었어요.|Ich wollte früher Sängerin werden.|ich-(Thema) erwachsen-dann Sänger-(Subjekt) werden-wollen-(Vergangenheit)-(höflich)
+되다|저는 원래 가수가 되고 싶었어요.|Eigentlich wollte ich mal Sänger werden.|ich-(Thema) ursprünglich Sänger-(Subjekt) werden-wollen-(Vergangenheit)-(höflich)
 수|매운 음식을 먹을 수 있어요?|Kannst du scharfes Essen essen?|scharfes Essen-(Objekt) essen-können-(höflich)?
 그|그 이야기는 벌써 세 번 들었어요.|Diese Geschichte habe ich schon dreimal gehört.|jene Geschichte-(Thema) schon drei Mal hören-(Vergangenheit)-(höflich)
 # 7
@@ -144,12 +144,12 @@
 너무|너무 웃어서 배가 아파요.|Ich habe so gelacht, dass mir der Bauch wehtut.
 나라|이 나라에서는 왼쪽으로 운전해요.|In diesem Land fährt man links.
 부르다|엄마가 세 번이나 불렀는데 못 들었어요.|Mama hat dreimal gerufen, aber ich habe es nicht gehört.
-자리|할머니께 자리를 드렸어요.|Ich habe einer alten Dame meinen Platz gegeben.
+자리|버스에서 할머니께 자리를 양보했어요.|Im Bus habe ich einer alten Dame meinen Platz überlassen.
 죽다|물을 안 줘서 꽃이 다 죽었어요.|Ich habe nicht gegossen, und alle Blumen sind eingegangen.
 쪽|어느 쪽으로 가야 해요? 지도를 못 읽겠어요.|In welche Richtung müssen wir? Ich kann die Karte nicht lesen.
 내리다|졸다가 역에서 못 내렸어요.|Ich bin eingenickt und habe das Aussteigen verpasst.
 필요하다|이사할 때 친구들의 도움이 필요해요.|Beim Umzug brauche ich die Hilfe meiner Freunde.
-생기다|얼굴에 뭐가 생겼어요!|In meinem Gesicht ist ein Pickel aufgetaucht!
+생기다|내일이 파티인데 얼굴에 여드름이 생겼어요!|Morgen ist die Party, und ich habe einen Pickel bekommen!
 사용하다|엘리베이터가 고장 났어요. 계단을 사용하세요.|Der Aufzug ist kaputt. Bitte benutzen Sie die Treppe.
 남편|남편은 요리하고 저는 설거지해요.|Mein Mann kocht, und ich spüle ab.
 들어오다|바람이 불어서 나뭇잎이 방에 들어왔어요.|Der Wind hat Blätter ins Zimmer geweht.
@@ -190,7 +190,7 @@
 치다|누나는 밤마다 피아노를 쳐요.|Meine große Schwester spielt jeden Abend Klavier.
 혼자|혼자 여행하면 자유로워요.|Allein zu reisen macht frei.
 교수|교수님도 우리 이름을 잘 모르세요.|Sogar der Professor kennt unsere Namen nicht richtig.
-사랑|첫 사랑은 잊을 수 없어요.|Die erste Liebe vergisst man nie.
+사랑|강아지의 사랑은 조건이 없어요.|Die Liebe eines Hundes kennt keine Bedingungen.
 전화|수업 시간에 전화가 울렸어요.|Mitten im Unterricht hat das Telefon geklingelt.
 끝나다|시험이 끝났어요! 이제 놀아요!|Die Prüfung ist vorbei! Jetzt wird gefeiert!
 돌아오다|집 나간 고양이가 돌아왔어요!|Die entlaufene Katze ist zurückgekommen!

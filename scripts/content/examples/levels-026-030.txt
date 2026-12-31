@@ -1,7 +1,7 @@
 # 26
 공장|초콜릿 공장에서 일하면 단것이 싫어져요.|Wer in der Schokoladenfabrik arbeitet, mag bald nichts Süßes mehr.
 즐기다|할머니는 매운 음식을 즐겨 드세요.|Oma isst mit Genuss scharfes Essen.
-지|점심을 먹은 지 한 시간인데 또 배고파요.|Mein Mittagessen ist eine Stunde her, und ich habe wieder Hunger.
+지|점심을 먹은 지 한 시간 됐는데 또 배고파요.|Mein Mittagessen ist eine Stunde her, und ich habe wieder Hunger.
 변하다|동네는 변했지만 떡볶이 맛은 그대로예요.|Das Viertel hat sich verändert, aber die Tteokbokki schmecken wie immer.
 사고|자전거 사고가 났는데 다행히 안 다쳤어요.|Ich hatte einen Fahrradunfall, bin aber zum Glück unverletzt.
 그래도|비가 와요. 그래도 소풍을 갈래요.|Es regnet. Ich will trotzdem den Ausflug machen.
