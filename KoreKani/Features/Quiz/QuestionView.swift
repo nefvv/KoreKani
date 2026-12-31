@@ -235,7 +235,7 @@ struct QuestionView: View {
         .padding(.vertical, question.cloze == nil ? 20 : 12)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
-        .background(theme.facetColor(question.facet).opacity(0.12), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .tintedBox(theme.facetColor(question.facet).opacity(0.12), cornerRadius: 20)
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(theme.facetColor(question.facet).opacity(0.35), lineWidth: 1))
     }
 

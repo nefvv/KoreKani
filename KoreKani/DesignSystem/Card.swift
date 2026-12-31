@@ -33,3 +33,24 @@ struct Card<Content: View>: View {
             }
     }
 }
+
+extension View {
+    /// A box in a see-through `tint` on the plain background colour, so the drawn picture of a pastel
+    /// design (R22.7) never shows through behind text. ThemeContrastTests assumes exactly this base.
+    func tintedBox(_ tint: Color, cornerRadius: CGFloat) -> some View {
+        modifier(TintedBox(tint: tint, cornerRadius: cornerRadius))
+    }
+}
+
+private struct TintedBox: ViewModifier {
+    let tint: Color
+    let cornerRadius: CGFloat
+    @Environment(\.theme) private var theme
+
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        content
+            .background(tint, in: shape)
+            .background(theme.background, in: shape)
+    }
+}

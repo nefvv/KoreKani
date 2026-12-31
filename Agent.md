@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-12-30. App version 0.2.0 (build 1).
+(how app code is organised). State as of 2026-12-31. App version 0.2.0 (build 1).
 
 ## What this is
 
@@ -58,7 +58,7 @@ add a row for every new one.
   Myeongjo, Jua, Do Hyeon, Black Han Sans; bundled OFL fonts in `Resources/Fonts/`, ~10 MB).
   `DesignSystem/Theme/` (`AppTheme`, `ThemeID`, `KoreanFont`, `.appEnvironment(model)`, `.themedScreen()`);
   Settings → Darstellung → "Design & Schrift" (`AppearanceView`). No fixed colours in feature views:
-  read the theme. `ThemeContrastTests` guard R22.3 contrast in light and dark for every design.
+  read the theme; text on a see-through tint goes in `.tintedBox(_:cornerRadius:)`. `ThemeContrastTests` guard R22.3 contrast in light and dark for every design.
 - Accessibility (2026-12-18): `KoreKaniUITests/AccessibilityAuditTests` runs Apple's accessibility audit on the
   main screens in all nine designs, dark mode and the largest text size. New screens: add them there; use
   `.themedSecondary()` for headers/footers/values on themed surfaces and `.legiblePickerStyle()` for pickers.
@@ -111,6 +111,10 @@ add a row for every new one.
 - `python3 scripts/check-strings.py` — every UI string key exists in its catalog and vice versa.
 - Simulator by hand: `xcrun simctl install booted <app>`, `xcrun simctl launch booted
   de.steven.KoreKani`, `xcrun simctl io booted screenshot x.png`.
+- Korean keyboard in the Simulator (otherwise "Immer Tastatur" falls back to tiles): `xcrun simctl spawn <device>
+  defaults write -g AppleKeyboards -array "de_DE@sw=QWERTZ;hw=Automatic" "ko_KR@sw=Korean;hw=Automatic" "emoji@sw=Emoji"`,
+  the same with `AppleKeyboardsExpanded -int 1`, then restart the device. For a small screen: `xcrun simctl create <name>
+  com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation`.
 - Homebrew has no XcodeGen bottle for macOS 27; the project file is hand-written and uses
   file-system-synchronized folders, so new files under `KoreKani/`, `KoreKaniTests/`,
   `KoreKaniUITests/` are picked up automatically. Don't hand-edit `project.pbxproj` unless needed.

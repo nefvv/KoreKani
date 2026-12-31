@@ -371,7 +371,7 @@ struct FeedbackView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
-        .background(color.opacity(0.15), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .tintedBox(color.opacity(0.15), cornerRadius: 16)
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(color.opacity(0.6), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }

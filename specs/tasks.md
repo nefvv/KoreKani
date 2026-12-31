@@ -258,3 +258,4 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-30 | T20.5 | Games open after 10 reviews of the day or when nothing is due | Findings 6 asks for 10 "dry" words first; someone with 4 due words cannot do 10 |
 | 2026-12-30 | T20.5 | "Auflösen" in Wortsalat before any word is found earns no "Blüte" and does not count for the streak | Otherwise two taps a day would keep the streak |
 | 2026-12-30 | T20.4 | The filled gap sentence is laid out with `hidden()`, not with opacity 0 | At opacity 0 the answer was still in the accessibility tree (found by the audit); `testGapSentence` guards it |
+| 2026-12-31 | T20.1 | Question card and feedback box have a solid base under their tint (`tintedBox`), the tile tray does not | On a small iPhone the drawn trees showed through behind "Leider falsch"; behind the tray a colour flashes on "nochmal versuchen", which a solid base would hide |
