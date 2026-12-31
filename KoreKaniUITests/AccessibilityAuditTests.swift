@@ -409,7 +409,7 @@ final class AccessibilityAuditTests: XCTestCase {
         // The settings pages at the largest size: these lines wrap and hyphenate completely (see the
         // xxxl-settings-* screenshots), the heuristic stumbles over the hyphens.
         if type == .textClipped, currentScreen.hasPrefix("xxxl-settings"),
-           ["„Nochmal tippen“ erlauben", "Einrichtung in Kurzbefehle", "Kurzbefehle öffnen"].contains(label)
+           ["„Nochmal tippen“ erlauben", "Auch bei stummem iPhone", "Einrichtung in Kurzbefehle", "Kurzbefehle öffnen"].contains(label)
             || ["Pausiert Wiederholungen", "Die Sperre wirkt nur", "Wortauswahl nach"].contains(where: label.hasPrefix) { return true }
         // Scrolled half under the navigation bar (and the test profile's banner above it).
         if type == .textClipped, let bar = Optional(app.navigationBars.firstMatch), bar.exists, frame.minY < bar.frame.maxY { return true }
