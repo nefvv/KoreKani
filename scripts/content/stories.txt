@@ -1,0 +1,243 @@
+# katze | Die Katze in der Küche
+우리 집에 고양이가 한 {마리} 있어요.|Wir haben eine Katze zu Hause.
+{이름}은 김치예요.|Sie heißt Kimchi.
+김치는 매일 {부엌}에서 {자요:자다}.|Kimchi schläft jeden Tag in der Küche.
+어제 {엄마}가 식탁에 {생선}을 놓았어요.|Gestern hat Mama einen Fisch auf den Tisch gelegt.
+그리고 잠깐 {문}을 열었어요.|Dann hat sie kurz die Tür aufgemacht.
+오 분 후에 식탁에는 아무것도 {없었어요:없다}.|Fünf Minuten später lag nichts mehr auf dem Tisch.
+김치는 {의자} 밑에서 웃고 있었어요.|Kimchi saß unter dem Stuhl und grinste.
+"김치야, {맛있었어요:맛있다}?"|„Na, Kimchi, hat es geschmeckt?“
+
+# handy | Wo ist mein Handy?
+{오늘} 아침에 {휴대폰}이 없었어요.|Heute Morgen war mein Handy weg.
+{가방}에도 없고 {침대}에도 없었어요.|Es war weder in der Tasche noch im Bett.
+그래서 {언니}한테 물어봤어요.|Da habe ich meine große Schwester gefragt.
+"나는 {몰라:모르다}!" 하고 대답했어요.|„Keine Ahnung!“, antwortete sie.
+그런데 {화장실}에서 음악이 나왔어요.|Aber aus dem Bad kam Musik.
+저는 {문}을 열었어요.|Ich machte die Tür auf.
+제 {동생}이 거기에서 게임을 하고 있었어요!|Mein kleiner Bruder saß da und spielte ein Spiel!
+"{조금}만 더 할게요!"|„Nur noch ein bisschen!“
+
+# restaurant | Scharf oder nicht scharf?
+저는 {배고파요:배고프다}. 그래서 {식당}에 {가요:가다}.|Ich habe Hunger. Also gehe ich ins Restaurant.
+여기는 아주 {싸요:싸다@5}. 그래서 {사람}이 많아요.|Hier ist es sehr billig. Darum sind viele Leute da.
+"{몇} 분이세요?" "혼자예요."|„Wie viele Personen?“ – „Ich bin allein.“
+저는 김치찌개하고 {밥}을 시켜요.|Ich bestelle Kimchi-Eintopf und Reis.
+너무 매워요! {물}을 세 {잔} 마셔요.|Das ist so scharf! Ich trinke drei Gläser Wasser.
+옆자리 {아이:아이@2}가 저를 보고 웃어요.|Das Kind neben mir sieht mich an und lacht.
+"저는 이거 매일 {먹어요:먹다}! 하나도 안 매워요!"|„Ich esse das jeden Tag! Das ist überhaupt nicht scharf!“
+
+# kimbap | Kochen mit Oma
+{토요일}에 {할머니} 집에 갔어요.|Am Samstag war ich bei Oma.
+우리는 같이 {김밥}을 만들었어요.|Wir haben zusammen Kimbap gemacht.
+밥 위에 {계란}하고 {채소}를 놓았어요.|Auf den Reis kamen Ei und Gemüse.
+그런데 제 것은 너무 {컸어요:크다}.|Aber meiner war viel zu groß.
+"괜찮아. 입도 크니까!"|„Macht nichts. Dein Mund ist ja auch groß!“
+{할아버지}는 다섯 {개:개@3}나 드셨어요.|Opa hat gleich fünf Stück gegessen.
+저녁에 {어머니}한테 사진을 보냈어요.|Am Abend habe ich meiner Mutter ein Foto geschickt.
+답장이 왔어요. "내 것도 {있어요:있다}?"|Die Antwort kam: „Ist für mich auch was da?“
+
+# einkaufen | Zu teuer
+어제 {친구}를 {만났어요:만나다}.|Gestern habe ich eine Freundin getroffen.
+우리는 {가게}에서 예쁜 {옷}을 봤어요.|In einem Laden haben wir schöne Kleidung gesehen.
+그런데 너무 {비쌌어요:비싸다}.|Aber sie war viel zu teuer.
+저는 {돈}이 만 원밖에 없었어요.|Ich hatte nur zehntausend Won.
+그래서 {빵}만 두 개 {샀어요:사다}.|Also habe ich nur zwei Brötchen gekauft.
+공원에 앉아서 같이 {커피}도 {마셨어요:마시다}.|Wir haben uns in den Park gesetzt und auch Kaffee getrunken.
+날씨가 정말 {좋았어요:좋다}.|Das Wetter war richtig schön.
+새 치마는 없지만 행복한 하루였어요.|Kein neuer Rock, aber ein glücklicher Tag.
+
+# zettel | Überall Zettel
+저는 요즘 한국어를 {배워요:배우다}.|Ich lerne zurzeit Koreanisch.
+한글은 {쉬워요:쉽다}. 하지만 단어가 너무 {많아요:많다}.|Hangul ist leicht. Aber es gibt so viele Wörter.
+그래서 제 {방} 여기저기에 종이를 붙였어요.|Darum habe ich überall in meinem Zimmer Zettel aufgehängt.
+{시계}에도, {책상}에도, 거울에도!|An der Uhr, am Schreibtisch, am Spiegel!
+저녁에 {아빠}가 집에 오셨어요.|Am Abend kam Papa nach Hause.
+종이를 다 {읽고:읽다} 크게 웃으셨어요.|Er hat alle Zettel gelesen und laut gelacht.
+그리고 제 머리에도 하나 붙이셨어요. "{학생}"!|Und dann hat er mir auch einen an den Kopf geklebt: „Schüler“!
+
+# verschlafen | Verschlafen
+{아침}에 알람이 안 울렸어요.|Am Morgen hat der Wecker nicht geklingelt.
+저는 여덟 시에 {일어났어요:일어나다}. 큰일이에요!|Ich bin um acht aufgewacht. Oh nein!
+{얼굴}도 안 씻고 뛰어나갔어요.|Ohne mir das Gesicht zu waschen, rannte ich los.
+하지만 {버스}는 벌써 {떠났어요:떠나다}.|Aber der Bus war schon weg.
+그래서 {택시}를 탔어요.|Also nahm ich ein Taxi.
+드디어 {회사}에 도착했어요.|Endlich kam ich in der Firma an.
+그런데 불이 꺼져 있고 아무도 {없었어요:없다}.|Aber das Licht war aus, und niemand war da.
+휴대폰을 봤어요. {일요일}이었어요!|Ich schaute aufs Handy. Es war Sonntag!
+
+# hund | Der Hund im Park
+{날씨}가 좋아서 {공원}에 갔어요.|Das Wetter war schön, also ging ich in den Park.
+의자에 {앉아서:앉다} 김밥을 꺼냈어요.|Ich setzte mich auf eine Bank und holte meinen Kimbap heraus.
+그때 큰 개가 제 {앞}에 왔어요.|Da kam ein großer Hund zu mir.
+개는 제 김밥을 계속 {봤어요:보다@4}.|Er schaute die ganze Zeit meinen Kimbap an.
+저는 {무서워서:무섭다} 하나를 {줬어요:주다}.|Ich hatte Angst und gab ihm ein Stück.
+개는 금방 먹고 또 기다렸어요.|Er fraß es sofort auf und wartete weiter.
+결국 저는 하나도 못 먹었어요.|Am Ende habe ich kein einziges gegessen.
+하지만 새 {친구}가 {생겼어요:생기다}.|Aber ich habe einen neuen Freund gefunden.
+
+# flughafen | Eine Nacht am Flughafen
+비행기는 {내일} 떠나요. 하지만 저는 벌써 {공항}에 있어요.|Das Flugzeug geht morgen. Aber ich bin schon am Flughafen.
+{호텔}은 비싸서 여기에서 잘 거예요.|Das Hotel ist teuer, darum schlafe ich hier.
+{밤:밤@9}에 한 할아버지가 제 {옆}에 앉으셨어요.|In der Nacht setzte sich ein alter Mann neben mich.
+"{어디}에 가요?" "서울에 가요!"|„Wohin geht es?“ – „Nach Seoul!“
+"{처음}이에요?" "네!"|„Zum ersten Mal?“ – „Ja!“
+할아버지는 좋은 식당 {이름}을 열 개 알려 주셨어요.|Er nannte mir die Namen von zehn guten Restaurants.
+그리고 제 {손}에 귤을 하나 주셨어요.|Und er legte mir eine Mandarine in die Hand.
+한국이 벌써 {좋아요:좋다}.|Korea gefällt mir jetzt schon.
+
+# kuchen | Der Geburtstagskuchen
+오늘은 {아내}의 생일이에요.|Heute hat meine Frau Geburtstag.
+저는 {어제}까지 완전히 잊고 있었어요.|Ich hatte es bis gestern völlig vergessen.
+{시장:시장@6}에 가서 {꽃}을 샀어요.|Ich ging auf den Markt und kaufte Blumen.
+그리고 {처음}으로 케이크를 {만들었어요:만들다}.|Und ich habe zum ersten Mal einen Kuchen gebacken.
+케이크는 돌처럼 무거웠어요.|Der Kuchen war schwer wie ein Stein.
+하지만 한 입 먹고 크게 {웃었어요:웃다}.|Aber sie aß einen Bissen und lachte laut.
+"설탕이 아니고 소금을 {넣었어요:넣다}?"|„Hast du Salz statt Zucker reingetan?“
+"{맛}은 이상하지만 {마음}은 최고예요!"|„Der Geschmack ist seltsam, aber der Gedanke ist wunderbar!“
+
+# bibliothek | Lernen in der Bibliothek
+{시험} 때문에 {도서관}에 갔어요.|Wegen der Prüfung ging ich in die Bibliothek.
+자리가 없어서 한참 {기다렸어요:기다리다}.|Es war kein Platz frei, und ich wartete lange.
+드디어 앉아서 {책}을 폈어요.|Endlich setzte ich mich und schlug das Buch auf.
+오 분 후에 {눈:눈@8}이 감겼어요.|Nach fünf Minuten fielen mir die Augen zu.
+{꿈}에서 저는 백 점을 받았어요.|Im Traum bekam ich hundert Punkte.
+그런데 누가 저를 {불렀어요:부르다@9}.|Da rief mich jemand.
+"{학생}, 코를 너무 크게 골아요!"|„Junger Mann, Sie schnarchen zu laut!“
+{모두}가 저를 보고 있었어요.|Alle schauten mich an.
+이제 저는 {집}에서 공부해요.|Jetzt lerne ich zu Hause.
+
+# meer | Regen am Meer
+우리는 {버스}를 타고 {바다}에 갔어요.|Wir sind mit dem Bus ans Meer gefahren.
+{하늘}이 파랗고 {바람:바람@11}이 시원했어요.|Der Himmel war blau und der Wind angenehm.
+저는 {신발}을 벗고 뛰었어요.|Ich zog die Schuhe aus und rannte los.
+그런데 {갑자기} {비}가 왔어요.|Aber plötzlich regnete es.
+우산도 없고 옷도 다 젖었어요.|Wir hatten keinen Schirm, und alles wurde nass.
+우리는 작은 {가게}로 뛰어 들어갔어요.|Wir rannten in einen kleinen Laden.
+주인 할머니가 따뜻한 {차:차@2}를 주셨어요.|Die alte Besitzerin gab uns warmen Tee.
+"심심했는데 잘 왔어!" 하고 {웃으셨어요:웃다}.|„Mir war schon langweilig, gut, dass ihr da seid!“, sagte sie und lachte.
+그날은 정말 {재미있었어요:재미있다}.|Der Tag hat richtig Spaß gemacht.
+
+# umzug | Die neue Wohnung
+오늘 새 {아파트}로 이사했어요.|Heute sind wir in eine neue Wohnung gezogen.
+친구들이 {와서:오다} 무거운 {물건}을 들어 줬어요.|Freunde kamen und trugen die schweren Sachen.
+그런데 엘리베이터가 고장 나서 십 {층}까지 걸었어요.|Aber der Aufzug war kaputt, und wir liefen bis in den zehnten Stock.
+모두 {다리:다리@12}가 아팠어요.|Allen taten die Beine weh.
+{식탁}이 없어서 상자 위에서 자장면을 먹었어요.|Wir hatten keinen Esstisch und aßen Jajangmyeon auf einem Karton.
+{저녁}에 누가 {문}을 두드렸어요.|Am Abend klopfte jemand an die Tür.
+옆집 {아주머니}가 {떡}을 주셨어요.|Die Frau von nebenan brachte uns Reiskuchen.
+"우리 집 개가 밤에 {노래해요:노래하다}. 미안해요!"|„Unser Hund singt nachts. Tut mir leid!“
+
+# fussball | Das kaputte Fenster
+{일요일}마다 {동생}하고 {축구}를 해요.|Jeden Sonntag spiele ich mit meinem kleinen Bruder Fußball.
+오늘은 {공}이 너무 높이 날아갔어요.|Heute flog der Ball zu hoch.
+이웃집 {창문}이 깨졌어요!|Das Fenster der Nachbarn ging kaputt!
+우리는 {빨리} {나무} 뒤에 숨었어요.|Wir versteckten uns schnell hinter einem Baum.
+무서운 {아저씨}가 밖으로 나왔어요.|Ein grimmiger Mann kam heraus.
+우리는 "정말 {죄송합니다:죄송하다}" 하고 말했어요.|Wir sagten: „Entschuldigen Sie bitte vielmals.“
+그런데 그분은 {웃으면서:웃다} 대답했어요.|Aber er antwortete lachend:
+"나도 옛날에 많이 깼어. {같이} 해도 돼?"|„Ich habe früher auch viele zerbrochen. Darf ich mitmachen?“
+
+# oma-handy | Oma und das neue Handy
+할머니가 새 {휴대폰}을 사셨어요.|Oma hat sich ein neues Handy gekauft.
+저는 두 시간 동안 {설명했어요:설명하다}.|Ich habe es ihr zwei Stunden lang erklärt.
+할머니는 {안경}을 쓰고 열심히 들으셨어요.|Oma setzte die Brille auf und hörte fleißig zu.
+{다음} 날 할머니한테서 {사진}이 왔어요.|Am nächsten Tag kam ein Foto von Oma.
+할머니의 {귀}만 보였어요.|Man sah nur ihr Ohr.
+{일주일} 후에 또 메시지가 왔어요.|Eine Woche später kam wieder eine Nachricht.
+"나 지금 {게임} 중이야. {나중}에 전화해!"|„Ich spiele gerade. Ruf später an!“
+이제 할머니는 저보다 더 {바쁘세요:바쁘다}.|Jetzt ist Oma beschäftigter als ich.
+
+# berg | Sport auf dem Berg
+저는 오늘부터 {건강}을 위해 운동해요.|Ab heute mache ich Sport, für meine Gesundheit.
+{일찍} 일어나서 {산}에 올라갔어요.|Ich stand früh auf und stieg auf den Berg.
+한 시간 후에 {배:배@13}가 너무 고팠어요.|Nach einer Stunde hatte ich großen Hunger.
+그런데 위에 작은 {식당}이 있었어요.|Und oben war ein kleines Restaurant.
+저는 파전을 세 장이나 {먹었어요:먹다}.|Ich aß gleich drei Lauchpfannkuchen.
+시원한 {주스}도 마셨어요.|Dazu trank ich kühlen Saft.
+내려올 {때:때@7} {바지}가 안 잠겼어요.|Beim Abstieg ging die Hose nicht mehr zu.
+운동은 정말 {힘들어요:힘들다}!|Sport ist wirklich anstrengend!
+내일은 {집}에서 쉴 거예요.|Morgen ruhe ich mich zu Hause aus.
+
+# geldbeutel | Der verlorene Geldbeutel
+지하철에서 {지갑}을 잃어버렸어요.|Ich habe in der U-Bahn meinen Geldbeutel verloren.
+돈하고 {카드}하고 가족사진이 들어 있었어요.|Darin waren Geld, Karten und ein Familienfoto.
+너무 {슬퍼서:슬프다} 밥도 못 먹었어요.|Ich war so traurig, dass ich nichts essen konnte.
+그런데 {저녁}에 {전화}가 왔어요.|Aber am Abend klingelte das Telefon.
+"{여보세요}? 혹시 뭐 잃어버리셨어요?"|„Hallo? Haben Sie vielleicht etwas verloren?“
+한 {여학생}이 {역:역@5}에서 기다리고 있었어요.|Eine Schülerin wartete am Bahnhof auf mich.
+다 그대로 있었어요. 저는 정말 {고마웠어요:고맙다}.|Alles war noch da. Ich war so dankbar.
+그래서 제가 떡볶이를 {샀어요:사다}.|Dafür habe ich ihr Tteokbokki gekauft.
+
+# schneemann | Papas Hut
+{겨울} 아침이에요. {밖}이 하얘요.|Es ist ein Wintermorgen. Draußen ist alles weiß.
+아이들이 {눈:눈@15}으로 큰 사람을 만들어요.|Die Kinder bauen aus Schnee einen großen Mann.
+{코}는 당근이고 {입}은 나뭇잎이에요.|Die Nase ist eine Karotte, der Mund ein Blatt.
+그리고 아빠의 {모자}도 씌워 줬어요.|Und sie haben ihm Papas Hut aufgesetzt.
+아빠는 한 시간 동안 {찾았어요:찾다}.|Papa hat eine Stunde lang gesucht.
+{오후}에 {해}가 나왔어요.|Am Nachmittag kam die Sonne heraus.
+큰 사람은 점점 {작아졌어요:작다}.|Der große Mann wurde immer kleiner.
+{다음} 날 아빠는 물속에서 당근을 찾으셨어요.|Am nächsten Tag fand Papa in der Pfütze eine Karotte.
+
+# party | Die Überraschung
+오늘은 {언니}의 생일이에요.|Heute hat meine große Schwester Geburtstag.
+우리는 {불}을 {끄고:끄다} {거실}에 숨었어요.|Wir machten das Licht aus und versteckten uns im Wohnzimmer.
+{선물}은 {소파} 뒤에 있었어요.|Das Geschenk lag hinter dem Sofa.
+드디어 누가 {들어왔어요:들어오다}.|Endlich kam jemand herein.
+"생일 {축하해요:축하하다}!" 모두 크게 외쳤어요.|„Alles Gute zum Geburtstag!“, riefen alle laut.
+그런데 피자 배달 {아저씨}였어요.|Aber es war der Pizzabote.
+그분은 {놀랐지만:놀라다} 아주 기뻐했어요.|Er erschrak, freute sich aber sehr.
+"사실 제 생일도 오늘이에요!"|„Ich habe heute nämlich auch Geburtstag!“
+
+# ausflug | Der Klassenausflug
+{봄}이 왔어요. 우리 {반:반@13.2}은 {소풍}을 갔어요.|Der Frühling war da. Unsere Klasse machte einen Ausflug.
+{선생님}은 빨간 모자를 쓰셨어요.|Die Lehrerin trug einen roten Hut.
+그래서 멀리서도 잘 보였어요.|Darum sah man sie schon von Weitem.
+우리는 {꽃}을 보고 {노래}를 불렀어요.|Wir schauten uns Blumen an und sangen Lieder.
+{점심}에는 도시락을 열었어요.|Mittags packten wir unser Essen aus.
+그때 까만 {새:새@14}가 와서 제 {김밥}을 가져갔어요.|Da kam ein schwarzer Vogel und schnappte sich meinen Kimbap.
+그리고 빨간 모자도 가져갔어요!|Und dann nahm er auch noch den roten Hut mit!
+우리는 {너무} 웃어서 {배:배@13}가 아팠어요.|Wir lachten so sehr, dass uns der Bauch wehtat.
+
+# wettbewerb | Der Kochwettbewerb
+우리 {동네}에서 요리 {대회}가 있었어요.|In unserem Viertel gab es einen Kochwettbewerb.
+삼촌은 {특별}한 라면을 준비했어요.|Mein Onkel bereitete besondere Nudeln vor.
+{재료}는 계란, 치즈, 그리고 바나나였어요!|Die Zutaten waren Ei, Käse und Banane!
+사람들의 {표정}이 이상했어요.|Die Leute machten komische Gesichter.
+한 할머니가 먼저 {숟가락}을 드셨어요.|Eine alte Frau nahm als Erste den Löffel.
+모두 조용히 {기다렸어요:기다리다}.|Alle warteten still.
+"이 {맛}은… {최고}예요!"|„Dieser Geschmack ist … spitze!“
+{결국} 삼촌은 일 등을 했어요.|Am Ende wurde mein Onkel Erster.
+그런데 아무도 두 {번째} 그릇은 안 먹었어요.|Aber niemand aß eine zweite Schüssel.
+
+# erster-tag | Der erste Arbeitstag
+오늘은 새 {직장}의 첫날이에요.|Heute ist mein erster Tag am neuen Arbeitsplatz.
+저는 {양복}을 입고 {넥타이}를 맸어요.|Ich trug einen Anzug und band mir eine Krawatte um.
+{사무실}에 들어가서 크게 {인사했어요:인사하다}.|Ich ging ins Büro und grüßte laut.
+그런데 모두 {청바지}를 입고 있었어요.|Aber alle trugen Jeans.
+{사장}님은 운동화를 신고 계셨어요.|Der Chef trug Turnschuhe.
+"혹시 {결혼식}에 가세요?" 하고 물으셨어요.|„Gehen Sie etwa auf eine Hochzeit?“, fragte er.
+제 {얼굴}이 빨개졌어요.|Mein Gesicht wurde rot.
+{다음} 날 저는 티셔츠를 입고 갔어요.|Am nächsten Tag ging ich im T-Shirt hin.
+그런데 그날은 중요한 {회의:회의@11}가 있었어요!|Aber an dem Tag war eine wichtige Sitzung!
+
+# dorf | Ein Dorf ohne Internet
+우리는 작은 {마을}에서 {휴일}을 보냈어요.|Wir verbrachten die Feiertage in einem kleinen Dorf.
+거기에는 인터넷이 없었어요.|Dort gab es kein Internet.
+{처음}에는 정말 {심심했어요:심심하다}.|Am Anfang war uns richtig langweilig.
+그런데 밤에 {하늘}을 보고 깜짝 놀랐어요.|Aber nachts sahen wir zum Himmel und staunten.
+{별:별@15}이 너무 많았어요!|Da waren so viele Sterne!
+아침에는 {닭}이 우리를 깨웠어요.|Am Morgen weckte uns der Hahn.
+우리는 {강}에서 수영하고 {딸기}를 땄어요.|Wir schwammen im Fluss und pflückten Erdbeeren.
+이틀 동안 아무도 {휴대폰}을 안 봤어요.|Zwei Tage lang schaute niemand aufs Handy.
+집에 {돌아오니까:돌아오다} 메시지가 이백 개 있었어요.|Als wir nach Hause kamen, hatten wir zweihundert Nachrichten.
+
+# affe | Der Affe im Supermarkt
+{뉴스}에서 이상한 이야기를 들었어요.|In den Nachrichten hörte ich eine seltsame Geschichte.
+원숭이 한 마리가 동물원에서 {나왔어요:나오다}.|Ein Affe ist aus dem Zoo entwischt.
+{경찰}이 하루 종일 {찾았지만:찾다} 없었어요.|Die Polizei suchte ihn den ganzen Tag, aber vergeblich.
+그날 {저녁}에 저는 {슈퍼마켓}에 갔어요.|An dem Abend ging ich in den Supermarkt.
+{과일} 앞에 누가 모자를 쓰고 서 있었어요.|Vor dem Obst stand jemand mit Hut.
+그 {손님}은 {바나나}를 열 개나 샀어요.|Dieser Kunde kaufte gleich zehn Bananen.
+그리고 저한테 손을 {흔들었어요:흔들다}.|Und er winkte mir zu.
+아주 {친절한:친절하다} 원숭이였어요.|Es war ein sehr freundlicher Affe.

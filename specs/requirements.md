@@ -309,7 +309,8 @@ always switch the automation off; it is a self-commitment.
 - **R31.5** So that playing still counts: a finished game counts for the streak and earns 1–3 "Blüten". The total makes a cherry tree on the games screen blossom, step by step. "Blüten" are part of the backup and of "Fortschritt zurücksetzen".
 - **R31.6** **Buchstabenrätsel**: guess a word of 4–6 letters (jamo as typed on the Korean keyboard, 학교 = ㅎㅏㄱㄱㅛ) in 6 tries; every try marks each letter as right place, wrong place or not in the word, by colour and symbol. The German meaning can be shown as a hint. **Wortsalat**: find 5–6 words in a grid of syllables, written to the right or downwards; the German meanings are the clues.
 - **R31.7** **Sortieren**: put 10 words one after another into one of 2–3 topics (Tiere, Essen, Küche …); after a wrong choice the meaning and the right topic are shown.
-- **R31.8** **Lückentext**: 8 sentences with a gap and their translation, four words to choose from, in the form they have in a sentence.
+- **R31.8** **Lückentext** for beginners: as long as no story (R31.9) has four words the learner knows, 8 sentences with a gap and their translation, four words to choose from, in the form they have in a sentence.
+- **R31.9** **Lückentext** (owner request, findings 7): a little story of 7–9 lines with 4–6 gaps, all of them words the learner has learned, and one bank with these words plus up to two that fit nowhere. The learner fills the gaps in any order and can take a word back; the next empty gap is marked by itself. The translation is hidden until asked for. "Prüfen" opens once every gap is full and shows right and wrong gaps (by colour and symbol, a wrong one with the right word), the translation and the pronunciation of every line. Stories the learner has not played come first, then the ones played longest ago.
 
 ## R32 Settings by topic (owner request, findings 6)
 

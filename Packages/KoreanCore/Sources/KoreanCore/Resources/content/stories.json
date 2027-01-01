@@ -1,0 +1,3779 @@
+{
+ "stories": [
+  {
+   "id": "katze",
+   "title": {
+    "de": "Die Katze in der Küche"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "우리 집에 고양이가 한 "
+      },
+      {
+       "text": "마리",
+       "item": "w.mari"
+      },
+      {
+       "text": " 있어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir haben eine Katze zu Hause."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "이름",
+       "item": "w.ireum"
+      },
+      {
+       "text": "은 김치예요."
+      }
+     ],
+     "translation": {
+      "de": "Sie heißt Kimchi."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "김치는 매일 "
+      },
+      {
+       "text": "부엌",
+       "item": "w.bueok"
+      },
+      {
+       "text": "에서 "
+      },
+      {
+       "text": "자요",
+       "item": "w.jada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Kimchi schläft jeden Tag in der Küche."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "어제 "
+      },
+      {
+       "text": "엄마",
+       "item": "w.eomma"
+      },
+      {
+       "text": "가 식탁에 "
+      },
+      {
+       "text": "생선",
+       "item": "w.saengseon"
+      },
+      {
+       "text": "을 놓았어요."
+      }
+     ],
+     "translation": {
+      "de": "Gestern hat Mama einen Fisch auf den Tisch gelegt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 잠깐 "
+      },
+      {
+       "text": "문",
+       "item": "w.mun"
+      },
+      {
+       "text": "을 열었어요."
+      }
+     ],
+     "translation": {
+      "de": "Dann hat sie kurz die Tür aufgemacht."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "오 분 후에 식탁에는 아무것도 "
+      },
+      {
+       "text": "없었어요",
+       "item": "w.eopda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Fünf Minuten später lag nichts mehr auf dem Tisch."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "김치는 "
+      },
+      {
+       "text": "의자",
+       "item": "w.uija"
+      },
+      {
+       "text": " 밑에서 웃고 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Kimchi saß unter dem Stuhl und grinste."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"김치야, "
+      },
+      {
+       "text": "맛있었어요",
+       "item": "w.masitda"
+      },
+      {
+       "text": "?\""
+      }
+     ],
+     "translation": {
+      "de": "„Na, Kimchi, hat es geschmeckt?“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "handy",
+   "title": {
+    "de": "Wo ist mein Handy?"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "오늘",
+       "item": "w.oneul"
+      },
+      {
+       "text": " 아침에 "
+      },
+      {
+       "text": "휴대폰",
+       "item": "w.hyudaepon"
+      },
+      {
+       "text": "이 없었어요."
+      }
+     ],
+     "translation": {
+      "de": "Heute Morgen war mein Handy weg."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "가방",
+       "item": "w.gabang"
+      },
+      {
+       "text": "에도 없고 "
+      },
+      {
+       "text": "침대",
+       "item": "w.chimdae"
+      },
+      {
+       "text": "에도 없었어요."
+      }
+     ],
+     "translation": {
+      "de": "Es war weder in der Tasche noch im Bett."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그래서 "
+      },
+      {
+       "text": "언니",
+       "item": "w.eonni"
+      },
+      {
+       "text": "한테 물어봤어요."
+      }
+     ],
+     "translation": {
+      "de": "Da habe ich meine große Schwester gefragt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"나는 "
+      },
+      {
+       "text": "몰라",
+       "item": "w.moreuda"
+      },
+      {
+       "text": "!\" 하고 대답했어요."
+      }
+     ],
+     "translation": {
+      "de": "„Keine Ahnung!“, antwortete sie."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 "
+      },
+      {
+       "text": "화장실",
+       "item": "w.hwajangsil"
+      },
+      {
+       "text": "에서 음악이 나왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber aus dem Bad kam Musik."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "문",
+       "item": "w.mun"
+      },
+      {
+       "text": "을 열었어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich machte die Tür auf."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "제 "
+      },
+      {
+       "text": "동생",
+       "item": "w.dongsaeng"
+      },
+      {
+       "text": "이 거기에서 게임을 하고 있었어요!"
+      }
+     ],
+     "translation": {
+      "de": "Mein kleiner Bruder saß da und spielte ein Spiel!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "조금",
+       "item": "w.jogeum"
+      },
+      {
+       "text": "만 더 할게요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Nur noch ein bisschen!“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "title": {
+    "de": "Scharf oder nicht scharf?"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "배고파요",
+       "item": "w.baegopeuda"
+      },
+      {
+       "text": ". 그래서 "
+      },
+      {
+       "text": "식당",
+       "item": "w.sikdang"
+      },
+      {
+       "text": "에 "
+      },
+      {
+       "text": "가요",
+       "item": "w.gada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ich habe Hunger. Also gehe ich ins Restaurant."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "여기는 아주 "
+      },
+      {
+       "text": "싸요",
+       "item": "w.ssada"
+      },
+      {
+       "text": ". 그래서 "
+      },
+      {
+       "text": "사람",
+       "item": "w.saram"
+      },
+      {
+       "text": "이 많아요."
+      }
+     ],
+     "translation": {
+      "de": "Hier ist es sehr billig. Darum sind viele Leute da."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "몇",
+       "item": "w.myeot"
+      },
+      {
+       "text": " 분이세요?\" \"혼자예요.\""
+      }
+     ],
+     "translation": {
+      "de": "„Wie viele Personen?“ – „Ich bin allein.“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 김치찌개하고 "
+      },
+      {
+       "text": "밥",
+       "item": "w.bap"
+      },
+      {
+       "text": "을 시켜요."
+      }
+     ],
+     "translation": {
+      "de": "Ich bestelle Kimchi-Eintopf und Reis."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "너무 매워요! "
+      },
+      {
+       "text": "물",
+       "item": "w.mul"
+      },
+      {
+       "text": "을 세 "
+      },
+      {
+       "text": "잔",
+       "item": "w.jan"
+      },
+      {
+       "text": " 마셔요."
+      }
+     ],
+     "translation": {
+      "de": "Das ist so scharf! Ich trinke drei Gläser Wasser."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "옆자리 "
+      },
+      {
+       "text": "아이",
+       "item": "w.ai"
+      },
+      {
+       "text": "가 저를 보고 웃어요."
+      }
+     ],
+     "translation": {
+      "de": "Das Kind neben mir sieht mich an und lacht."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"저는 이거 매일 "
+      },
+      {
+       "text": "먹어요",
+       "item": "w.meokda"
+      },
+      {
+       "text": "! 하나도 안 매워요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Ich esse das jeden Tag! Das ist überhaupt nicht scharf!“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kimbap",
+   "title": {
+    "de": "Kochen mit Oma"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "토요일",
+       "item": "w.toyoil"
+      },
+      {
+       "text": "에 "
+      },
+      {
+       "text": "할머니",
+       "item": "w.halmeoni"
+      },
+      {
+       "text": " 집에 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Samstag war ich bei Oma."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 같이 "
+      },
+      {
+       "text": "김밥",
+       "item": "w.gimbap"
+      },
+      {
+       "text": "을 만들었어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir haben zusammen Kimbap gemacht."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "밥 위에 "
+      },
+      {
+       "text": "계란",
+       "item": "w.gyeran"
+      },
+      {
+       "text": "하고 "
+      },
+      {
+       "text": "채소",
+       "item": "w.chaeso"
+      },
+      {
+       "text": "를 놓았어요."
+      }
+     ],
+     "translation": {
+      "de": "Auf den Reis kamen Ei und Gemüse."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 제 것은 너무 "
+      },
+      {
+       "text": "컸어요",
+       "item": "w.keuda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Aber meiner war viel zu groß."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"괜찮아. 입도 크니까!\""
+      }
+     ],
+     "translation": {
+      "de": "„Macht nichts. Dein Mund ist ja auch groß!“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "할아버지",
+       "item": "w.harabeoji"
+      },
+      {
+       "text": "는 다섯 "
+      },
+      {
+       "text": "개",
+       "item": "w.gae"
+      },
+      {
+       "text": "나 드셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Opa hat gleich fünf Stück gegessen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저녁에 "
+      },
+      {
+       "text": "어머니",
+       "item": "w.eomeoni"
+      },
+      {
+       "text": "한테 사진을 보냈어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Abend habe ich meiner Mutter ein Foto geschickt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "답장이 왔어요. \"내 것도 "
+      },
+      {
+       "text": "있어요",
+       "item": "w.itda"
+      },
+      {
+       "text": "?\""
+      }
+     ],
+     "translation": {
+      "de": "Die Antwort kam: „Ist für mich auch was da?“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "einkaufen",
+   "title": {
+    "de": "Zu teuer"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "어제 "
+      },
+      {
+       "text": "친구",
+       "item": "w.chingu"
+      },
+      {
+       "text": "를 "
+      },
+      {
+       "text": "만났어요",
+       "item": "w.mannada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Gestern habe ich eine Freundin getroffen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "가게",
+       "item": "w.gage"
+      },
+      {
+       "text": "에서 예쁜 "
+      },
+      {
+       "text": "옷",
+       "item": "w.ot"
+      },
+      {
+       "text": "을 봤어요."
+      }
+     ],
+     "translation": {
+      "de": "In einem Laden haben wir schöne Kleidung gesehen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 너무 "
+      },
+      {
+       "text": "비쌌어요",
+       "item": "w.bissada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Aber sie war viel zu teuer."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "돈",
+       "item": "w.don"
+      },
+      {
+       "text": "이 만 원밖에 없었어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich hatte nur zehntausend Won."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그래서 "
+      },
+      {
+       "text": "빵",
+       "item": "w.ppang"
+      },
+      {
+       "text": "만 두 개 "
+      },
+      {
+       "text": "샀어요",
+       "item": "w.sada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Also habe ich nur zwei Brötchen gekauft."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "공원에 앉아서 같이 "
+      },
+      {
+       "text": "커피",
+       "item": "w.keopi"
+      },
+      {
+       "text": "도 "
+      },
+      {
+       "text": "마셨어요",
+       "item": "w.masida"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Wir haben uns in den Park gesetzt und auch Kaffee getrunken."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "날씨가 정말 "
+      },
+      {
+       "text": "좋았어요",
+       "item": "w.jota"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Das Wetter war richtig schön."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "새 치마는 없지만 행복한 하루였어요."
+      }
+     ],
+     "translation": {
+      "de": "Kein neuer Rock, aber ein glücklicher Tag."
+     }
+    }
+   ]
+  },
+  {
+   "id": "zettel",
+   "title": {
+    "de": "Überall Zettel"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "저는 요즘 한국어를 "
+      },
+      {
+       "text": "배워요",
+       "item": "w.baeuda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ich lerne zurzeit Koreanisch."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "한글은 "
+      },
+      {
+       "text": "쉬워요",
+       "item": "w.swipda"
+      },
+      {
+       "text": ". 하지만 단어가 너무 "
+      },
+      {
+       "text": "많아요",
+       "item": "w.manta"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Hangul ist leicht. Aber es gibt so viele Wörter."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그래서 제 "
+      },
+      {
+       "text": "방",
+       "item": "w.bang"
+      },
+      {
+       "text": " 여기저기에 종이를 붙였어요."
+      }
+     ],
+     "translation": {
+      "de": "Darum habe ich überall in meinem Zimmer Zettel aufgehängt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "시계",
+       "item": "w.sigye"
+      },
+      {
+       "text": "에도, "
+      },
+      {
+       "text": "책상",
+       "item": "w.chaeksang"
+      },
+      {
+       "text": "에도, 거울에도!"
+      }
+     ],
+     "translation": {
+      "de": "An der Uhr, am Schreibtisch, am Spiegel!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저녁에 "
+      },
+      {
+       "text": "아빠",
+       "item": "w.appa"
+      },
+      {
+       "text": "가 집에 오셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Abend kam Papa nach Hause."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "종이를 다 "
+      },
+      {
+       "text": "읽고",
+       "item": "w.ikda"
+      },
+      {
+       "text": " 크게 웃으셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Er hat alle Zettel gelesen und laut gelacht."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 제 머리에도 하나 붙이셨어요. \""
+      },
+      {
+       "text": "학생",
+       "item": "w.haksaeng"
+      },
+      {
+       "text": "\"!"
+      }
+     ],
+     "translation": {
+      "de": "Und dann hat er mir auch einen an den Kopf geklebt: „Schüler“!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "verschlafen",
+   "title": {
+    "de": "Verschlafen"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "아침",
+       "item": "w.achim"
+      },
+      {
+       "text": "에 알람이 안 울렸어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Morgen hat der Wecker nicht geklingelt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 여덟 시에 "
+      },
+      {
+       "text": "일어났어요",
+       "item": "w.ireonada"
+      },
+      {
+       "text": ". 큰일이에요!"
+      }
+     ],
+     "translation": {
+      "de": "Ich bin um acht aufgewacht. Oh nein!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "얼굴",
+       "item": "w.eolgul"
+      },
+      {
+       "text": "도 안 씻고 뛰어나갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Ohne mir das Gesicht zu waschen, rannte ich los."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "하지만 "
+      },
+      {
+       "text": "버스",
+       "item": "w.beoseu"
+      },
+      {
+       "text": "는 벌써 "
+      },
+      {
+       "text": "떠났어요",
+       "item": "w.tteonada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Aber der Bus war schon weg."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그래서 "
+      },
+      {
+       "text": "택시",
+       "item": "w.taeksi"
+      },
+      {
+       "text": "를 탔어요."
+      }
+     ],
+     "translation": {
+      "de": "Also nahm ich ein Taxi."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "드디어 "
+      },
+      {
+       "text": "회사",
+       "item": "w.hoesa"
+      },
+      {
+       "text": "에 도착했어요."
+      }
+     ],
+     "translation": {
+      "de": "Endlich kam ich in der Firma an."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 불이 꺼져 있고 아무도 "
+      },
+      {
+       "text": "없었어요",
+       "item": "w.eopda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Aber das Licht war aus, und niemand war da."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "휴대폰을 봤어요. "
+      },
+      {
+       "text": "일요일",
+       "item": "w.iryoil"
+      },
+      {
+       "text": "이었어요!"
+      }
+     ],
+     "translation": {
+      "de": "Ich schaute aufs Handy. Es war Sonntag!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hund",
+   "title": {
+    "de": "Der Hund im Park"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "날씨",
+       "item": "w.nalssi"
+      },
+      {
+       "text": "가 좋아서 "
+      },
+      {
+       "text": "공원",
+       "item": "w.gongwon"
+      },
+      {
+       "text": "에 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Das Wetter war schön, also ging ich in den Park."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "의자에 "
+      },
+      {
+       "text": "앉아서",
+       "item": "w.anda"
+      },
+      {
+       "text": " 김밥을 꺼냈어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich setzte mich auf eine Bank und holte meinen Kimbap heraus."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그때 큰 개가 제 "
+      },
+      {
+       "text": "앞",
+       "item": "w.ap"
+      },
+      {
+       "text": "에 왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Da kam ein großer Hund zu mir."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "개는 제 김밥을 계속 "
+      },
+      {
+       "text": "봤어요",
+       "item": "w.boda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Er schaute die ganze Zeit meinen Kimbap an."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "무서워서",
+       "item": "w.museopda"
+      },
+      {
+       "text": " 하나를 "
+      },
+      {
+       "text": "줬어요",
+       "item": "w.juda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ich hatte Angst und gab ihm ein Stück."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "개는 금방 먹고 또 기다렸어요."
+      }
+     ],
+     "translation": {
+      "de": "Er fraß es sofort auf und wartete weiter."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "결국 저는 하나도 못 먹었어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Ende habe ich kein einziges gegessen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "하지만 새 "
+      },
+      {
+       "text": "친구",
+       "item": "w.chingu"
+      },
+      {
+       "text": "가 "
+      },
+      {
+       "text": "생겼어요",
+       "item": "w.saenggida"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Aber ich habe einen neuen Freund gefunden."
+     }
+    }
+   ]
+  },
+  {
+   "id": "flughafen",
+   "title": {
+    "de": "Eine Nacht am Flughafen"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "비행기는 "
+      },
+      {
+       "text": "내일",
+       "item": "w.naeil"
+      },
+      {
+       "text": " 떠나요. 하지만 저는 벌써 "
+      },
+      {
+       "text": "공항",
+       "item": "w.gonghang"
+      },
+      {
+       "text": "에 있어요."
+      }
+     ],
+     "translation": {
+      "de": "Das Flugzeug geht morgen. Aber ich bin schon am Flughafen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "호텔",
+       "item": "w.hotel"
+      },
+      {
+       "text": "은 비싸서 여기에서 잘 거예요."
+      }
+     ],
+     "translation": {
+      "de": "Das Hotel ist teuer, darum schlafe ich hier."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "밤",
+       "item": "w.bam"
+      },
+      {
+       "text": "에 한 할아버지가 제 "
+      },
+      {
+       "text": "옆",
+       "item": "w.yeop"
+      },
+      {
+       "text": "에 앉으셨어요."
+      }
+     ],
+     "translation": {
+      "de": "In der Nacht setzte sich ein alter Mann neben mich."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "어디",
+       "item": "w.eodi"
+      },
+      {
+       "text": "에 가요?\" \"서울에 가요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Wohin geht es?“ – „Nach Seoul!“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "처음",
+       "item": "w.cheoeum"
+      },
+      {
+       "text": "이에요?\" \"네!\""
+      }
+     ],
+     "translation": {
+      "de": "„Zum ersten Mal?“ – „Ja!“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "할아버지는 좋은 식당 "
+      },
+      {
+       "text": "이름",
+       "item": "w.ireum"
+      },
+      {
+       "text": "을 열 개 알려 주셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Er nannte mir die Namen von zehn guten Restaurants."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 제 "
+      },
+      {
+       "text": "손",
+       "item": "w.son"
+      },
+      {
+       "text": "에 귤을 하나 주셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Und er legte mir eine Mandarine in die Hand."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "한국이 벌써 "
+      },
+      {
+       "text": "좋아요",
+       "item": "w.jota"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Korea gefällt mir jetzt schon."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kuchen",
+   "title": {
+    "de": "Der Geburtstagskuchen"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "오늘은 "
+      },
+      {
+       "text": "아내",
+       "item": "w.anae"
+      },
+      {
+       "text": "의 생일이에요."
+      }
+     ],
+     "translation": {
+      "de": "Heute hat meine Frau Geburtstag."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "어제",
+       "item": "w.eoje"
+      },
+      {
+       "text": "까지 완전히 잊고 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich hatte es bis gestern völlig vergessen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "시장",
+       "item": "w.sijang"
+      },
+      {
+       "text": "에 가서 "
+      },
+      {
+       "text": "꽃",
+       "item": "w.kkot"
+      },
+      {
+       "text": "을 샀어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich ging auf den Markt und kaufte Blumen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 "
+      },
+      {
+       "text": "처음",
+       "item": "w.cheoeum"
+      },
+      {
+       "text": "으로 케이크를 "
+      },
+      {
+       "text": "만들었어요",
+       "item": "w.mandeulda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Und ich habe zum ersten Mal einen Kuchen gebacken."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "케이크는 돌처럼 무거웠어요."
+      }
+     ],
+     "translation": {
+      "de": "Der Kuchen war schwer wie ein Stein."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "하지만 한 입 먹고 크게 "
+      },
+      {
+       "text": "웃었어요",
+       "item": "w.utda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Aber sie aß einen Bissen und lachte laut."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"설탕이 아니고 소금을 "
+      },
+      {
+       "text": "넣었어요",
+       "item": "w.neotda"
+      },
+      {
+       "text": "?\""
+      }
+     ],
+     "translation": {
+      "de": "„Hast du Salz statt Zucker reingetan?“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "맛",
+       "item": "w.mat"
+      },
+      {
+       "text": "은 이상하지만 "
+      },
+      {
+       "text": "마음",
+       "item": "w.maeum"
+      },
+      {
+       "text": "은 최고예요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Der Geschmack ist seltsam, aber der Gedanke ist wunderbar!“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bibliothek",
+   "title": {
+    "de": "Lernen in der Bibliothek"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "시험",
+       "item": "w.siheom"
+      },
+      {
+       "text": " 때문에 "
+      },
+      {
+       "text": "도서관",
+       "item": "w.doseogwan"
+      },
+      {
+       "text": "에 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Wegen der Prüfung ging ich in die Bibliothek."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "자리가 없어서 한참 "
+      },
+      {
+       "text": "기다렸어요",
+       "item": "w.gidarida"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Es war kein Platz frei, und ich wartete lange."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "드디어 앉아서 "
+      },
+      {
+       "text": "책",
+       "item": "w.chaek"
+      },
+      {
+       "text": "을 폈어요."
+      }
+     ],
+     "translation": {
+      "de": "Endlich setzte ich mich und schlug das Buch auf."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "오 분 후에 "
+      },
+      {
+       "text": "눈",
+       "item": "w.nun"
+      },
+      {
+       "text": "이 감겼어요."
+      }
+     ],
+     "translation": {
+      "de": "Nach fünf Minuten fielen mir die Augen zu."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "꿈",
+       "item": "w.kkum"
+      },
+      {
+       "text": "에서 저는 백 점을 받았어요."
+      }
+     ],
+     "translation": {
+      "de": "Im Traum bekam ich hundert Punkte."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 누가 저를 "
+      },
+      {
+       "text": "불렀어요",
+       "item": "w.bureuda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Da rief mich jemand."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "학생",
+       "item": "w.haksaeng"
+      },
+      {
+       "text": ", 코를 너무 크게 골아요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Junger Mann, Sie schnarchen zu laut!“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "모두",
+       "item": "w.modu"
+      },
+      {
+       "text": "가 저를 보고 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Alle schauten mich an."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "이제 저는 "
+      },
+      {
+       "text": "집",
+       "item": "w.jip"
+      },
+      {
+       "text": "에서 공부해요."
+      }
+     ],
+     "translation": {
+      "de": "Jetzt lerne ich zu Hause."
+     }
+    }
+   ]
+  },
+  {
+   "id": "meer",
+   "title": {
+    "de": "Regen am Meer"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "버스",
+       "item": "w.beoseu"
+      },
+      {
+       "text": "를 타고 "
+      },
+      {
+       "text": "바다",
+       "item": "w.bada"
+      },
+      {
+       "text": "에 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir sind mit dem Bus ans Meer gefahren."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "하늘",
+       "item": "w.haneul"
+      },
+      {
+       "text": "이 파랗고 "
+      },
+      {
+       "text": "바람",
+       "item": "w.baram"
+      },
+      {
+       "text": "이 시원했어요."
+      }
+     ],
+     "translation": {
+      "de": "Der Himmel war blau und der Wind angenehm."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "신발",
+       "item": "w.sinbal"
+      },
+      {
+       "text": "을 벗고 뛰었어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich zog die Schuhe aus und rannte los."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 "
+      },
+      {
+       "text": "갑자기",
+       "item": "w.gapjagi"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "비",
+       "item": "w.bi"
+      },
+      {
+       "text": "가 왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber plötzlich regnete es."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우산도 없고 옷도 다 젖었어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir hatten keinen Schirm, und alles wurde nass."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 작은 "
+      },
+      {
+       "text": "가게",
+       "item": "w.gage"
+      },
+      {
+       "text": "로 뛰어 들어갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir rannten in einen kleinen Laden."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "주인 할머니가 따뜻한 "
+      },
+      {
+       "text": "차",
+       "item": "w.cha"
+      },
+      {
+       "text": "를 주셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Die alte Besitzerin gab uns warmen Tee."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"심심했는데 잘 왔어!\" 하고 "
+      },
+      {
+       "text": "웃으셨어요",
+       "item": "w.utda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "„Mir war schon langweilig, gut, dass ihr da seid!“, sagte sie und lachte."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그날은 정말 "
+      },
+      {
+       "text": "재미있었어요",
+       "item": "w.jaemiitda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Der Tag hat richtig Spaß gemacht."
+     }
+    }
+   ]
+  },
+  {
+   "id": "umzug",
+   "title": {
+    "de": "Die neue Wohnung"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "오늘 새 "
+      },
+      {
+       "text": "아파트",
+       "item": "w.apateu"
+      },
+      {
+       "text": "로 이사했어요."
+      }
+     ],
+     "translation": {
+      "de": "Heute sind wir in eine neue Wohnung gezogen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "친구들이 "
+      },
+      {
+       "text": "와서",
+       "item": "w.oda"
+      },
+      {
+       "text": " 무거운 "
+      },
+      {
+       "text": "물건",
+       "item": "w.mulgeon"
+      },
+      {
+       "text": "을 들어 줬어요."
+      }
+     ],
+     "translation": {
+      "de": "Freunde kamen und trugen die schweren Sachen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 엘리베이터가 고장 나서 십 "
+      },
+      {
+       "text": "층",
+       "item": "w.cheung"
+      },
+      {
+       "text": "까지 걸었어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber der Aufzug war kaputt, und wir liefen bis in den zehnten Stock."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "모두 "
+      },
+      {
+       "text": "다리",
+       "item": "w.dari"
+      },
+      {
+       "text": "가 아팠어요."
+      }
+     ],
+     "translation": {
+      "de": "Allen taten die Beine weh."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "식탁",
+       "item": "w.siktak"
+      },
+      {
+       "text": "이 없어서 상자 위에서 자장면을 먹었어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir hatten keinen Esstisch und aßen Jajangmyeon auf einem Karton."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저녁",
+       "item": "w.jeonyeok"
+      },
+      {
+       "text": "에 누가 "
+      },
+      {
+       "text": "문",
+       "item": "w.mun"
+      },
+      {
+       "text": "을 두드렸어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Abend klopfte jemand an die Tür."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "옆집 "
+      },
+      {
+       "text": "아주머니",
+       "item": "w.ajumeoni"
+      },
+      {
+       "text": "가 "
+      },
+      {
+       "text": "떡",
+       "item": "w.tteok"
+      },
+      {
+       "text": "을 주셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Die Frau von nebenan brachte uns Reiskuchen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"우리 집 개가 밤에 "
+      },
+      {
+       "text": "노래해요",
+       "item": "w.noraehada"
+      },
+      {
+       "text": ". 미안해요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Unser Hund singt nachts. Tut mir leid!“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fussball",
+   "title": {
+    "de": "Das kaputte Fenster"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "일요일",
+       "item": "w.iryoil"
+      },
+      {
+       "text": "마다 "
+      },
+      {
+       "text": "동생",
+       "item": "w.dongsaeng"
+      },
+      {
+       "text": "하고 "
+      },
+      {
+       "text": "축구",
+       "item": "w.chukgu"
+      },
+      {
+       "text": "를 해요."
+      }
+     ],
+     "translation": {
+      "de": "Jeden Sonntag spiele ich mit meinem kleinen Bruder Fußball."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "오늘은 "
+      },
+      {
+       "text": "공",
+       "item": "w.gong"
+      },
+      {
+       "text": "이 너무 높이 날아갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Heute flog der Ball zu hoch."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "이웃집 "
+      },
+      {
+       "text": "창문",
+       "item": "w.changmun"
+      },
+      {
+       "text": "이 깨졌어요!"
+      }
+     ],
+     "translation": {
+      "de": "Das Fenster der Nachbarn ging kaputt!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "빨리",
+       "item": "w.ppalri"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "나무",
+       "item": "w.namu"
+      },
+      {
+       "text": " 뒤에 숨었어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir versteckten uns schnell hinter einem Baum."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "무서운 "
+      },
+      {
+       "text": "아저씨",
+       "item": "w.ajeossi"
+      },
+      {
+       "text": "가 밖으로 나왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Ein grimmiger Mann kam heraus."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 \"정말 "
+      },
+      {
+       "text": "죄송합니다",
+       "item": "w.joesonghada"
+      },
+      {
+       "text": "\" 하고 말했어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir sagten: „Entschuldigen Sie bitte vielmals.“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 그분은 "
+      },
+      {
+       "text": "웃으면서",
+       "item": "w.utda"
+      },
+      {
+       "text": " 대답했어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber er antwortete lachend:"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"나도 옛날에 많이 깼어. "
+      },
+      {
+       "text": "같이",
+       "item": "w.gati"
+      },
+      {
+       "text": " 해도 돼?\""
+      }
+     ],
+     "translation": {
+      "de": "„Ich habe früher auch viele zerbrochen. Darf ich mitmachen?“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oma-handy",
+   "title": {
+    "de": "Oma und das neue Handy"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "할머니가 새 "
+      },
+      {
+       "text": "휴대폰",
+       "item": "w.hyudaepon"
+      },
+      {
+       "text": "을 사셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Oma hat sich ein neues Handy gekauft."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 두 시간 동안 "
+      },
+      {
+       "text": "설명했어요",
+       "item": "w.seolmyeonghada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ich habe es ihr zwei Stunden lang erklärt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "할머니는 "
+      },
+      {
+       "text": "안경",
+       "item": "w.angyeong"
+      },
+      {
+       "text": "을 쓰고 열심히 들으셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Oma setzte die Brille auf und hörte fleißig zu."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "다음",
+       "item": "w.daeum"
+      },
+      {
+       "text": " 날 할머니한테서 "
+      },
+      {
+       "text": "사진",
+       "item": "w.sajin"
+      },
+      {
+       "text": "이 왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Am nächsten Tag kam ein Foto von Oma."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "할머니의 "
+      },
+      {
+       "text": "귀",
+       "item": "w.gwi"
+      },
+      {
+       "text": "만 보였어요."
+      }
+     ],
+     "translation": {
+      "de": "Man sah nur ihr Ohr."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "일주일",
+       "item": "w.iljuil"
+      },
+      {
+       "text": " 후에 또 메시지가 왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Eine Woche später kam wieder eine Nachricht."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"나 지금 "
+      },
+      {
+       "text": "게임",
+       "item": "w.geim"
+      },
+      {
+       "text": " 중이야. "
+      },
+      {
+       "text": "나중",
+       "item": "w.najung"
+      },
+      {
+       "text": "에 전화해!\""
+      }
+     ],
+     "translation": {
+      "de": "„Ich spiele gerade. Ruf später an!“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "이제 할머니는 저보다 더 "
+      },
+      {
+       "text": "바쁘세요",
+       "item": "w.bappeuda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Jetzt ist Oma beschäftigter als ich."
+     }
+    }
+   ]
+  },
+  {
+   "id": "berg",
+   "title": {
+    "de": "Sport auf dem Berg"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "저는 오늘부터 "
+      },
+      {
+       "text": "건강",
+       "item": "w.geongang"
+      },
+      {
+       "text": "을 위해 운동해요."
+      }
+     ],
+     "translation": {
+      "de": "Ab heute mache ich Sport, für meine Gesundheit."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "일찍",
+       "item": "w.iljjik"
+      },
+      {
+       "text": " 일어나서 "
+      },
+      {
+       "text": "산",
+       "item": "w.san"
+      },
+      {
+       "text": "에 올라갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich stand früh auf und stieg auf den Berg."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "한 시간 후에 "
+      },
+      {
+       "text": "배",
+       "item": "w.bae-2"
+      },
+      {
+       "text": "가 너무 고팠어요."
+      }
+     ],
+     "translation": {
+      "de": "Nach einer Stunde hatte ich großen Hunger."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 위에 작은 "
+      },
+      {
+       "text": "식당",
+       "item": "w.sikdang"
+      },
+      {
+       "text": "이 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Und oben war ein kleines Restaurant."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 파전을 세 장이나 "
+      },
+      {
+       "text": "먹었어요",
+       "item": "w.meokda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ich aß gleich drei Lauchpfannkuchen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "시원한 "
+      },
+      {
+       "text": "주스",
+       "item": "w.juseu"
+      },
+      {
+       "text": "도 마셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Dazu trank ich kühlen Saft."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "내려올 "
+      },
+      {
+       "text": "때",
+       "item": "w.ttae"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "바지",
+       "item": "w.baji"
+      },
+      {
+       "text": "가 안 잠겼어요."
+      }
+     ],
+     "translation": {
+      "de": "Beim Abstieg ging die Hose nicht mehr zu."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "운동은 정말 "
+      },
+      {
+       "text": "힘들어요",
+       "item": "w.himdeulda"
+      },
+      {
+       "text": "!"
+      }
+     ],
+     "translation": {
+      "de": "Sport ist wirklich anstrengend!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "내일은 "
+      },
+      {
+       "text": "집",
+       "item": "w.jip"
+      },
+      {
+       "text": "에서 쉴 거예요."
+      }
+     ],
+     "translation": {
+      "de": "Morgen ruhe ich mich zu Hause aus."
+     }
+    }
+   ]
+  },
+  {
+   "id": "geldbeutel",
+   "title": {
+    "de": "Der verlorene Geldbeutel"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "지하철에서 "
+      },
+      {
+       "text": "지갑",
+       "item": "w.jigap"
+      },
+      {
+       "text": "을 잃어버렸어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich habe in der U-Bahn meinen Geldbeutel verloren."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "돈하고 "
+      },
+      {
+       "text": "카드",
+       "item": "w.kadeu"
+      },
+      {
+       "text": "하고 가족사진이 들어 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Darin waren Geld, Karten und ein Familienfoto."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "너무 "
+      },
+      {
+       "text": "슬퍼서",
+       "item": "w.seulpeuda"
+      },
+      {
+       "text": " 밥도 못 먹었어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich war so traurig, dass ich nichts essen konnte."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 "
+      },
+      {
+       "text": "저녁",
+       "item": "w.jeonyeok"
+      },
+      {
+       "text": "에 "
+      },
+      {
+       "text": "전화",
+       "item": "w.jeonhwa"
+      },
+      {
+       "text": "가 왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber am Abend klingelte das Telefon."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\""
+      },
+      {
+       "text": "여보세요",
+       "item": "w.yeoboseyo"
+      },
+      {
+       "text": "? 혹시 뭐 잃어버리셨어요?\""
+      }
+     ],
+     "translation": {
+      "de": "„Hallo? Haben Sie vielleicht etwas verloren?“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "한 "
+      },
+      {
+       "text": "여학생",
+       "item": "w.yeohaksaeng"
+      },
+      {
+       "text": "이 "
+      },
+      {
+       "text": "역",
+       "item": "w.yeok"
+      },
+      {
+       "text": "에서 기다리고 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Eine Schülerin wartete am Bahnhof auf mich."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "다 그대로 있었어요. 저는 정말 "
+      },
+      {
+       "text": "고마웠어요",
+       "item": "w.gomapda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Alles war noch da. Ich war so dankbar."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그래서 제가 떡볶이를 "
+      },
+      {
+       "text": "샀어요",
+       "item": "w.sada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Dafür habe ich ihr Tteokbokki gekauft."
+     }
+    }
+   ]
+  },
+  {
+   "id": "schneemann",
+   "title": {
+    "de": "Papas Hut"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "겨울",
+       "item": "w.gyeoul"
+      },
+      {
+       "text": " 아침이에요. "
+      },
+      {
+       "text": "밖",
+       "item": "w.bak"
+      },
+      {
+       "text": "이 하얘요."
+      }
+     ],
+     "translation": {
+      "de": "Es ist ein Wintermorgen. Draußen ist alles weiß."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "아이들이 "
+      },
+      {
+       "text": "눈",
+       "item": "w.nun-2"
+      },
+      {
+       "text": "으로 큰 사람을 만들어요."
+      }
+     ],
+     "translation": {
+      "de": "Die Kinder bauen aus Schnee einen großen Mann."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "코",
+       "item": "w.ko"
+      },
+      {
+       "text": "는 당근이고 "
+      },
+      {
+       "text": "입",
+       "item": "w.ip"
+      },
+      {
+       "text": "은 나뭇잎이에요."
+      }
+     ],
+     "translation": {
+      "de": "Die Nase ist eine Karotte, der Mund ein Blatt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 아빠의 "
+      },
+      {
+       "text": "모자",
+       "item": "w.moja"
+      },
+      {
+       "text": "도 씌워 줬어요."
+      }
+     ],
+     "translation": {
+      "de": "Und sie haben ihm Papas Hut aufgesetzt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "아빠는 한 시간 동안 "
+      },
+      {
+       "text": "찾았어요",
+       "item": "w.chatda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Papa hat eine Stunde lang gesucht."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "오후",
+       "item": "w.ohu"
+      },
+      {
+       "text": "에 "
+      },
+      {
+       "text": "해",
+       "item": "w.hae"
+      },
+      {
+       "text": "가 나왔어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Nachmittag kam die Sonne heraus."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "큰 사람은 점점 "
+      },
+      {
+       "text": "작아졌어요",
+       "item": "w.jakda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Der große Mann wurde immer kleiner."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "다음",
+       "item": "w.daeum"
+      },
+      {
+       "text": " 날 아빠는 물속에서 당근을 찾으셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Am nächsten Tag fand Papa in der Pfütze eine Karotte."
+     }
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "title": {
+    "de": "Die Überraschung"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "오늘은 "
+      },
+      {
+       "text": "언니",
+       "item": "w.eonni"
+      },
+      {
+       "text": "의 생일이에요."
+      }
+     ],
+     "translation": {
+      "de": "Heute hat meine große Schwester Geburtstag."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "불",
+       "item": "w.bul"
+      },
+      {
+       "text": "을 "
+      },
+      {
+       "text": "끄고",
+       "item": "w.kkeuda"
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "거실",
+       "item": "w.geosil"
+      },
+      {
+       "text": "에 숨었어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir machten das Licht aus und versteckten uns im Wohnzimmer."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "선물",
+       "item": "w.seonmul"
+      },
+      {
+       "text": "은 "
+      },
+      {
+       "text": "소파",
+       "item": "w.sopa"
+      },
+      {
+       "text": " 뒤에 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Das Geschenk lag hinter dem Sofa."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "드디어 누가 "
+      },
+      {
+       "text": "들어왔어요",
+       "item": "w.deuleooda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Endlich kam jemand herein."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"생일 "
+      },
+      {
+       "text": "축하해요",
+       "item": "w.chukhahada"
+      },
+      {
+       "text": "!\" 모두 크게 외쳤어요."
+      }
+     ],
+     "translation": {
+      "de": "„Alles Gute zum Geburtstag!“, riefen alle laut."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 피자 배달 "
+      },
+      {
+       "text": "아저씨",
+       "item": "w.ajeossi"
+      },
+      {
+       "text": "였어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber es war der Pizzabote."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그분은 "
+      },
+      {
+       "text": "놀랐지만",
+       "item": "w.nolrada"
+      },
+      {
+       "text": " 아주 기뻐했어요."
+      }
+     ],
+     "translation": {
+      "de": "Er erschrak, freute sich aber sehr."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"사실 제 생일도 오늘이에요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Ich habe heute nämlich auch Geburtstag!“"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ausflug",
+   "title": {
+    "de": "Der Klassenausflug"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "봄",
+       "item": "w.bom"
+      },
+      {
+       "text": "이 왔어요. 우리 "
+      },
+      {
+       "text": "반",
+       "item": "w.ban-2"
+      },
+      {
+       "text": "은 "
+      },
+      {
+       "text": "소풍",
+       "item": "w.sopung"
+      },
+      {
+       "text": "을 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Der Frühling war da. Unsere Klasse machte einen Ausflug."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "선생님",
+       "item": "w.seonsaengnim"
+      },
+      {
+       "text": "은 빨간 모자를 쓰셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Die Lehrerin trug einen roten Hut."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그래서 멀리서도 잘 보였어요."
+      }
+     ],
+     "translation": {
+      "de": "Darum sah man sie schon von Weitem."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "꽃",
+       "item": "w.kkot"
+      },
+      {
+       "text": "을 보고 "
+      },
+      {
+       "text": "노래",
+       "item": "w.norae"
+      },
+      {
+       "text": "를 불렀어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir schauten uns Blumen an und sangen Lieder."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "점심",
+       "item": "w.jeomsim"
+      },
+      {
+       "text": "에는 도시락을 열었어요."
+      }
+     ],
+     "translation": {
+      "de": "Mittags packten wir unser Essen aus."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그때 까만 "
+      },
+      {
+       "text": "새",
+       "item": "w.sae-2"
+      },
+      {
+       "text": "가 와서 제 "
+      },
+      {
+       "text": "김밥",
+       "item": "w.gimbap"
+      },
+      {
+       "text": "을 가져갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Da kam ein schwarzer Vogel und schnappte sich meinen Kimbap."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 빨간 모자도 가져갔어요!"
+      }
+     ],
+     "translation": {
+      "de": "Und dann nahm er auch noch den roten Hut mit!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "너무",
+       "item": "w.neomu"
+      },
+      {
+       "text": " 웃어서 "
+      },
+      {
+       "text": "배",
+       "item": "w.bae-2"
+      },
+      {
+       "text": "가 아팠어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir lachten so sehr, dass uns der Bauch wehtat."
+     }
+    }
+   ]
+  },
+  {
+   "id": "wettbewerb",
+   "title": {
+    "de": "Der Kochwettbewerb"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "우리 "
+      },
+      {
+       "text": "동네",
+       "item": "w.dongne"
+      },
+      {
+       "text": "에서 요리 "
+      },
+      {
+       "text": "대회",
+       "item": "w.daehoe"
+      },
+      {
+       "text": "가 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "In unserem Viertel gab es einen Kochwettbewerb."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "삼촌은 "
+      },
+      {
+       "text": "특별",
+       "item": "w.teukbyeol"
+      },
+      {
+       "text": "한 라면을 준비했어요."
+      }
+     ],
+     "translation": {
+      "de": "Mein Onkel bereitete besondere Nudeln vor."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "재료",
+       "item": "w.jaeryo"
+      },
+      {
+       "text": "는 계란, 치즈, 그리고 바나나였어요!"
+      }
+     ],
+     "translation": {
+      "de": "Die Zutaten waren Ei, Käse und Banane!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "사람들의 "
+      },
+      {
+       "text": "표정",
+       "item": "w.pyojeong"
+      },
+      {
+       "text": "이 이상했어요."
+      }
+     ],
+     "translation": {
+      "de": "Die Leute machten komische Gesichter."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "한 할머니가 먼저 "
+      },
+      {
+       "text": "숟가락",
+       "item": "w.sutgarak"
+      },
+      {
+       "text": "을 드셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Eine alte Frau nahm als Erste den Löffel."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "모두 조용히 "
+      },
+      {
+       "text": "기다렸어요",
+       "item": "w.gidarida"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Alle warteten still."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"이 "
+      },
+      {
+       "text": "맛",
+       "item": "w.mat"
+      },
+      {
+       "text": "은… "
+      },
+      {
+       "text": "최고",
+       "item": "w.choego"
+      },
+      {
+       "text": "예요!\""
+      }
+     ],
+     "translation": {
+      "de": "„Dieser Geschmack ist … spitze!“"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "결국",
+       "item": "w.gyeolguk"
+      },
+      {
+       "text": " 삼촌은 일 등을 했어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Ende wurde mein Onkel Erster."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 아무도 두 "
+      },
+      {
+       "text": "번째",
+       "item": "w.beonjjae"
+      },
+      {
+       "text": " 그릇은 안 먹었어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber niemand aß eine zweite Schüssel."
+     }
+    }
+   ]
+  },
+  {
+   "id": "erster-tag",
+   "title": {
+    "de": "Der erste Arbeitstag"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "오늘은 새 "
+      },
+      {
+       "text": "직장",
+       "item": "w.jikjang"
+      },
+      {
+       "text": "의 첫날이에요."
+      }
+     ],
+     "translation": {
+      "de": "Heute ist mein erster Tag am neuen Arbeitsplatz."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "저는 "
+      },
+      {
+       "text": "양복",
+       "item": "w.yangbok"
+      },
+      {
+       "text": "을 입고 "
+      },
+      {
+       "text": "넥타이",
+       "item": "w.nektai"
+      },
+      {
+       "text": "를 맸어요."
+      }
+     ],
+     "translation": {
+      "de": "Ich trug einen Anzug und band mir eine Krawatte um."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "사무실",
+       "item": "w.samusil"
+      },
+      {
+       "text": "에 들어가서 크게 "
+      },
+      {
+       "text": "인사했어요",
+       "item": "w.insahada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ich ging ins Büro und grüßte laut."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 모두 "
+      },
+      {
+       "text": "청바지",
+       "item": "w.cheongbaji"
+      },
+      {
+       "text": "를 입고 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber alle trugen Jeans."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "사장",
+       "item": "w.sajang"
+      },
+      {
+       "text": "님은 운동화를 신고 계셨어요."
+      }
+     ],
+     "translation": {
+      "de": "Der Chef trug Turnschuhe."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "\"혹시 "
+      },
+      {
+       "text": "결혼식",
+       "item": "w.gyeolhonsik"
+      },
+      {
+       "text": "에 가세요?\" 하고 물으셨어요."
+      }
+     ],
+     "translation": {
+      "de": "„Gehen Sie etwa auf eine Hochzeit?“, fragte er."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "제 "
+      },
+      {
+       "text": "얼굴",
+       "item": "w.eolgul"
+      },
+      {
+       "text": "이 빨개졌어요."
+      }
+     ],
+     "translation": {
+      "de": "Mein Gesicht wurde rot."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "다음",
+       "item": "w.daeum"
+      },
+      {
+       "text": " 날 저는 티셔츠를 입고 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "Am nächsten Tag ging ich im T-Shirt hin."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 그날은 중요한 "
+      },
+      {
+       "text": "회의",
+       "item": "w.hoeui"
+      },
+      {
+       "text": "가 있었어요!"
+      }
+     ],
+     "translation": {
+      "de": "Aber an dem Tag war eine wichtige Sitzung!"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dorf",
+   "title": {
+    "de": "Ein Dorf ohne Internet"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "우리는 작은 "
+      },
+      {
+       "text": "마을",
+       "item": "w.maeul"
+      },
+      {
+       "text": "에서 "
+      },
+      {
+       "text": "휴일",
+       "item": "w.hyuil"
+      },
+      {
+       "text": "을 보냈어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir verbrachten die Feiertage in einem kleinen Dorf."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "거기에는 인터넷이 없었어요."
+      }
+     ],
+     "translation": {
+      "de": "Dort gab es kein Internet."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "처음",
+       "item": "w.cheoeum"
+      },
+      {
+       "text": "에는 정말 "
+      },
+      {
+       "text": "심심했어요",
+       "item": "w.simsimhada"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Am Anfang war uns richtig langweilig."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그런데 밤에 "
+      },
+      {
+       "text": "하늘",
+       "item": "w.haneul"
+      },
+      {
+       "text": "을 보고 깜짝 놀랐어요."
+      }
+     ],
+     "translation": {
+      "de": "Aber nachts sahen wir zum Himmel und staunten."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "별",
+       "item": "w.byeol"
+      },
+      {
+       "text": "이 너무 많았어요!"
+      }
+     ],
+     "translation": {
+      "de": "Da waren so viele Sterne!"
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "아침에는 "
+      },
+      {
+       "text": "닭",
+       "item": "w.dak"
+      },
+      {
+       "text": "이 우리를 깨웠어요."
+      }
+     ],
+     "translation": {
+      "de": "Am Morgen weckte uns der Hahn."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "우리는 "
+      },
+      {
+       "text": "강",
+       "item": "w.gang"
+      },
+      {
+       "text": "에서 수영하고 "
+      },
+      {
+       "text": "딸기",
+       "item": "w.ttalgi"
+      },
+      {
+       "text": "를 땄어요."
+      }
+     ],
+     "translation": {
+      "de": "Wir schwammen im Fluss und pflückten Erdbeeren."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "이틀 동안 아무도 "
+      },
+      {
+       "text": "휴대폰",
+       "item": "w.hyudaepon"
+      },
+      {
+       "text": "을 안 봤어요."
+      }
+     ],
+     "translation": {
+      "de": "Zwei Tage lang schaute niemand aufs Handy."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "집에 "
+      },
+      {
+       "text": "돌아오니까",
+       "item": "w.dolaoda"
+      },
+      {
+       "text": " 메시지가 이백 개 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Als wir nach Hause kamen, hatten wir zweihundert Nachrichten."
+     }
+    }
+   ]
+  },
+  {
+   "id": "affe",
+   "title": {
+    "de": "Der Affe im Supermarkt"
+   },
+   "lines": [
+    {
+     "ko": [
+      {
+       "text": "뉴스",
+       "item": "w.nyuseu"
+      },
+      {
+       "text": "에서 이상한 이야기를 들었어요."
+      }
+     ],
+     "translation": {
+      "de": "In den Nachrichten hörte ich eine seltsame Geschichte."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "원숭이 한 마리가 동물원에서 "
+      },
+      {
+       "text": "나왔어요",
+       "item": "w.naoda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Ein Affe ist aus dem Zoo entwischt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "경찰",
+       "item": "w.gyeongchal"
+      },
+      {
+       "text": "이 하루 종일 "
+      },
+      {
+       "text": "찾았지만",
+       "item": "w.chatda"
+      },
+      {
+       "text": " 없었어요."
+      }
+     ],
+     "translation": {
+      "de": "Die Polizei suchte ihn den ganzen Tag, aber vergeblich."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그날 "
+      },
+      {
+       "text": "저녁",
+       "item": "w.jeonyeok"
+      },
+      {
+       "text": "에 저는 "
+      },
+      {
+       "text": "슈퍼마켓",
+       "item": "w.syupeomaket"
+      },
+      {
+       "text": "에 갔어요."
+      }
+     ],
+     "translation": {
+      "de": "An dem Abend ging ich in den Supermarkt."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "과일",
+       "item": "w.gwail"
+      },
+      {
+       "text": " 앞에 누가 모자를 쓰고 서 있었어요."
+      }
+     ],
+     "translation": {
+      "de": "Vor dem Obst stand jemand mit Hut."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그 "
+      },
+      {
+       "text": "손님",
+       "item": "w.sonnim"
+      },
+      {
+       "text": "은 "
+      },
+      {
+       "text": "바나나",
+       "item": "w.banana"
+      },
+      {
+       "text": "를 열 개나 샀어요."
+      }
+     ],
+     "translation": {
+      "de": "Dieser Kunde kaufte gleich zehn Bananen."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "그리고 저한테 손을 "
+      },
+      {
+       "text": "흔들었어요",
+       "item": "w.heundeulda"
+      },
+      {
+       "text": "."
+      }
+     ],
+     "translation": {
+      "de": "Und er winkte mir zu."
+     }
+    },
+    {
+     "ko": [
+      {
+       "text": "아주 "
+      },
+      {
+       "text": "친절한",
+       "item": "w.chinjeolhada"
+      },
+      {
+       "text": " 원숭이였어요."
+      }
+     ],
+     "translation": {
+      "de": "Es war ein sehr freundlicher Affe."
+     }
+    }
+   ]
+  }
+ ]
+}

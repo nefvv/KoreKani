@@ -46,6 +46,17 @@ python3 scripts/content/apply_examples.py           # puts them into the drafts;
 `swift test --filter ExampleHighlighterTests` tells whether the word is found in each sentence. Done: levels
 1–30. New syllables must exist in all bundled fonts (`KoreanFontRenderingTests`).
 
+## Stories for "Lückentext"
+
+`stories.txt` holds the little stories of the game (spec R31.9); the format is explained at the top of `build_stories.py`. Mark 8–11
+words per story that can become gaps, mostly from the first 30 levels, each only once. Then:
+
+```sh
+python3 scripts/content/build_stories.py      # writes stories.json, stops on unknown or ambiguous words
+```
+
+Run it again when a marked word's `id` or `korean` changes. A new story needs a new id: played stories are remembered by it.
+
 ## Drafting one level
 
 Input: the output of `slice N` plus the ids/meanings of all shipped items (for overlaps).

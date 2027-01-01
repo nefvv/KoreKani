@@ -44,6 +44,7 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         static let koreanFont = "settings.koreanFont"
         static let vacationStart = "settings.vacationStart"
         static let practiceDays = "state.practiceDays"
+        static let playedStories = "state.playedStories"
         static let vacationPeriods = "state.vacationPeriods"
         static let lockEnabled = "settings.lockEnabled"
         static let lockStartMinutes = "settings.lockStartMinutes"
@@ -298,6 +299,17 @@ enum KoreanInputMode: String, CaseIterable, Sendable {
         }
         set {
             withMutation(keyPath: \.practiceDays) { defaults.set(newValue, forKey: Key.practiceDays) }
+        }
+    }
+
+    /// Stories of "Lückentext" the learner has played, the latest last (R31.9). Cleared by a progress reset.
+    var playedStories: [String] {
+        get {
+            access(keyPath: \.playedStories)
+            return defaults.stringArray(forKey: Key.playedStories) ?? []
+        }
+        set {
+            withMutation(keyPath: \.playedStories) { defaults.set(newValue, forKey: Key.playedStories) }
         }
     }
 

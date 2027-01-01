@@ -30,8 +30,8 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence (levels 1–30: rewritten as small scenes) |
 | App version | **0.2.0** (build 1) |
 | Content version | 1.1.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
-| Logic tests (KoreanCore, `swift test`) | **506** ✅ |
-| App unit tests | **320** ✅ |
+| Logic tests (KoreanCore, `swift test`) | **514** ✅ |
+| App unit tests | **322** ✅ |
 | UI tests (Simulator, end-to-end, accessibility audit) | **72** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
@@ -64,7 +64,7 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Mascot Kani, a flower crab: walks along the progress bar, sleeps on Home when nothing is due (can be turned off) | ✅ built, owner check open |
 | Sounds and vibration for right, wrong, taps and finished sessions (each can be turned off), by default also on a muted iPhone | ✅ built, device check open |
 | Gap sentences ("Lückensätze"): some Korean answers are asked inside the example sentence | ✅ built, owner check open |
-| Tab "Spiele": Buchstabenrätsel, Wortsalat, Sortieren, Lückentext; open after 10 reviews a day, change no stages, collect "Blüten" | ✅ built, owner check open |
+| Tab "Spiele": Buchstabenrätsel, Wortsalat, Sortieren, Lückentext (24 little stories); open after 10 reviews a day, change no stages, collect "Blüten" | ✅ built, owner check open |
 | Checks that need a person or a real device | 🟡 open (see below) |
 | Lern-Sperre light: a Kurzbefehle automation sends chosen apps to KoreKani until the day's goal is met; emergency password | ✅ built, device check open |
 | Lern-Sperre with the Screen Time API: real lock screen for all other apps (needs a paid developer account) | ⏳ planned (spec R20) |

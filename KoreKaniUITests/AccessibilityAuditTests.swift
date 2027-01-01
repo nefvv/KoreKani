@@ -89,6 +89,19 @@ final class AccessibilityAuditTests: XCTestCase {
             card.tap()
             XCTAssertTrue(app.buttons["Beenden"].firstMatch.waitForExistence(timeout: 10))
             try audit(app, "\(name)-\(game)", types)
+            if game == "game-cloze" {
+                // The checked story (R31.9): right and wrong gaps, translation, speaker buttons.
+                let check = app.buttons["Prüfen"].firstMatch
+                for _ in 0..<20 where !check.isEnabled {
+                    let word = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'game-option'")).firstMatch
+                    // At the largest text size the words stand in the story, maybe still behind "Prüfen".
+                    for _ in 0..<6 where word.frame.maxY > check.frame.minY { app.swipeUp(velocity: .slow) }
+                    word.tap()
+                }
+                check.tap()
+                XCTAssertTrue(app.buttons["Weiter"].firstMatch.waitForExistence(timeout: 10))
+                try audit(app, "\(name)-\(game)-checked", types)
+            }
             app.buttons["Beenden"].firstMatch.tap()
         }
     }
@@ -379,6 +392,13 @@ final class AccessibilityAuditTests: XCTestCase {
             // Large navigation titles in the forced-dark design are white on #0D0B1E (checked in
             // ThemeContrastTests); the audit mis-samples the title's scroll-edge blur.
             if element.elementType == .staticText, ["Start", "Wörter", "Spiele", "Einstellungen"].contains(label), frame.minY < 200 { return true }
+        }
+        // The story of "Lückentext" scrolls behind the words and the button at the bottom: a line cut off there.
+        if type == .contrast, currentScreen.contains("game-cloze") {
+            let words = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'game-option'")).firstMatch
+            let bar = [words, app.buttons["Prüfen"].firstMatch, app.buttons["Weiter"].firstMatch]
+                .filter(\.exists).map(\.frame.minY).min() ?? .infinity
+            if frame.minY < bar, frame.maxY > bar - 24 { return true }
         }
         // Word detail at default size: the lower List rows (progress section, synonyms footer) are reported
         // as not scaling because the audit's own size change reflows the lazy List. The same screen

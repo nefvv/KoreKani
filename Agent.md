@@ -1,7 +1,7 @@
 # Agent.md — handover for the next agent
 
 Read this first, then `specs/README.md` (reading order of the spec) and `docs/APP_CONVENTIONS.md`
-(how app code is organised). State as of 2026-12-31. App version 0.2.0 (build 1).
+(how app code is organised). State as of 2027-01-01. App version 0.2.0 (build 1).
 
 ## What this is
 
@@ -92,7 +92,10 @@ add a row for every new one.
   session), "Natürliche Stimmen" (`VoiceGuideView`; iPhones without a downloaded voice only have a robotic male one), eight pastel
   designs (`PastelSeasonThemes.swift`), twelve fonts (33 MB). Example sentences are rewritten as small scenes: levels 1–30 are done,
   31–100 open; how to: `scripts/content/README.md` ("Rewriting example sentences"). Built inline, checked with tests and screenshots.
-- Tests: 506 in KoreanCore (`swift test`), 320 app unit tests, 72 UI tests (about 45 min) (end-to-end
+- Phase 22 (2027-01-01, findings 7, spec R31.8 changed, R31.9, design §23): "Lückentext" is a little story with several gaps and a word bank
+  (`StoryRound`, `StoryGameView`, `FlowLayout`; 24 stories in `scripts/content/stories.txt`, built by `build_stories.py`); single sentences
+  (`ClozeRound`) only while no story fits the learner's words. Built inline.
+- Tests: 514 in KoreanCore (`swift test`), 322 app unit tests, 72 UI tests (about 45 min) (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).

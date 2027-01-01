@@ -1,7 +1,8 @@
 import KoreanCore
 import SwiftUI
 
-/// "Lückentext" (R31.8): a sentence with a gap, its translation and four words to choose from.
+/// "Lückentext": a little story with several gaps (R31.9, `StoryGameView`). Learners whose words fill no
+/// story yet get single sentences with a gap, its translation and four words to choose from (R31.8).
 struct ClozeGameView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.feedbackPlayer) private var feedback
@@ -12,7 +13,7 @@ struct ClozeGameView: View {
 
     var body: some View {
         SessionContainer(
-            progress: game.round?.progress ?? 0, onEnd: { dismiss() }, mood: game.mood, showsSpeedMode: false
+            progress: game.progress, onEnd: { dismiss() }, mood: game.mood, showsSpeedMode: false
         ) {
             content
         }
@@ -30,7 +31,21 @@ struct ClozeGameView: View {
     }
 
     @ViewBuilder private var content: some View {
-        if let round = game.round {
+        if let story = game.story {
+            if game.showsStorySummary {
+                GameSummaryView(
+                    kind: .cloze, blossoms: story.blossoms,
+                    detail: Text("games.story.detail \(story.correctCount) \(story.gaps.count)", tableName: "Games"),
+                    words: story.gaps.map(\.item), onAgain: { game.deal(model) }, onDone: { dismiss() }
+                )
+            } else {
+                StoryGameView(
+                    round: story, onSelect: game.select, onPlace: game.place,
+                    onCheck: { game.check(model: model, feedback: feedback) },
+                    onNext: { game.finishStory(feedback: feedback) }
+                )
+            }
+        } else if let round = game.round {
             if let question = round.current {
                 view(of: question, chosen: round.chosen)
             } else {
@@ -130,17 +145,57 @@ struct ClozeGameView: View {
 /// The running game; a finished round is recorded exactly once, by the step that finishes it.
 @Observable @MainActor
 final class ClozeGameModel {
+    private(set) var story: StoryRound?
+    private(set) var showsStorySummary = false
+    /// Single sentences, only when no story fits.
     private(set) var round: ClozeRound?
     private(set) var isDealt = false
     private(set) var mood: MascotMood = .idle
+    @ObservationIgnored private lazy var stories = (try? Story.loadAll()) ?? []
+    @ObservationIgnored private lazy var categories = (try? WordCategories.load()) ?? WordCategories(categoryOfItem: [:])
+
+    /// Tests pass their own stories.
+    init(stories: [Story]? = nil) {
+        if let stories { self.stories = stories }
+    }
+
+    var progress: Double { story?.progress ?? round?.progress ?? 0 }
 
     func deal(_ model: AppModel) {
+        let deal = model.makeGameDeal()
+        story = StoryRound.make(
+            deal: deal, stories: stories, categories: categories, played: model.settings.playedStories
+        )
+        showsStorySummary = false
+        round = story == nil ? sentences(deal, model) : nil
+        mood = .idle
+        isDealt = true
+    }
+
+    private func sentences(_ deal: GameDeal, _ model: AppModel) -> ClozeRound? {
         let unlocked = model.content.levels
             .filter { model.unlockedLevels.contains($0.level) }
             .flatMap(\.items)
-        round = ClozeRound.make(deal: model.makeGameDeal(), unlocked: unlocked)
-        mood = .idle
-        isDealt = true
+        return ClozeRound.make(deal: deal, unlocked: unlocked)
+    }
+
+    func select(_ gap: Int) { story?.select(gap) }
+
+    func place(_ word: String) { story?.place(word) }
+
+    /// The story counts with its check, even when the learner closes it before the summary.
+    func check(model: AppModel, feedback: any FeedbackPlaying) {
+        guard story?.check() == true, let story else { return }
+        mood = story.blossoms > 1 ? .happy : .oops
+        feedback.play(story.blossoms > 1 ? .correct : .wrong)
+        model.settings.playedStories = model.settings.playedStories.filter { $0 != story.storyID } + [story.storyID]
+        model.recordGameFinished(blossoms: story.blossoms)
+    }
+
+    func finishStory(feedback: any FeedbackPlaying) {
+        guard story?.isChecked == true, !showsStorySummary else { return }
+        showsStorySummary = true
+        feedback.play(.finish)
     }
 
     func choose(_ option: String, feedback: any FeedbackPlaying) {

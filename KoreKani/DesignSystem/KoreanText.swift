@@ -20,6 +20,8 @@ struct KoreanText: View {
         case title
         /// 28 pt: options, tiles, answer rows.
         case headline
+        /// 20 pt: a text to read (stories).
+        case reading
         /// Body size: list rows, examples.
         case body
     }
@@ -34,6 +36,7 @@ struct KoreanText: View {
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize = 64
     @ScaledMetric(relativeTo: .title) private var titleSize = 40
     @ScaledMetric(relativeTo: .title2) private var headlineSize = 28
+    @ScaledMetric(relativeTo: .title3) private var readingSize = 20
     @ScaledMetric(relativeTo: .body) private var bodySize = 17
 
     /// `emphasized`: a part of `text` in bold and the tint colour (some Korean fonts have one weight only).
@@ -41,7 +44,7 @@ struct KoreanText: View {
         self.emphasized = emphasized
         self.text = text
         self.size = size
-        self.weight = weight ?? (size == .body ? .regular : .semibold)
+        self.weight = weight ?? (size == .body || size == .reading ? .regular : .semibold)
     }
 
     private var points: CGFloat {
@@ -49,12 +52,13 @@ struct KoreanText: View {
         case .hero: heroSize
         case .title: titleSize
         case .headline: headlineSize
+        case .reading: readingSize
         case .body: bodySize
         }
     }
 
     /// Hero and title shrink (down to half) instead of breaking a word across lines; a phrase
-    /// with spaces may take a second line. Body and headline wrap normally and inherit the
+    /// with spaces may take a second line. Body, reading and headline wrap normally and inherit the
     /// caller's alignment.
     private var isDisplay: Bool { size == .hero || size == .title }
 

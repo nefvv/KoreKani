@@ -515,6 +515,7 @@ import Observation
         settings.lockGoalMetDayStart = nil
         lockPasswords.deletePassword()
         settings.practiceDays = []
+        settings.playedStories = []
         settings.vacationPeriods = []
         settings.blossoms = 0
         store.resetAll(at: clock.now())

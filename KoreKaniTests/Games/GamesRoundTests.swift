@@ -50,4 +50,47 @@ private final class GamesSilentFeedback: FeedbackPlaying {
         #expect(model.settings.blossoms == 3)
         #expect(feedback.cues.filter { $0 == .finish }.count == 1)
     }
+
+    // MARK: - Stories (R31.9)
+
+    private func story(_ id: String) -> Story {
+        Story(id: id, title: ["de": id], lines: content.allItems.prefix(6).map {
+            Story.Line(ko: [.init($0.korean, item: $0.id), .init("에 가요.")], translation: ["de": "x"])
+        })
+    }
+
+    @Test func aStoryIsRecordedOnceAndTheNextOneIsNew() throws {
+        let model = model()
+        let game = ClozeGameModel(stories: [story("a"), story("b")])
+        let feedback = GamesSilentFeedback()
+        game.deal(model)
+        let first = try #require(game.story)
+        #expect(game.round == nil, "no single sentences when a story fits")
+
+        game.check(model: model, feedback: feedback)
+        #expect(model.settings.blossoms == 0, "nothing counts while gaps are empty")
+        for gap in first.gaps { game.place(gap.answer) }
+        #expect(game.progress == 1)
+        game.check(model: model, feedback: feedback)
+        game.check(model: model, feedback: feedback)
+        game.finishStory(feedback: feedback)
+        game.finishStory(feedback: feedback)
+        #expect(model.settings.blossoms == 3)
+        #expect(model.settings.playedStories == [first.storyID])
+        #expect(feedback.cues == [.correct, .finish])
+        #expect(game.showsStorySummary)
+
+        game.deal(model)
+        #expect(!game.showsStorySummary)
+        #expect(game.story.map { $0.storyID != first.storyID } == true)
+        model.resetProgress()
+        #expect(model.settings.playedStories.isEmpty)
+    }
+
+    @Test func withoutAStoryThereAreSingleSentences() {
+        let game = ClozeGameModel(stories: [])
+        game.deal(model())
+        #expect(game.story == nil)
+        #expect(game.isDealt)
+    }
 }

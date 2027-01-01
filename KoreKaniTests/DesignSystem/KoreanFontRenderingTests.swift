@@ -30,7 +30,8 @@ struct KoreanFontRenderingTests {
     /// A syllable that a font lacks would be drawn in another font, in the middle of a word.
     @Test func everyFontHasEverySyllableOfTheContent() throws {
         let content = try ContentLoader.loadBundled(preferredLanguages: ["de"])
-        let texts = content.allItems.flatMap { [$0.korean] + ($0.examples ?? []).map(\.ko) }
+        let texts = try content.allItems.flatMap { [$0.korean] + ($0.examples ?? []).map(\.ko) }
+            + Story.loadAll().flatMap(\.lines).flatMap(\.ko).map(\.text)
         let syllables = Set(texts.joined()).filter(Hangul.isHangulSyllable)
         #expect(syllables.count > 900)
         for font in KoreanFont.allCases {

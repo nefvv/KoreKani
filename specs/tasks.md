@@ -167,6 +167,11 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T21.4** Four more pastel designs (R22.1, R22.7) and seven more fonts (R22.4)
 - [ ] **T21.5** Example sentences as small scenes (content.md §4). Levels 1–30 done, 31–100 open; the main user has not judged the style yet.
 
+## Phase 22 – Findings 7: stories in "Lückentext" (2027-01-01)
+
+- [x] **T22.1** 24 little stories and their builder (`scripts/content/stories.txt`, `build_stories.py`)
+- [x] **T22.2** `StoryRound` and the story screen with a word bank (R31.9); single sentences stay for beginners (R31.8)
+
 ## Later (not v1, keep the architecture open for these)
 
 - **L1 iCloud sync**: enable the CloudKit container for the SwiftData store (models are already compatible), move settings to `NSUbiquitousKeyValueStore`. Needs a paid Developer account and testing on real devices.
@@ -274,3 +279,6 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2026-12-31 | T21.3 | "Abwechselnd" leaves out the Eloquence voices while there is a better female voice | The owner found the male voice "very robotic"; "Männlich" still offers it to whoever wants it |
 | 2026-12-31 | T21.4 | The audit rule for the page "Natürliche Stimmen" ignores contrast for its heading and footer | Measured in the screenshot: at least 4.7:1 on every colour of the drawing; the audit is confused by the mix |
 | 2026-12-31 | T21.5 | New sentences for levels 1–30 first, the word-by-word line only in levels 1–6 as before | Every learner meets these first, and the main user can judge the style before 3,600 more follow |
+| 2027-01-01 | T22.2 | A story replaces the single sentences as soon as four of its words are learned; there is no choice between the two | Findings 7 asks for the longer text; a second game with nearly the same name would only confuse |
+| 2027-01-01 | T22.2 | Extra words in the bank are nouns of a topic none of the gaps has | "Milch" next to a gap for "Kaffee" would fit as well and be marked wrong |
+| 2027-01-01 | T22.2 | The story counts with "Prüfen", not with the summary | Whoever closes the game after seeing the result has played it |

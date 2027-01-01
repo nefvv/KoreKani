@@ -188,7 +188,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welches Wort passt in den Satz?"
+            "value" : "Welches Wort passt in die Lücke?"
           }
         }
       }
@@ -413,6 +413,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richtiges Thema: %@"
+          }
+        }
+      }
+    },
+    "games.story.detail %lld %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld Lücken richtig"
+          }
+        }
+      }
+    },
+    "games.story.empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "leer"
+          }
+        }
+      }
+    },
+    "games.story.gap %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lücke %lld"
+          }
+        }
+      }
+    },
+    "games.story.help" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das nächste Wort kommt in die markierte Lücke."
+          }
+        }
+      }
+    },
+    "games.story.hideTranslation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersetzung ausblenden"
+          }
+        }
+      }
+    },
+    "games.story.showTranslation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersetzung zeigen"
           }
         }
       }

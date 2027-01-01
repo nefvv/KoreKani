@@ -21,26 +21,56 @@ final class GamesUITests: XCTestCase {
     @MainActor func testSortAndGapText() {
         let app = launch(profile: "waiting")
         snap(app, "games-open")
-        for game in ["game-sort", "game-cloze"] {
-            start(game, in: app)
-            waitFor(app.descendants(matching: .any)["question-prompt"].firstMatch)
-            snap(app, "\(game)-1-question")
-            // One wrong answer first, to see the explanation.
-            tap(app.buttons["game-option-other"].firstMatch)
-            waitFor(app.buttons["Weiter"].firstMatch)
-            snap(app, "\(game)-2-wrong")
-            app.buttons["Weiter"].firstMatch.tap()
-            let done = app.buttons["game-done"].firstMatch
-            for _ in 0..<40 where !done.exists {
-                let next = app.buttons["Weiter"].firstMatch
-                let right = app.buttons["game-option-correct"].firstMatch
-                if next.exists, next.isHittable { next.tap() } else if right.exists, right.isEnabled { right.tap() }
-                _ = done.waitForExistence(timeout: 0.7)
-            }
-            waitFor(done)
-            snap(app, "\(game)-3-summary")
-            done.tap()
+        start("game-sort", in: app)
+        waitFor(app.descendants(matching: .any)["question-prompt"].firstMatch)
+        snap(app, "game-sort-1-question")
+        // One wrong answer first, to see the explanation.
+        tap(app.buttons["game-option-other"].firstMatch)
+        waitFor(app.buttons["Weiter"].firstMatch)
+        snap(app, "game-sort-2-wrong")
+        app.buttons["Weiter"].firstMatch.tap()
+        let done = app.buttons["game-done"].firstMatch
+        for _ in 0..<40 where !done.exists {
+            let next = app.buttons["Weiter"].firstMatch
+            let right = app.buttons["game-option-correct"].firstMatch
+            if next.exists, next.isHittable { next.tap() } else if right.exists, right.isEnabled { right.tap() }
+            _ = done.waitForExistence(timeout: 0.7)
         }
+        waitFor(done)
+        snap(app, "game-sort-3-summary")
+        done.tap()
+
+        // The story (R31.9): a wrong word, taken back, then put in again; the rest right where possible.
+        start("game-cloze", in: app)
+        let gap = app.buttons["story-gap-1"].firstMatch
+        waitFor(gap)
+        snap(app, "game-story-1-start")
+        let check = app.buttons["Prüfen"].firstMatch
+        XCTAssertFalse(check.isEnabled, "the gaps are empty")
+        let wrong = app.buttons["game-option-other"].firstMatch
+        let word = wrong.label
+        wrong.tap()
+        XCTAssertEqual(gap.value as? String, word)
+        scrollTo(gap, in: app)
+        gap.tap()
+        XCTAssertEqual(gap.value as? String, "leer", "a tapped gap gives its word back")
+        tap(app.buttons["Übersetzung zeigen"].firstMatch)
+        waitFor(app.buttons["Übersetzung ausblenden"].firstMatch)
+        app.buttons["game-option-other"].firstMatch.tap()
+        for _ in 0..<10 where !check.isEnabled {
+            let right = app.buttons["game-option-correct"].firstMatch
+            (right.exists ? right : app.buttons["game-option-other"].firstMatch).tap()
+        }
+        XCTAssertTrue(check.isEnabled, "the story is full")
+        snap(app, "game-story-2-full")
+        check.tap()
+        waitFor(app.buttons["Weiter"].firstMatch)
+        snap(app, "game-story-3-checked")
+        XCTAssertEqual((gap.value as? String)?.hasPrefix("Falsch"), true, "the wrong word is marked")
+        tap(app.buttons["Weiter"].firstMatch)
+        waitFor(done)
+        snap(app, "game-story-4-summary")
+        done.tap()
         let blossoms = app.descendants(matching: .any)["games-blossoms"].firstMatch
         waitFor(blossoms)
         XCTAssertFalse(blossoms.label.hasPrefix("0 "), "the games earned blossoms: \(blossoms.label)")
