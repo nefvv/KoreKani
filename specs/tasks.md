@@ -167,10 +167,14 @@ Logic tasks in KoreanCore: **write tests first**, then implement.
 - [x] **T21.4** Four more pastel designs (R22.1, R22.7) and seven more fonts (R22.4)
 - [ ] **T21.5** Example sentences as small scenes (content.md §4). Levels 1–30 done, 31–100 open; the main user has not judged the style yet.
 
-## Phase 22 – Findings 7: stories in "Lückentext" (2027-01-01)
+## Phase 22 – Findings 7 (2027-01-01)
 
 - [x] **T22.1** 24 little stories and their builder (`scripts/content/stories.txt`, `build_stories.py`)
 - [x] **T22.2** `StoryRound` and the story screen with a word bank (R31.9); single sentences stay for beginners (R31.8)
+- [x] **T22.3** Three ways to go on from a new word: "Weiter", "Kenne ich etwas", "Kenne ich gut" (R4.9)
+- [x] **T22.4** Settings page "So funktioniert KoreKani" (R33)
+- [x] **T22.5** Digits count as number words: "6" for "sechs" (R6.8)
+- [x] **T22.6** Synonyms right after an answer: already built as T21.1 ("+ Synonym", R7.9), nothing to change
 
 ## Later (not v1, keep the architecture open for these)
 
@@ -282,3 +286,8 @@ Agent: add a line whenever something wasn't specified and you chose an option.
 | 2027-01-01 | T22.2 | A story replaces the single sentences as soon as four of its words are learned; there is no choice between the two | Findings 7 asks for the longer text; a second game with nearly the same name would only confuse |
 | 2027-01-01 | T22.2 | Extra words in the bank are nouns of a topic none of the gaps has | "Milch" next to a gap for "Kaffee" would fit as well and be marked wrong |
 | 2027-01-01 | T22.2 | The story counts with "Prüfen", not with the summary | Whoever closes the game after seeing the result has played it |
+| 2027-01-01 | T22.3 | A marked word is replaced by the next new one, so a lesson keeps its size | "It will not appear": someone who knows many words gets through them in one lesson instead of quizzing two words at a time |
+| 2027-01-01 | T22.3 | The mark is saved with the next step and can be taken back until then; no question before it | A confirmation for every known word would be tiresome, and a harvested word never comes back by itself |
+| 2027-01-01 | T22.3 | "Zurück" and "Weiter" stand side by side now | Two more buttons below each other would leave a small iPhone no room for the card |
+| 2027-01-01 | T22.5 | "drei Tage" is no longer accepted as a typo of "zwei Tage" | Found while adding the digits: two letters were within the tolerance, but it is another number |
+| 2027-01-01 | T22.5 | Digits count in German answers only; a Korean answer must still be written in Hangul | 6 can be 여섯 or 육, and writing the word is what the question asks for |

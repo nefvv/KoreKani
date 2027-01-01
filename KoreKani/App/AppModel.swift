@@ -215,6 +215,13 @@ import Observation
         return SessionBuilder.lessonBatch(states: states, content: content, batchSize: settings.lessonBatchSize)
     }
 
+    /// The next new word that is not in `excluded`: it takes the place of a word the learner already knows (R4.9).
+    func nextLessonItem(excluding excluded: Set<String>) -> ContentItem? {
+        guard !isOnVacation else { return nil }
+        return SessionBuilder.lessonBatch(states: states, content: content, batchSize: excluded.count + 1)
+            .first { !excluded.contains($0.id) }
+    }
+
     /// The quiz at the end of a lesson (R4.5).
     func makeLessonQuiz(items: [ContentItem]) -> LessonQuiz {
         LessonQuiz(
@@ -359,6 +366,12 @@ import Observation
     /// "Kenne ich" (R13.4): the word goes to stage 9. Ignored for locked or harvested words.
     func markKnown(itemID: String) {
         store.markKnown(itemIDs: [itemID], at: clock.now())
+        progressChanged()
+    }
+
+    /// "Kenne ich etwas" on a lesson card (R4.9): the new word starts at "Pflanze I".
+    func markFamiliar(itemID: String) {
+        store.markFamiliar(itemID: itemID, at: clock.now())
         progressChanged()
     }
 

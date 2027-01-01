@@ -102,6 +102,17 @@ public enum SRSEngine {
         return result
     }
 
+    /// "Kenne ich etwas" on a lesson card (R4.9): a new word starts at stage 5 ("Pflanze I") instead of 1,
+    /// so its first question comes after a week. No lesson was passed, so `startedAt` stays empty.
+    /// Returns `nil` at any stage but 0.
+    public static func markFamiliar(_ state: ItemState, at date: Date) -> ItemState? {
+        guard state.isLessonReady else { return nil }
+        var result = state
+        result.stage = Stage.plant1.rawValue
+        result.nextReviewAt = nextReviewDate(forStage: Stage.plant1.rawValue, answeredAt: date)
+        return result
+    }
+
     /// Relearning a harvested item (R7.5, design §3): allowed only at stage 9. Sets stage 1,
     /// `nextReviewAt = floorToHour(at) + 4 h`, `burnedAt = nil`; statistics, synonyms and note
     /// are kept. Returns `nil` at any other stage.

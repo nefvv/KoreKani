@@ -251,4 +251,65 @@ struct LessonFlowModelTests {
         #expect(flow.stageChange == StageChange(from: 0, to: 1))
         #expect(model.state(for: question.itemID)?.stage == 1)
     }
+
+    // MARK: - Words the learner already knows (R4.9)
+
+    private func markingModel(items: Int) -> AppModel {
+        let model = makeModel(items: items)
+        model.settings.lessonBatchSize = 5
+        return model
+    }
+
+    @Test func aKnownWordLeavesTheLessonAndTheNextOneJoins() {
+        let model = markingModel(items: 12)
+        let flow = LessonFlowModel(model: model)
+        flow.nextCard()
+        flow.mark(.good)
+        #expect(flow.items.map(\.id) == [0, 2, 3, 4, 5].map { Fixture.itemID(level: 1, index: $0) })
+        #expect(flow.cardIndex == 1)
+        #expect(stage(model, 1) == 0, "saved with the next step, until then it can be taken back")
+        flow.mark(.some)
+        #expect(stage(model, 1) == 9)
+        #expect(stage(model, 2) == 0)
+        flow.nextCard()
+        #expect(stage(model, 2) == 5)
+        #expect(flow.marked == nil)
+        #expect(flow.items.map(\.id) == [0, 3, 4, 5, 6].map { Fixture.itemID(level: 1, index: $0) })
+        #expect(model.state(for: Fixture.itemID(level: 1, index: 2))?.nextReviewAt != nil)
+    }
+
+    @Test func undoPutsTheCardBack() {
+        let model = markingModel(items: 12)
+        let flow = LessonFlowModel(model: model)
+        let before = flow.items
+        flow.nextCard(); flow.nextCard()
+        flow.mark(.good)
+        flow.undoMark()
+        #expect(flow.items == before)
+        #expect(flow.cardIndex == 2)
+        flow.nextCard()
+        #expect(stage(model, 2) == 0)
+    }
+
+    @Test func leavingSavesTheLastMark() {
+        let model = markingModel(items: 12)
+        let flow = LessonFlowModel(model: model)
+        flow.mark(.some)
+        flow.end()
+        #expect(stage(model, 0) == 5)
+        #expect(stage(model, 1) == 0)
+    }
+
+    @Test func knowingEveryNewWordEndsTheLesson() {
+        let model = markingModel(items: 3)
+        let flow = LessonFlowModel(model: model)
+        flow.nextCard(); flow.nextCard()
+        flow.mark(.good)
+        #expect(flow.cardIndex == 1, "no word is left to join, the card before is shown")
+        flow.mark(.good)
+        flow.mark(.good)
+        #expect(flow.phase == .finished)
+        #expect(flow.isCompleted)
+        #expect((0..<3).allSatisfy { stage(model, $0) == 9 })
+    }
 }

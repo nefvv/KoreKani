@@ -101,7 +101,8 @@ private struct LessonEmptyView: View {
     }
 }
 
-/// The lesson cards with "2 / 5", "Zurück", "Weiter" / "Quiz starten" and swipe (R4.4).
+/// The lesson cards with "2 / 5", "Zurück", "Weiter" / "Quiz starten" and swipe (R4.4), and the two ways to
+/// say that a word is not new (R4.9).
 ///
 /// The swipe is a simultaneous gesture judged only when it ends and only when clearly horizontal,
 /// so vertical scrolling of a long card is untouched. It pages between cards but never starts the
@@ -113,6 +114,7 @@ private struct LessonCardPager: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.pronouncer) private var pronouncer
     @Environment(\.theme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 16) {
@@ -120,11 +122,23 @@ private struct LessonCardPager: View {
                 .font(.subheadline.monospacedDigit())
                 .foregroundStyle(theme.secondaryText)
                 .accessibilityLabel(Text("lessons.progress.accessibility \(flow.cardIndex + 1) \(flow.items.count)", tableName: "Lessons"))
+            if let marked = flow.marked, !typeSize.isAccessibilitySize { markedNote(marked) }
             if let item = flow.currentCard {
                 ScrollView {
-                    WordCard(item: item, locale: model.content.locale)
-                        .padding(.horizontal)
-                        .frame(maxWidth: .infinity)
+                    VStack(spacing: 16) {
+                        // Large text needs the whole height for the card: the rest scrolls with it.
+                        if let marked = flow.marked, typeSize.isAccessibilitySize { markedNote(marked) }
+                        WordCard(item: item, locale: model.content.locale)
+                            .padding(.horizontal)
+                        if typeSize.isAccessibilitySize {
+                            VStack(spacing: 8) {
+                                markButton(.some)
+                                markButton(.good)
+                            }
+                            .padding(.horizontal)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .id(item.id) // collapses the examples again on a new card
@@ -155,30 +169,101 @@ private struct LessonCardPager: View {
         )
     }
 
+    /// What happened to the word just marked, with the way back.
+    private func markedNote(_ marked: LessonFlowModel.Marked) -> some View {
+        let group = marked.familiarity.group
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        return layout {
+            Image(systemName: group.symbolName).foregroundStyle(theme.stageColor(group)).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                KoreanText(marked.item.korean, size: .body, weight: .semibold)
+                Text(marked.familiarity.savedText).font(.footnote)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            Button { animate { flow.undoMark() } } label: {
+                Text("lessons.known.undo", tableName: "Lessons")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .foregroundStyle(theme.tint)
+            .accessibilityIdentifier("lesson-undo")
+        }
+        .foregroundStyle(theme.text)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 4)
+        .background(theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay { RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(theme.border) }
+        .padding(.horizontal)
+    }
+
+    private func markButton(_ familiarity: LessonFlowModel.Familiarity) -> some View {
+        Button {
+            animate { flow.mark(familiarity) }
+            AccessibilityNotification.Announcement(String(localized: familiarity.savedText)).post()
+        } label: {
+            VStack(spacing: 2) {
+                Text(familiarity.title).font(.subheadline.weight(.semibold))
+                Label {
+                    Text(familiarity.group.displayName).foregroundStyle(theme.secondaryText)
+                } icon: {
+                    Image(systemName: familiarity.group.symbolName).foregroundStyle(theme.stageColor(familiarity.group))
+                }
+                .font(.caption)
+            }
+        }
+        .secondaryButtonStyle()
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier(familiarity == .some ? "lesson-known-some" : "lesson-known-good")
+    }
+
     private var buttons: some View {
         VStack(spacing: 8) {
-            Button {
-                // The last card's word must not run on into the quiz; a Meaning prompt that the
-                // quiz speaks comes after this stop.
-                if flow.isLastCard { pronouncer.stop() }
-                animate { flow.nextCard() }
-            } label: {
-                if flow.isLastCard {
-                    Text("lessons.startQuiz", tableName: "Lessons")
-                } else {
-                    Text("common.next")
+            if typeSize.isAccessibilitySize {
+                nextButton
+                backButton
+            } else {
+                // Side by side, so that two more buttons leave the card its room.
+                HStack(spacing: 8) {
+                    markButton(.some)
+                    markButton(.good)
+                }
+                HStack(spacing: 8) {
+                    backButton
+                    nextButton
                 }
             }
-            .primaryButtonStyle()
-            Button {
-                animate { flow.previousCard() }
-            } label: {
-                Text("common.back")
-            }
-            .secondaryButtonStyle()
-            .disabled(flow.isFirstCard)
         }
         .padding(.horizontal)
+    }
+
+    private var nextButton: some View {
+        Button {
+            // The last card's word must not run on into the quiz; a Meaning prompt that the
+            // quiz speaks comes after this stop.
+            if flow.isLastCard { pronouncer.stop() }
+            animate { flow.nextCard() }
+        } label: {
+            if flow.isLastCard {
+                Text("lessons.startQuiz", tableName: "Lessons")
+            } else {
+                Text("common.next")
+            }
+        }
+        .primaryButtonStyle()
+    }
+
+    private var backButton: some View {
+        Button {
+            animate { flow.previousCard() }
+        } label: {
+            Text("common.back")
+        }
+        .secondaryButtonStyle()
+        .disabled(flow.isFirstCard)
     }
 
     /// A short cross-fade between cards; none with Reduce Motion.
@@ -187,6 +272,24 @@ private struct LessonCardPager: View {
             change()
         } else {
             withAnimation(.easeInOut(duration: 0.2), change)
+        }
+    }
+}
+
+private extension LessonFlowModel.Familiarity {
+    var group: StageGroup { self == .some ? .plant : .harvested }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .some: LocalizedStringResource("lessons.known.some", table: "Lessons")
+        case .good: LocalizedStringResource("lessons.known.good", table: "Lessons")
+        }
+    }
+
+    var savedText: LocalizedStringResource {
+        switch self {
+        case .some: LocalizedStringResource("lessons.known.saved.some", table: "Lessons")
+        case .good: LocalizedStringResource("lessons.known.saved.good", table: "Lessons")
         }
     }
 }

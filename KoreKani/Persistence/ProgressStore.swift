@@ -147,6 +147,16 @@ import SwiftData
         persist(keepingCache: true)
     }
 
+    func markFamiliar(itemID: String, at date: Date) {
+        guard let row = itemRow(itemID), let familiar = SRSEngine.markFamiliar(row.state, at: date) else { return }
+        let before = row.stage
+        row.apply(familiar, at: date)
+        patchCache(row)
+        insertLog(itemID: itemID, from: before, to: familiar.stage, incorrectAnswers: 0, at: date)
+        runLevelUnlocker(at: date)
+        persist(keepingCache: true)
+    }
+
     func markLevelsKnown(through level: Int, at date: Date) {
         let skipped = content.levels.filter { $0.level <= level }
         guard !skipped.isEmpty else { return }

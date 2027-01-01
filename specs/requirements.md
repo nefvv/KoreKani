@@ -65,6 +65,7 @@ Terms:
 - **R4.6** WHEN an item has been answered correctly in the lesson quiz, THE app SHALL move it to stage 1 and set its next review to 4 hours from now (rounded down to the full hour, design §3).
 - **R4.7** WHEN the learner leaves a lesson early, items that already passed the quiz SHALL keep stage 1, and all others SHALL stay lesson-ready (stage 0). Nothing else is lost.
 - **R4.8** Wrong answers in the lesson quiz SHALL NOT affect statistics or stages.
+- **R4.9** (owner request, findings 7) On every lesson card the learner SHALL have three ways to go on: "Weiter" for a new word; "Kenne ich etwas", which starts the word at stage 5 ("Pflanze I", first question after a week); and "Kenne ich gut", which harvests it at once (R13.5). A marked word leaves the lesson and its quiz, and the next new word joins at the end, so the lesson keeps its size. A note says what happened and offers "Rückgängig" until the next step. Marking counts as no lesson (streak, statistics, Lern-Sperre).
 
 ## R5 Reviews
 
@@ -91,6 +92,7 @@ Terms:
 - **R6.5** WHEN the answer is in the wrong script (Hangul in a Meaning field, or Latin letters in a Recall field), THE app SHALL shake the input, show "Achte auf die Frage: <label>", and let the learner try again **without** counting it wrong.
 - **R6.6** WHEN a Recall answer is the Korean form of a **different unlocked item** that shares a meaning with the asked one (e.g. 나 instead of 저 for "ich"), THE app SHALL shake, show "Auch richtig – gesucht ist aber: <recallHint>", and let the learner try again without counting it wrong.
 - **R6.7** WHEN a wrong Korean answer differs only in single syllables, THE feedback SHALL highlight the differing syllables in the correct answer.
+- **R6.8** (owner request, findings 7) Numbers in a German answer SHALL also count when written with digits: "6" for "sechs", "3 Tage" for "drei Tage", "10.000" for "zehntausend", "1." for "erste". Typo tolerance SHALL never turn one number into another ("drei Tage" is wrong for "zwei Tage").
 
 ## R7 Word browser & detail
 
@@ -158,7 +160,7 @@ Terms:
 
 ## R13 Skipping known words (owner request, findings 2 #1)
 
-- **R13.1** Settings SHALL offer a screen "Vorwissen" in its own section at the end of the form (before About), with a footer that explains it is meant for learners who already know Korean words. It SHALL NOT appear on Home, in onboarding or in the word browser, so beginners don't stumble on it.
+- **R13.1** Settings SHALL offer a screen "Vorwissen" in its own section at the end of the form (before About), with a footer that explains it is meant for learners who already know Korean words. It SHALL NOT appear on Home, in onboarding or in the word browser, so beginners don't stumble on it. Single new words can also be marked on their lesson card (R4.9).
 - **R13.2** The screen SHALL explain in one short paragraph that skipped words count as harvested ("Geerntet"), are no longer asked in reviews, and can be brought back with "Wieder lernen" (R7.5).
 - **R13.3** The screen SHALL list every level with how many of its words are harvested. A level's page SHALL offer "Level 1–n überspringen" (just "Level 1 überspringen" for level 1), which after one confirmation marks every word of levels 1 to n as known (R13.5).
 - **R13.4** A level's page SHALL list its words. For each word of an unlocked level that is not harvested yet, it SHALL offer "Kenne ich", which marks that one word as known without a confirmation. Words of locked levels are listed without the action.
@@ -314,4 +316,8 @@ always switch the automation off; it is a self-commitment.
 
 ## R32 Settings by topic (owner request, findings 6)
 
-- **R32.1** Settings SHALL open with a short list of topics, each with a coloured symbol, its name and a line that says what is inside or its current value: Lernen, Ton & Vibration, Design & Schrift, Erinnerungen & Pausen, Lern-Sperre, Daten & Sicherung, Über KoreKani. Every setting that existed before SHALL still be there, at most one topic deep.
+- **R32.1** Settings SHALL open with a short list of topics, each with a coloured symbol, its name and a line that says what is inside or its current value: Lernen, Ton & Vibration, Design & Schrift, Erinnerungen & Pausen, Lern-Sperre, Daten & Sicherung, So funktioniert KoreKani (R33), Über KoreKani. Every setting that existed before SHALL still be there, at most one topic deep.
+
+## R33 How it works (owner request, findings 7)
+
+- **R33.1** The settings topic "So funktioniert KoreKani" SHALL explain in everyday German, without technical terms except the name SRS itself: why the pauses grow, what each stage (Neu, Keimling, Pflanze, Baum, Blüte, Geerntet) means and when its next question comes, what right and wrong answers do, when the next level opens, and what to do with words one already knows.

@@ -69,7 +69,8 @@ final class AccessibilityAuditTests: XCTestCase {
     }
 
     private static let settingsTopics = [
-        "settings-learning", "settings-sound", "settings-appearance", "settings-pauses", "settings-lock", "settings-data", "settings-about",
+        "settings-learning", "settings-sound", "settings-appearance", "settings-pauses", "settings-lock", "settings-data", "settings-guide",
+        "settings-about",
     ]
 
     /// The tab "Spiele" and the four games (R31) at the default and at the largest text size.
@@ -123,6 +124,28 @@ final class AccessibilityAuditTests: XCTestCase {
         app.buttons["difficult-all"].firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Schwierige Wörter"].waitForExistence(timeout: 10))
         try audit(app, "difficult-all", .all)
+    }
+
+    /// A lesson card with "Kenne ich etwas" / "Kenne ich gut" (R4.9) at the default and at the largest text size.
+    @MainActor func testLessonCard() throws {
+        for (name, types, extra) in [
+            ("lesson", XCUIAccessibilityAuditType.all, []),
+            ("xxxl-lesson", Self.textSet, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]),
+        ] {
+            let app = launch(theme: "bluete", profile: "firstWeek", extra: extra)
+            let learn = app.buttons["Neue Wörter lernen"].firstMatch
+            scrollTo(learn, in: app)
+            learn.tap()
+            let good = app.buttons["lesson-known-good"].firstMatch
+            XCTAssertTrue(good.waitForExistence(timeout: 10))
+            try audit(app, name, types)
+            scrollTo(good, in: app)
+            try audit(app, "\(name)-buttons", types)
+            good.tap()
+            XCTAssertTrue(app.buttons["lesson-undo"].firstMatch.waitForExistence(timeout: 10))
+            try audit(app, "\(name)-marked", types)
+            app.terminate()
+        }
     }
 
     /// A listening question (R25) at the default and at the largest text size.
@@ -423,6 +446,12 @@ final class AccessibilityAuditTests: XCTestCase {
         // colours confuses the audit: measured in the voice-guide screenshot, every one of them has at least 4.7:1.
         if type == .contrast, currentScreen == "voice-guide",
            label == "Auf diesem iPhone" || label.hasPrefix("Auch weibliche Stimmen") { return true }
+        // The same for the first heading of "So funktioniert KoreKani": 7.6:1 in the settings-guide screenshot.
+        if type == .contrast, currentScreen == "settings-guide", label == "Die Idee" { return true }
+        // "1 / 5" above a lesson card. Contrast: measured 7.6:1 on the background and 6.1:1 on a drawn petal. Clipping: the
+        // audit compares the short text with its longer spoken label "Wort 1 von 5".
+        if [.contrast, .textClipped].contains(type), currentScreen.contains("lesson"),
+           label.hasPrefix("Wort "), label.contains(" von ") { return true }
         // The system search field's placeholder (UISearchBarTextField) is Apple's control.
         if type == .textClipped, element.elementType == .searchField { return true }
         if type == .textClipped, ["0 von 43 Wörtern gefestigt", "Auf Koreanisch?"].contains(label) {

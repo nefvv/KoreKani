@@ -94,8 +94,10 @@ add a row for every new one.
   31–100 open; how to: `scripts/content/README.md` ("Rewriting example sentences"). Built inline, checked with tests and screenshots.
 - Phase 22 (2027-01-01, findings 7, spec R31.8 changed, R31.9, design §23): "Lückentext" is a little story with several gaps and a word bank
   (`StoryRound`, `StoryGameView`, `FlowLayout`; 24 stories in `scripts/content/stories.txt`, built by `build_stories.py`); single sentences
-  (`ClozeRound`) only while no story fits the learner's words. Built inline.
-- Tests: 514 in KoreanCore (`swift test`), 322 app unit tests, 72 UI tests (about 45 min) (end-to-end
+  (`ClozeRound`) only while no story fits the learner's words. Also (R4.9, R6.8, R33, design §24): "Kenne ich etwas" / "Kenne ich
+  gut" on lesson cards (`LessonFlowModel.mark`, saved with the next step), digits as answers (`GermanNumbers`), the settings page
+  "So funktioniert KoreKani" (`SystemGuideView`). Built inline.
+- Tests: 521 in KoreanCore (`swift test`), 326 app unit tests, 75 UI tests (about 45 min) (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
@@ -190,7 +192,7 @@ session in the repo reads it. Rules for every agent:
 
 ## Owner feedback and backlog
 
-The owner writes findings to `../KoreKani-human/KoreKani-human-findings*.md` and `Real-Iphone-Test.md` (outside the repo; never edit them). Done so far:
+The owner writes findings to `../KoreKani-human/` (`KoreKani-human-findings*.md`, `Findings7.md`, `Real-Iphone-Test.md`) (outside the repo; never edit them). Done so far:
 stage change shown on correct answers (↑/↓ + stage), Home stage groups
 expand to Keimling I–IV / Pflanze I–II. Simulator log noise ("cannot add handler…",
 "System gesture gate timed out", and with speech: "Error fetching voices … Using fallback voices",

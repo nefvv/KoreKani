@@ -10,7 +10,7 @@ struct SettingsTopicTests {
     @Test func overviewIdentifiersAreStable() {
         #expect(SettingsTopic.allCases.map(\.identifier) == [
             "settings-learning", "settings-sound", "settings-appearance", "settings-pauses",
-            "settings-lock", "settings-data", "settings-about",
+            "settings-lock", "settings-data", "settings-guide", "settings-about",
         ])
     }
 

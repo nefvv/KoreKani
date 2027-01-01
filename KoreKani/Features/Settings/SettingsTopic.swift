@@ -3,7 +3,7 @@ import KoreanCore
 
 /// The topics of the settings overview (R32.1), in their order on screen.
 enum SettingsTopic: String, CaseIterable, Identifiable {
-    case learning, sound, appearance, pauses, lock, data, about
+    case learning, sound, appearance, pauses, lock, data, guide, about
 
     var id: String { rawValue }
 
@@ -18,6 +18,7 @@ enum SettingsTopic: String, CaseIterable, Identifiable {
         case .pauses: "bell.fill"
         case .lock: "lock.fill"
         case .data: "externaldrive.fill"
+        case .guide: "lightbulb.fill"
         case .about: "info"
         }
     }
@@ -30,6 +31,7 @@ enum SettingsTopic: String, CaseIterable, Identifiable {
         case .pauses: LocalizedStringResource("settings.topic.pauses", table: "Settings")
         case .lock: LocalizedStringResource("learninglock.settings.header", table: "LearningLock")
         case .data: LocalizedStringResource("settings.topic.data", table: "Settings")
+        case .guide: LocalizedStringResource("settings.guide", table: "Settings")
         case .about: LocalizedStringResource("settings.topic.about", table: "Settings")
         }
     }
@@ -42,6 +44,7 @@ enum SettingsTopic: String, CaseIterable, Identifiable {
         case .pauses: theme.stageColor(.plant)
         case .lock: theme.facetColor(.recall)
         case .data: theme.stageColor(.harvested)
+        case .guide: theme.stageColor(.seedling)
         case .about: theme.stageColor(.tree)
         }
     }
@@ -75,6 +78,8 @@ enum SettingsTopic: String, CaseIterable, Identifiable {
             return String(localized: "settings.summary.lockOn \(time)", table: "Settings")
         case .data:
             return String(localized: "settings.summary.data", table: "Settings")
+        case .guide:
+            return String(localized: "settings.summary.guide", table: "Settings")
         case .about:
             return String(localized: "settings.summary.version \(model.appVersion)", table: "Settings")
         }

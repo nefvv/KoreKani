@@ -17,8 +17,27 @@ final class LessonFlowModel {
     }
 
     private let model: AppModel
-    /// The batch, taken once at start (R4.1, R4.2).
-    let items: [ContentItem]
+    /// How well the learner already knows a new word (R4.9).
+    enum Familiarity: Equatable {
+        /// "Kenne ich etwas": starts at "Pflanze I".
+        case some
+        /// "Kenne ich gut": harvested at once.
+        case good
+    }
+
+    /// The last word marked as known. It is saved with the learner's next step, so until then "Rückgängig"
+    /// simply puts the card back.
+    struct Marked: Equatable {
+        let item: ContentItem
+        let familiarity: Familiarity
+        fileprivate let index: Int
+        fileprivate let replacementID: String?
+    }
+
+    /// The batch, taken once at start (R4.1, R4.2). A word marked as known leaves it, and the next new word
+    /// joins at the end (R4.9).
+    private(set) var items: [ContentItem]
+    private(set) var marked: Marked?
     private(set) var cardIndex = 0
     private(set) var phase: Phase
     private(set) var quiz: LessonQuiz?
@@ -33,8 +52,9 @@ final class LessonFlowModel {
 
     init(model: AppModel) {
         self.model = model
-        items = model.lessonBatch()
-        phase = items.isEmpty ? .empty : .cards
+        let batch = model.lessonBatch()
+        items = batch
+        phase = batch.isEmpty ? .empty : .cards
     }
 
     // MARK: Cards
@@ -46,6 +66,7 @@ final class LessonFlowModel {
     /// The next card; on the last card it starts the quiz (R4.5).
     func nextCard() {
         guard phase == .cards else { return }
+        saveMarked()
         if isLastCard {
             quiz = model.makeLessonQuiz(items: items)
             phase = quiz?.phase == .finished ? .finished : .quiz
@@ -56,7 +77,44 @@ final class LessonFlowModel {
 
     func previousCard() {
         guard phase == .cards, cardIndex > 0 else { return }
+        saveMarked()
         cardIndex -= 1
+    }
+
+    /// "Kenne ich etwas" / "Kenne ich gut" (R4.9): the card leaves the lesson and is not asked in its quiz.
+    func mark(_ familiarity: Familiarity) {
+        guard let item = currentCard else { return }
+        saveMarked()
+        let replacement = model.nextLessonItem(excluding: Set(items.map(\.id)))
+        marked = Marked(item: item, familiarity: familiarity, index: cardIndex, replacementID: replacement?.id)
+        items.remove(at: cardIndex)
+        if let replacement { items.append(replacement) }
+        if items.isEmpty {
+            // The very last new word: nothing is left to show or to ask.
+            saveMarked()
+            isCompleted = true
+            phase = .finished
+        } else {
+            cardIndex = min(cardIndex, items.count - 1)
+        }
+    }
+
+    /// "Rückgängig": the card is back where it was.
+    func undoMark() {
+        guard phase == .cards, let marked else { return }
+        if let id = marked.replacementID { items.removeAll { $0.id == id } }
+        items.insert(marked.item, at: marked.index)
+        cardIndex = marked.index
+        self.marked = nil
+    }
+
+    private func saveMarked() {
+        guard let marked else { return }
+        self.marked = nil
+        switch marked.familiarity {
+        case .some: model.markFamiliar(itemID: marked.item.id)
+        case .good: model.markKnown(itemID: marked.item.id)
+        }
     }
 
     // MARK: Quiz
@@ -129,6 +187,7 @@ final class LessonFlowModel {
     /// The "X" (R4.7): passed items are already saved, the rest stay lesson-ready.
     func end() {
         guard phase == .cards || phase == .quiz else { return }
+        saveMarked()
         let shown = (quiz?.current, quiz?.lastOutcome)
         quiz?.end()
         finish(showing: shown)

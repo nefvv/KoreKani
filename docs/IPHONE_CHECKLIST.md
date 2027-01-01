@@ -79,6 +79,11 @@ Have the German and the Korean keyboard installed. Profile: Regelmäßig dabei.
       tree gets blossoms. (T20.5)
 - [ ] Profile: Regelmäßig dabei. In "Wiederholen" some questions show a sentence with a gap. The sentence
       helps, and the text is easy to read with the keyboard open. (T20.4)
+- [ ] "Lückentext": the little stories are fun, the right words are clear, and the text is easy to fill in. (T22.2)
+- [ ] Start "Neue Wörter lernen" with your own data. "Kenne ich gut" and "Kenne ich etwas" take a word out of the
+      lesson, "Rückgängig" brings it back. (T22.3)
+- [ ] Einstellungen → "So funktioniert KoreKani" explains the stages so that someone new understands them. (T22.4)
+- [ ] Answer a number word with digits, for example "6": it counts as right. (T22.5)
 - [ ] You find every setting quickly in the new topics. (T20.6)
 - [ ] With your own data: change a few settings, close the app completely and open it again. They are still
       set. (T6.8)

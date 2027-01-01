@@ -46,6 +46,7 @@ struct SettingsView: View {
         case .pauses: SettingsPausesView()
         case .lock: SettingsLockView()
         case .data: SettingsDataView()
+        case .guide: SystemGuideView()
         case .about: SettingsAboutView()
         }
     }

@@ -27,6 +27,14 @@ import Foundation
     @Test func alreadyHarvestedIsRefused() {
         #expect(SRSEngine.markKnown(TestSupport.state("w.a", stage: 9), at: Self.now) == nil)
     }
+
+    @Test func familiarWordsStartAsPlants() throws {
+        let familiar = try #require(SRSEngine.markFamiliar(TestSupport.state("w.a", stage: 0), at: Self.now))
+        #expect(familiar.stage == 5)
+        #expect(familiar.nextReviewAt == SRSEngine.nextReviewDate(forStage: 5, answeredAt: Self.now))
+        #expect(familiar.startedAt == nil, "no lesson was passed")
+        #expect(SRSEngine.markFamiliar(TestSupport.state("w.a", stage: 1), at: Self.now) == nil)
+    }
 }
 
 @Suite struct PracticeEntriesTests {

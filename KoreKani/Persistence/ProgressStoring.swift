@@ -44,6 +44,10 @@ import KoreanCore
     /// level unlock runs. Items without a row (locked) or already at stage 9 are skipped.
     func markKnown(itemIDs: [String], at date: Date)
 
+    /// "Kenne ich etwas" (R4.9): stage 0 → 5 with a `ReviewLog`, then the level unlock runs.
+    /// Ignored unless the item is at stage 0.
+    func markFamiliar(itemID: String, at date: Date)
+
     /// Skips levels 1…`level` (R13.3, R14.5, design §11): unlocks each without a level-up
     /// sheet, marks all its items known, then runs the level unlock, which opens the next
     /// level with a normal sheet.

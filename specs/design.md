@@ -388,8 +388,8 @@ Matching, in order:
 
 1. normalized input is in the `rejected` set → `.wrong`
 2. input is Hangul → `.wrongScript`
-3. exact match with accepted ∪ primary ∪ user synonyms → `.correct`
-4. Levenshtein distance ≤ tolerance against any of them → `.correctWithTypo(matched:)`
+3. exact match with accepted ∪ primary ∪ user synonyms → `.correct`; digits in the input also count as the written number (§24)
+4. Levenshtein distance ≤ tolerance against any of them, and no other number named → `.correctWithTypo(matched:)`
    tolerance by length of the accepted answer: ≤ 3 → 0, 4–6 → 1, ≥ 7 → 2
 5. otherwise `.wrong`
 
@@ -724,3 +724,10 @@ apps stay usable, and that the shield button cannot open the app (notification w
 - KoreanCore `Games/`: `GameKind`, `GameGate`, `GameDeal` (learned words in playing order + generator), one value-type puzzle per game, `WordCategories` (`content/categories.json`, word id lists per topic).
 - Lückentext: `ClozeGameModel` deals a `StoryRound` and only without one a `ClozeRound` (single sentences). `Story` = `content/stories.json`: lines of pieces, a piece with an `item` may become a gap. It is built from `scripts/content/stories.txt` by `build_stories.py`, which resolves the words to item ids. `StoryRound.make` takes the learner's words in `GameDeal` order as gaps; extra words are nouns of a topic no gap has (`WordCategories`), so they cannot be meant. Lines are split at spaces into tokens, so a gap and its particle never part; `FlowLayout` (`DesignSystem/`) sets them like a text. `AppSettings.playedStories` remembers the order. VoiceOver: one element per line ("Lücke 2" where a gap is) plus one button per gap.
 - `AppModel.gameGate`, `makeGameDeal()`, `recordGameFinished(blossoms:)`. `SessionKind.game(_:)` presents a game as full-screen cover in a `SessionContainer(showsSpeedMode: false)`; every game ends with `GameSummaryView`.
+
+## 24. Known words in a lesson, digits, the guide (R4.9, R6.8, R33)
+
+- `LessonFlowModel.mark(_:)` takes the card out of `items` and appends `AppModel.nextLessonItem(excluding:)`. The mark is only kept in `marked` and saved with the next step (next card, back, another mark, quiz start, leaving), so `undoMark()` never has to take a stored change back. An app killed in between forgets one mark; the word then simply comes up again.
+- "Kenne ich etwas" → `SRSEngine.markFamiliar` (stage 0 → 5, `startedAt` stays empty because no lesson was passed) and a `ReviewLog` without `isReview`; "Kenne ich gut" → the existing `markKnown`. Both run the level unlock.
+- `GermanNumbers.spelledOut(_:)` writes the digits of an answer out, with "eins/ein/eine" and, after a dot, the ordinal endings; `GermanAnswerChecker` compares these readings exactly, never with typo tolerance. `numberWords(in:)` keeps a typo from changing the number. The word list needs no digits of its own any more; the old entries ("40") stay.
+- `SystemGuideView` (Settings) is static text. Its pauses are those of `Stage.intervalHours`; change both together.

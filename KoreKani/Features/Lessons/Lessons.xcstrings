@@ -11,6 +11,56 @@
         }
       }
     },
+    "lessons.known.good": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenne ich gut"
+          }
+        }
+      }
+    },
+    "lessons.known.saved.good": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geerntet: wird nicht mehr abgefragt"
+          }
+        }
+      }
+    },
+    "lessons.known.saved.some": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pflanze: erste Frage in einer Woche"
+          }
+        }
+      }
+    },
+    "lessons.known.some": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenne ich etwas"
+          }
+        }
+      }
+    },
+    "lessons.known.undo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgängig"
+          }
+        }
+      }
+    },
     "lessons.progress %lld %lld": {
       "localizations": {
         "de": {

@@ -527,6 +527,246 @@
         }
       }
     },
+    "settings.guide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So funktioniert KoreKani"
+          }
+        }
+      }
+    },
+    "settings.guide.answers.header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig oder falsch"
+          }
+        }
+      }
+    },
+    "settings.guide.answers.right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richtig: Das Wort steigt eine Stufe auf, und die Pause wird länger."
+          }
+        }
+      }
+    },
+    "settings.guide.answers.wrong" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falsch: Das Wort fällt zurück und kommt früher wieder. Das gehört dazu: Schwere Wörter siehst du einfach öfter."
+          }
+        }
+      }
+    },
+    "settings.guide.day" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mach zuerst deine Wiederholungen und dann ein paar neue Wörter. Jeden Tag ein bisschen bringt mehr als einmal in der Woche viel."
+          }
+        }
+      }
+    },
+    "settings.guide.day.header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein guter Tag"
+          }
+        }
+      }
+    },
+    "settings.guide.idea.forget" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du einmal lernst, vergisst du schnell wieder. Wiederholst du es kurz vor dem Vergessen, hält es jedes Mal länger."
+          }
+        }
+      }
+    },
+    "settings.guide.idea.header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Idee"
+          }
+        }
+      }
+    },
+    "settings.guide.idea.srs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darum fragt KoreKani jedes Wort in immer größeren Abständen ab. Das nennt man verteiltes Wiederholen, auf Englisch Spaced Repetition System, kurz SRS."
+          }
+        }
+      }
+    },
+    "settings.guide.known.header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wörter, die du schon kennst"
+          }
+        }
+      }
+    },
+    "settings.guide.known.levels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kennst schon viele Wörter? Unter „Vorwissen“ gibt es einen Einstufungstest, und du kannst ganze Level überspringen."
+          }
+        }
+      }
+    },
+    "settings.guide.known.words" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe bei einem neuen Wort auf „Kenne ich etwas“, dann startet es als Pflanze. Mit „Kenne ich gut“ ist es sofort geerntet."
+          }
+        }
+      }
+    },
+    "settings.guide.levels" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sind 9 von 10 Wörtern eines Levels mindestens Pflanze, öffnet sich das nächste."
+          }
+        }
+      }
+    },
+    "settings.guide.levels.header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level"
+          }
+        }
+      }
+    },
+    "settings.guide.stage.blossom" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast geschafft. Die letzte Frage kommt nach 4 Monaten."
+          }
+        }
+      }
+    },
+    "settings.guide.stage.harvested" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst das Wort, und KoreKani fragt nicht mehr danach. Mit „Wieder lernen“ im Tab „Wörter“ holst du es zurück."
+          }
+        }
+      }
+    },
+    "settings.guide.stage.new" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wort wartet noch auf seine erste Lektion."
+          }
+        }
+      }
+    },
+    "settings.guide.stage.plant" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wort ist gefestigt. Die Fragen kommen nach 1 Woche und nach 2 Wochen. Ab hier zählt es für das nächste Level."
+          }
+        }
+      }
+    },
+    "settings.guide.stage.plant.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pflanze I und II"
+          }
+        }
+      }
+    },
+    "settings.guide.stage.seedling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frisch gelernt. Die Fragen kommen nach 4 Stunden, 8 Stunden, 1 Tag und 2 Tagen."
+          }
+        }
+      }
+    },
+    "settings.guide.stage.seedling.title" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keimling I bis IV"
+          }
+        }
+      }
+    },
+    "settings.guide.stage.tree" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Wort sitzt. Die nächste Frage kommt nach 1 Monat."
+          }
+        }
+      }
+    },
+    "settings.guide.stages.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Fehler ist ein Wort nach etwa einem halben Jahr geerntet."
+          }
+        }
+      }
+    },
+    "settings.guide.stages.header" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Stufen"
+          }
+        }
+      }
+    },
     "settings.haptics" : {
       "localizations" : {
         "de" : {
@@ -989,6 +1229,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sicherung, Vorwissen, Zurücksetzen"
+          }
+        }
+      }
+    },
+    "settings.summary.guide" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stufen, Pausen und Level"
           }
         }
       }

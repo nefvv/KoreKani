@@ -30,9 +30,9 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vocabulary | **5,016 words** in **100 levels**, every word with a German meaning and one example sentence (levels 1–30: rewritten as small scenes) |
 | App version | **0.2.0** (build 1) |
 | Content version | 1.1.0 (`Packages/KoreanCore/Sources/KoreanCore/Resources/content/`) |
-| Logic tests (KoreanCore, `swift test`) | **514** ✅ |
-| App unit tests | **322** ✅ |
-| UI tests (Simulator, end-to-end, accessibility audit) | **72** ✅ |
+| Logic tests (KoreanCore, `swift test`) | **521** ✅ |
+| App unit tests | **326** ✅ |
+| UI tests (Simulator, end-to-end, accessibility audit) | **75** ✅ |
 | Builds | Debug ✅ · Release ✅ |
 | Platform | iPhone, iOS 26+, Swift 6, SwiftUI, SwiftData — no third-party dependencies |
 
@@ -54,6 +54,8 @@ The full spec is in [`specs/`](specs/). Begin with [`specs/README.md`](specs/REA
 | Vacation mode: pauses reviews, lessons and reminders, then shifts the schedule | ✅ built |
 | Speed mode (⚡): correct answers continue at once with a floating stage notice; without it they wait for "Weiter" | ✅ built, owner check open |
 | Example sentence with the word in bold after a right answer; "Immer schreiben": type every answer from the first quiz on; "Nochmal tippen" after a slip of the finger; own synonyms right after an answer | ✅ built, owner check open |
+| New words you already know: "Kenne ich etwas" (starts as Pflanze) or "Kenne ich gut" (harvested) right on the lesson card, with "Rückgängig" | ✅ built, owner check open |
+| "So funktioniert KoreKani" in the settings: the idea of spaced repetition and every stage in plain words | ✅ built, owner check open |
 | "Letzte 10": ends a review with the words already begun; "Immer Tastatur": type every Korean answer | ✅ built, owner check open |
 | Listening questions ("Hörfragen", off by default): some words are heard instead of read, "Wort zeigen" as a way out | ✅ built, device check open |
 | Difficult words: the most missed words on "Fortschritt", with their own practice session | ✅ built |
