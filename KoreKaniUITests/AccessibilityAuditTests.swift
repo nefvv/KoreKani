@@ -384,6 +384,9 @@ final class AccessibilityAuditTests: XCTestCase {
         // The streak line of the progress card stands under the navigation bar's blur when Home is
         // scrolled (see the home-scrolled screenshot); its colours are guarded by ThemeContrastTests.
         if type == .contrast, currentScreen == "home-scrolled", label.hasSuffix(" Tage in Folge") { return true }
+        // "Synonym" stands on a solid pill. The audit also samples the picture around it (5.7:1 measured in Seoul bei
+        // Nacht); ThemeContrastTests checks tint on surface for every design.
+        if type == .contrast, currentScreen.hasSuffix("-feedback"), label == "Synonym" { return true }
         // The system search field's placeholder (UISearchBarTextField) is Apple's control.
         if type == .textClipped, element.elementType == .searchField { return true }
         if type == .textClipped, ["0 von 43 Wörtern gefestigt", "Auf Koreanisch?"].contains(label) {
