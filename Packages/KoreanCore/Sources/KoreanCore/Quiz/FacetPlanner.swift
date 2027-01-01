@@ -13,7 +13,7 @@ public enum AnswerMode: String, Sendable, CaseIterable, Codable {
     case typingGerman
     case typingKorean
 
-    /// Typed answers are the only ones that can be corrected with "Als richtig werten" (R5.11).
+    /// Typed answers are the only ones that can be typed again with "Nochmal tippen" (R5.11).
     public var isTyping: Bool {
         self == .typingGerman || self == .typingKorean
     }

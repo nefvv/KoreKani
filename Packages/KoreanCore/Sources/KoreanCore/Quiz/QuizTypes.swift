@@ -122,7 +122,7 @@ public enum AnswerOutcome: Sendable, Equatable {
 public struct ItemResult: Sendable, Equatable, Identifiable {
     public let itemID: String
     public let stageBefore: Int
-    /// Wrong answers across all facets of the item, after "Als richtig werten" corrections.
+    /// Wrong answers across all facets of the item, without answers taken back by "Nochmal tippen".
     public let incorrectAnswers: Int
 
     public var id: String { itemID }
