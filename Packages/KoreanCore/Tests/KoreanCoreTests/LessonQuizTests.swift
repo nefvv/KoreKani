@@ -215,30 +215,53 @@ import Foundation
         #expect(quiz.submit(.text("eigenwort"))?.passedItemID == id)
     }
 
-    @Test func correctLastPassesTheItemOnce() throws {
+    @Test func retypingAsksTheSameQuestionAgain() throws {
         var quiz = typedQuiz()
         let first = try #require(quiz.current)
-        #expect(!quiz.canCorrectLast)
-        quiz.submit(.text("ganz falsch"))
-        #expect(quiz.canCorrectLast)
-        #expect(quiz.correctLast()?.passedItemID == first.itemID)
-        #expect(quiz.lastOutcome == .correct)
-        #expect(quiz.correctLast() == nil)
-        quiz.advance()
+        #expect(!quiz.canRetypeLast)
+        for _ in 0..<2 {
+            quiz.submit(.text("ganz falsch"))
+            #expect(quiz.canRetypeLast)
+            #expect(quiz.retypeLast() == true)
+            #expect(quiz.phase == .asking)
+            #expect(quiz.lastOutcome == nil)
+            #expect(quiz.current == first)
+        }
+        #expect(quiz.retypeLast() == false)
         var asked: [String] = []
         while let question = quiz.current {
             asked.append(question.itemID)
             quiz.submit(.text(question.item.meaning(for: "de").primary))
             quiz.advance()
         }
-        #expect(!asked.contains(first.itemID))
-        #expect(quiz.passedItemIDs.count == Self.batch.count)
+        #expect(asked == Self.batch.map(\.id))
     }
 
-    @Test func multipleChoiceCannotBeCorrected() throws {
+    @Test func aNewSynonymPassesTheWrongAnswerOnce() throws {
+        var quiz = typedQuiz()
+        let first = try #require(quiz.current)
+        quiz.submit(.text("Eigenwort"))
+        #expect(quiz.addSynonym("Eigenwort")?.passedItemID == first.itemID)
+        #expect(quiz.lastOutcome == .correct)
+        #expect(!quiz.canRetypeLast)
+        quiz.advance()
+        #expect(quiz.current?.itemID != first.itemID)
+        #expect(quiz.passedItemIDs == [first.itemID])
+    }
+
+    @Test func anotherSynonymOnlyCountsFromTheNextAnswer() throws {
+        var quiz = typedQuiz()
+        quiz.submit(.text("ganz falsch"))
+        #expect(quiz.addSynonym("Eigenwort") == nil)
+        #expect(quiz.lastOutcome == .wrong(diff: nil))
+        #expect(quiz.retypeLast() == true)
+        #expect(quiz.submit(.text("Eigenwort"))?.outcome == .correct)
+    }
+
+    @Test func multipleChoiceCannotBeRetyped() throws {
         var quiz = makeQuiz()
         quiz.submit(try wrongChoice(for: try #require(quiz.current)))
-        #expect(!quiz.canCorrectLast)
-        #expect(quiz.correctLast() == nil)
+        #expect(!quiz.canRetypeLast)
+        #expect(quiz.retypeLast() == false)
     }
 }

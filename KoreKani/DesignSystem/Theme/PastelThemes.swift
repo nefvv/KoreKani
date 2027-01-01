@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The four pastel designs (R22.1, R22.7, design §21). Accents are light fills with dark labels; text,
+// The first four pastel designs (R22.1, R22.7, design §21); the others are in PastelSeasonThemes.swift. Accents are light fills with dark labels; text,
 // secondary text and tint also keep 4.5:1 on every colour of the backdrop (ThemeContrastTests).
 extension AppTheme {
     /// "Kirschblüte": blossom pink with fresh green.

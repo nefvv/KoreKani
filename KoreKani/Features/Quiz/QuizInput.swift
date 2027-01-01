@@ -77,10 +77,10 @@ struct QuizInput: Equatable {
         outcome == .correct
     }
 
-    /// "Als richtig werten" is offered only after a wrong **typed** answer and only when the flow
-    /// allows it (R5.11), whatever `canCorrect` a caller passes.
-    static func offersCorrection(question: Question, outcome: AnswerOutcome?, canCorrect: Bool) -> Bool {
-        guard canCorrect, question.mode.isTyping, case .wrong = outcome else { return false }
+    /// "Nochmal tippen" is offered only after a wrong **typed** answer and only when the flow
+    /// allows it (R5.11), whatever `canRetype` a caller passes.
+    static func offersRetype(question: Question, outcome: AnswerOutcome?, canRetype: Bool) -> Bool {
+        guard canRetype, question.mode.isTyping, case .wrong = outcome else { return false }
         return true
     }
 }

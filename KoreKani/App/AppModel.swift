@@ -299,7 +299,7 @@ import Observation
         settings.keyboardHintShown = true
     }
 
-    /// Whether "Als richtig werten" may be offered (R5.11); the session decides when.
+    /// Whether "Nochmal tippen" may be offered (R5.11); the session decides when.
     var allowCorrection: Bool { settings.allowCorrection }
 
     // MARK: - Word browser (R7)
@@ -324,6 +324,14 @@ import Observation
     func updateSynonyms(itemID: String, _ synonyms: [String]) {
         store.updateSynonyms(itemID: itemID, synonyms, at: clock.now())
         refresh()
+    }
+
+    /// Adds an own synonym right after an answer (R7.9).
+    /// - Returns: the synonym as stored, or nil when `text` adds nothing or the word has no progress.
+    func addSynonym(itemID: String, _ text: String) -> String? {
+        guard let state = state(for: itemID), let updated = BrowseSynonyms.adding(text, to: state.userSynonyms) else { return nil }
+        updateSynonyms(itemID: itemID, updated)
+        return updated.last
     }
 
     func updateNote(itemID: String, _ note: String) {

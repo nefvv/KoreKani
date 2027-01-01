@@ -34,10 +34,9 @@ struct AppearanceView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    /// The raw values of the pastel designs (R22.7), in the order shown.
-    private static let pastelOrder = ["bluete", "seoul", "jeju", "busan"]
-    private static let pastel = pastelOrder.compactMap(ThemeID.init(rawValue:))
-    private static let classic = ThemeID.allCases.filter { !pastelOrder.contains($0.rawValue) }
+    /// The pastel designs are those with a picture (R22.7).
+    private static let pastel = ThemeID.allCases.filter { $0.theme.backdrop != nil }
+    private static let classic = ThemeID.allCases.filter { $0.theme.backdrop == nil }
 
     private var mascotCard: some View {
         @Bindable var settings = model.settings

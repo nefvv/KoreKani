@@ -24,12 +24,12 @@
       },
       "examples": [
         {
-          "ko": "시장에서 과일을 사요.",
+          "ko": "할머니와 시장에 가면 항상 뭘 먹어요.",
           "translation": {
-            "de": "Ich kaufe auf dem Markt Obst."
+            "de": "Wenn ich mit Oma auf den Markt gehe, essen wir immer etwas."
           },
           "literal": {
-            "de": "Markt-auf Obst-(Objekt) kaufen-(höflich)"
+            "de": "Oma-mit Markt-auf gehen-wenn immer etwas-(Objekt) essen-(höflich)"
           }
         }
       ],
@@ -59,12 +59,12 @@
       },
       "examples": [
         {
-          "ko": "공원에서 친구를 만나요.",
+          "ko": "공원에서 강아지와 산책해요.",
           "translation": {
-            "de": "Ich treffe einen Freund im Park."
+            "de": "Ich gehe mit dem Hund im Park spazieren."
           },
           "literal": {
-            "de": "Park-in Freund-(Objekt) treffen-(höflich)"
+            "de": "Park-in Hund-mit spazieren-gehen-(höflich)"
           }
         }
       ],
@@ -88,12 +88,12 @@
       },
       "examples": [
         {
-          "ko": "카페에서 커피를 마셔요.",
+          "ko": "이 카페에는 고양이가 일곱 마리 있어요.",
           "translation": {
-            "de": "Ich trinke im Café Kaffee."
+            "de": "In diesem Café gibt es sieben Katzen."
           },
           "literal": {
-            "de": "Café-in Kaffee-(Objekt) trinken-(höflich)"
+            "de": "dieses Café-in-(Thema) Katze-(Subjekt) sieben Tier vorhanden-sein-(höflich)"
           }
         }
       ],
@@ -121,12 +121,12 @@
       },
       "examples": [
         {
-          "ko": "아빠는 회사에서 일해요.",
+          "ko": "회사까지 한 시간 걸려요.",
           "translation": {
-            "de": "Papa arbeitet in der Firma."
+            "de": "Bis zur Firma brauche ich eine Stunde."
           },
           "literal": {
-            "de": "Papa-(Thema) Firma-in arbeiten-(höflich)"
+            "de": "Firma-bis eine Stunde dauern-(höflich)"
           }
         }
       ],
@@ -151,12 +151,12 @@
       },
       "examples": [
         {
-          "ko": "도서관에서 책을 읽어요.",
+          "ko": "도서관에서 코를 골았어요. 너무 창피했어요.",
           "translation": {
-            "de": "Ich lese in der Bibliothek ein Buch."
+            "de": "Ich habe in der Bibliothek geschnarcht. Das war so peinlich."
           },
           "literal": {
-            "de": "Bibliothek-in Buch-(Objekt) lesen-(höflich)"
+            "de": "Bibliothek-in Nase-(Objekt) schnarchen-(Vergangenheit)-(höflich). zu peinlich-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -179,12 +179,12 @@
       },
       "examples": [
         {
-          "ko": "약국에 가요.",
+          "ko": "감기약을 사러 약국에 가요.",
           "translation": {
-            "de": "Ich gehe zur Apotheke."
+            "de": "Ich gehe in die Apotheke, um ein Mittel gegen Erkältung zu kaufen."
           },
           "literal": {
-            "de": "Apotheke-zu gehen-(höflich)"
+            "de": "Erkältung-Medizin-(Objekt) kaufen-um-zu Apotheke-zu gehen-(höflich)"
           }
         }
       ],
@@ -211,12 +211,12 @@
       },
       "examples": [
         {
-          "ko": "호텔이 커요.",
+          "ko": "호텔 창문에서 바다가 보여요.",
           "translation": {
-            "de": "Das Hotel ist groß."
+            "de": "Aus dem Hotelfenster sieht man das Meer."
           },
           "literal": {
-            "de": "Hotel-(Subjekt) groß-(höflich)"
+            "de": "Hotel Fenster-aus Meer-(Subjekt) sichtbar-sein-(höflich)"
           }
         }
       ],
@@ -240,12 +240,12 @@
       },
       "examples": [
         {
-          "ko": "공항이 멀어요.",
+          "ko": "공항에서 여권을 잃어버렸어요!",
           "translation": {
-            "de": "Der Flughafen ist weit weg."
+            "de": "Ich habe am Flughafen meinen Pass verloren!"
           },
           "literal": {
-            "de": "Flughafen-(Subjekt) weit-(höflich)"
+            "de": "Flughafen-in Pass-(Objekt) verlieren-(Vergangenheit)-(höflich)!"
           }
         }
       ],
@@ -278,12 +278,12 @@
       },
       "examples": [
         {
-          "ko": "이 길은 짧아요.",
+          "ko": "길을 잃어서 경찰에게 물어봤어요.",
           "translation": {
-            "de": "Dieser Weg ist kurz."
+            "de": "Ich hatte mich verlaufen und habe einen Polizisten gefragt."
           },
           "literal": {
-            "de": "dieser Weg-(Thema) kurz-(höflich)"
+            "de": "Weg-(Objekt) verlieren-weil Polizei-an fragen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -307,12 +307,12 @@
       },
       "examples": [
         {
-          "ko": "버스가 와요.",
+          "ko": "버스를 놓쳐서 걸어왔어요.",
           "translation": {
-            "de": "Der Bus kommt."
+            "de": "Ich habe den Bus verpasst und bin zu Fuß gekommen."
           },
           "literal": {
-            "de": "Bus-(Subjekt) kommen-(höflich)"
+            "de": "Bus-(Objekt) verpassen-weil zu-Fuß-kommen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -339,12 +339,12 @@
       },
       "examples": [
         {
-          "ko": "지하철이 빨라요.",
+          "ko": "서울 지하철은 깨끗하고 빨라요.",
           "translation": {
-            "de": "Die U-Bahn ist schnell."
+            "de": "Die U-Bahn in Seoul ist sauber und schnell."
           },
           "literal": {
-            "de": "U-Bahn-(Subjekt) schnell-(höflich)"
+            "de": "Seoul U-Bahn-(Thema) sauber-und schnell-(höflich)"
           }
         }
       ],
@@ -367,12 +367,12 @@
       },
       "examples": [
         {
-          "ko": "택시가 비싸요.",
+          "ko": "비가 오면 택시가 안 잡혀요.",
           "translation": {
-            "de": "Das Taxi ist teuer."
+            "de": "Wenn es regnet, bekommt man kein Taxi."
           },
           "literal": {
-            "de": "Taxi-(Subjekt) teuer-(höflich)"
+            "de": "Regen-(Subjekt) kommen-wenn Taxi-(Subjekt) nicht gefangen-werden-(höflich)"
           }
         }
       ],
@@ -407,12 +407,12 @@
       },
       "examples": [
         {
-          "ko": "자동차가 작아요.",
+          "ko": "아버지는 일요일마다 자동차를 씻어요.",
           "translation": {
-            "de": "Das Auto ist klein."
+            "de": "Vater wäscht jeden Sonntag das Auto."
           },
           "literal": {
-            "de": "Auto-(Subjekt) klein-(höflich)"
+            "de": "Vater-(Thema) Sonntag-jeden Auto-(Objekt) waschen-(höflich)"
           }
         }
       ],
@@ -442,12 +442,12 @@
       },
       "examples": [
         {
-          "ko": "서울은 큰 도시예요.",
+          "ko": "이 도시는 밤에 더 예뻐요.",
           "translation": {
-            "de": "Seoul ist eine große Stadt."
+            "de": "Diese Stadt ist nachts noch schöner."
           },
           "literal": {
-            "de": "Seoul-(Thema) große Stadt-ist-(höflich)"
+            "de": "diese Stadt-(Thema) Nacht-in mehr hübsch-(höflich)"
           }
         }
       ],
@@ -472,12 +472,12 @@
       },
       "examples": [
         {
-          "ko": "저는 행복해요.",
+          "ko": "고양이하고 있으면 행복해요.",
           "translation": {
-            "de": "Ich bin glücklich."
+            "de": "Wenn ich bei meiner Katze bin, bin ich glücklich."
           },
           "literal": {
-            "de": "ich-(Thema) glücklich-(höflich)"
+            "de": "Katze-mit sein-wenn glücklich-(höflich)"
           }
         }
       ],
@@ -510,12 +510,12 @@
       },
       "examples": [
         {
-          "ko": "정말 기뻐요.",
+          "ko": "시험에 합격해서 너무 기뻐요!",
           "translation": {
-            "de": "Ich freue mich sehr."
+            "de": "Ich habe die Prüfung bestanden und freue mich so!"
           },
           "literal": {
-            "de": "wirklich froh-(höflich)"
+            "de": "Prüfung-in bestehen-weil zu froh-(höflich)!"
           }
         }
       ],
@@ -542,12 +542,12 @@
       },
       "examples": [
         {
-          "ko": "오늘은 슬퍼요.",
+          "ko": "영화가 너무 슬퍼서 많이 울었어요.",
           "translation": {
-            "de": "Heute bin ich traurig."
+            "de": "Der Film war so traurig, dass ich viel geweint habe."
           },
           "literal": {
-            "de": "heute-(Thema) traurig-(höflich)"
+            "de": "Film-(Subjekt) zu traurig-weil viel weinen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -578,12 +578,12 @@
       },
       "examples": [
         {
-          "ko": "오늘은 피곤해요.",
+          "ko": "피곤해서 버스에서 잤어요.",
           "translation": {
-            "de": "Heute bin ich müde."
+            "de": "Ich war so müde, dass ich im Bus geschlafen habe."
           },
           "literal": {
-            "de": "heute-(Thema) müde-(höflich)"
+            "de": "müde-weil Bus-in schlafen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -617,12 +617,12 @@
       },
       "examples": [
         {
-          "ko": "아빠가 아파요.",
+          "ko": "아이스크림을 너무 많이 먹어서 배가 아파요.",
           "translation": {
-            "de": "Papa ist krank."
+            "de": "Ich habe zu viel Eis gegessen, jetzt tut mir der Bauch weh."
           },
           "literal": {
-            "de": "Papa-(Subjekt) krank-(höflich)"
+            "de": "Eis-(Objekt) zu viel essen-weil Bauch-(Subjekt) schmerzen-(höflich)"
           }
         }
       ],
@@ -648,12 +648,12 @@
       },
       "examples": [
         {
-          "ko": "내일은 바빠요.",
+          "ko": "바빠서 점심도 못 먹었어요.",
           "translation": {
-            "de": "Morgen bin ich beschäftigt."
+            "de": "Ich hatte so viel zu tun, dass ich nicht mal Mittag gegessen habe."
           },
           "literal": {
-            "de": "morgen-(Thema) beschäftigt-(höflich)"
+            "de": "beschäftigt-weil Mittagessen-auch nicht-können essen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -681,12 +681,12 @@
       },
       "examples": [
         {
-          "ko": "괜찮아요?",
+          "ko": "넘어졌는데 괜찮아요?",
           "translation": {
-            "de": "Ist alles in Ordnung?"
+            "de": "Du bist hingefallen, ist alles in Ordnung?"
           },
           "literal": {
-            "de": "in-Ordnung-(höflich)?"
+            "de": "hinfallen-(Vergangenheit)-aber in-Ordnung-(höflich)?"
           }
         }
       ],
@@ -719,12 +719,12 @@
       },
       "examples": [
         {
-          "ko": "저는 선생님이 무서워요.",
+          "ko": "귀신 영화는 무서워서 못 봐요.",
           "translation": {
-            "de": "Ich habe Angst vor dem Lehrer."
+            "de": "Gruselfilme kann ich nicht schauen, die machen mir Angst."
           },
           "literal": {
-            "de": "ich-(Thema) Lehrer-(Subjekt) Angst-machen-(höflich)"
+            "de": "Geist Film-(Thema) furchterregend-weil nicht-können sehen-(höflich)"
           }
         }
       ],
@@ -754,12 +754,12 @@
       },
       "examples": [
         {
-          "ko": "저는 심심해요.",
+          "ko": "심심해서 혼자 노래방에 갔어요.",
           "translation": {
-            "de": "Mir ist langweilig."
+            "de": "Mir war langweilig, da bin ich allein zum Karaoke gegangen."
           },
           "literal": {
-            "de": "ich-(Thema) gelangweilt-(höflich)"
+            "de": "gelangweilt-weil allein Karaoke-in gehen-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -795,12 +795,12 @@
       },
       "examples": [
         {
-          "ko": "아빠가 화났어요.",
+          "ko": "동생이 제 케이크를 먹어서 화났어요.",
           "translation": {
-            "de": "Papa ist wütend."
+            "de": "Mein Bruder hat meinen Kuchen gegessen, und ich bin wütend."
           },
           "literal": {
-            "de": "Papa-(Subjekt) wütend-geworden-(Vergangenheit)-(höflich)"
+            "de": "jüngeres-Geschwister-(Subjekt) mein Kuchen-(Objekt) essen-weil wütend-geworden-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -832,12 +832,12 @@
       },
       "examples": [
         {
-          "ko": "엄마를 사랑해요.",
+          "ko": "할아버지는 지금도 할머니를 사랑해요.",
           "translation": {
-            "de": "Ich liebe Mama."
+            "de": "Opa liebt Oma heute noch."
           },
           "literal": {
-            "de": "Mama-(Objekt) lieben-(höflich)"
+            "de": "Opa-(Thema) jetzt-auch Oma-(Objekt) lieben-(höflich)"
           }
         }
       ],
@@ -863,12 +863,12 @@
       },
       "examples": [
         {
-          "ko": "저는 커피를 싫어해요.",
+          "ko": "우리 고양이는 목욕을 싫어해요.",
           "translation": {
-            "de": "Ich mag keinen Kaffee."
+            "de": "Unsere Katze hasst es, gebadet zu werden."
           },
           "literal": {
-            "de": "ich-(Thema) Kaffee-(Objekt) nicht-mögen-(höflich)"
+            "de": "unsere Katze-(Thema) Baden-(Objekt) nicht-mögen-(höflich)"
           }
         }
       ],
@@ -900,12 +900,12 @@
       },
       "examples": [
         {
-          "ko": "아빠가 웃어요.",
+          "ko": "사진 찍을 때 웃으세요!",
           "translation": {
-            "de": "Papa lacht."
+            "de": "Lächeln Sie beim Fotografieren!"
           },
           "literal": {
-            "de": "Papa-(Subjekt) lachen-(höflich)"
+            "de": "Foto machen wenn lachen-Sie-bitte!"
           }
         }
       ],
@@ -938,12 +938,12 @@
       },
       "examples": [
         {
-          "ko": "아이가 울어요.",
+          "ko": "양파를 썰면 항상 울어요.",
           "translation": {
-            "de": "Das Kind weint."
+            "de": "Beim Zwiebelschneiden muss ich immer weinen."
           },
           "literal": {
-            "de": "Kind-(Subjekt) weinen-(höflich)"
+            "de": "Zwiebel-(Objekt) schneiden-wenn immer weinen-(höflich)"
           }
         }
       ],
@@ -975,12 +975,12 @@
       },
       "examples": [
         {
-          "ko": "집에서 쉬어요.",
+          "ko": "오늘은 아무것도 안 하고 쉴 거예요.",
           "translation": {
-            "de": "Ich ruhe mich zu Hause aus."
+            "de": "Heute mache ich gar nichts und ruhe mich aus."
           },
           "literal": {
-            "de": "Haus-in ausruhen-(höflich)"
+            "de": "heute-(Thema) gar-nichts nicht tun-und ausruhen-werde-(höflich)"
           }
         }
       ],
@@ -1009,12 +1009,12 @@
       },
       "examples": [
         {
-          "ko": "일곱 시에 일어나요.",
+          "ko": "알람이 다섯 번 울려야 일어나요.",
           "translation": {
-            "de": "Ich stehe um sieben Uhr auf."
+            "de": "Ich stehe erst auf, wenn der Wecker fünfmal geklingelt hat."
           },
           "literal": {
-            "de": "sieben Uhr-um aufstehen-(höflich)"
+            "de": "Wecker-(Subjekt) fünf Mal klingeln-erst-dann aufstehen-(höflich)"
           }
         }
       ],
@@ -1051,12 +1051,12 @@
       },
       "examples": [
         {
-          "ko": "물로 씻어요.",
+          "ko": "밥 먹기 전에 손을 씻어요.",
           "translation": {
-            "de": "Ich wasche mich mit Wasser."
+            "de": "Vor dem Essen wasche ich mir die Hände."
           },
           "literal": {
-            "de": "Wasser-mit waschen-(höflich)"
+            "de": "Reis essen bevor Hand-(Objekt) waschen-(höflich)"
           }
         }
       ],
@@ -1085,12 +1085,12 @@
       },
       "examples": [
         {
-          "ko": "공원에서 운동해요.",
+          "ko": "내일부터 매일 운동할 거예요. 정말이에요!",
           "translation": {
-            "de": "Ich mache im Park Sport."
+            "de": "Ab morgen mache ich jeden Tag Sport. Wirklich!"
           },
           "literal": {
-            "de": "Park-in Sport-treiben-(höflich)"
+            "de": "morgen-ab jeden-Tag Sport-treiben-werde-(höflich). wirklich-ist-(höflich)!"
           }
         }
       ],
@@ -1120,12 +1120,12 @@
       },
       "examples": [
         {
-          "ko": "기분이 좋아요.",
+          "ko": "새 신발을 신으면 기분이 좋아요.",
           "translation": {
-            "de": "Ich bin gut gelaunt."
+            "de": "Mit neuen Schuhen habe ich gute Laune."
           },
           "literal": {
-            "de": "Stimmung-(Subjekt) gut-(höflich)"
+            "de": "neue Schuhe-(Objekt) anziehen-wenn Stimmung-(Subjekt) gut-(höflich)"
           }
         }
       ],
@@ -1156,12 +1156,12 @@
       },
       "examples": [
         {
-          "ko": "오늘 날씨가 좋아요.",
+          "ko": "날씨가 좋아서 밖에서 점심을 먹어요.",
           "translation": {
-            "de": "Heute ist das Wetter gut."
+            "de": "Das Wetter ist schön, wir essen draußen zu Mittag."
           },
           "literal": {
-            "de": "heute Wetter-(Subjekt) gut-(höflich)"
+            "de": "Wetter-(Subjekt) gut-weil draußen Mittagessen-(Objekt) essen-(höflich)"
           }
         }
       ],
@@ -1190,9 +1190,12 @@
       },
       "examples": [
         {
-          "ko": "그 가방은 제 것이에요.",
+          "ko": "제일 매운 것으로 주세요.",
           "translation": {
-            "de": "Die Tasche gehört mir."
+            "de": "Geben Sie mir bitte das Schärfste."
+          },
+          "literal": {
+            "de": "am-meisten scharfes Ding-(Objekt) geben-Sie-bitte"
           }
         }
       ]
@@ -1213,9 +1216,12 @@
       },
       "examples": [
         {
-          "ko": "의사가 되고 싶어요.",
+          "ko": "저는 원래 가수가 되고 싶었어요.",
           "translation": {
-            "de": "Ich möchte Arzt werden."
+            "de": "Eigentlich wollte ich mal Sänger werden."
+          },
+          "literal": {
+            "de": "ich-(Thema) ursprünglich Sänger-(Subjekt) werden-wollen-(Vergangenheit)-(höflich)"
           }
         }
       ]
@@ -1238,9 +1244,12 @@
       },
       "examples": [
         {
-          "ko": "한국어를 할 수 있어요.",
+          "ko": "매운 음식을 먹을 수 있어요?",
           "translation": {
-            "de": "Ich kann Koreanisch."
+            "de": "Kannst du scharfes Essen essen?"
+          },
+          "literal": {
+            "de": "scharfes Essen-(Objekt) essen-können-(höflich)?"
           }
         }
       ]
@@ -1268,9 +1277,12 @@
       },
       "examples": [
         {
-          "ko": "그 책 재미있어요?",
+          "ko": "그 이야기는 벌써 세 번 들었어요.",
           "translation": {
-            "de": "Ist das Buch spannend?"
+            "de": "Diese Geschichte habe ich schon dreimal gehört."
+          },
+          "literal": {
+            "de": "jene Geschichte-(Thema) schon drei Mal hören-(Vergangenheit)-(höflich)"
           }
         }
       ]

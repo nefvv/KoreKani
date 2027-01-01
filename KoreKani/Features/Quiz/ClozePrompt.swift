@@ -81,7 +81,7 @@ struct ClozePrompt: View {
 }
 
 #Preview("Frage mit Lückensatz") {
-    QuestionView(question: Question.previewCloze, outcome: nil, canCorrect: false, submit: { _ in nil }, onContinue: {}, onCorrect: {})
+    QuestionView(question: Question.previewCloze, outcome: nil, canRetype: false, submit: { _ in nil }, onContinue: {}, onRetype: {})
         .environment(AppModel.firstLaunch)
 }
 #endif

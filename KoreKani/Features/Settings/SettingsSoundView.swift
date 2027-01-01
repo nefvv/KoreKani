@@ -5,8 +5,9 @@ struct SettingsSoundView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.pronouncer) private var pronouncer
     @Environment(\.feedbackPlayer) private var feedbackPlayer
-    /// nil until the voice lookup finished (R19.2); the footer only shows for `false`.
-    @State private var hasMaleVoice: Bool?
+    @Environment(\.scenePhase) private var scenePhase
+    /// nil until the voice lookup finished (R19.2).
+    @State private var voices: VoicePicker?
 
     var body: some View {
         @Bindable var settings = model.settings
@@ -16,6 +17,12 @@ struct SettingsSoundView: View {
                     Text("settings.sounds", tableName: "Settings")
                 }
                 .accessibilityIdentifier("sounds-toggle")
+                if settings.sounds {
+                    Toggle(isOn: $settings.soundsWhenMuted) {
+                        Text("settings.soundsWhenMuted", tableName: "Settings")
+                    }
+                    .accessibilityIdentifier("sounds-muted-toggle")
+                }
             } footer: {
                 Text("settings.sounds.footer", tableName: "Settings").themedSecondary()
             }.themedRows()
@@ -42,16 +49,22 @@ struct SettingsSoundView: View {
                 }
                 .legiblePickerStyle()
                 .accessibilityIdentifier("voice-picker")
+                NavigationLink { VoiceGuideView() } label: { Text("settings.voices", tableName: "Settings") }
+                    .accessibilityIdentifier("voice-guide")
             } footer: {
-                if hasMaleVoice == false {
-                    Text("settings.voice.footer.noMale", tableName: "Settings").themedSecondary()
+                if let voices, !voices.hasNaturalMaleVoice, settings.voice != .female {
+                    if voices.male != nil, settings.voice == .male {
+                        Text("settings.voice.footer.robotic", tableName: "Settings").themedSecondary()
+                    } else {
+                        Text("settings.voice.footer.noMale", tableName: "Settings").themedSecondary()
+                    }
                 }
             }.themedRows()
         }
         .themedList()
         .navigationTitle(Text("settings.topic.sound", tableName: "Settings"))
         .navigationBarTitleDisplayMode(.inline)
-        .task { hasMaleVoice = await pronouncer.hasMaleVoice() }
+        .task(id: scenePhase) { voices = await pronouncer.installedVoices() }
         .onChange(of: model.settings.sounds) { _, isOn in playSample(if: isOn) }
         .onChange(of: model.settings.haptics) { _, isOn in playSample(if: isOn) }
     }

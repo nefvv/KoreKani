@@ -71,12 +71,12 @@
         }
       }
     },
-    "quiz.feedback.markCorrect" : {
+    "quiz.feedback.retype" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als richtig werten"
+            "value" : "Nochmal tippen"
           }
         }
       }
@@ -237,6 +237,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aufgestiegen auf %@."
+          }
+        }
+      }
+    },
+    "quiz.synonym.add" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synonym hinzufügen"
+          }
+        }
+      }
+    },
+    "quiz.synonym.button" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synonym"
+          }
+        }
+      }
+    },
+    "quiz.synonym.message" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gilt ab jetzt als richtige Bedeutung."
+          }
+        }
+      }
+    },
+    "quiz.synonym.placeholder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutsches Wort"
+          }
+        }
+      }
+    },
+    "quiz.synonym.refused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht hinzugefügt: Das Synonym gibt es schon, oder es ist kein deutsches Wort."
+          }
+        }
+      }
+    },
+    "quiz.synonym.save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen"
+          }
+        }
+      }
+    },
+    "quiz.synonym.saved %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ gilt jetzt als richtig."
+          }
+        }
+      }
+    },
+    "quiz.synonym.title %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synonym für %@"
           }
         }
       }

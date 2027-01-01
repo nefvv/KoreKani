@@ -38,15 +38,16 @@ struct ThemeSettingsTests {
         for font in KoreanFont.allCases {
             guard let name = font.postScriptName else { continue }
             #expect(UIFont(name: name, size: 20) != nil, "\(name) not registered")
+            #expect(font.licenseText?.contains("SIL OPEN FONT LICENSE") == true, "\(name) without its licence")
         }
         #expect(UIFont(name: "NanumMyeongjoBold", size: 20) != nil)
     }
 
-    /// R22.7: exactly the four pastel designs, which come first, have a picture, each its own.
+    /// R22.7: exactly the pastel designs, which come first, have a picture, each its own.
     @Test func onlyThePastelDesignsHaveABackdrop() {
         let withBackdrop = ThemeID.allCases.filter { $0.theme.backdrop != nil }
-        #expect(withBackdrop == [.bluete, .seoul, .jeju, .busan])
-        #expect(Array(ThemeID.allCases.prefix(4)) == withBackdrop)
+        #expect(withBackdrop == [.bluete, .seoul, .jeju, .busan, .herbst, .winter, .boseong, .gyeongju])
+        #expect(Array(ThemeID.allCases.prefix(8)) == withBackdrop)
         #expect(withBackdrop.compactMap(\.theme.backdrop) == Backdrop.allCases)
     }
 

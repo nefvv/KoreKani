@@ -42,10 +42,11 @@ struct LessonFlowView: View {
                 QuestionView(
                     question: question,
                     outcome: flow.shownOutcome,
-                    canCorrect: flow.canCorrect,
+                    canRetype: flow.canRetype,
                     submit: { flow.submit($0) },
                     onContinue: { flow.advance() },
-                    onCorrect: { flow.correct() },
+                    onRetype: { flow.retype() },
+                    onAddSynonym: { flow.addSynonym($0) },
                     stageChange: flow.stageChange,
                     speedNoticeShowsStage: false
                 )
@@ -211,8 +212,8 @@ private struct LessonCardPager: View {
     for _ in flow.items { flow.nextCard() }
     return SessionContainer(progress: flow.progress, onEnd: {}) {
         if let question = flow.question {
-            QuestionView(question: question, outcome: flow.outcome, canCorrect: false,
-                         submit: { flow.submit($0) }, onContinue: { flow.advance() }, onCorrect: {})
+            QuestionView(question: question, outcome: flow.outcome, canRetype: false,
+                         submit: { flow.submit($0) }, onContinue: { flow.advance() }, onRetype: {})
         }
     }
     .environment(model)

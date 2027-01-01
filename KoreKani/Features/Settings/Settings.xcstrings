@@ -46,7 +46,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Antwort korrigieren erlauben"
+            "value" : "„Nochmal tippen“ erlauben"
           }
         }
       }
@@ -926,7 +926,17 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kurze Klänge bei richtigen und falschen Antworten. Ist dein iPhone stummgeschaltet, bleiben sie still."
+            "value" : "Kurze Klänge bei richtigen und falschen Antworten."
+          }
+        }
+      }
+    },
+    "settings.soundsWhenMuted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch bei stummem iPhone"
           }
         }
       }
@@ -1198,7 +1208,17 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine männliche koreanische Stimme installiert. Hinzufügen: iOS Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Koreanisch. Bis dahin wird die weibliche Stimme verwendet."
+            "value" : "Auf diesem iPhone gibt es noch keine natürliche Männerstimme, deshalb spricht die weibliche. Unter „Natürliche Stimmen“ steht, wie du eine lädst."
+          }
+        }
+      }
+    },
+    "settings.voice.footer.robotic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Männerstimme klingt wie ein Roboter. Unter „Natürliche Stimmen“ steht, wie du eine menschlichere lädst."
           }
         }
       }
@@ -1209,6 +1229,136 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Männlich"
+          }
+        }
+      }
+    },
+    "settings.voices" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natürliche Stimmen"
+          }
+        }
+      }
+    },
+    "settings.voices.footer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch weibliche Stimmen gibt es natürlicher: „Yuna“ oder „Jina“ in der Qualität „Erweitert“ oder „Premium“ (je etwa 200 MB)."
+          }
+        }
+      }
+    },
+    "settings.voices.installed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem iPhone"
+          }
+        }
+      }
+    },
+    "settings.voices.none" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine"
+          }
+        }
+      }
+    },
+    "settings.voices.play" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anhören"
+          }
+        }
+      }
+    },
+    "settings.voices.quality.enhanced" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erweitert"
+          }
+        }
+      }
+    },
+    "settings.voices.quality.premium" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium"
+          }
+        }
+      }
+    },
+    "settings.voices.quality.standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfach"
+          }
+        }
+      }
+    },
+    "settings.voices.quality.synthetic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roboterstimme"
+          }
+        }
+      }
+    },
+    "settings.voices.step1" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne die iOS-Einstellungen → Bedienungshilfen → Lesen & Sprechen → Stimmen → Koreanisch."
+          }
+        }
+      }
+    },
+    "settings.voices.step2" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf „Minsu“ (männlich) und lade die Stimme. Sie ist kostenlos und etwa 100 MB groß."
+          }
+        }
+      }
+    },
+    "settings.voices.step3" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Komm hierher zurück. KoreKani nimmt immer die beste Stimme, die installiert ist."
+          }
+        }
+      }
+    },
+    "settings.voices.steps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bessere Stimme laden"
           }
         }
       }

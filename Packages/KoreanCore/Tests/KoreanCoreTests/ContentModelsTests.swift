@@ -55,11 +55,11 @@ import Testing
         let hello = try TestSupport.bundledItem("안녕하세요")
         let helloExample = try #require(hello.examples?.first)
         #expect(helloExample.literal == nil)
-        #expect(helloExample.translation["de"] == "Hallo, ich bin Minsu.")
+        #expect(helloExample.translation["de"] == "Hallo! Ich bin Minsu von nebenan.")
 
         let thanks = try TestSupport.bundledItem("감사합니다")
         let thanksExample = try #require(thanks.examples?.first)
-        #expect(thanksExample.literal?["de"] == "wirklich-danke")
+        #expect(thanksExample.literal?["de"] == "Geschenk danke-(höflich)! wirklich hübsch-(höflich)")
     }
 
     @Test func kindDefaultsAreDecodedFromJSON() throws {

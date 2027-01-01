@@ -106,7 +106,7 @@ struct ReviewFlowModelTests {
         #expect(empty.screen == .closed)
     }
 
-    @Test func correctionOnlyAfterWrongTypedAnswerAndSetting() throws {
+    @Test func retypingOnlyAfterWrongTypedAnswerAndSetting() throws {
         let model = appModel(stage: 5)
         // Stage 5 with a Korean keyboard types both facets, so the first question is typed.
         let plan = FacetPlanner.plan(stage: 5, koreanKeyboardAvailable: true, preferTiles: false)
@@ -114,25 +114,48 @@ struct ReviewFlowModelTests {
         let flow = flow(model)
         let question = try #require(flow.question)
         try #require(question.mode.isTyping)
-        #expect(!flow.canCorrect)
+        #expect(!flow.canRetype)
         let outcome = flow.submit(wrongText(for: question))
         guard case .wrong = outcome else { Issue.record("expected wrong, got \(String(describing: outcome))"); return }
-        #expect(flow.canCorrect)
+        #expect(flow.canRetype)
 
         model.settings.allowCorrection = false
-        #expect(!flow.canCorrect)
-        flow.correct()
-        #expect(flow.outcome != .correct)
+        #expect(!flow.canRetype)
+        flow.retype()
+        #expect(flow.outcome != nil)
 
         model.settings.allowCorrection = true
-        flow.correct()
-        #expect(flow.outcome == .correct)
-        #expect(!flow.canCorrect)
+        flow.retype()
+        #expect(flow.outcome == nil)
+        #expect(flow.question == question)
+        #expect(!flow.canRetype)
     }
 
-    /// A corrected answer counts as never wrong: the item goes up, is saved once with that stage,
+    /// R7.9: the synonym is stored with the word, and the wrong answer it explains counts as right.
+    @Test(arguments: [true, false])
+    func newSynonymAcceptsTheWrongAnswer(allowed: Bool) throws {
+        let model = appModel(stage: 5)
+        model.settings.allowCorrection = allowed
+        let flow = ReviewFlowModel(
+            session: model.makeReviewSession(), allowCorrection: { model.allowCorrection },
+            save: { model.save($0) }, storeSynonym: { model.addSynonym(itemID: $0, $1) }
+        )
+        while let question = flow.question, question.mode != .typingGerman {
+            _ = flow.submit(Fixture.correctAnswer(to: question))
+            flow.advance()
+        }
+        let question = try #require(flow.question)
+        #expect(flow.submit(.text("Eigenwort")) == .wrong(diff: nil))
+        #expect(!flow.addSynonym("한국"), "not German")
+        #expect(flow.addSynonym(" Eigenwort "))
+        #expect(model.state(for: question.itemID)?.userSynonyms == ["Eigenwort"])
+        #expect(flow.outcome == (allowed ? .correct : .wrong(diff: nil)))
+        #expect(!flow.addSynonym("eigenwort"), "already there")
+    }
+
+    /// A retyped answer counts as never wrong: the item goes up, is saved once with that stage,
     /// and the summary lists it as promoted (R5.11, R5.10).
-    @Test func correctedItemIsSavedOnceWithItsPromotedStage() throws {
+    @Test func retypedItemIsSavedOnceWithItsPromotedStage() throws {
         let single = Fixture.content(itemsPerLevel: [1])
         let model = appModel(stage: 5, content: single)
         var saved: [ItemResult] = []
@@ -141,8 +164,9 @@ struct ReviewFlowModelTests {
         let first = try #require(flow.question)
         try #require(first.mode.isTyping)
         _ = flow.submit(wrongText(for: first))
-        flow.correct()
-        flow.correct()
+        flow.retype()
+        flow.retype()
+        #expect(flow.submit(Fixture.correctAnswer(to: first)) == .correct)
         #expect(saved.isEmpty, "the item still has its second facet")
         flow.advance()
 
@@ -150,7 +174,7 @@ struct ReviewFlowModelTests {
         #expect(second.facet != first.facet)
         #expect(flow.submit(Fixture.correctAnswer(to: second)) == .correct)
         #expect(flow.submit(Fixture.correctAnswer(to: second)) == nil, "a judged question takes no second answer")
-        flow.correct()
+        flow.retype()
         flow.advance()
 
         #expect(flow.screen == .summary)
@@ -217,14 +241,14 @@ struct ReviewFlowModelTests {
         #expect(model.dueCount == 2)
     }
 
-    @Test func noCorrectionAfterWrongMultipleChoice() throws {
+    @Test func noRetypingAfterWrongMultipleChoice() throws {
         let model = appModel(stage: 1)
         let flow = flow(model)
         let question = try #require(flow.question)
         #expect(question.mode == .multipleChoice)
         let wrongID = try #require(question.options.first { $0.itemID != question.itemID }).itemID
         _ = flow.submit(.choice(itemID: wrongID))
-        #expect(!flow.canCorrect)
+        #expect(!flow.canRetype)
     }
 
     @Test func summaryCountsAndLists() {
@@ -303,22 +327,33 @@ struct ReviewFlowModelTests {
         #expect(change?.direction == .same)
     }
 
-    @Test func correctionCompletingAnItemShowsItsChange() throws {
+    @Test func retypingAndANewSynonymCompleteAnItemOnce() throws {
         let single = Fixture.content(itemsPerLevel: [1])
         let model = appModel(stage: 5, content: single)
         var saves = 0
-        let flow = flow(model) { _ in saves += 1 }
+        let flow = ReviewFlowModel(
+            session: model.makeReviewSession(), allowCorrection: { true },
+            save: { model.save($0); saves += 1 }, storeSynonym: { model.addSynonym(itemID: $0, $1) }
+        )
         let first = try #require(flow.question)
         try #require(first.mode.isTyping)
         _ = flow.submit(wrongText(for: first))
-        flow.correct()
+        flow.retype()
+        _ = flow.submit(Fixture.correctAnswer(to: first))
         #expect(flow.stageChange == nil, "second facet still open")
         flow.advance()
         let second = try #require(flow.question)
-        _ = flow.submit(wrongText(for: second))
-        flow.correct()
+        // One of the two asks for the meaning: there the synonym explains the answer.
+        if second.facet == .meaning {
+            _ = flow.submit(.text("Eigenwort"))
+            #expect(flow.addSynonym("Eigenwort"))
+        } else {
+            _ = flow.submit(wrongText(for: second))
+            flow.retype()
+            _ = flow.submit(Fixture.correctAnswer(to: second))
+        }
         #expect(flow.stageChange == StageChange(from: 5, to: 6))
-        #expect(saves == 1, "saved once, by the correction")
+        #expect(saves == 1, "saved once")
         #expect(model.states.first?.stage == 6, "shows the saved stage")
         flow.advance()
         #expect(flow.stageChange == nil)
@@ -335,7 +370,7 @@ struct ReviewFlowModelTests {
         #expect(!QuizSpeedMode.continuesAtOnce(enabled: false, answered: .correct))
     }
 
-    // MARK: "Als richtig werten" for typed Korean (R5.11)
+    // MARK: "Nochmal tippen" for typed Korean (R5.11)
 
     /// R23.1: a practice session counts for the streak once, when it reaches its summary.
     @Test(arguments: [false, true])
@@ -376,7 +411,7 @@ struct ReviewFlowModelTests {
     }
 
     @Test(arguments: [false, true])
-    func correctionAfterWrongTypedKorean(practice: Bool) throws {
+    func retypingAfterWrongTypedKorean(practice: Bool) throws {
         // Practice asks harvested words (stage 9), a review asks due ones.
         let model = practice
             ? appModel(states: Fixture.states(content, level: 1, stage: 9, nextReview: nil))
@@ -398,10 +433,11 @@ struct ReviewFlowModelTests {
             Issue.record("expected a wrong outcome")
             return
         }
-        #expect(running.canCorrect)
-        #expect(QuizInput.offersCorrection(question: question, outcome: running.outcome, canCorrect: running.canCorrect))
-        running.correct()
-        #expect(running.outcome == .correct)
+        #expect(running.canRetype)
+        #expect(QuizInput.offersRetype(question: question, outcome: running.outcome, canRetype: running.canRetype))
+        running.retype()
+        #expect(running.outcome == nil)
+        #expect(running.submit(Fixture.correctAnswer(to: question)) == .correct)
         if practice { #expect(saves == 0) }
     }
 

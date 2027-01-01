@@ -27,7 +27,7 @@ public struct ReviewSession: Sendable {
     }
 
     private struct ItemRecord {
-        let entry: ReviewEntry
+        var entry: ReviewEntry
         var unansweredCount: Int
         var incorrect = 0
     }
@@ -61,7 +61,8 @@ public struct ReviewSession: Sendable {
     private var presentedCount = 0
     private var lastItem: Int?
     private var currentKey: QuestionKey?
-    private var correctionAvailable = false
+    /// The wrong typed answer that is shown right now, until it was taken back or accepted.
+    private var wrongText: String?
 
     public private(set) var phase: QuizPhase = .finished
     public private(set) var current: Question?
@@ -101,10 +102,10 @@ public struct ReviewSession: Sendable {
     }
 
     /// True during `feedback` right after a wrong answer to a typing question (German or Korean
-    /// typing – never multiple choice or tiles), and only until `correctLast()` was used (R5.11).
-    /// The session does not know the "Antwort korrigieren erlauben" setting; the app checks it.
-    public var canCorrectLast: Bool {
-        phase == .feedback && correctionAvailable
+    /// typing – never multiple choice or tiles): `retypeLast()` can take it back (R5.11).
+    /// The session does not know the "Nochmal tippen erlauben" setting; the app checks it.
+    public var canRetypeLast: Bool {
+        phase == .feedback && wrongText != nil
     }
 
     /// Number of items in the session (after `wrapUp()` only those that are still asked).
@@ -164,22 +165,45 @@ public struct ReviewSession: Sendable {
         if let index = pending.firstIndex(where: { $0.key == key }) {
             pending[index].availableFrom = question.id + Self.requeueGap + 1
         }
-        correctionAvailable = question.mode.isTyping
+        if question.mode.isTyping, case .text(let text) = answer { wrongText = text }
         return Submission(outcome: outcome)
     }
 
-    /// "Als richtig werten" (R5.11): undoes the wrong answer just given as if it had been
-    /// correct – `incorrect -= 1`, the facet counts as answered, the requeued copy is removed.
-    /// The phase stays `feedback` and `lastOutcome` becomes `.correct`.
+    /// "Nochmal tippen" (R5.11): takes the wrong typed answer back as if it had never been given –
+    /// `incorrect -= 1`, no waiting time – and asks the same question again (same id, phase
+    /// `asking`). It can be used again after the next wrong answer.
     ///
-    /// Returns `nil` (and changes nothing) unless `canCorrectLast` is true.
+    /// Returns false (and changes nothing) unless `canRetypeLast` is true.
     @discardableResult
-    public mutating func correctLast() -> Submission? {
-        guard canCorrectLast, let key = currentKey else { return nil }
-        correctionAvailable = false
-        records[key.item].incorrect -= 1
+    public mutating func retypeLast() -> Bool {
+        guard canRetypeLast, let key = currentKey else { return false }
+        takeBackWrongAnswer(key)
+        phase = .asking
+        lastOutcome = nil
+        return true
+    }
+
+    /// "Synonym hinzufügen" (R7.9): accepts `synonym` for the current item from now on.
+    ///
+    /// With `acceptsLast`, a wrong typed Meaning answer that is right with the new synonym counts
+    /// as correct: the facet is answered, the phase stays `feedback`, `lastOutcome` becomes
+    /// `.correct` and the submission is returned. Otherwise returns `nil`.
+    @discardableResult
+    public mutating func addSynonym(_ synonym: String, acceptsLast: Bool = true) -> Submission? {
+        guard phase != .finished, let key = currentKey, let question = current else { return nil }
+        records[key.item].entry.addSynonym(synonym)
+        guard acceptsLast, canRetypeLast, question.facet == .meaning, let wrongText,
+              judge(.text(wrongText), to: question, userSynonyms: records[key.item].entry.state.userSynonyms).isCorrect
+        else { return nil }
+        takeBackWrongAnswer(key)
         lastOutcome = .correct
         return Submission(outcome: .correct, completed: markAnswered(key))
+    }
+
+    private mutating func takeBackWrongAnswer(_ key: QuestionKey) {
+        wrongText = nil
+        records[key.item].incorrect -= 1
+        if let index = pending.firstIndex(where: { $0.key == key }) { pending[index].availableFrom = 0 }
     }
 
     /// Leaves `feedback`: picks the next question, or finishes when none is left.
@@ -234,7 +258,7 @@ public struct ReviewSession: Sendable {
         lastItem = key.item
         phase = .asking
         lastOutcome = nil
-        correctionAvailable = false
+        wrongText = nil
     }
 
     /// A random pending question, preferring one whose cool-down is over and that belongs to a
@@ -265,7 +289,7 @@ public struct ReviewSession: Sendable {
         current = nil
         currentKey = nil
         lastOutcome = nil
-        correctionAvailable = false
+        wrongText = nil
     }
 
     // MARK: - Questions and answers

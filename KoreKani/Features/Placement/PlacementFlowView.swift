@@ -39,10 +39,10 @@ struct PlacementFlowView: View {
                     QuestionView(
                         question: question,
                         outcome: flow.outcome,
-                        canCorrect: flow.canCorrect,
+                        canRetype: flow.canRetype,
                         submit: { flow.submit($0) },
                         onContinue: { flow.advance() },
-                        onCorrect: { flow.correct() }
+                        onRetype: { flow.retype() }
                     )
                 }
             }

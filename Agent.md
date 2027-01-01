@@ -60,7 +60,7 @@ add a row for every new one.
   Settings → Darstellung → "Design & Schrift" (`AppearanceView`). No fixed colours in feature views:
   read the theme; text on a see-through tint goes in `.tintedBox(_:cornerRadius:)`. `ThemeContrastTests` guard R22.3 contrast in light and dark for every design.
 - Accessibility (2026-12-18): `KoreKaniUITests/AccessibilityAuditTests` runs Apple's accessibility audit on the
-  main screens in all nine designs, dark mode and the largest text size. New screens: add them there; use
+  main screens in all designs, dark mode and the largest text size. New screens: add them there; use
   `.themedSecondary()` for headers/footers/values on themed surfaces and `.legiblePickerStyle()` for pickers.
 - Phase 17 (2026-12-24, findings 4, spec R5.5 changed, R5.12, R7.1/R7.8 changed, R10.5, R19.3, R23, R24, design §17;
   branch `findings-4`): a correct answer waits for "Weiter" unless speed mode is on; "Letzte 10"
@@ -86,7 +86,13 @@ add a row for every new one.
   settings by topic (`Features/Settings/Settings*View.swift`). Word topics for "Sortieren": `content/categories.json`
   (AI-assigned nouns; a new word is simply missing there until someone adds it). Built by Sonnet agents (artwork: Opus), reviewed by
   Opus. Open: owner check of sounds on a device.
-- Tests: 502 in KoreanCore (`swift test`), 317 app unit tests, 64 UI tests (about 45 min) (end-to-end
+- Phase 21 (2026-12-31, first test on a real iPhone 14 Pro Max, spec R5.11 changed, R7.9, R19.1/R19.4, R22.1/R22.4/R22.7, R29.4):
+  "Nochmal tippen" replaces "Als richtig werten" (`retypeLast()`), "Synonym" after every answer (`addSynonym`, `AppModel.addSynonym`),
+  sounds on a muted iPhone (`Platform/AudioSession.swift`: `AudioSessionControl.shared` is the only place that touches the audio
+  session), "Natürliche Stimmen" (`VoiceGuideView`; iPhones without a downloaded voice only have a robotic male one), eight pastel
+  designs (`PastelSeasonThemes.swift`), twelve fonts (33 MB). Example sentences are rewritten as small scenes: levels 1–30 are done,
+  31–100 open; how to: `scripts/content/README.md` ("Rewriting example sentences"). Built inline, checked with tests and screenshots.
+- Tests: 506 in KoreanCore (`swift test`), 320 app unit tests, 72 UI tests (about 45 min) (end-to-end
   walkthrough + placement/practice/skip + one per test profile, with screenshots). `ScaleTests` / `ScaleAppTests` guard 5,000 words. Debug and Release build. `scripts/check-strings.py` clean.
 - The owner runs the app in the Simulator and on a real iPhone (free Personal Team signing,
   bundle id `de.steven.KoreKani`; free signatures expire after 7 days, re-run from Xcode).
@@ -181,7 +187,7 @@ session in the repo reads it. Rules for every agent:
 
 ## Owner feedback and backlog
 
-The owner writes findings to `../KoreKani-human/KoreKani-human-findings*.md` (outside the repo). Done so far:
+The owner writes findings to `../KoreKani-human/KoreKani-human-findings*.md` and `Real-Iphone-Test.md` (outside the repo; never edit them). Done so far:
 stage change shown on correct answers (↑/↓ + stage), Home stage groups
 expand to Keimling I–IV / Pflanze I–II. Simulator log noise ("cannot add handler…",
 "System gesture gate timed out", and with speech: "Error fetching voices … Using fallback voices",
@@ -202,7 +208,7 @@ Findings 2 (built 2026-11-19 on branch `app-v1-findings2`, spec R13–R15, desig
 3. Practice ("Üben" card on Home when nothing is due): recent lessons (7 days) or harvested
    words, max 20, via `ReviewFlowView(practice:)`; nothing is saved.
 Findings 2 #4 (content v2, about 5000 words): plan and pipeline in `scripts/content/` (README
-there), spec content.md §5–6, tasks T10. All 100 levels are built (content 1.0.0, 5016 words, drafted and
+there), spec content.md §5–6, tasks T10. All 100 levels are built (content 1.1.0, 5016 words, drafted and
 AI-reviewed); the owner's spot-check is open (T10.5). The placement test now jumps and bisects (design §11).
 Owner choices: known/skipped words go to stage 9 "Geerntet" (no reviews, "Wieder lernen" brings
 them back). Open: T9.4 owner check on a device. Item 4 of findings 2 was empty.

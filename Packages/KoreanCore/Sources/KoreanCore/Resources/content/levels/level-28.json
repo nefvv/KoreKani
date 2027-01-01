@@ -22,9 +22,9 @@
       },
       "examples": [
         {
-          "ko": "지구가 돌아요.",
+          "ko": "강아지가 자기 꼬리를 잡으려고 빙빙 돌아요.",
           "translation": {
-            "de": "Die Erde dreht sich."
+            "de": "Der Hund dreht sich im Kreis, um seinen Schwanz zu fangen."
           }
         }
       ]
@@ -46,9 +46,9 @@
       },
       "examples": [
         {
-          "ko": "이해가 안 돼요.",
+          "ko": "고양이가 왜 그러는지 이해가 안 돼요.",
           "translation": {
-            "de": "Ich verstehe das nicht."
+            "de": "Ich verstehe nicht, warum die Katze das macht."
           }
         }
       ]
@@ -71,9 +71,9 @@
       },
       "examples": [
         {
-          "ko": "커피 혹은 차를 마셔요.",
+          "ko": "오늘 혹은 내일 비가 온대요.",
           "translation": {
-            "de": "Ich trinke Kaffee oder Tee."
+            "de": "Heute oder morgen soll es regnen."
           }
         }
       ]
@@ -96,9 +96,9 @@
       },
       "examples": [
         {
-          "ko": "영화 한 편 봤어요.",
+          "ko": "비가 와서 영화를 세 편이나 봤어요.",
           "translation": {
-            "de": "Ich habe einen Film gesehen."
+            "de": "Es hat geregnet, da habe ich drei Filme geschaut."
           }
         }
       ]
@@ -120,9 +120,9 @@
       },
       "examples": [
         {
-          "ko": "열심히 노력해요.",
+          "ko": "일찍 자려고 노력하는데 드라마가 재미있어요.",
           "translation": {
-            "de": "Ich strenge mich sehr an."
+            "de": "Ich gebe mir Mühe, früh zu schlafen, aber die Serie ist so spannend."
           }
         }
       ]
@@ -143,9 +143,9 @@
       },
       "examples": [
         {
-          "ko": "환경 보호가 중요해요.",
+          "ko": "이 거북이들은 보호를 받고 있어요.",
           "translation": {
-            "de": "Umweltschutz ist wichtig."
+            "de": "Diese Schildkröten stehen unter Schutz."
           }
         }
       ]
@@ -167,9 +167,9 @@
       },
       "examples": [
         {
-          "ko": "이웃이 친절해요.",
+          "ko": "새 이웃이 떡을 가지고 인사하러 왔어요.",
           "translation": {
-            "de": "Mein Nachbar ist freundlich."
+            "de": "Der neue Nachbar kam mit Reiskuchen vorbei, um sich vorzustellen."
           }
         }
       ]
@@ -192,9 +192,9 @@
       },
       "examples": [
         {
-          "ko": "공동 생활이 즐거워요.",
+          "ko": "공동 부엌에서 제 치즈가 자꾸 없어져요.",
           "translation": {
-            "de": "Das Zusammenleben macht Spaß."
+            "de": "Aus der Gemeinschaftsküche verschwindet ständig mein Käse."
           }
         }
       ]
@@ -217,9 +217,9 @@
       },
       "examples": [
         {
-          "ko": "까닭을 몰라요.",
+          "ko": "아기가 우는 까닭을 아무도 몰라요.",
           "translation": {
-            "de": "Ich kenne den Grund nicht."
+            "de": "Niemand kennt den Grund, warum das Baby weint."
           }
         }
       ]
@@ -241,9 +241,9 @@
       },
       "examples": [
         {
-          "ko": "소녀가 책을 읽어요.",
+          "ko": "빨간 모자를 쓴 소녀가 늑대를 만났어요.",
           "translation": {
-            "de": "Das Mädchen liest ein Buch."
+            "de": "Das Mädchen mit der roten Mütze traf den Wolf."
           }
         }
       ]
@@ -266,9 +266,9 @@
       },
       "examples": [
         {
-          "ko": "버스가 지나가요.",
+          "ko": "검은 고양이가 제 앞을 지나갔어요.",
           "translation": {
-            "de": "Der Bus fährt vorbei."
+            "de": "Eine schwarze Katze ist vor mir vorbeigelaufen."
           }
         }
       ]
@@ -289,9 +289,9 @@
       },
       "examples": [
         {
-          "ko": "이 상품은 인기가 많아요.",
+          "ko": "이 상품은 하루 만에 다 팔렸어요.",
           "translation": {
-            "de": "Diese Ware ist sehr beliebt."
+            "de": "Diese Ware war an einem Tag ausverkauft."
           }
         }
       ]
@@ -315,9 +315,9 @@
       },
       "examples": [
         {
-          "ko": "그 선생님은 훌륭해요.",
+          "ko": "요리는 훌륭했는데 양이 너무 적었어요.",
           "translation": {
-            "de": "Dieser Lehrer ist großartig."
+            "de": "Das Essen war großartig, aber viel zu wenig."
           }
         }
       ]
@@ -341,9 +341,9 @@
       },
       "examples": [
         {
-          "ko": "집을 새로 지어요.",
+          "ko": "새로 산 우산을 버스에 두고 내렸어요.",
           "translation": {
-            "de": "Sie bauen das Haus neu."
+            "de": "Den neu gekauften Schirm habe ich im Bus liegen lassen."
           }
         }
       ]
@@ -366,9 +366,9 @@
       },
       "examples": [
         {
-          "ko": "여러 종류가 있어요.",
+          "ko": "아이스크림이 서른한 종류나 있어서 못 고르겠어요.",
           "translation": {
-            "de": "Es gibt viele Sorten."
+            "de": "Es gibt 31 Sorten Eis, ich kann mich nicht entscheiden."
           }
         }
       ]
@@ -391,9 +391,9 @@
       },
       "examples": [
         {
-          "ko": "강아지를 키워요.",
+          "ko": "저는 선인장도 못 키워요.",
           "translation": {
-            "de": "Ich habe einen Hund."
+            "de": "Ich kriege nicht mal einen Kaktus groß."
           }
         }
       ]
@@ -414,9 +414,9 @@
       },
       "examples": [
         {
-          "ko": "침대에 누워요.",
+          "ko": "고양이가 제 자리에 누워서 안 일어나요.",
           "translation": {
-            "de": "Ich lege mich ins Bett."
+            "de": "Die Katze liegt auf meinem Platz und steht nicht auf."
           }
         }
       ]
@@ -439,9 +439,9 @@
       },
       "examples": [
         {
-          "ko": "기술이 많이 발달했어요.",
+          "ko": "개는 코가 아주 발달했어요.",
           "translation": {
-            "de": "Die Technik hat sich sehr entwickelt."
+            "de": "Hunde haben eine sehr gut entwickelte Nase."
           }
         }
       ]
@@ -464,9 +464,9 @@
       },
       "examples": [
         {
-          "ko": "우리나라는 계속 발전해요.",
+          "ko": "처음보다 많이 발전했어요! 계속하세요!",
           "translation": {
-            "de": "Unser Land entwickelt sich ständig weiter."
+            "de": "Du hast dich seit dem Anfang sehr verbessert! Weiter so!"
           }
         }
       ]
@@ -487,9 +487,9 @@
       },
       "examples": [
         {
-          "ko": "죽음이 무서워요.",
+          "ko": "드라마에서 주인공의 죽음을 보고 펑펑 울었어요.",
           "translation": {
-            "de": "Ich habe Angst vor dem Tod."
+            "de": "Beim Tod der Hauptfigur in der Serie habe ich furchtbar geweint."
           }
         }
       ]
@@ -514,9 +514,9 @@
       },
       "examples": [
         {
-          "ko": "그는 큰 고통을 느껴요.",
+          "ko": "레고를 밟은 고통은 말로 표현 못 해요.",
           "translation": {
-            "de": "Er empfindet großes Leid."
+            "de": "Der Schmerz, auf Lego zu treten, ist unbeschreiblich."
           }
         }
       ]
@@ -540,9 +540,9 @@
       },
       "examples": [
         {
-          "ko": "아는 듯이 말해요.",
+          "ko": "땀이 비 오듯이 쏟아져요.",
           "translation": {
-            "de": "Er redet, als ob er es wüsste."
+            "de": "Der Schweiß läuft wie Regen."
           }
         }
       ]
@@ -565,9 +565,9 @@
       },
       "examples": [
         {
-          "ko": "이 옷이 잘 어울려요.",
+          "ko": "그 모자, 할아버지께 정말 잘 어울려요!",
           "translation": {
-            "de": "Diese Kleidung steht dir gut."
+            "de": "Der Hut steht Opa wirklich gut!"
           }
         }
       ]
@@ -590,9 +590,9 @@
       },
       "examples": [
         {
-          "ko": "친구에게 소식을 알려요.",
+          "ko": "이 기쁜 소식을 모두에게 알려 주세요!",
           "translation": {
-            "de": "Ich teile meinem Freund die Neuigkeit mit."
+            "de": "Sagt allen diese gute Nachricht weiter!"
           }
         }
       ]
@@ -615,9 +615,9 @@
       },
       "examples": [
         {
-          "ko": "멀리 가요.",
+          "ko": "공을 너무 멀리 던져서 못 찾았어요.",
           "translation": {
-            "de": "Ich gehe weit weg."
+            "de": "Ich habe den Ball zu weit geworfen und nicht wiedergefunden."
           }
         }
       ]
@@ -640,9 +640,9 @@
       },
       "examples": [
         {
-          "ko": "가시를 빼 주세요.",
+          "ko": "냉면에서 오이는 빼 주세요.",
           "translation": {
-            "de": "Bitte ziehen Sie den Dorn heraus."
+            "de": "Lassen Sie bei den kalten Nudeln bitte die Gurke weg."
           }
         }
       ]
@@ -666,9 +666,9 @@
       },
       "examples": [
         {
-          "ko": "내일 떠날 예정이에요.",
+          "ko": "비행기는 여덟 시에 도착할 예정입니다.",
           "translation": {
-            "de": "Ich habe vor, morgen abzureisen."
+            "de": "Das Flugzeug kommt voraussichtlich um acht Uhr an."
           }
         }
       ]
@@ -692,9 +692,9 @@
       },
       "examples": [
         {
-          "ko": "한국에서는 흔히 먹어요.",
+          "ko": "처음에는 흔히 하는 실수예요. 괜찮아요.",
           "translation": {
-            "de": "In Korea isst man das häufig."
+            "de": "Das ist ein häufiger Anfängerfehler. Macht nichts."
           }
         }
       ]
@@ -716,9 +716,9 @@
       },
       "examples": [
         {
-          "ko": "날씨가 춥게 느껴져요.",
+          "ko": "등 뒤에서 누군가의 눈길이 느껴져요.",
           "translation": {
-            "de": "Das Wetter fühlt sich kalt an."
+            "de": "Ich spüre einen Blick im Rücken."
           }
         }
       ]
@@ -741,9 +741,9 @@
       },
       "examples": [
         {
-          "ko": "제 전문은 역사예요.",
+          "ko": "이 식당은 만두 전문이에요. 김밥은 없어요.",
           "translation": {
-            "de": "Mein Fachgebiet ist Geschichte."
+            "de": "Dieses Lokal ist auf Teigtaschen spezialisiert. Kimbap gibt es nicht."
           }
         }
       ]
@@ -768,9 +768,9 @@
       },
       "examples": [
         {
-          "ko": "이 시계는 정확해요.",
+          "ko": "우리 고양이는 밥시간을 정확하게 알아요.",
           "translation": {
-            "de": "Diese Uhr geht genau."
+            "de": "Unsere Katze weiß genau, wann es Futter gibt."
           }
         }
       ]
@@ -791,9 +791,9 @@
       },
       "examples": [
         {
-          "ko": "등이 아파요.",
+          "ko": "등이 가려운데 손이 안 닿아요.",
           "translation": {
-            "de": "Mein Rücken tut weh."
+            "de": "Mein Rücken juckt, aber ich komme nicht dran."
           }
         }
       ]
@@ -816,9 +816,9 @@
       },
       "examples": [
         {
-          "ko": "친구가 집에 찾아왔어요.",
+          "ko": "아침부터 까치가 우리 집에 찾아왔어요.",
           "translation": {
-            "de": "Ein Freund ist bei mir vorbeigekommen."
+            "de": "Schon am Morgen kam eine Elster zu uns."
           }
         }
       ]
@@ -842,9 +842,9 @@
       },
       "examples": [
         {
-          "ko": "사용이 쉬워요.",
+          "ko": "엘리베이터 사용 중지! 십이 층까지 걸어요.",
           "translation": {
-            "de": "Die Benutzung ist einfach."
+            "de": "Aufzug außer Betrieb! Zu Fuß in den zwölften Stock."
           }
         }
       ]
@@ -866,9 +866,9 @@
       },
       "examples": [
         {
-          "ko": "빨리 결정해 주세요.",
+          "ko": "메뉴를 결정하는 데 삼십 분 걸렸어요.",
           "translation": {
-            "de": "Bitte entscheiden Sie sich schnell."
+            "de": "Ich habe eine halbe Stunde gebraucht, um mich für ein Gericht zu entscheiden."
           }
         }
       ]
@@ -889,9 +889,9 @@
       },
       "examples": [
         {
-          "ko": "회사 경영이 어려워요.",
+          "ko": "언니는 경영을 공부하고 빵집을 열었어요.",
           "translation": {
-            "de": "Die Unternehmensführung ist schwierig."
+            "de": "Meine Schwester hat Betriebswirtschaft studiert und eine Bäckerei eröffnet."
           }
         }
       ]
@@ -913,9 +913,9 @@
       },
       "examples": [
         {
-          "ko": "제 목표는 한국어 공부예요.",
+          "ko": "올해 목표는 책 열 권이에요. 아직 한 권이에요.",
           "translation": {
-            "de": "Mein Ziel ist es, Koreanisch zu lernen."
+            "de": "Mein Ziel für dieses Jahr sind zehn Bücher. Bis jetzt ist es eins."
           }
         }
       ]
@@ -938,9 +938,9 @@
       },
       "examples": [
         {
-          "ko": "숲에서 걸어요.",
+          "ko": "숲에서 버섯을 따다가 길을 잃었어요.",
           "translation": {
-            "de": "Ich gehe im Wald spazieren."
+            "de": "Beim Pilzesammeln habe ich mich im Wald verlaufen."
           }
         }
       ]
@@ -963,9 +963,9 @@
       },
       "examples": [
         {
-          "ko": "가방이 없어졌어요.",
+          "ko": "양말 한 짝이 또 없어졌어요.",
           "translation": {
-            "de": "Meine Tasche ist verschwunden."
+            "de": "Schon wieder ist eine Socke verschwunden."
           }
         }
       ]
@@ -989,9 +989,9 @@
       },
       "examples": [
         {
-          "ko": "좋은 생각이 떠올랐어요.",
+          "ko": "샤워할 때 제일 좋은 생각이 떠올라요.",
           "translation": {
-            "de": "Mir ist eine gute Idee eingefallen."
+            "de": "Die besten Ideen kommen mir unter der Dusche."
           }
         }
       ]
@@ -1016,9 +1016,9 @@
       },
       "examples": [
         {
-          "ko": "비가 기분에 영향을 미쳐요.",
+          "ko": "잠은 기분에 큰 영향을 미쳐요.",
           "translation": {
-            "de": "Regen beeinflusst die Stimmung."
+            "de": "Schlaf wirkt sich stark auf die Laune aus."
           }
         }
       ]
@@ -1042,9 +1042,9 @@
       },
       "examples": [
         {
-          "ko": "새벽에 일어났어요.",
+          "ko": "새벽에 라면 냄새가 나서 다 일어났어요.",
           "translation": {
-            "de": "Ich bin im Morgengrauen aufgestanden."
+            "de": "Im Morgengrauen roch es nach Nudeln, da standen alle auf."
           }
         }
       ]
@@ -1068,9 +1068,9 @@
       },
       "examples": [
         {
-          "ko": "얼른 오세요.",
+          "ko": "얼른 문 닫아요! 모기가 들어와요!",
           "translation": {
-            "de": "Kommen Sie schnell!"
+            "de": "Mach schnell die Tür zu! Sonst kommen Mücken rein!"
           }
         }
       ]
@@ -1092,9 +1092,9 @@
       },
       "examples": [
         {
-          "ko": "임금이 올랐어요.",
+          "ko": "임금이 조금 올랐는데 커피값은 더 올랐어요.",
           "translation": {
-            "de": "Der Lohn ist gestiegen."
+            "de": "Der Lohn ist etwas gestiegen, der Kaffeepreis noch mehr."
           }
         }
       ]
@@ -1116,9 +1116,9 @@
       },
       "examples": [
         {
-          "ko": "직장이 가까워요.",
+          "ko": "직장 동료들하고 점심마다 산책해요.",
           "translation": {
-            "de": "Mein Arbeitsplatz ist nah."
+            "de": "Mit meinen Kollegen gehe ich jeden Mittag spazieren."
           }
         }
       ]
@@ -1143,9 +1143,9 @@
       },
       "examples": [
         {
-          "ko": "아파도 참아요.",
+          "ko": "재채기를 참다가 이상한 소리를 냈어요.",
           "translation": {
-            "de": "Auch wenn es wehtut, beiße ich die Zähne zusammen."
+            "de": "Ich wollte das Niesen unterdrücken und machte ein komisches Geräusch."
           }
         }
       ]
@@ -1168,9 +1168,9 @@
       },
       "examples": [
         {
-          "ko": "크기가 얼마나 돼요?",
+          "ko": "수박만 한 크기의 호박을 받았어요.",
           "translation": {
-            "de": "Wie groß ist es?"
+            "de": "Ich habe einen Kürbis bekommen, so groß wie eine Wassermelone."
           }
         }
       ]
@@ -1192,9 +1192,9 @@
       },
       "examples": [
         {
-          "ko": "음식을 남기지 마세요.",
+          "ko": "엄마가 쪽지를 남겼어요. \"청소해!\"",
           "translation": {
-            "de": "Lassen Sie kein Essen übrig."
+            "de": "Mama hat einen Zettel hinterlassen: „Putzen!“"
           }
         }
       ]
@@ -1218,9 +1218,9 @@
       },
       "examples": [
         {
-          "ko": "서양 음식을 좋아해요.",
+          "ko": "서양에서는 새해에 폭죽을 터뜨려요.",
           "translation": {
-            "de": "Ich mag westliches Essen."
+            "de": "Im Westen zündet man zu Neujahr Feuerwerk."
           }
         }
       ]
@@ -1245,9 +1245,9 @@
       },
       "examples": [
         {
-          "ko": "주요 문제는 시간이에요.",
+          "ko": "오늘의 주요 뉴스입니다. 곰이 도시에 나타났습니다.",
           "translation": {
-            "de": "Das Hauptproblem ist die Zeit."
+            "de": "Die wichtigsten Nachrichten: Ein Bär ist in der Stadt aufgetaucht."
           }
         }
       ]
@@ -1271,9 +1271,9 @@
       },
       "examples": [
         {
-          "ko": "농담이 너무 지나쳐요.",
+          "ko": "지나친 운동은 몸에 안 좋아요. 그래서 저는 쉬어요.",
           "translation": {
-            "de": "Der Scherz geht zu weit."
+            "de": "Übertriebener Sport ist ungesund. Darum ruhe ich mich aus."
           }
         }
       ]
@@ -1293,9 +1293,9 @@
       },
       "examples": [
         {
-          "ko": "이상한 냄새가 나요.",
+          "ko": "버스에서 누가 냄새 나는 치즈를 먹어요.",
           "translation": {
-            "de": "Es riecht komisch."
+            "de": "Im Bus isst jemand stinkenden Käse."
           }
         }
       ]

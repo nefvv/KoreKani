@@ -143,7 +143,7 @@ else:
     steps    = ceil(incorrectAnswers / 2)
     newStage = max(1, stage - steps * penalty)
 ```
-`incorrectAnswers` = number of wrong answers across all facets of that item in the session, after "Als richtig werten" corrections.
+`incorrectAnswers` = number of wrong answers across all facets of that item in the session, without answers taken back by "Nochmal tippen".
 
 Required table tests (minimum):
 
@@ -357,8 +357,10 @@ loop:
     .correct / .correctWithTypo → facet answered
     .wrong                       → incorrect += 1; question requeued ≥ 3 questions later if possible
     .wrongScript / .otherItem    → no change, ask the same question again (retry)
-  correctLast() → only right after .wrong on a typing question (German or Korean typing, not
-                  multiple choice or tiles): incorrect -= 1, facet answered, remove the requeued copy
+  retypeLast() → only right after .wrong on a typing question (German or Korean typing, not
+                 multiple choice or tiles): incorrect -= 1, remove the requeued copy, same question again
+  addSynonym(synonym, acceptsLast) → counts from now on; a wrong typed meaning that is right with it
+                 becomes .correct (incorrect -= 1, facet answered)
   when all required facets of an item are answered → emit ItemResult(itemID, stageBefore, incorrect)
   refill the active window from the remaining items
 end when no questions remain or the learner ends the session
@@ -419,7 +421,7 @@ General look: modern iOS. Standard `TabView`, `NavigationStack`, toolbars and sy
 | Home | Level badge + progress bar "X von Y Wörtern gefestigt"; primary card (R2.1); secondary lesson button (R2.2); hint (R2.6); forecast chart; stage-group row | per R2.1 |
 | Lesson card | Korean big, meaning, "Auch: …", word-class chip, note, collapsible examples; "2 / 5" | "Weiter" (last card: "Quiz starten") |
 | Question | Facet label + color band; prompt; answer area by mode; feedback overlay | "Prüfen" (typing/tiles) or tapping an option |
-| Feedback (wrong) | correct answer (with syllable diff), Korean + meaning, "Als richtig werten" after typed answers only (R5.11) | "Weiter" |
+| Feedback (wrong) | correct answer (with syllable diff), Korean + meaning, "Nochmal tippen" after typed answers only (R5.11), "Synonym" (R7.9) | "Weiter" |
 | Review summary | ✓/✗ counts, lists "Aufgestiegen" / "Abgestiegen" with stage chips | "Fertig" |
 | Level-up sheet | "Level 3 freigeschaltet!", number of new words, subtle confetti (off with Reduce Motion) | "Neue Wörter lernen" |
 | Wörter | Sections per level, search field, locked levels greyed | – |
@@ -684,7 +686,7 @@ apps stay usable, and that the shield button cannot open the app (notification w
   such words in the shipped content (now 4 of 5,016).
 - `KoreanText(emphasized:)` draws the part in bold and in the tint colour, because some Korean fonts have one weight only.
 - "Immer schreiben" is a parameter (`typeMeaning`, `typed`) of the planner, `LessonQuiz` and `PlacementTest`; the core
-  types do not know the setting. `LessonQuiz` and `PlacementTest` have their own `canCorrectLast` / `correctLast()`.
+  types do not know the setting. `LessonQuiz` and `PlacementTest` have their own `canRetypeLast` / `retypeLast()`; `ReviewSession` and `LessonQuiz` also `addSynonym(_:acceptsLast:)`.
 
 ## 19. Listening questions and difficult words (R25, R26)
 
@@ -715,7 +717,7 @@ apps stay usable, and that the shield button cannot open the app (notification w
 ## 22. Gap sentences, sounds (R28, R29)
 
 - `ClozeSentence.make(from:locale:)` (KoreanCore) cuts the first usable example with `ExampleHighlighter`. `ReviewSession(cloze:)` sets `Question.cloze`; judging is unchanged.
-- `FeedbackPlaying` (`Platform/Feedback.swift`, `\.feedbackPlayer`): `play(_ cue:)`. Sounds are system sounds (`AudioServicesPlaySystemSoundWithCompletion`): they follow the silent switch, mix with other audio and leave the audio session of the pronunciation alone. Made by `scripts/sounds/make_sounds.py` into `Resources/Sounds/`.
+- `FeedbackPlaying` (`Platform/Feedback.swift`, `\.feedbackPlayer`): `play(_ cue:)`. Heard on a muted iPhone by default (R29.4): `AudioSessionControl.shared` (`Platform/AudioSession.swift`) plays the files with `AVAudioPlayer` in a `.playback` session that mixes with other audio. With the setting off they are system sounds (`AudioServicesPlaySystemSoundWithCompletion`), which follow the silent switch. The same object owns the session for the pronunciation (duck others while speaking), on one serial queue, so a chime and a word never fight over it. Made by `scripts/sounds/make_sounds.py` into `Resources/Sounds/`.
 
 ## 23. Games (R31)
 

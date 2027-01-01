@@ -16,13 +16,13 @@ struct VoicePickerTests {
         for preference in VoicePreference.allCases {
             #expect(pick([female], preference) == "f")
         }
-        #expect(!VoicePicker(voices: [female]).hasMaleVoice)
+        #expect(!VoicePicker(voices: [female]).hasNaturalMaleVoice)
     }
 
     @Test func bothVoicesFollowTheChoice() {
         #expect(pick([female, male], .female) == "f")
         #expect(pick([female, male], .male) == "m")
-        #expect(VoicePicker(voices: [female, male]).hasMaleVoice)
+        #expect(VoicePicker(voices: [female, male]).hasNaturalMaleVoice)
     }
 
     @Test func maleWithoutMaleVoiceFallsBackToFemale() {
@@ -86,7 +86,18 @@ struct VoicePickerTests {
     @Test func eloquenceGivesAMaleVoiceButNeverBeatsARecordedOne() {
         #expect(pick(systemVoices, .male) == "com.apple.eloquence.ko-KR.Eddy")
         #expect(pick(systemVoices, .female) == "com.apple.voice.compact.ko-KR.Yuna")
-        #expect(VoicePicker(voices: systemVoices).hasMaleVoice)
+        #expect(VoicePicker(voices: systemVoices).male != nil)
         #expect(pick(systemVoices + [male], .male) == "m")
+    }
+
+    /// A robot voice speaks only when it was chosen (R19.1); a downloaded one joins in at once.
+    @Test func alternatingLeavesOutARoboticMaleVoice() {
+        #expect(!VoicePicker(voices: systemVoices).hasNaturalMaleVoice)
+        for seed in UInt64(1)...20 {
+            #expect(pick(systemVoices, .alternating, seed: seed) == "com.apple.voice.compact.ko-KR.Yuna")
+        }
+        let minsu = VoiceOption(id: "com.apple.voice.enhanced.ko-KR.Minsu", gender: .male, quality: .enhanced)
+        #expect(pick(systemVoices + [minsu], .male) == minsu.id)
+        #expect(Set((UInt64(1)...20).map { pick(systemVoices + [minsu], .alternating, seed: $0) }).count == 2)
     }
 }

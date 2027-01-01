@@ -91,10 +91,10 @@ struct QuizInputTests {
     @Test func correctionOnlyAfterWrongTypedAnswers() {
         for mode in AnswerMode.allCases {
             let q = question(id: 1, mode: mode)
-            #expect(QuizInput.offersCorrection(question: q, outcome: .wrong(diff: nil), canCorrect: true) == mode.isTyping)
-            #expect(!QuizInput.offersCorrection(question: q, outcome: .wrong(diff: nil), canCorrect: false))
-            #expect(!QuizInput.offersCorrection(question: q, outcome: .correct, canCorrect: true))
-            #expect(!QuizInput.offersCorrection(question: q, outcome: nil, canCorrect: true))
+            #expect(QuizInput.offersRetype(question: q, outcome: .wrong(diff: nil), canRetype: true) == mode.isTyping)
+            #expect(!QuizInput.offersRetype(question: q, outcome: .wrong(diff: nil), canRetype: false))
+            #expect(!QuizInput.offersRetype(question: q, outcome: .correct, canRetype: true))
+            #expect(!QuizInput.offersRetype(question: q, outcome: nil, canRetype: true))
         }
     }
 

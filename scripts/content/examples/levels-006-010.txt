@@ -1,0 +1,207 @@
+# 6
+시장|할머니와 시장에 가면 항상 뭘 먹어요.|Wenn ich mit Oma auf den Markt gehe, essen wir immer etwas.|Oma-mit Markt-auf gehen-wenn immer etwas-(Objekt) essen-(höflich)
+공원|공원에서 강아지와 산책해요.|Ich gehe mit dem Hund im Park spazieren.|Park-in Hund-mit spazieren-gehen-(höflich)
+카페|이 카페에는 고양이가 일곱 마리 있어요.|In diesem Café gibt es sieben Katzen.|dieses Café-in-(Thema) Katze-(Subjekt) sieben Tier vorhanden-sein-(höflich)
+회사|회사까지 한 시간 걸려요.|Bis zur Firma brauche ich eine Stunde.|Firma-bis eine Stunde dauern-(höflich)
+도서관|도서관에서 코를 골았어요. 너무 창피했어요.|Ich habe in der Bibliothek geschnarcht. Das war so peinlich.|Bibliothek-in Nase-(Objekt) schnarchen-(Vergangenheit)-(höflich). zu peinlich-(Vergangenheit)-(höflich)
+약국|감기약을 사러 약국에 가요.|Ich gehe in die Apotheke, um ein Mittel gegen Erkältung zu kaufen.|Erkältung-Medizin-(Objekt) kaufen-um-zu Apotheke-zu gehen-(höflich)
+호텔|호텔 창문에서 바다가 보여요.|Aus dem Hotelfenster sieht man das Meer.|Hotel Fenster-aus Meer-(Subjekt) sichtbar-sein-(höflich)
+공항|공항에서 여권을 잃어버렸어요!|Ich habe am Flughafen meinen Pass verloren!|Flughafen-in Pass-(Objekt) verlieren-(Vergangenheit)-(höflich)!
+길|길을 잃어서 경찰에게 물어봤어요.|Ich hatte mich verlaufen und habe einen Polizisten gefragt.|Weg-(Objekt) verlieren-weil Polizei-an fragen-(Vergangenheit)-(höflich)
+버스|버스를 놓쳐서 걸어왔어요.|Ich habe den Bus verpasst und bin zu Fuß gekommen.|Bus-(Objekt) verpassen-weil zu-Fuß-kommen-(Vergangenheit)-(höflich)
+지하철|서울 지하철은 깨끗하고 빨라요.|Die U-Bahn in Seoul ist sauber und schnell.|Seoul U-Bahn-(Thema) sauber-und schnell-(höflich)
+택시|비가 오면 택시가 안 잡혀요.|Wenn es regnet, bekommt man kein Taxi.|Regen-(Subjekt) kommen-wenn Taxi-(Subjekt) nicht gefangen-werden-(höflich)
+자동차|아버지는 일요일마다 자동차를 씻어요.|Vater wäscht jeden Sonntag das Auto.|Vater-(Thema) Sonntag-jeden Auto-(Objekt) waschen-(höflich)
+도시|이 도시는 밤에 더 예뻐요.|Diese Stadt ist nachts noch schöner.|diese Stadt-(Thema) Nacht-in mehr hübsch-(höflich)
+행복하다|고양이하고 있으면 행복해요.|Wenn ich bei meiner Katze bin, bin ich glücklich.|Katze-mit sein-wenn glücklich-(höflich)
+기쁘다|시험에 합격해서 너무 기뻐요!|Ich habe die Prüfung bestanden und freue mich so!|Prüfung-in bestehen-weil zu froh-(höflich)!
+슬프다|영화가 너무 슬퍼서 많이 울었어요.|Der Film war so traurig, dass ich viel geweint habe.|Film-(Subjekt) zu traurig-weil viel weinen-(Vergangenheit)-(höflich)
+피곤하다|피곤해서 버스에서 잤어요.|Ich war so müde, dass ich im Bus geschlafen habe.|müde-weil Bus-in schlafen-(Vergangenheit)-(höflich)
+아프다|아이스크림을 너무 많이 먹어서 배가 아파요.|Ich habe zu viel Eis gegessen, jetzt tut mir der Bauch weh.|Eis-(Objekt) zu viel essen-weil Bauch-(Subjekt) schmerzen-(höflich)
+바쁘다|바빠서 점심도 못 먹었어요.|Ich hatte so viel zu tun, dass ich nicht mal Mittag gegessen habe.|beschäftigt-weil Mittagessen-auch nicht-können essen-(Vergangenheit)-(höflich)
+괜찮다|넘어졌는데 괜찮아요?|Du bist hingefallen, ist alles in Ordnung?|hinfallen-(Vergangenheit)-aber in-Ordnung-(höflich)?
+무섭다|귀신 영화는 무서워서 못 봐요.|Gruselfilme kann ich nicht schauen, die machen mir Angst.|Geist Film-(Thema) furchterregend-weil nicht-können sehen-(höflich)
+심심하다|심심해서 혼자 노래방에 갔어요.|Mir war langweilig, da bin ich allein zum Karaoke gegangen.|gelangweilt-weil allein Karaoke-in gehen-(Vergangenheit)-(höflich)
+화나다|동생이 제 케이크를 먹어서 화났어요.|Mein Bruder hat meinen Kuchen gegessen, und ich bin wütend.|jüngeres-Geschwister-(Subjekt) mein Kuchen-(Objekt) essen-weil wütend-geworden-(Vergangenheit)-(höflich)
+사랑하다|할아버지는 지금도 할머니를 사랑해요.|Opa liebt Oma heute noch.|Opa-(Thema) jetzt-auch Oma-(Objekt) lieben-(höflich)
+싫어하다|우리 고양이는 목욕을 싫어해요.|Unsere Katze hasst es, gebadet zu werden.|unsere Katze-(Thema) Baden-(Objekt) nicht-mögen-(höflich)
+웃다|사진 찍을 때 웃으세요!|Lächeln Sie beim Fotografieren!|Foto machen wenn lachen-Sie-bitte!
+울다|양파를 썰면 항상 울어요.|Beim Zwiebelschneiden muss ich immer weinen.|Zwiebel-(Objekt) schneiden-wenn immer weinen-(höflich)
+쉬다|오늘은 아무것도 안 하고 쉴 거예요.|Heute mache ich gar nichts und ruhe mich aus.|heute-(Thema) gar-nichts nicht tun-und ausruhen-werde-(höflich)
+일어나다|알람이 다섯 번 울려야 일어나요.|Ich stehe erst auf, wenn der Wecker fünfmal geklingelt hat.|Wecker-(Subjekt) fünf Mal klingeln-erst-dann aufstehen-(höflich)
+씻다|밥 먹기 전에 손을 씻어요.|Vor dem Essen wasche ich mir die Hände.|Reis essen bevor Hand-(Objekt) waschen-(höflich)
+운동하다|내일부터 매일 운동할 거예요. 정말이에요!|Ab morgen mache ich jeden Tag Sport. Wirklich!|morgen-ab jeden-Tag Sport-treiben-werde-(höflich). wirklich-ist-(höflich)!
+기분|새 신발을 신으면 기분이 좋아요.|Mit neuen Schuhen habe ich gute Laune.|neue Schuhe-(Objekt) anziehen-wenn Stimmung-(Subjekt) gut-(höflich)
+날씨|날씨가 좋아서 밖에서 점심을 먹어요.|Das Wetter ist schön, wir essen draußen zu Mittag.|Wetter-(Subjekt) gut-weil draußen Mittagessen-(Objekt) essen-(höflich)
+것|제일 매운 것으로 주세요.|Geben Sie mir bitte das Schärfste.|am-meisten scharfes Ding-(Objekt) geben-Sie-bitte
+되다|저는 원래 가수가 되고 싶었어요.|Eigentlich wollte ich mal Sänger werden.|ich-(Thema) ursprünglich Sänger-(Subjekt) werden-wollen-(Vergangenheit)-(höflich)
+수|매운 음식을 먹을 수 있어요?|Kannst du scharfes Essen essen?|scharfes Essen-(Objekt) essen-können-(höflich)?
+그|그 이야기는 벌써 세 번 들었어요.|Diese Geschichte habe ich schon dreimal gehört.|jene Geschichte-(Thema) schon drei Mal hören-(Vergangenheit)-(höflich)
+# 7
+이|이 가방 누구 거예요? 너무 무거워요!|Wem gehört diese Tasche? Die ist so schwer!
+아니다|이건 제 우산이 아니에요.|Das ist nicht mein Regenschirm.
+때|어릴 때 저는 우주 비행사가 되고 싶었어요.|Als Kind wollte ich Astronaut werden.
+같다|우리는 생일이 같아요!|Wir haben am selben Tag Geburtstag!
+년|십 년 만에 옛날 친구를 만났어요.|Nach zehn Jahren habe ich eine alte Freundin wiedergetroffen.
+한|한 입만 먹어도 돼요?|Darf ich nur einen Bissen probieren?
+말|그 말을 들으니까 힘이 나요.|Wenn ich diese Worte höre, bekomme ich neue Kraft.
+일|일이 너무 많아서 집에 못 가요.|Ich habe so viel Arbeit, dass ich nicht nach Hause kann.
+때문|눈 때문에 비행기가 못 떠요.|Wegen des Schnees kann das Flugzeug nicht starten.
+그러나|비가 많이 왔어요. 그러나 우리는 끝까지 뛰었어요.|Es hat stark geregnet. Aber wir sind bis zum Ziel gelaufen.
+씨|지아 씨, 오늘 저녁에 시간 있어요?|Jia, haben Sie heute Abend Zeit?
+그렇다|저도 그래요. 월요일은 정말 싫어요.|Geht mir auch so. Montage mag ich gar nicht.
+또|우산을 또 잃어버렸어요.|Ich habe schon wieder den Schirm verloren.
+일|한국에서는 시월 구 일이 한글날이에요.|In Korea ist am 9. Oktober der Hangul-Tag.
+안|배불러요. 더 안 먹을래요.|Ich bin satt. Ich möchte nichts mehr essen.
+더|오 분만 더 자면 안 돼요?|Darf ich nicht noch fünf Minuten schlafen?
+그것|그것은 비밀이에요. 말할 수 없어요.|Das ist ein Geheimnis. Ich kann es nicht verraten.
+나오다|재미있는 배우가 이 드라마에 나와요.|In dieser Serie spielt ein lustiger Schauspieler mit.
+그리고|라면을 끓여요. 그리고 치즈를 넣어요.|Ich koche Instantnudeln. Und dann kommt Käse rein.
+문제|이 문제는 선생님도 못 풀어요.|Diese Aufgabe kann nicht mal die Lehrerin lösen.
+생각하다|어떻게 생각하세요? 빨간색이 더 예뻐요?|Was denken Sie? Ist Rot schöner?
+속|주머니 속에 오래된 사탕이 있었어요.|In der Tasche war ein altes Bonbon.
+만들다|아이들이 눈사람을 만들어요.|Die Kinder bauen einen Schneemann.
+두|표를 두 장 샀어요. 같이 갈래요?|Ich habe zwei Karten gekauft. Kommst du mit?
+앞|영화관 앞에서 한 시간이나 기다렸어요.|Ich habe eine ganze Stunde vor dem Kino gewartet.
+어떤|어떤 색이 저한테 어울려요?|Welche Farbe steht mir?
+잘|우리 할아버지는 휴대폰을 잘 쓰세요.|Unser Opa kann gut mit dem Handy umgehen.
+원|커피 한 잔에 만 원이에요? 너무 비싸요!|Eine Tasse Kaffee kostet zehntausend Won? Viel zu teuer!
+생각|좋은 생각이 났어요!|Mir ist etwas Gutes eingefallen!
+어떻다|새 머리 어때요? 솔직하게 말해 주세요.|Wie findest du meine neue Frisur? Sei ehrlich.
+다시|비밀번호가 틀렸습니다. 다시 입력하세요.|Falsches Passwort. Bitte noch einmal eingeben.
+다른|양말이 서로 다른 색이에요.|Die Socken haben verschiedene Farben.
+이런|저는 이런 날씨에 산책하고 싶어요.|Bei so einem Wetter möchte ich spazieren gehen.
+뒤|고양이가 커튼 뒤에 숨었어요.|Die Katze hat sich hinter dem Vorhang versteckt.
+다|누가 초콜릿을 다 먹었어요?|Wer hat die ganze Schokolade gegessen?
+들다|선물이 마음에 들어요?|Gefällt dir das Geschenk?
+가지다|아이가 곰 인형을 항상 가지고 다녀요.|Das Kind trägt seinen Teddy immer bei sich.
+# 8
+함께|우리는 십 년 동안 함께 살았어요.|Wir haben zehn Jahre zusammen gewohnt.
+시간|너하고 있으면 시간이 빨리 가요.|Mit dir vergeht die Zeit schnell.
+너|너 지금 어디야? 다 기다리고 있어!|Wo bist du gerade? Alle warten!
+나다|밖에서 큰 소리가 났어요.|Draußen gab es ein lautes Geräusch.
+이렇다|젓가락은 이렇게 잡아요.|Stäbchen hält man so.
+눈|눈을 감고 손을 내밀어 보세요.|Mach die Augen zu und streck die Hand aus.
+뭐|가방에 뭐가 들었어요? 돌이에요?|Was ist in der Tasche? Steine?
+다음|다음 역에서 내려야 해요.|Wir müssen an der nächsten Station aussteigen.
+전|자기 전에 이를 꼭 닦아요.|Vor dem Schlafen putze ich mir immer die Zähne.
+곳|여기는 별이 가장 잘 보이는 곳이에요.|Das ist der Ort, an dem man die Sterne am besten sieht.
+여러|여러 번 전화했는데 안 받아요.|Ich habe mehrmals angerufen, aber niemand geht ran.
+안|상자 안에 새끼 고양이가 있었어요.|In der Schachtel war ein Kätzchen.
+위|고양이가 냉장고 위에 앉아 있어요.|Die Katze sitzt auf dem Kühlschrank.
+운동|제가 하는 운동은 리모컨 찾기뿐이에요.|Mein einziger Sport ist die Suche nach der Fernbedienung.
+퍼센트|배터리가 이 퍼센트밖에 없어요!|Der Akku hat nur noch zwei Prozent!
+가장|한국에서 가장 높은 산은 한라산이에요.|Der höchste Berg Südkoreas ist der Hallasan.
+들다|아버지가 무거운 짐을 들어 주셨어요.|Vater hat mir das schwere Gepäck getragen.
+시작하다|비가 오기 시작해요. 뛰어요!|Es fängt an zu regnen. Los, rennen wir!
+바로|집에 오면 바로 양말을 벗어요.|Wenn ich heimkomme, ziehe ich sofort die Socken aus.
+어느|커피하고 차 중에서 어느 것을 드릴까요?|Was darf ich Ihnen bringen, Kaffee oder Tee?
+그래서|늦잠을 잤어요. 그래서 머리도 못 감았어요.|Ich habe verschlafen. Deshalb sind auch die Haare nicht gewaschen.
+무엇|행복이란 무엇일까요?|Was ist eigentlich Glück?
+모든|우리 반 모든 학생이 웃었어요.|Alle Schüler in unserer Klasse haben gelacht.
+그거|그거 만지지 마세요! 뜨거워요!|Fassen Sie das nicht an! Es ist heiß!
+그런데|식당에 갔어요. 그런데 문이 닫혀 있었어요.|Ich bin zum Restaurant gegangen. Aber es war geschlossen.
+날|이사하는 날에는 짜장면을 먹어요.|Am Umzugstag isst man in Korea Jjajangmyeon.
+여기|여기 앉아도 돼요?|Darf ich mich hierher setzen?
+모두|불이 꺼지고 모두 "생일 축하해!"라고 했어요.|Das Licht ging aus, und alle riefen: „Alles Gute zum Geburtstag!“
+마음|제 마음이 바뀌었어요. 안 갈래요.|Ich habe es mir anders überlegt. Ich gehe nicht.
+후|수업 후에 떡볶이 먹으러 가요!|Nach dem Unterricht gehen wir Tteokbokki essen!
+어디|안경이 어디 있어요? 머리 위에 있네요!|Wo ist meine Brille? Ach, auf meinem Kopf!
+몸|매일 걸으면 몸이 가벼워요.|Wenn man jeden Tag läuft, fühlt sich der Körper leicht an.
+얼굴|얼굴에 초콜릿이 묻었어요.|Du hast Schokolade im Gesicht.
+들어가다|고양이가 작은 상자에 들어갔어요.|Die Katze ist in eine kleine Schachtel gekrochen.
+왜|왜 웃어요? 제 얼굴에 뭐 묻었어요?|Warum lachst du? Habe ich was im Gesicht?
+다르다|쌍둥이인데 성격이 완전히 달라요.|Sie sind Zwillinge, aber vom Wesen her völlig verschieden.
+내다|오늘 점심은 제가 낼게요!|Das Mittagessen heute geht auf mich!
+이것|이것은 할머니의 비밀 요리법이에요.|Das hier ist Omas Geheimrezept.
+이번|이번 여름에는 꼭 수영을 배울 거예요.|Diesen Sommer lerne ich ganz bestimmt schwimmen.
+생활|혼자 하는 생활은 편하지만 가끔 외로워요.|Das Leben allein ist bequem, aber manchmal einsam.
+쓰다|할머니도 스마트폰을 쓰세요.|Auch Oma benutzt ein Smartphone.
+# 9
+지금|지금 거의 다 왔어요. 오 분만요!|Ich bin jetzt fast da. Nur noch fünf Minuten!
+사이|소파 사이에서 동전을 찾았어요.|Zwischen den Sofakissen habe ich Münzen gefunden.
+우리나라|우리나라 음식은 좀 매워요.|Das Essen in unserem Land ist etwas scharf.
+앉다|고양이가 제 노트북 위에 앉았어요.|Die Katze hat sich auf meinen Laptop gesetzt.
+처음|눈을 처음 본 날을 아직도 기억해요.|Ich erinnere mich noch an den Tag, an dem ich zum ersten Mal Schnee sah.
+손|추울 때는 엄마 손이 제일 따뜻해요.|Wenn es kalt ist, sind Mamas Hände am wärmsten.
+그때|그때는 휴대폰이 없어서 편지를 썼어요.|Damals gab es keine Handys, da haben wir Briefe geschrieben.
+찾다|안경을 쓰고 안경을 찾았어요.|Ich habe meine Brille gesucht und hatte sie auf.
+나가다|비가 그치면 밖에 나갈 거예요.|Wenn der Regen aufhört, gehe ich raus.
+이야기|할머니의 옛날 이야기는 항상 길어요.|Omas Geschichten von früher sind immer lang.
+아직|아직 자요? 벌써 점심이에요!|Schläfst du noch? Es ist schon Mittag!
+잡다|고양이가 쥐를 잡았어요.|Die Katze hat eine Maus gefangen.
+같이|혼자 먹으면 맛없어요. 같이 먹어요!|Allein schmeckt es nicht. Lass uns zusammen essen!
+서다|버스에 자리가 없었어요. 한 시간 동안 서 있었어요.|Im Bus war kein Platz. Ich habe eine Stunde gestanden.
+못|매워서 더는 못 먹겠어요.|Es ist so scharf, ich kann nicht mehr.
+역사|이 절은 역사가 천 년이나 돼요.|Dieser Tempel hat eine tausendjährige Geschichte.
+이제|이제 한글을 읽을 수 있어요!|Jetzt kann ich Hangul lesen!
+물론|물론 케이크도 먹을 거예요!|Natürlich esse ich auch Kuchen!
+동안|제가 자는 동안 눈이 왔어요.|Während ich schlief, hat es geschneit.
+넣다|커피에 소금을 넣었어요! 설탕이 아니었어요!|Ich habe Salz in den Kaffee getan! Das war kein Zucker!
+중요하다|내일 아주 중요한 시험이 있어요.|Morgen habe ich eine sehr wichtige Prüfung.
+무슨|이게 무슨 냄새예요?|Was ist das für ein Geruch?
+힘|힘을 내세요! 거의 다 왔어요!|Halte durch! Wir sind fast da!
+너무|너무 웃어서 배가 아파요.|Ich habe so gelacht, dass mir der Bauch wehtut.
+나라|이 나라에서는 왼쪽으로 운전해요.|In diesem Land fährt man links.
+부르다|엄마가 세 번이나 불렀는데 못 들었어요.|Mama hat dreimal gerufen, aber ich habe es nicht gehört.
+자리|버스에서 할머니께 자리를 양보했어요.|Im Bus habe ich einer alten Dame meinen Platz überlassen.
+죽다|물을 안 줘서 꽃이 다 죽었어요.|Ich habe nicht gegossen, und alle Blumen sind eingegangen.
+쪽|어느 쪽으로 가야 해요? 지도를 못 읽겠어요.|In welche Richtung müssen wir? Ich kann die Karte nicht lesen.
+내리다|졸다가 역에서 못 내렸어요.|Ich bin eingenickt und habe das Aussteigen verpasst.
+필요하다|이사할 때 친구들의 도움이 필요해요.|Beim Umzug brauche ich die Hilfe meiner Freunde.
+생기다|내일이 파티인데 얼굴에 여드름이 생겼어요!|Morgen ist die Party, und ich habe einen Pickel bekommen!
+사용하다|엘리베이터가 고장 났어요. 계단을 사용하세요.|Der Aufzug ist kaputt. Bitte benutzen Sie die Treppe.
+남편|남편은 요리하고 저는 설거지해요.|Mein Mann kocht, und ich spüle ab.
+들어오다|바람이 불어서 나뭇잎이 방에 들어왔어요.|Der Wind hat Blätter ins Zimmer geweht.
+밖|밖에 눈이 와요! 빨리 나와 봐요!|Draußen schneit es! Komm schnell raus!
+타다|제주도에서 처음 말을 탔어요.|Auf Jeju bin ich zum ersten Mal geritten.
+대학|대학에서 지금 남편을 만났어요.|An der Universität habe ich meinen jetzigen Mann kennengelernt.
+가운데|피자 가운데가 제일 맛있어요.|Bei der Pizza schmeckt die Mitte am besten.
+보내다|메시지를 엄마가 아니라 사장님께 보냈어요!|Ich habe die Nachricht statt an Mama an den Chef geschickt!
+아주|제 고양이는 아주 게을러요.|Meine Katze ist sehr faul.
+밤|밤에 먹는 라면이 제일 맛있어요.|Nachts schmecken Instantnudeln am besten.
+# 10
+높다|건물이 너무 높아서 다리가 떨려요.|Das Gebäude ist so hoch, dass mir die Knie zittern.
+먼저|먼저 가세요. 저는 신발 끈을 묶을게요.|Gehen Sie schon vor. Ich binde mir noch die Schuhe.
+다니다|아버지는 이십 년 동안 같은 회사에 다녔어요.|Vater hat zwanzig Jahre in derselben Firma gearbeitet.
+얼마나|당신을 얼마나 기다렸는지 알아요?|Weißt du, wie lange ich auf dich gewartet habe?
+열다|선물을 지금 열어도 돼요?|Darf ich das Geschenk jetzt aufmachen?
+머리|비를 맞아서 머리가 다 젖었어요.|Ich bin in den Regen gekommen, meine Haare sind ganz nass.
+묻다|모르면 창피해하지 말고 물어보세요.|Wenn du etwas nicht weißt, frag ruhig, das ist nicht peinlich.
+거기|거기 누구 있어요?|Ist da jemand?
+아|아, 맞다! 오늘 쓰레기 버리는 날이에요!|Ach ja, stimmt! Heute ist Mülltag!
+기다리다|강아지가 매일 문 앞에서 저를 기다려요.|Der Hund wartet jeden Tag an der Tür auf mich.
+분|버스가 일 분 전에 떠났어요.|Der Bus ist vor einer Minute abgefahren.
+곧|영화가 곧 시작해요. 팝콘 사 왔어요?|Der Film fängt gleich an. Hast du Popcorn geholt?
+서로|두 사람은 서로 말을 안 해요. 싸웠어요?|Die beiden reden nicht miteinander. Haben sie gestritten?
+이거|이거 맛 좀 보세요. 제가 만들었어요.|Probier das hier mal. Ich habe es selbst gemacht.
+아침|아침에는 아무하고도 말하고 싶지 않아요.|Morgens möchte ich mit niemandem reden.
+떠나다|기차가 떠난 다음에 표를 찾았어요.|Als der Zug weg war, habe ich die Fahrkarte gefunden.
+그래|그래, 네 말이 맞아. 내가 미안해.|Stimmt, du hast recht. Tut mir leid.
+아름답다|바다 위로 해가 뜰 때 정말 아름다워요.|Wenn die Sonne über dem Meer aufgeht, ist das wunderschön.
+끝|드라마 끝을 말하지 마세요!|Verrate nicht das Ende der Serie!
+입|아기가 입을 크게 벌리고 자요.|Das Baby schläft mit weit offenem Mund.
+영화|이 영화는 볼 때마다 울어요.|Bei diesem Film weine ich jedes Mal.
+필요|서두를 필요 없어요. 기차는 한 시간 후에 와요.|Kein Grund zur Eile. Der Zug kommt in einer Stunde.
+하늘|비가 그치고 하늘에 무지개가 떴어요.|Der Regen hörte auf, und am Himmel stand ein Regenbogen.
+정말|정말이에요? 믿을 수 없어요!|Wirklich? Das kann ich nicht glauben!
+입다|티셔츠를 거꾸로 입었어요.|Ich habe das T-Shirt verkehrt herum angezogen.
+그림|아이가 벽에 그림을 그렸어요.|Das Kind hat ein Bild an die Wand gemalt.
+치다|누나는 밤마다 피아노를 쳐요.|Meine große Schwester spielt jeden Abend Klavier.
+혼자|혼자 여행하면 자유로워요.|Allein zu reisen macht frei.
+교수|교수님도 우리 이름을 잘 모르세요.|Sogar der Professor kennt unsere Namen nicht richtig.
+사랑|강아지의 사랑은 조건이 없어요.|Die Liebe eines Hundes kennt keine Bedingungen.
+전화|수업 시간에 전화가 울렸어요.|Mitten im Unterricht hat das Telefon geklingelt.
+끝나다|시험이 끝났어요! 이제 놀아요!|Die Prüfung ist vorbei! Jetzt wird gefeiert!
+돌아오다|집 나간 고양이가 돌아왔어요!|Die entlaufene Katze ist zurückgekommen!
+한번|맵지만 한번 먹어 보세요.|Es ist scharf, aber probieren Sie es mal.
+가슴|무대에 서면 가슴이 두근두근해요.|Wenn ich auf der Bühne stehe, klopft mir das Herz.
+맛|이 약은 맛이 너무 써요.|Diese Medizin schmeckt sehr bitter.
+매우|오늘은 바람이 매우 강합니다.|Heute ist der Wind sehr stark.
+오르다|계단을 오르면 숨이 차요.|Beim Treppensteigen komme ich außer Atem.
+꼭|도착하면 꼭 전화하세요.|Ruf unbedingt an, wenn du da bist.
+요즘|요즘 이 노래만 들어요.|Zurzeit höre ich nur dieses Lied.
+계획|주말 계획이요? 자는 거예요.|Meine Pläne fürs Wochenende? Schlafen.
+얼마|이 강아지 얼마예요? 아, 안 팔아요?|Wie viel kostet dieser Hund? Ach, er ist nicht zu verkaufen?
+계속|윗집에서 계속 이상한 소리가 나요.|Von oben kommen ständig komische Geräusche.
+아내|아내가 제 요리를 먹고 웃었어요.|Meine Frau hat mein Essen probiert und gelacht.

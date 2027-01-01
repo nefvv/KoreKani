@@ -35,6 +35,7 @@ struct ReviewFlowView: View {
                 session: model.makePracticeSession(practice, canSpeak: pronouncer.isAvailable),
                 allowCorrection: { [model] in model.allowCorrection },
                 save: { _ in },
+                storeSynonym: { [model] in model.addSynonym(itemID: $0, $1) },
                 isPractice: true,
                 practiceFinished: { [model] in model.recordPracticeFinished() }
             )
@@ -42,7 +43,8 @@ struct ReviewFlowView: View {
         return ReviewFlowModel(
             session: model.makeReviewSession(canSpeak: pronouncer.isAvailable),
             allowCorrection: { [model] in model.allowCorrection },
-            save: { [model] in model.save($0) }
+            save: { [model] in model.save($0) },
+            storeSynonym: { [model] in model.addSynonym(itemID: $0, $1) }
         )
     }
 
@@ -59,10 +61,11 @@ struct ReviewFlowView: View {
                     QuestionView(
                         question: question,
                         outcome: flow.outcome,
-                        canCorrect: flow.canCorrect,
+                        canRetype: flow.canRetype,
                         submit: { flow.submit($0) },
                         onContinue: { flow.advance() },
-                        onCorrect: { flow.correct() },
+                        onRetype: { flow.retype() },
+                        onAddSynonym: { flow.addSynonym($0) },
                         stageChange: flow.stageChange
                     )
                 } else {

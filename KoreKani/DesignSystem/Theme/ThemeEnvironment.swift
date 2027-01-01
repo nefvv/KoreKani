@@ -59,8 +59,9 @@ private struct AppEnvironment: ViewModifier {
             .environment(\.koreanFont, model.settings.koreanFont)
             .environment(\.showsMascot, model.settings.showsMascot)
             .environment(\.feedbackPlayer, SystemFeedback.shared)
-            .onChange(of: [model.settings.sounds, model.settings.haptics], initial: true) {
+            .onChange(of: [model.settings.sounds, model.settings.soundsWhenMuted, model.settings.haptics], initial: true) {
                 SystemFeedback.shared.playsSounds = model.settings.sounds
+                SystemFeedback.shared.playsWhenMuted = model.settings.soundsWhenMuted
                 SystemFeedback.shared.vibrates = model.settings.haptics
             }
             .tint(theme.tint)

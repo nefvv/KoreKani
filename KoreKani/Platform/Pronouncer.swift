@@ -1,6 +1,5 @@
 import AVFoundation
 import KoreanCore
-import os
 import SwiftUI
 
 /// Speaks Korean text with the system voice (R16, design §12). Views reach it through
@@ -13,9 +12,11 @@ protocol Pronouncing: AnyObject, Sendable {
     /// Speaks `korean`; stops what is being spoken first (R16.4).
     func speak(_ korean: String)
     func stop()
-    /// Whether a male Korean voice is installed (R19.2, for the Settings footer). Looks the voices
-    /// up off the main thread, so call it from a task, not per render.
-    func hasMaleVoice() async -> Bool
+    /// Speaks a sample with the best voice of `gender`, whatever the "Stimme" setting says (R19.4).
+    func speak(_ korean: String, as gender: VoiceGender)
+    /// The installed Korean voices (R19.2, R19.4). Looks them up off the main thread, so call it from a
+    /// task, not per render.
+    func installedVoices() async -> VoicePicker
 }
 
 /// The decision "speak this item's Korean word now?" for auto-play (R16.3): only with the setting
@@ -58,11 +59,6 @@ enum PronunciationAutoPlay {
 final class SystemPronouncer: NSObject, Pronouncing {
     static let shared = SystemPronouncer(random: SystemRandomNumberGenerator())
 
-    nonisolated private static let logger = Logger(subsystem: "KoreKani", category: "Pronouncer")
-    /// Activating and deactivating the audio session can block for a while; the system warns
-    /// against doing it on the main thread. One serial queue keeps activate/deactivate in order.
-    nonisolated private static let sessionQueue = DispatchQueue(label: "KoreKani.Pronouncer.session", qos: .userInitiated)
-
     private let synthesizer = AVSpeechSynthesizer()
     /// The ko-KR voice once found. Looked up again while there is none: a voice can be
     /// downloaded while the app runs.
@@ -86,6 +82,12 @@ final class SystemPronouncer: NSObject, Pronouncing {
         super.init()
         synthesizer.delegate = self
         Task { await reloadVoices() }
+        // A voice was downloaded or removed in the iOS settings while the app runs.
+        Task { [weak self] in
+            for await _ in NotificationCenter.default.notifications(named: AVSpeechSynthesizer.availableVoicesDidChangeNotification).map({ _ in () }) {
+                await self?.reloadVoices()
+            }
+        }
     }
 
     var isAvailable: Bool {
@@ -93,19 +95,20 @@ final class SystemPronouncer: NSObject, Pronouncing {
         return koreanVoice != nil
     }
 
-    func hasMaleVoice() async -> Bool {
-        await reloadVoices().hasMaleVoice
+    func installedVoices() async -> VoicePicker {
+        await reloadVoices()
     }
 
     /// Reads the installed voices off the main thread and keeps the result.
     @discardableResult
     private func reloadVoices() async -> VoicePicker {
-        let loaded = await Task.detached(priority: .userInitiated) { Self.installedVoices() }.value
+        let loaded = await Task.detached(priority: .userInitiated) { Self.systemVoices() }.value
         picker = loaded
+        voiceObjects = [:]
         return loaded
     }
 
-    nonisolated private static func installedVoices() -> VoicePicker {
+    nonisolated private static func systemVoices() -> VoicePicker {
         let voices = AVSpeechSynthesisVoice.speechVoices()
             .filter { $0.language == "ko-KR" }
             .map { voice in
@@ -121,7 +124,7 @@ final class SystemPronouncer: NSObject, Pronouncing {
                 case .enhanced: quality = .enhanced
                 default: quality = EloquenceVoice.isEloquence(voice.identifier) ? .synthetic : .standard
                 }
-                return VoiceOption(id: voice.identifier, gender: gender, quality: quality)
+                return VoiceOption(id: voice.identifier, name: voice.name, gender: gender, quality: quality)
             }
         return VoicePicker(voices: voices)
     }
@@ -130,14 +133,14 @@ final class SystemPronouncer: NSObject, Pronouncing {
     private func nextVoice() -> AVSpeechSynthesisVoice? {
         // One draw from the injected source seeds this word's choice.
         var choice = SeededGenerator(seed: random.next())
-        if let picker, let id = picker.voiceID(for: preference(), using: &choice) {
-            if let known = voiceObjects[id] { return known }
-            if let found = AVSpeechSynthesisVoice(identifier: id) {
-                voiceObjects[id] = found
-                return found
-            }
-        }
-        return koreanVoice
+        return picker?.voiceID(for: preference(), using: &choice).flatMap(voiceObject) ?? koreanVoice
+    }
+
+    private func voiceObject(id: String) -> AVSpeechSynthesisVoice? {
+        if let known = voiceObjects[id] { return known }
+        let found = AVSpeechSynthesisVoice(identifier: id)
+        voiceObjects[id] = found
+        return found
     }
 
     private var koreanVoice: AVSpeechSynthesisVoice? {
@@ -147,6 +150,16 @@ final class SystemPronouncer: NSObject, Pronouncing {
 
     func speak(_ korean: String) {
         guard let voice = nextVoice() else { return }
+        speak(korean, with: voice)
+    }
+
+    func speak(_ korean: String, as gender: VoiceGender) {
+        let option = gender == .male ? picker?.male : picker?.female
+        guard let voice = option.flatMap({ voiceObject(id: $0.id) }) ?? koreanVoice else { return }
+        speak(korean, with: voice)
+    }
+
+    private func speak(_ korean: String, with voice: AVSpeechSynthesisVoice) {
         // The replaced utterance's cancel callback no longer matches `current`, so the session
         // stays active for the new one.
         synthesizer.stopSpeaking(at: .immediate)
@@ -171,34 +184,17 @@ final class SystemPronouncer: NSObject, Pronouncing {
         deactivateSession()
     }
 
-    /// Off the main thread (see `sessionQueue`). The utterance starts right away; if the session is
-    /// not active yet, speech still plays through the synthesizer and ducking follows a moment later.
+    /// The utterance starts right away; if the session is not active yet, speech still plays through
+    /// the synthesizer and ducking follows a moment later.
     private func activateSession() {
         sessionIsActive = true
-        Self.sessionQueue.async {
-            let session = AVAudioSession.sharedInstance()
-            do {
-                try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
-                try session.setActive(true)
-            } catch {
-                // Speech still plays through the synthesizer's own session; only ducking is lost.
-                Self.logger.error("Audio session activation failed: \(String(describing: error), privacy: .public)")
-            }
-        }
+        AudioSessionControl.shared.beginSpeech()
     }
 
-    /// Gives other audio back. Deactivating right after `stopSpeaking(at: .immediate)` may report
-    /// "busy" while the synthesizer winds down; the session is deactivated all the same.
     private func deactivateSession() {
         guard sessionIsActive else { return }
         sessionIsActive = false
-        Self.sessionQueue.async {
-            do {
-                try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-            } catch {
-                Self.logger.debug("Audio session deactivation: \(String(describing: error), privacy: .public)")
-            }
-        }
+        AudioSessionControl.shared.endSpeech()
     }
 }
 
@@ -224,7 +220,8 @@ private final class SharedSystemPronouncer: Pronouncing {
     var isAvailable: Bool { SystemPronouncer.shared.isAvailable }
     func speak(_ korean: String) { SystemPronouncer.shared.speak(korean) }
     func stop() { SystemPronouncer.shared.stop() }
-    func hasMaleVoice() async -> Bool { await SystemPronouncer.shared.hasMaleVoice() }
+    func speak(_ korean: String, as gender: VoiceGender) { SystemPronouncer.shared.speak(korean, as: gender) }
+    func installedVoices() async -> VoicePicker { await SystemPronouncer.shared.installedVoices() }
 }
 
 private struct PronouncerKey: EnvironmentKey {
@@ -243,7 +240,10 @@ extension EnvironmentValues {
 @MainActor
 final class RecordingPronouncer: Pronouncing {
     var isAvailable: Bool
-    var maleVoiceInstalled = true
+    var voices = VoicePicker(voices: [
+        VoiceOption(id: "yuna", name: "Yuna", gender: .female, quality: .standard),
+        VoiceOption(id: "eddy", name: "Eddy", gender: .male, quality: .synthetic)
+    ])
     private(set) var spoken: [String] = []
     private(set) var stopCount = 0
 
@@ -259,6 +259,8 @@ final class RecordingPronouncer: Pronouncing {
         stopCount += 1
     }
 
-    func hasMaleVoice() async -> Bool { maleVoiceInstalled }
+    func speak(_ korean: String, as gender: VoiceGender) { speak(korean) }
+
+    func installedVoices() async -> VoicePicker { voices }
 }
 #endif

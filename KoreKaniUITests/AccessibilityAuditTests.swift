@@ -56,6 +56,14 @@ final class AccessibilityAuditTests: XCTestCase {
         for topic in Self.settingsTopics {
             openSettings(topic, in: app)
             try audit(app, topic, Self.allButText)
+            if topic == "settings-sound" {
+                let guide = app.descendants(matching: .any)["voice-guide"].firstMatch
+                scrollTo(guide, in: app)
+                guide.tap()
+                XCTAssertTrue(app.buttons["Anhören"].firstMatch.waitForExistence(timeout: 10))
+                try audit(app, "voice-guide", Self.allButText)
+                app.navigationBars.buttons.firstMatch.tap()
+            }
             app.navigationBars.buttons.firstMatch.tap()
         }
     }
@@ -155,6 +163,10 @@ final class AccessibilityAuditTests: XCTestCase {
     @MainActor func testSeoul() throws { try contrastTour(theme: "seoul", name: "seoul") }
     @MainActor func testJeju() throws { try contrastTour(theme: "jeju", name: "jeju") }
     @MainActor func testBusan() throws { try contrastTour(theme: "busan", name: "busan") }
+    @MainActor func testHerbst() throws { try contrastTour(theme: "herbst", name: "herbst") }
+    @MainActor func testWinter() throws { try contrastTour(theme: "winter", name: "winter") }
+    @MainActor func testBoseong() throws { try contrastTour(theme: "boseong", name: "boseong") }
+    @MainActor func testGyeongju() throws { try contrastTour(theme: "gyeongju", name: "gyeongju") }
     @MainActor func testGarten() throws { try contrastTour(theme: "garten", name: "garten") }
 
     @MainActor func testHanji() throws { try contrastTour(theme: "hanji", name: "hanji") }
@@ -387,6 +399,10 @@ final class AccessibilityAuditTests: XCTestCase {
         // "Synonym" stands on a solid pill. The audit also samples the picture around it (5.7:1 measured in Seoul bei
         // Nacht); ThemeContrastTests checks tint on surface for every design.
         if type == .contrast, currentScreen.hasSuffix("-feedback"), label == "Synonym" { return true }
+        // The heading and the footer of "Natürliche Stimmen" stand on the drawn blossoms. The mix of background
+        // colours confuses the audit: measured in the voice-guide screenshot, every one of them has at least 4.7:1.
+        if type == .contrast, currentScreen == "voice-guide",
+           label == "Auf diesem iPhone" || label.hasPrefix("Auch weibliche Stimmen") { return true }
         // The system search field's placeholder (UISearchBarTextField) is Apple's control.
         if type == .textClipped, element.elementType == .searchField { return true }
         if type == .textClipped, ["0 von 43 Wörtern gefestigt", "Auf Koreanisch?"].contains(label) {
@@ -396,7 +412,7 @@ final class AccessibilityAuditTests: XCTestCase {
         // The settings pages at the largest size: these lines wrap and hyphenate completely (see the
         // xxxl-settings-* screenshots), the heuristic stumbles over the hyphens.
         if type == .textClipped, currentScreen.hasPrefix("xxxl-settings"),
-           ["Antwort korrigieren erlauben", "Einrichtung in Kurzbefehle", "Kurzbefehle öffnen"].contains(label)
+           ["„Nochmal tippen“ erlauben", "Auch bei stummem iPhone", "Einrichtung in Kurzbefehle", "Kurzbefehle öffnen"].contains(label)
             || ["Pausiert Wiederholungen", "Die Sperre wirkt nur", "Wortauswahl nach"].contains(where: label.hasPrefix) { return true }
         // Scrolled half under the navigation bar (and the test profile's banner above it).
         if type == .textClipped, let bar = Optional(app.navigationBars.firstMatch), bar.exists, frame.minY < bar.frame.maxY { return true }

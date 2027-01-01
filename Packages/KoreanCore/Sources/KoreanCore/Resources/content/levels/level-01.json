@@ -24,9 +24,9 @@
       },
       "examples": [
         {
-          "ko": "안녕하세요, 저는 민수예요.",
+          "ko": "안녕하세요! 저는 옆집에 사는 민수예요.",
           "translation": {
-            "de": "Hallo, ich bin Minsu."
+            "de": "Hallo! Ich bin Minsu von nebenan."
           }
         }
       ],
@@ -53,12 +53,12 @@
       },
       "examples": [
         {
-          "ko": "정말 감사합니다!",
+          "ko": "선물 감사합니다! 정말 예뻐요.",
           "translation": {
-            "de": "Vielen herzlichen Dank!"
+            "de": "Danke für das Geschenk! Es ist wirklich schön."
           },
           "literal": {
-            "de": "wirklich-danke"
+            "de": "Geschenk danke-(höflich)! wirklich hübsch-(höflich)"
           }
         }
       ],
@@ -85,12 +85,12 @@
       },
       "examples": [
         {
-          "ko": "네, 좋아요.",
+          "ko": "네, 저도 커피 한 잔 주세요.",
           "translation": {
-            "de": "Ja, gern."
+            "de": "Ja, für mich bitte auch einen Kaffee."
           },
           "literal": {
-            "de": "ja, gut-(höflich)"
+            "de": "ja, ich-auch Kaffee eine Tasse geben-Sie-bitte"
           }
         }
       ],
@@ -122,12 +122,12 @@
       },
       "examples": [
         {
-          "ko": "아니요, 괜찮아요.",
+          "ko": "아니요, 저는 학생이 아니에요.",
           "translation": {
-            "de": "Nein, schon gut."
+            "de": "Nein, ich bin kein Schüler."
           },
           "literal": {
-            "de": "nein, in-Ordnung-(höflich)"
+            "de": "nein, ich-(Thema) Schüler-(Subjekt) nicht-sein-(höflich)"
           }
         }
       ],
@@ -152,12 +152,12 @@
       },
       "examples": [
         {
-          "ko": "저는 커피를 좋아해요.",
+          "ko": "저는 아침마다 커피를 마셔요.",
           "translation": {
-            "de": "Ich mag Kaffee."
+            "de": "Ich trinke jeden Morgen Kaffee."
           },
           "literal": {
-            "de": "ich-(Thema) Kaffee-(Objekt) mögen-(höflich)"
+            "de": "ich-(Thema) jeden-Morgen Kaffee-(Objekt) trinken-(höflich)"
           }
         }
       ],
@@ -182,12 +182,12 @@
       },
       "examples": [
         {
-          "ko": "나는 커피를 좋아해.",
+          "ko": "나는 고양이가 제일 좋아.",
           "translation": {
-            "de": "Ich mag Kaffee. (locker)"
+            "de": "Ich mag Katzen am liebsten."
           },
           "literal": {
-            "de": "ich-(Thema) Kaffee-(Objekt) mögen"
+            "de": "ich-(Thema) Katze-(Subjekt) am-meisten gut"
           }
         }
       ],
@@ -214,12 +214,12 @@
       },
       "examples": [
         {
-          "ko": "이름이 뭐예요?",
+          "ko": "우리 고양이 이름은 김치예요.",
           "translation": {
-            "de": "Wie heißt du?"
+            "de": "Unsere Katze heißt Kimchi."
           },
           "literal": {
-            "de": "Name-(Subjekt) was-ist-(höflich)"
+            "de": "unsere Katze Name-(Thema) Kimchi-ist-(höflich)"
           }
         }
       ],
@@ -248,12 +248,12 @@
       },
       "examples": [
         {
-          "ko": "좋은 사람이에요.",
+          "ko": "저 사람은 매일 여기서 커피를 마셔요.",
           "translation": {
-            "de": "Das ist ein guter Mensch."
+            "de": "Der Mensch da trinkt hier jeden Tag Kaffee."
           },
           "literal": {
-            "de": "guter Mensch-ist-(höflich)"
+            "de": "jener Mensch-(Thema) jeden-Tag hier Kaffee-(Objekt) trinken-(höflich)"
           }
         }
       ],
@@ -279,12 +279,12 @@
       },
       "examples": [
         {
-          "ko": "제 친구예요.",
+          "ko": "친구하고 같이 라면을 먹어요.",
           "translation": {
-            "de": "Das ist mein Freund."
+            "de": "Ich esse mit einem Freund Instantnudeln."
           },
           "literal": {
-            "de": "mein Freund-ist-(höflich)"
+            "de": "Freund-mit zusammen Ramyeon-(Objekt) essen-(höflich)"
           }
         }
       ],
@@ -311,9 +311,12 @@
       },
       "examples": [
         {
-          "ko": "엄마, 사랑해요!",
+          "ko": "엄마, 오늘 저녁은 뭐예요?",
           "translation": {
-            "de": "Mama, ich hab dich lieb!"
+            "de": "Mama, was gibt es heute Abend?"
+          },
+          "literal": {
+            "de": "Mama, heute Abendessen-(Thema) was-ist-(höflich)?"
           }
         }
       ],
@@ -340,12 +343,12 @@
       },
       "examples": [
         {
-          "ko": "아빠는 집에 있어요.",
+          "ko": "아빠는 요리를 잘해요. 그런데 부엌이 엉망이에요.",
           "translation": {
-            "de": "Papa ist zu Hause."
+            "de": "Papa kocht gut. Aber die Küche ist ein Chaos."
           },
           "literal": {
-            "de": "Papa-(Thema) Haus-in sein-(höflich)"
+            "de": "Papa-(Thema) Kochen-(Objekt) gut-können-(höflich). aber Küche-(Subjekt) Chaos-ist-(höflich)"
           }
         }
       ],
@@ -375,12 +378,12 @@
       },
       "examples": [
         {
-          "ko": "집에 가요.",
+          "ko": "비가 와요. 빨리 집에 가요!",
           "translation": {
-            "de": "Ich gehe nach Hause."
+            "de": "Es regnet. Schnell nach Hause!"
           },
           "literal": {
-            "de": "Haus-zu gehen-(höflich)"
+            "de": "Regen-(Subjekt) kommen-(höflich). schnell Haus-zu gehen-(höflich)!"
           }
         }
       ],
@@ -406,12 +409,12 @@
       },
       "examples": [
         {
-          "ko": "학교에 가요.",
+          "ko": "학교에 늦었어요! 뛰어요!",
           "translation": {
-            "de": "Ich gehe zur Schule."
+            "de": "Wir sind zu spät für die Schule! Lauf!"
           },
           "literal": {
-            "de": "Schule-zu gehen-(höflich)"
+            "de": "Schule-zu spät-sein-(Vergangenheit)-(höflich)! rennen-(höflich)!"
           }
         }
       ],
@@ -434,12 +437,12 @@
       },
       "examples": [
         {
-          "ko": "물 주세요.",
+          "ko": "김치가 매워요. 물 주세요!",
           "translation": {
-            "de": "Wasser, bitte."
+            "de": "Das Kimchi ist scharf. Wasser, bitte!"
           },
           "literal": {
-            "de": "Wasser geben-Sie-bitte"
+            "de": "Kimchi-(Subjekt) scharf-(höflich). Wasser geben-Sie-bitte!"
           }
         }
       ],
@@ -467,12 +470,12 @@
       },
       "examples": [
         {
-          "ko": "밥 먹었어요?",
+          "ko": "밥 먹었어요? 같이 먹어요!",
           "translation": {
-            "de": "Hast du schon gegessen?"
+            "de": "Hast du schon gegessen? Iss mit uns!"
           },
           "literal": {
-            "de": "Reis essen-(Vergangenheit)-(höflich)?"
+            "de": "Reis essen-(Vergangenheit)-(höflich)? zusammen essen-(höflich)!"
           }
         }
       ],
@@ -495,12 +498,12 @@
       },
       "examples": [
         {
-          "ko": "커피 주세요.",
+          "ko": "커피가 없으면 저는 못 일어나요.",
           "translation": {
-            "de": "Einen Kaffee, bitte."
+            "de": "Ohne Kaffee komme ich nicht hoch."
           },
           "literal": {
-            "de": "Kaffee geben-Sie-bitte"
+            "de": "Kaffee-(Subjekt) nicht-vorhanden-wenn ich-(Thema) nicht-können aufstehen-(höflich)"
           }
         }
       ],
@@ -526,12 +529,12 @@
       },
       "examples": [
         {
-          "ko": "우유 있어요?",
+          "ko": "고양이가 제 우유를 마셨어요.",
           "translation": {
-            "de": "Gibt es Milch?"
+            "de": "Die Katze hat meine Milch getrunken."
           },
           "literal": {
-            "de": "Milch vorhanden-sein-(höflich)?"
+            "de": "Katze-(Subjekt) meine Milch-(Objekt) trinken-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -558,9 +561,12 @@
       },
       "examples": [
         {
-          "ko": "하나, 둘, 셋!",
+          "ko": "빵이 하나 남았어요. 누가 먹을래요?",
           "translation": {
-            "de": "Eins, zwei, drei!"
+            "de": "Ein Brot ist noch übrig. Wer möchte es?"
+          },
+          "literal": {
+            "de": "Brot-(Subjekt) eins übrig-bleiben-(Vergangenheit)-(höflich). wer-(Subjekt) essen-wollen-(höflich)?"
           }
         }
       ],
@@ -585,9 +591,12 @@
       },
       "examples": [
         {
-          "ko": "하나, 둘, 셋!",
+          "ko": "우리 둘만 아는 이야기예요.",
           "translation": {
-            "de": "Eins, zwei, drei!"
+            "de": "Das wissen nur wir zwei."
+          },
+          "literal": {
+            "de": "wir zwei-nur wissende Geschichte-ist-(höflich)"
           }
         }
       ],
@@ -612,9 +621,12 @@
       },
       "examples": [
         {
-          "ko": "하나, 둘, 셋!",
+          "ko": "하나, 둘, 셋! 김치!",
           "translation": {
-            "de": "Eins, zwei, drei!"
+            "de": "Eins, zwei, drei! Kimchi! (statt „Cheese“)"
+          },
+          "literal": {
+            "de": "eins, zwei, drei! Kimchi!"
           }
         }
       ],
@@ -649,12 +661,12 @@
       },
       "examples": [
         {
-          "ko": "음식이 맛있어요.",
+          "ko": "할머니 음식이 세상에서 제일 맛있어요.",
           "translation": {
-            "de": "Das Essen ist lecker."
+            "de": "Omas Essen ist das beste der Welt."
           },
           "literal": {
-            "de": "Essen-(Subjekt) lecker-sein-(höflich)"
+            "de": "Oma Essen-(Subjekt) Welt-in am-meisten lecker-(höflich)"
           }
         }
       ],
@@ -683,12 +695,12 @@
       },
       "examples": [
         {
-          "ko": "아빠는 빵을 먹어요.",
+          "ko": "아침에 따뜻한 빵 냄새가 나요.",
           "translation": {
-            "de": "Papa isst Brot."
+            "de": "Morgens duftet es nach warmem Brot."
           },
           "literal": {
-            "de": "Papa-(Thema) Brot-(Objekt) essen-(höflich)"
+            "de": "Morgen-am warmes Brot Geruch-(Subjekt) herauskommen-(höflich)"
           }
         }
       ],
@@ -715,12 +727,12 @@
       },
       "examples": [
         {
-          "ko": "고기를 좋아해요.",
+          "ko": "친구들과 고기를 구워 먹어요.",
           "translation": {
-            "de": "Ich mag Fleisch."
+            "de": "Ich grille mit Freunden Fleisch."
           },
           "literal": {
-            "de": "Fleisch-(Objekt) mögen-(höflich)"
+            "de": "Freunde-mit Fleisch-(Objekt) braten-und essen-(höflich)"
           }
         }
       ],
@@ -749,12 +761,12 @@
       },
       "examples": [
         {
-          "ko": "생선을 먹어요.",
+          "ko": "고양이가 생선 옆에 앉아 있어요.",
           "translation": {
-            "de": "Ich esse Fisch."
+            "de": "Die Katze sitzt neben dem Fisch."
           },
           "literal": {
-            "de": "Fisch-(Objekt) essen-(höflich)"
+            "de": "Katze-(Subjekt) Fisch neben sitzen-(höflich)"
           }
         }
       ],
@@ -778,12 +790,12 @@
       },
       "examples": [
         {
-          "ko": "김치 주세요.",
+          "ko": "할머니가 김치를 또 보내셨어요.",
           "translation": {
-            "de": "Kimchi, bitte."
+            "de": "Oma hat schon wieder Kimchi geschickt."
           },
           "literal": {
-            "de": "Kimchi geben-Sie-bitte"
+            "de": "Oma-(Subjekt) Kimchi-(Objekt) wieder schicken-(Vergangenheit)-(höflich)"
           }
         }
       ],
@@ -813,12 +825,12 @@
       },
       "examples": [
         {
-          "ko": "과일을 좋아해요.",
+          "ko": "밥을 먹은 다음에 과일을 먹어요.",
           "translation": {
-            "de": "Ich mag Obst."
+            "de": "Nach dem Essen gibt es Obst."
           },
           "literal": {
-            "de": "Obst-(Objekt) mögen-(höflich)"
+            "de": "Reis-(Objekt) gegessen danach Obst-(Objekt) essen-(höflich)"
           }
         }
       ],
@@ -842,12 +854,12 @@
       },
       "examples": [
         {
-          "ko": "사과가 맛있어요.",
+          "ko": "하루에 사과 하나, 의사가 필요 없어요.",
           "translation": {
-            "de": "Der Apfel ist lecker."
+            "de": "Ein Apfel am Tag, und man braucht keinen Arzt."
           },
           "literal": {
-            "de": "Apfel-(Subjekt) lecker-sein-(höflich)"
+            "de": "Tag-pro Apfel eins, Arzt-(Subjekt) Bedarf nicht-vorhanden-(höflich)"
           }
         }
       ],
@@ -875,12 +887,12 @@
       },
       "examples": [
         {
-          "ko": "저는 채소를 좋아해요.",
+          "ko": "동생은 채소만 남겨요.",
           "translation": {
-            "de": "Ich mag Gemüse."
+            "de": "Mein kleiner Bruder lässt nur das Gemüse übrig."
           },
           "literal": {
-            "de": "ich-(Thema) Gemüse-(Objekt) mögen-(höflich)"
+            "de": "jüngeres-Geschwister-(Thema) Gemüse-nur übrig-lassen-(höflich)"
           }
         }
       ],
@@ -913,12 +925,12 @@
       },
       "examples": [
         {
-          "ko": "계란 하나 주세요.",
+          "ko": "라면에 계란도 넣어 주세요.",
           "translation": {
-            "de": "Ein Ei, bitte."
+            "de": "Bitte auch ein Ei in die Nudeln."
           },
           "literal": {
-            "de": "Ei eins geben-Sie-bitte"
+            "de": "Ramyeon-in Ei-auch hineintun-bitte"
           }
         }
       ],
@@ -947,12 +959,12 @@
       },
       "examples": [
         {
-          "ko": "라면을 먹어요.",
+          "ko": "밤 열두 시에 라면을 끓여요.",
           "translation": {
-            "de": "Ich esse Instantnudeln."
+            "de": "Um Mitternacht koche ich mir Instantnudeln."
           },
           "literal": {
-            "de": "Instantnudeln-(Objekt) essen-(höflich)"
+            "de": "Nacht zwölf Uhr-um Ramyeon-(Objekt) kochen-(höflich)"
           }
         }
       ],

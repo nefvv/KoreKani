@@ -263,7 +263,7 @@ import Foundation
         #expect(session.phase == .asking)
         #expect(session.current == question)
         #expect(session.lastOutcome == nil)
-        #expect(!session.canCorrectLast)
+        #expect(!session.canRetypeLast)
 
         session.submit(correctAnswer(for: question))
         #expect(session.results == [ItemResult(itemID: mul.id, stageBefore: 5, incorrectAnswers: 0)])
@@ -303,7 +303,7 @@ import Foundation
         let uyu = try #require(items.first { $0.korean == "우유" })
         var session = makeSession([entry(uyu, stage: 5, plan: [Self.meaningTyping])], unlocked: items)
         #expect(session.submit(.text("Milc"))?.outcome == .correctWithTypo(matched: "Milch"))
-        #expect(!session.canCorrectLast)
+        #expect(!session.canRetypeLast)
     }
 
     @Test func acceptedKoreanAlternativeIsCorrect() throws {
@@ -313,82 +313,94 @@ import Foundation
         #expect(session.submit(.text("아뇨"))?.outcome == .correct)
     }
 
-    // MARK: "Als richtig werten"
+    // MARK: "Nochmal tippen" and new synonyms
 
     @Test(arguments: [PlannedQuestion(facet: .meaning, mode: .typingGerman), PlannedQuestion(facet: .recall, mode: .typingKorean)])
-    func correctLastIsAcceptedAfterWrongTypedAnswer(planned: PlannedQuestion) throws {
+    func retypingTakesTheWrongAnswerBack(planned: PlannedQuestion) throws {
         var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [planned])])
         let question = try #require(session.current)
-        session.submit(wrongAnswer(for: question))
-        #expect(session.canCorrectLast)
+        for _ in 0..<2 {
+            session.submit(wrongAnswer(for: question))
+            #expect(session.canRetypeLast)
+            #expect(session.retypeLast() == true)
+            #expect(session.phase == .asking)
+            #expect(session.lastOutcome == nil)
+            #expect(session.current == question)
+            #expect(!session.canRetypeLast)
+        }
+        #expect(session.retypeLast() == false)
 
-        let givenCorrection = session.correctLast()
-        let correction = try #require(givenCorrection)
-        #expect(correction.outcome == .correct)
-        #expect(correction.completed == ItemResult(itemID: Self.fillers[0].id, stageBefore: 5, incorrectAnswers: 0))
-        #expect(session.phase == .feedback)
-        #expect(session.lastOutcome == .correct)
-        #expect(!session.canCorrectLast)
-        #expect(session.correctLast() == nil)
-        #expect(session.results.count == 1)
-
+        let submission = session.submit(correctAnswer(for: question))
+        #expect(submission?.completed == ItemResult(itemID: Self.fillers[0].id, stageBefore: 5, incorrectAnswers: 0))
         session.advance()
         #expect(session.phase == .finished)
     }
 
+    @Test func aWrongAnswerAfterRetypingCountsOnce() throws {
+        var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])])
+        let question = try #require(session.current)
+        session.submit(wrongAnswer(for: question))
+        session.retypeLast()
+        session.submit(wrongAnswer(for: question))
+        session.advance()
+        let again = try #require(session.current)
+        let submission = session.submit(correctAnswer(for: again))
+        #expect(submission?.completed?.incorrectAnswers == 1)
+    }
+
+    @Test func aNewSynonymAcceptsTheWrongAnswer() throws {
+        var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])])
+        session.submit(.text("Eigenwort"))
+        #expect(session.lastOutcome == .wrong(diff: nil))
+        let submission = session.addSynonym("Eigenwort")
+        #expect(submission?.completed == ItemResult(itemID: Self.fillers[0].id, stageBefore: 5, incorrectAnswers: 0))
+        #expect(session.lastOutcome == .correct)
+        #expect(!session.canRetypeLast)
+        session.advance()
+        #expect(session.phase == .finished)
+    }
+
+    @Test func aNewSynonymLeavesOtherAnswersAlone() throws {
+        var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])])
+        session.submit(.text("ganz falsch"))
+        #expect(session.addSynonym("Eigenwort") == nil, "another word than the answer")
+        #expect(session.lastOutcome == .wrong(diff: nil))
+        #expect(session.addSynonym("ganz falsch", acceptsLast: false) == nil, "corrections are switched off")
+        #expect(session.lastOutcome == .wrong(diff: nil))
+        session.advance()
+        #expect(session.submit(.text("Eigenwort"))?.outcome == .correct)
+        #expect(session.addSynonym("Noch eins") == nil, "already right")
+        #expect(session.results.count == 1)
+    }
+
+    @Test func aGermanSynonymNeverAcceptsAKoreanAnswer() throws {
+        var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.recallTyping])])
+        let question = try #require(session.current)
+        session.submit(wrongAnswer(for: question))
+        #expect(session.addSynonym("Eigenwort") == nil)
+        #expect(session.canRetypeLast)
+    }
+
     @Test(arguments: [PlannedQuestion(facet: .meaning, mode: .multipleChoice), PlannedQuestion(facet: .recall, mode: .syllableTiles)])
-    func correctLastIsRefusedAfterTapModes(planned: PlannedQuestion) throws {
+    func retypingIsRefusedAfterTapModes(planned: PlannedQuestion) throws {
         var session = makeSession([entry(Self.fillers[0], stage: 3, plan: [planned])])
         let question = try #require(session.current)
         session.submit(wrongAnswer(for: question))
-        #expect(!session.canCorrectLast)
-        #expect(session.correctLast() == nil)
+        #expect(!session.canRetypeLast)
+        #expect(session.retypeLast() == false)
         #expect(session.lastOutcome == .wrong(diff: question.mode == .syllableTiles ? [0] : nil))
         session.advance()
         #expect(session.current?.itemID == question.itemID)
     }
 
-    @Test func correctLastIsRefusedAfterCorrectAnswerAndWhileAsking() throws {
+    @Test func retypingIsRefusedAfterCorrectAnswerAndWhileAsking() throws {
         var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping, Self.recallTyping])])
-        #expect(!session.canCorrectLast)
-        #expect(session.correctLast() == nil)
+        #expect(!session.canRetypeLast)
+        #expect(session.retypeLast() == false)
         let question = try #require(session.current)
         session.submit(correctAnswer(for: question))
-        #expect(!session.canCorrectLast)
-        #expect(session.correctLast() == nil)
-    }
-
-    @Test func correctLastLeavesEarlierWrongAnswersCounted() throws {
-        var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping])])
-        let first = try #require(session.current)
-        session.submit(wrongAnswer(for: first))
-        session.advance()
-        let again = try #require(session.current)
-        #expect(again.facet == first.facet)
-        session.submit(wrongAnswer(for: again))
-        let givenCorrection = session.correctLast()
-        let correction = try #require(givenCorrection)
-        #expect(correction.completed == ItemResult(itemID: Self.fillers[0].id, stageBefore: 5, incorrectAnswers: 1))
-        #expect(session.results == [ItemResult(itemID: Self.fillers[0].id, stageBefore: 5, incorrectAnswers: 1)])
-    }
-
-    @Test func correctedFacetIsNotAskedAgainAndCanCompleteLater() throws {
-        var session = makeSession([entry(Self.fillers[0], stage: 5, plan: [Self.meaningTyping, Self.recallTyping])])
-        let first = try #require(session.current)
-        session.submit(wrongAnswer(for: first))
-        let givenCorrection = session.correctLast()
-        let correction = try #require(givenCorrection)
-        #expect(correction.completed == nil)
-        #expect(session.progress == 0.5)
-        session.advance()
-
-        let second = try #require(session.current)
-        #expect(second.facet != first.facet)
-        let givenSubmission = session.submit(correctAnswer(for: second))
-        let submission = try #require(givenSubmission)
-        #expect(submission.completed == ItemResult(itemID: Self.fillers[0].id, stageBefore: 5, incorrectAnswers: 0))
-        session.advance()
-        #expect(session.phase == .finished)
+        #expect(!session.canRetypeLast)
+        #expect(session.retypeLast() == false)
     }
 
     // MARK: Ending early
@@ -417,7 +429,7 @@ import Foundation
         #expect(session.results.allSatisfy { !partial.contains($0.itemID) })
 
         #expect(session.submit(.text("Wort aa")) == nil)
-        #expect(session.correctLast() == nil)
+        #expect(session.retypeLast() == false)
         session.advance()
         #expect(session.phase == .finished)
         #expect(session.results == completed)
@@ -429,7 +441,7 @@ import Foundation
         session.submit(wrongAnswer(for: question))
         session.end()
         #expect(session.results.isEmpty)
-        #expect(!session.canCorrectLast)
+        #expect(!session.canRetypeLast)
     }
 
     // MARK: Results exactly once
@@ -446,9 +458,7 @@ import Foundation
             let givenSubmission = session.submit(wrong ? wrongAnswer(for: question) : correctAnswer(for: question))
             let submission = try #require(givenSubmission)
             if let result = submission.completed { completed.append(result) }
-            if session.canCorrectLast, Bool.random(using: &answerRNG), let correction = session.correctLast() {
-                if let result = correction.completed { completed.append(result) }
-            }
+            if session.canRetypeLast, Bool.random(using: &answerRNG), session.retypeLast() { continue }
             session.advance()
         }
         #expect(completed == session.results)
